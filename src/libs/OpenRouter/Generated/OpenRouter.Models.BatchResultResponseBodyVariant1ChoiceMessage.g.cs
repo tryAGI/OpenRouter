@@ -12,7 +12,7 @@ namespace OpenRouter
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("annotations")]
-        public global::System.Collections.Generic.IList<global::OpenRouter.OneOf<global::OpenRouter.BatchResultResponseBodyVariant1ChoiceMessageAnnotationVariant1, global::OpenRouter.BatchResultResponseBodyVariant1ChoiceMessageAnnotationVariant2, global::OpenRouter.BatchResultResponseBodyVariant1ChoiceMessageAnnotationVariant3>>? Annotations { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ChatAnnotation>? Annotations { get; set; }
 
         /// <summary>
         ///
@@ -78,7 +78,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BatchResultResponseBodyVariant1ChoiceMessage(
-            global::System.Collections.Generic.IList<global::OpenRouter.OneOf<global::OpenRouter.BatchResultResponseBodyVariant1ChoiceMessageAnnotationVariant1, global::OpenRouter.BatchResultResponseBodyVariant1ChoiceMessageAnnotationVariant2, global::OpenRouter.BatchResultResponseBodyVariant1ChoiceMessageAnnotationVariant3>>? annotations,
+            global::System.Collections.Generic.IList<global::OpenRouter.ChatAnnotation>? annotations,
             string? content,
             global::System.Collections.Generic.IList<global::OpenRouter.BatchResultResponseBodyVariant1ChoiceMessageImage>? images,
             string? reasoning,
