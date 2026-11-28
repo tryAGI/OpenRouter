@@ -59,6 +59,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ToolSearchCall,
+        /// <summary>
+        ///
+        /// </summary>
         WebSearchCall,
     }
 
@@ -86,6 +90,7 @@ namespace OpenRouter
                 AlignmentResponsesRejectedItemDiscriminatorType.McpListTools => "mcp_list_tools",
                 AlignmentResponsesRejectedItemDiscriminatorType.Message => "message",
                 AlignmentResponsesRejectedItemDiscriminatorType.Reasoning => "reasoning",
+                AlignmentResponsesRejectedItemDiscriminatorType.ToolSearchCall => "tool_search_call",
                 AlignmentResponsesRejectedItemDiscriminatorType.WebSearchCall => "web_search_call",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -109,6 +114,7 @@ namespace OpenRouter
                 "mcp_list_tools" => AlignmentResponsesRejectedItemDiscriminatorType.McpListTools,
                 "message" => AlignmentResponsesRejectedItemDiscriminatorType.Message,
                 "reasoning" => AlignmentResponsesRejectedItemDiscriminatorType.Reasoning,
+                "tool_search_call" => AlignmentResponsesRejectedItemDiscriminatorType.ToolSearchCall,
                 "web_search_call" => AlignmentResponsesRejectedItemDiscriminatorType.WebSearchCall,
                 _ => null,
             };

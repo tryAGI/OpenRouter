@@ -494,6 +494,44 @@ namespace OpenRouter
         public global::OpenRouter.OutputItemMcpApprovalRequest PickMcpApprovalRequest() => McpApprovalRequest is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'McpApprovalRequest' but the value was {ToString()}.");
+
+        /// <summary>
+        /// A native client-executed tool_search_call item returned by OpenAI Responses<br/>
+        /// Example: {"arguments":{"query":"weather"},"call_id":"call_search_1","execution":"client","status":"completed","type":"tool_search_call"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.OutputItemToolSearchCall? ToolSearchCall { get; init; }
+#else
+        public global::OpenRouter.OutputItemToolSearchCall? ToolSearchCall { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ToolSearchCall))]
+#endif
+        public bool IsToolSearchCall => ToolSearchCall != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickToolSearchCall(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.OutputItemToolSearchCall? value)
+        {
+            value = ToolSearchCall;
+            return IsToolSearchCall;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.OutputItemToolSearchCall PickToolSearchCall() => ToolSearchCall is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ToolSearchCall' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -796,6 +834,29 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator OutputItem(global::OpenRouter.OutputItemToolSearchCall value) => new OutputItem((global::OpenRouter.OutputItemToolSearchCall?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.OutputItemToolSearchCall?(OutputItem @this) => @this.ToolSearchCall;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public OutputItem(global::OpenRouter.OutputItemToolSearchCall? value)
+        {
+            ToolSearchCall = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static OutputItem FromToolSearchCall(global::OpenRouter.OutputItemToolSearchCall? value) => new OutputItem(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public OutputItem(
             global::OpenRouter.BaseResponsesResultOutputItemDiscriminatorType? type,
             global::OpenRouter.OutputMessage? message,
@@ -810,7 +871,8 @@ namespace OpenRouter
             global::OpenRouter.OutputItemCompaction? compaction,
             global::OpenRouter.OutputItemMcpListTools? mcpListTools,
             global::OpenRouter.OutputItemMcpCall? mcpCall,
-            global::OpenRouter.OutputItemMcpApprovalRequest? mcpApprovalRequest
+            global::OpenRouter.OutputItemMcpApprovalRequest? mcpApprovalRequest,
+            global::OpenRouter.OutputItemToolSearchCall? toolSearchCall
             )
         {
             Type = type;
@@ -828,12 +890,14 @@ namespace OpenRouter
             McpListTools = mcpListTools;
             McpCall = mcpCall;
             McpApprovalRequest = mcpApprovalRequest;
+            ToolSearchCall = toolSearchCall;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            ToolSearchCall as object ??
             McpApprovalRequest as object ??
             McpCall as object ??
             McpListTools as object ??
@@ -865,7 +929,8 @@ namespace OpenRouter
             Compaction?.ToString() ??
             McpListTools?.ToString() ??
             McpCall?.ToString() ??
-            McpApprovalRequest?.ToString()
+            McpApprovalRequest?.ToString() ??
+            ToolSearchCall?.ToString()
             ;
 
         /// <summary>
@@ -873,7 +938,7 @@ namespace OpenRouter
         /// </summary>
         public bool Validate()
         {
-            return IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && !IsFunctionCall && IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && IsMcpCall && !IsMcpApprovalRequest || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && IsMcpApprovalRequest;
+            return IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && IsToolSearchCall;
         }
 
         /// <summary>
@@ -893,6 +958,7 @@ namespace OpenRouter
             global::System.Func<global::OpenRouter.OutputItemMcpListTools, TResult>? mcpListTools = null,
             global::System.Func<global::OpenRouter.OutputItemMcpCall, TResult>? mcpCall = null,
             global::System.Func<global::OpenRouter.OutputItemMcpApprovalRequest, TResult>? mcpApprovalRequest = null,
+            global::System.Func<global::OpenRouter.OutputItemToolSearchCall, TResult>? toolSearchCall = null,
             bool validate = true)
         {
             if (validate)
@@ -952,6 +1018,10 @@ namespace OpenRouter
             {
                 return mcpApprovalRequest(__value12);
             }
+            else if (ToolSearchCall is { } __value13 && toolSearchCall != null)
+            {
+                return toolSearchCall(__value13);
+            }
 
             return default(TResult);
         }
@@ -985,6 +1055,8 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.OutputItemMcpCall>? mcpCall = null,
 
             global::System.Action<global::OpenRouter.OutputItemMcpApprovalRequest>? mcpApprovalRequest = null,
+
+            global::System.Action<global::OpenRouter.OutputItemToolSearchCall>? toolSearchCall = null,
             bool validate = true)
         {
             if (validate)
@@ -1043,6 +1115,10 @@ namespace OpenRouter
             else if (McpApprovalRequest is { } __value12)
             {
                 mcpApprovalRequest?.Invoke(__value12);
+            }
+            else if (ToolSearchCall is { } __value13)
+            {
+                toolSearchCall?.Invoke(__value13);
             }
         }
 
@@ -1063,6 +1139,7 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.OutputItemMcpListTools>? mcpListTools = null,
             global::System.Action<global::OpenRouter.OutputItemMcpCall>? mcpCall = null,
             global::System.Action<global::OpenRouter.OutputItemMcpApprovalRequest>? mcpApprovalRequest = null,
+            global::System.Action<global::OpenRouter.OutputItemToolSearchCall>? toolSearchCall = null,
             bool validate = true)
         {
             if (validate)
@@ -1121,6 +1198,10 @@ namespace OpenRouter
             else if (McpApprovalRequest is { } __value12)
             {
                 mcpApprovalRequest?.Invoke(__value12);
+            }
+            else if (ToolSearchCall is { } __value13)
+            {
+                toolSearchCall?.Invoke(__value13);
             }
         }
 
@@ -1157,6 +1238,8 @@ namespace OpenRouter
                 typeof(global::OpenRouter.OutputItemMcpCall),
                 McpApprovalRequest,
                 typeof(global::OpenRouter.OutputItemMcpApprovalRequest),
+                ToolSearchCall,
+                typeof(global::OpenRouter.OutputItemToolSearchCall),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -1185,7 +1268,8 @@ namespace OpenRouter
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemCompaction?>.Default.Equals(Compaction, other.Compaction) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemMcpListTools?>.Default.Equals(McpListTools, other.McpListTools) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemMcpCall?>.Default.Equals(McpCall, other.McpCall) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemMcpApprovalRequest?>.Default.Equals(McpApprovalRequest, other.McpApprovalRequest)
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemMcpApprovalRequest?>.Default.Equals(McpApprovalRequest, other.McpApprovalRequest) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemToolSearchCall?>.Default.Equals(ToolSearchCall, other.ToolSearchCall)
                 ;
         }
 

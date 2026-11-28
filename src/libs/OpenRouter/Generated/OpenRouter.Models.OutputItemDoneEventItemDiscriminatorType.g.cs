@@ -59,6 +59,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ToolSearchCall,
+        /// <summary>
+        ///
+        /// </summary>
         WebSearchCall,
     }
 
@@ -86,6 +90,7 @@ namespace OpenRouter
                 OutputItemDoneEventItemDiscriminatorType.McpListTools => "mcp_list_tools",
                 OutputItemDoneEventItemDiscriminatorType.Message => "message",
                 OutputItemDoneEventItemDiscriminatorType.Reasoning => "reasoning",
+                OutputItemDoneEventItemDiscriminatorType.ToolSearchCall => "tool_search_call",
                 OutputItemDoneEventItemDiscriminatorType.WebSearchCall => "web_search_call",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -109,6 +114,7 @@ namespace OpenRouter
                 "mcp_list_tools" => OutputItemDoneEventItemDiscriminatorType.McpListTools,
                 "message" => OutputItemDoneEventItemDiscriminatorType.Message,
                 "reasoning" => OutputItemDoneEventItemDiscriminatorType.Reasoning,
+                "tool_search_call" => OutputItemDoneEventItemDiscriminatorType.ToolSearchCall,
                 "web_search_call" => OutputItemDoneEventItemDiscriminatorType.WebSearchCall,
                 _ => null,
             };
