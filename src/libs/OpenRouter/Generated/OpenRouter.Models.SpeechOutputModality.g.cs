@@ -9,6 +9,14 @@ namespace OpenRouter
     public sealed partial class SpeechOutputModality
     {
         /// <summary>
+        /// BCP 47 tags of the languages the provider documents for this output, for example `en`, `hi` or `pt-BR`. How the language is chosen (from the text, the voice, or a provider option) varies by provider. Absent: not described.<br/>
+        /// Example: [en, fr, hi]
+        /// </summary>
+        /// <example>[en, fr, hi]</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("languages")]
+        public global::System.Collections.Generic.IList<string>? Languages { get; set; }
+
+        /// <summary>
         /// Example: {"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"voice":{"type":"enum","values":["alloy","coral"]}}
         /// </summary>
         /// <example>{"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"voice":{"type":"enum","values":["alloy","coral"]}}</example>
@@ -35,14 +43,20 @@ namespace OpenRouter
         /// <param name="supportedParameters">
         /// Example: {"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"voice":{"type":"enum","values":["alloy","coral"]}}
         /// </param>
+        /// <param name="languages">
+        /// BCP 47 tags of the languages the provider documents for this output, for example `en`, `hi` or `pt-BR`. How the language is chosen (from the text, the voice, or a provider option) varies by provider. Absent: not described.<br/>
+        /// Example: [en, fr, hi]
+        /// </param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public SpeechOutputModality(
             global::OpenRouter.SpeechSupportedParameters supportedParameters,
+            global::System.Collections.Generic.IList<string>? languages,
             global::OpenRouter.SpeechOutputModalityType type)
         {
+            this.Languages = languages;
             this.SupportedParameters = supportedParameters ?? throw new global::System.ArgumentNullException(nameof(supportedParameters));
             this.Type = type;
         }

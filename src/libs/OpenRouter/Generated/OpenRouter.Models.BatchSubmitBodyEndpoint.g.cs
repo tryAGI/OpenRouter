@@ -39,6 +39,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static BatchSubmitBodyEndpoint V1ImagesGenerations { get; } = new("/v1/images/generations");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static BatchSubmitBodyEndpoint V1Messages { get; } = new("/v1/messages");
 
         /// <summary>
@@ -57,6 +62,7 @@ namespace OpenRouter
                 "/v1/audio/speech" => V1AudioSpeech,
                 "/v1/chat/completions" => V1ChatCompletions,
                 "/v1/embeddings" => V1Embeddings,
+                "/v1/images/generations" => V1ImagesGenerations,
                 "/v1/messages" => V1Messages,
                 "/v1/responses" => V1Responses,
                 _ => new BatchSubmitBodyEndpoint(value),
@@ -71,6 +77,7 @@ namespace OpenRouter
             "/v1/audio/speech" => true,
             "/v1/chat/completions" => true,
             "/v1/embeddings" => true,
+            "/v1/images/generations" => true,
             "/v1/messages" => true,
             "/v1/responses" => true,
             _ => false,
