@@ -9,7 +9,7 @@ namespace OpenRouter
     public sealed partial class ListResponseDataItem
     {
         /// <summary>
-        /// Total external BYOK usage (in USD) for the API key<br/>
+        /// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.<br/>
         /// Example: 17.38F
         /// </summary>
         /// <example>17.38F</example>
@@ -27,7 +27,7 @@ namespace OpenRouter
         public required double ByokUsageDaily { get; set; }
 
         /// <summary>
-        /// External BYOK usage (in USD) for current UTC month<br/>
+        /// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.<br/>
         /// Example: 17.38F
         /// </summary>
         /// <example>17.38F</example>
@@ -96,7 +96,7 @@ namespace OpenRouter
         public required string Hash { get; set; }
 
         /// <summary>
-        /// Whether to include external BYOK usage in the credit limit<br/>
+        /// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.<br/>
         /// Example: false
         /// </summary>
         /// <example>false</example>
@@ -130,7 +130,7 @@ namespace OpenRouter
         public double? Limit { get; set; }
 
         /// <summary>
-        /// Remaining spending limit in USD<br/>
+        /// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.<br/>
         /// Example: 74.5F
         /// </summary>
         /// <example>74.5F</example>
@@ -163,7 +163,7 @@ namespace OpenRouter
         public string? UpdatedAt { get; set; }
 
         /// <summary>
-        /// Total OpenRouter credit usage (in USD) for the API key<br/>
+        /// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.<br/>
         /// Example: 25.5F
         /// </summary>
         /// <example>25.5F</example>
@@ -172,7 +172,7 @@ namespace OpenRouter
         public required double Usage { get; set; }
 
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC day<br/>
+        /// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.<br/>
         /// Example: 25.5F
         /// </summary>
         /// <example>25.5F</example>
@@ -181,7 +181,7 @@ namespace OpenRouter
         public required double UsageDaily { get; set; }
 
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC month<br/>
+        /// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.<br/>
         /// Example: 25.5F
         /// </summary>
         /// <example>25.5F</example>
@@ -190,7 +190,7 @@ namespace OpenRouter
         public required double UsageMonthly { get; set; }
 
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)<br/>
+        /// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.<br/>
         /// Example: 25.5F
         /// </summary>
         /// <example>25.5F</example>
@@ -217,7 +217,7 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="ListResponseDataItem" /> class.
         /// </summary>
         /// <param name="byokUsage">
-        /// Total external BYOK usage (in USD) for the API key<br/>
+        /// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.<br/>
         /// Example: 17.38F
         /// </param>
         /// <param name="byokUsageDaily">
@@ -225,7 +225,7 @@ namespace OpenRouter
         /// Example: 17.38F
         /// </param>
         /// <param name="byokUsageMonthly">
-        /// External BYOK usage (in USD) for current UTC month<br/>
+        /// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.<br/>
         /// Example: 17.38F
         /// </param>
         /// <param name="byokUsageWeekly">
@@ -245,7 +245,7 @@ namespace OpenRouter
         /// Example: f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943
         /// </param>
         /// <param name="includeByokInLimit">
-        /// Whether to include external BYOK usage in the credit limit<br/>
+        /// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.<br/>
         /// Example: false
         /// </param>
         /// <param name="label">
@@ -257,19 +257,19 @@ namespace OpenRouter
         /// Example: My Production Key
         /// </param>
         /// <param name="usage">
-        /// Total OpenRouter credit usage (in USD) for the API key<br/>
+        /// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.<br/>
         /// Example: 25.5F
         /// </param>
         /// <param name="usageDaily">
-        /// OpenRouter credit usage (in USD) for the current UTC day<br/>
+        /// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.<br/>
         /// Example: 25.5F
         /// </param>
         /// <param name="usageMonthly">
-        /// OpenRouter credit usage (in USD) for the current UTC month<br/>
+        /// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.<br/>
         /// Example: 25.5F
         /// </param>
         /// <param name="usageWeekly">
-        /// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)<br/>
+        /// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.<br/>
         /// Example: 25.5F
         /// </param>
         /// <param name="workspaceId">
@@ -297,7 +297,7 @@ namespace OpenRouter
         /// Example: 100
         /// </param>
         /// <param name="limitRemaining">
-        /// Remaining spending limit in USD<br/>
+        /// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.<br/>
         /// Example: 74.5F
         /// </param>
         /// <param name="limitReset">

@@ -634,7 +634,7 @@ namespace OpenRouter
         /// Optional partner-defined identity associated with the created API key.
         /// </param>
         /// <param name="includeByokInLimit">
-        /// Whether to include BYOK usage in the limit<br/>
+        /// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.<br/>
         /// Example: true
         /// </param>
         /// <param name="limit">
