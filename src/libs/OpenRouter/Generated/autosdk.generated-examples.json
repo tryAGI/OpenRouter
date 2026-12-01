@@ -963,7 +963,7 @@
       "Slug": "listimagemodels",
       "Description": "Lists every image generation model with its top-level supported-parameter superset and a URL to its full per-endpoint records.",
       "Language": "csharp",
-      "Code": "using var client = new OpenRouterClient(apiKey);\nvar response = await client.Embeddings.ListModelsAsync();\n\n// Example response:\n// {\n//   \u0022data\u0022: [\n//     {\n//       \u0022architecture\u0022: {\n//         \u0022input_modalities\u0022: [\n//           \u0022text\u0022\n//         ],\n//         \u0022output_modalities\u0022: [\n//           \u0022image\u0022\n//         ]\n//       },\n//       \u0022created\u0022: 1692901234,\n//       \u0022description\u0022: \u0022A text-to-image model.\u0022,\n//       \u0022endpoints\u0022: \u0022/api/v1/images/models/bytedance-seed/seedream-4.5/endpoints\u0022,\n//       \u0022id\u0022: \u0022bytedance-seed/seedream-4.5\u0022,\n//       \u0022input_modalities\u0022: [\n//         {\n//           \u0022type\u0022: \u0022text\u0022\n//         },\n//         {\n//           \u0022supported_inputs\u0022: {\n//             \u0022references\u0022: {\n//               \u0022max\u0022: 14,\n//               \u0022min\u0022: 0,\n//               \u0022type\u0022: \u0022integer\u0022\n//             }\n//           },\n//           \u0022type\u0022: \u0022image\u0022\n//         }\n//       ],\n//       \u0022name\u0022: \u0022Seedream 4.5\u0022,\n//       \u0022output_modalities\u0022: [\n//         {\n//           \u0022streaming\u0022: false,\n//           \u0022supported_parameters\u0022: {\n//             \u0022resolution\u0022: {\n//               \u0022type\u0022: \u0022enum\u0022,\n//               \u0022values\u0022: [\n//                 \u00221K\u0022,\n//                 \u00222K\u0022,\n//                 \u00224K\u0022\n//               ]\n//             },\n//             \u0022seed\u0022: {\n//               \u0022type\u0022: \u0022integer\u0022\n//             }\n//           },\n//           \u0022type\u0022: \u0022image\u0022\n//         }\n//       ],\n//       \u0022supported_parameters\u0022: {\n//         \u0022input_references\u0022: {\n//           \u0022max\u0022: 14,\n//           \u0022min\u0022: 0,\n//           \u0022type\u0022: \u0022range\u0022\n//         },\n//         \u0022resolution\u0022: {\n//           \u0022type\u0022: \u0022enum\u0022,\n//           \u0022values\u0022: [\n//             \u00221K\u0022,\n//             \u00222K\u0022,\n//             \u00224K\u0022\n//           ]\n//         },\n//         \u0022seed\u0022: {\n//           \u0022type\u0022: \u0022boolean\u0022\n//         }\n//       },\n//       \u0022supports_streaming\u0022: false\n//     }\n//   ]\n// }",
+      "Code": "using var client = new OpenRouterClient(apiKey);\nvar response = await client.Embeddings.ListModelsAsync();\n\n// Example response:\n// {\n//   \u0022data\u0022: [\n//     {\n//       \u0022architecture\u0022: {\n//         \u0022input_modalities\u0022: [\n//           \u0022text\u0022\n//         ],\n//         \u0022output_modalities\u0022: [\n//           \u0022image\u0022\n//         ]\n//       },\n//       \u0022created\u0022: 1692901234,\n//       \u0022description\u0022: \u0022A text-to-image model.\u0022,\n//       \u0022endpoints\u0022: \u0022/api/v1/images/models/bytedance-seed/seedream-4.5/endpoints\u0022,\n//       \u0022id\u0022: \u0022bytedance-seed/seedream-4.5\u0022,\n//       \u0022name\u0022: \u0022Seedream 4.5\u0022,\n//       \u0022supported_parameters\u0022: {\n//         \u0022resolution\u0022: {\n//           \u0022type\u0022: \u0022enum\u0022,\n//           \u0022values\u0022: [\n//             \u00221K\u0022,\n//             \u00222K\u0022,\n//             \u00224K\u0022\n//           ]\n//         }\n//       },\n//       \u0022supports_streaming\u0022: false\n//     }\n//   ]\n// }",
       "Format": "sdk",
       "OperationId": "listImageModels",
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
@@ -1410,17 +1410,6 @@
     },
     {
       "Order": 129,
-      "Title": "List all rerank models",
-      "Slug": "listrerankmodels",
-      "Description": "Returns a list of all available rerank models and their properties",
-      "Language": "csharp",
-      "Code": "using var client = new OpenRouterClient(apiKey);\nvar response = await client.Embeddings.ListModelsAsync();\n\n// Example response:\n// {\n//   \u0022data\u0022: [\n//     {\n//       \u0022architecture\u0022: {\n//         \u0022input_modalities\u0022: [\n//           \u0022text\u0022\n//         ],\n//         \u0022instruct_type\u0022: null,\n//         \u0022modality\u0022: \u0022text-\\u003Ererank\u0022,\n//         \u0022output_modalities\u0022: [\n//           \u0022rerank\u0022\n//         ],\n//         \u0022tokenizer\u0022: \u0022Other\u0022\n//       },\n//       \u0022canonical_slug\u0022: \u0022cohere/rerank-v3.5\u0022,\n//       \u0022context_length\u0022: 4096,\n//       \u0022created\u0022: 1733356800,\n//       \u0022default_parameters\u0022: null,\n//       \u0022description\u0022: \u0022Cohere multilingual rerank model.\u0022,\n//       \u0022endpoints\u0022: [\n//         \u0022/api/v1/rerank\u0022\n//       ],\n//       \u0022expiration_date\u0022: null,\n//       \u0022id\u0022: \u0022cohere/rerank-v3.5\u0022,\n//       \u0022input_modalities\u0022: [\n//         {\n//           \u0022supported_inputs\u0022: {\n//             \u0022max_context_length\u0022: {\n//               \u0022unit\u0022: \u0022token\u0022,\n//               \u0022value\u0022: 4096\n//             }\n//           },\n//           \u0022type\u0022: \u0022text\u0022\n//         }\n//       ],\n//       \u0022knowledge_cutoff\u0022: null,\n//       \u0022links\u0022: {\n//         \u0022details\u0022: \u0022/api/v1/models/cohere/rerank-v3.5/endpoints\u0022\n//       },\n//       \u0022name\u0022: \u0022Cohere: Rerank v3.5\u0022,\n//       \u0022output_modalities\u0022: [\n//         {\n//           \u0022supported_parameters\u0022: {\n//             \u0022top_n\u0022: {\n//               \u0022min\u0022: 1,\n//               \u0022type\u0022: \u0022integer\u0022\n//             }\n//           },\n//           \u0022type\u0022: \u0022rerank\u0022\n//         }\n//       ],\n//       \u0022per_request_limits\u0022: null,\n//       \u0022pricing\u0022: {\n//         \u0022completion\u0022: \u00220\u0022,\n//         \u0022image\u0022: \u00220\u0022,\n//         \u0022prompt\u0022: \u00220\u0022,\n//         \u0022request\u0022: \u00220.002\u0022\n//       },\n//       \u0022supported_parameters\u0022: [],\n//       \u0022supported_voices\u0022: null,\n//       \u0022top_provider\u0022: {\n//         \u0022context_length\u0022: 4096,\n//         \u0022is_moderated\u0022: false,\n//         \u0022max_completion_tokens\u0022: null\n//       }\n//     }\n//   ]\n// }",
-      "Format": "sdk",
-      "OperationId": "listRerankModels",
-      "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
-    },
-    {
-      "Order": 130,
       "Title": "Submit a rerank request",
       "Slug": "creatererank",
       "Description": "Submits a rerank request to the rerank router",
@@ -1431,7 +1420,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 131,
+      "Order": 130,
       "Title": "Create a response",
       "Slug": "createresponses",
       "Description": "Creates a streaming or non-streaming response using OpenResponses API format",
@@ -1442,7 +1431,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 132,
+      "Order": 131,
       "Title": "Create a SCIM group mapping",
       "Slug": "createscimgroupmapping",
       "Description": "Create a SCIM group-to-workspace role mapping. Creating a mapping that already exists with the same role succeeds and re-applies the mapping to the group members. Requesting a different role for an existing mapping returns 409. Assigning the \u0060admin\u0060 role is dashboard-only and returns 403 for management keys. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1453,7 +1442,7 @@
       "Setup": null
     },
     {
-      "Order": 133,
+      "Order": 132,
       "Title": "Start a SCIM directory sync",
       "Slug": "createscimsyncjob",
       "Description": "Start a SCIM directory sync. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1464,7 +1453,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 134,
+      "Order": 133,
       "Title": "Delete a SCIM group mapping",
       "Slug": "deletescimgroupmapping",
       "Description": "Delete a SCIM group-to-workspace mapping. For an \u0060admin\u0060 mapping, \u0060keep_members=true\u0060 returns \u0060403\u0060 and leaves the mapping in place \u2014 preserving members as workspace admins is dashboard-only. Deleting a mapping that has guardrail policies attached returns \u0060403\u0060; remove those policies in the dashboard first. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1475,7 +1464,7 @@
       "Setup": null
     },
     {
-      "Order": 135,
+      "Order": 134,
       "Title": "Get SCIM directory sync status",
       "Slug": "getscimsyncjob",
       "Description": "Get SCIM directory sync status. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1486,7 +1475,7 @@
       "Setup": null
     },
     {
-      "Order": 136,
+      "Order": 135,
       "Title": "List SCIM groups",
       "Slug": "listscimgroups",
       "Description": "List SCIM groups for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1497,7 +1486,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 137,
+      "Order": 136,
       "Title": "List SCIM group mappings",
       "Slug": "listscimgroupmappings",
       "Description": "List SCIM group-to-workspace mappings for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1508,7 +1497,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 138,
+      "Order": 137,
       "Title": "Get a SCIM group mapping",
       "Slug": "getscimgroupmapping",
       "Description": "Get a SCIM group-to-workspace mapping. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1519,7 +1508,7 @@
       "Setup": null
     },
     {
-      "Order": 139,
+      "Order": 138,
       "Title": "Update a SCIM group mapping",
       "Slug": "updatescimgroupmapping",
       "Description": "Update a SCIM group mapping role. Assigning the \u0060admin\u0060 role is dashboard-only and returns 403 for management keys. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1530,7 +1519,7 @@
       "Setup": null
     },
     {
-      "Order": 140,
+      "Order": 139,
       "Title": "Create transcription",
       "Slug": "createaudiotranscriptions",
       "Description": "Transcribes audio into text. Accepts base64-encoded audio input as JSON, an OpenAI-style multipart/form-data file upload, or a URL the provider downloads directly, and returns the transcribed text.",
@@ -1541,7 +1530,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 141,
+      "Order": 140,
       "Title": "Submit a System One request",
       "Slug": "createsystemone",
       "Description": "Sends state and typed questions to a System One model such as Jev and returns its answers. Compatible with the TypeSafe SDKs. Bare System One model IDs such as \u0060jev-1.13\u0060 and \u0060jev-latest\u0060 are mapped onto the \u0060typesafe/\u0060 namespace.",
@@ -1552,7 +1541,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 142,
+      "Order": 141,
       "Title": "Get a server tool",
       "Slug": "gettool",
       "Description": "One server tool by canonical name or any accepted alias, with the models that run it natively.",
@@ -1563,7 +1552,7 @@
       "Setup": null
     },
     {
-      "Order": 143,
+      "Order": 142,
       "Title": "List server tools",
       "Slug": "listtools",
       "Description": "Lists every server tool OpenRouter can run on behalf of a model: accepted \u0060tools[].type\u0060 spellings per API format, the engines behind it with their pricing, and how many endpoints run it natively.",
@@ -1574,7 +1563,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 144,
+      "Order": 143,
       "Title": "Create speech",
       "Slug": "createaudiospeech",
       "Description": "Synthesizes audio from the input text. Returns a raw audio bytestream in the requested format (e.g. mp3, pcm) by default, or a JSON response with a 24-hour signed download URL when \u0060output_delivery\u0060 is set to \u0060\u0022url\u0022\u0060.",
@@ -1585,7 +1574,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 145,
+      "Order": 144,
       "Title": "Get a text-to-speech model",
       "Slug": "getspeechmodel",
       "Description": "Returns a text-to-speech model with each endpoint\u0027s own inputs and speech output parameters.",
@@ -1596,7 +1585,7 @@
       "Setup": null
     },
     {
-      "Order": 146,
+      "Order": 145,
       "Title": "List text-to-speech models",
       "Slug": "listspeechmodels",
       "Description": "Lists every text-to-speech model with the inputs it accepts and its speech output parameters, merged across its endpoints, plus each endpoint with its own.",
@@ -1607,7 +1596,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 147,
+      "Order": 146,
       "Title": "Copy workspace secrets to an intern",
       "Slug": "copyvaultsecretstointern",
       "Description": "Copies the named workspace secrets into one intern\u0027s scope, replacing any intern secret with the same name. Each copy keeps the source value and host bindings. Every name must exist in the workspace scope or the request fails with 404 and nothing is copied. A workspace secret whose \u0060hosts\u0060 is \u0060null\u0060 cannot be copied: the request fails with 409 and nothing is copied until that secret is stored again with hosts. The response carries metadata only. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1618,7 +1607,7 @@
       "Setup": null
     },
     {
-      "Order": 148,
+      "Order": 147,
       "Title": "Delete an intern secret",
       "Slug": "deleteinternvaultsecret",
       "Description": "Deletes a secret stored for one intern. Returns 204 with no body on success and 404 when the secret does not exist in the selected scope. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1629,7 +1618,7 @@
       "Setup": null
     },
     {
-      "Order": 149,
+      "Order": 148,
       "Title": "Delete a workspace secret",
       "Slug": "deletevaultsecret",
       "Description": "Deletes a secret from the workspace of the authenticated API key. Returns 204 with no body on success and 404 when the secret does not exist in the selected scope. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1640,7 +1629,7 @@
       "Setup": null
     },
     {
-      "Order": 150,
+      "Order": 149,
       "Title": "List the connections an intern can use",
       "Slug": "listinternconnections",
       "Description": "Lists the connections in scope for the intern, by the key of their card on the dashboard\u0027s Connections tab: \u0060github\u0060, \u0060slack\u0060, \u0060google\u0060, a catalog MCP server such as \u0060linear\u0060 or \u0060notion\u0060, or \u0060mcp:\u003Chost\u003E\u0060 for a custom MCP server. A connection is listed when it is stored, enabled, and not turned off or hidden for this intern, as the Connections tab lists it; whether its last test passed is not part of the rule. \u0060ori features add\u0060 checks a feature\u0027s \u0060ori.requires.connections\u0060 against this list. \u0060routing\u0060 is the vault\u0027s routing table for the intern: the credentials it holds and what it would inject each for, from the same lookups the egress proxy picks a credential with, GitHub repository coverage read through the installation token and cached. \u0060routing_text\u0060 is that table as the lines the intern reads in its instructions. Never credentials. Returns 404 for an intern the key cannot see. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1651,7 +1640,7 @@
       "Setup": null
     },
     {
-      "Order": 151,
+      "Order": 150,
       "Title": "List the secrets an intern receives",
       "Slug": "listinterneffectivevaultsecrets",
       "Description": "Lists, one entry per name, the secret the intern\u0027s outbound requests receive: its own secrets, secrets from an attached vault, and workspace secrets, including ones stored before workspace-scoped storage. Where several vaults hold a name, the entry is the one that wins, in the order intern, attached, workspace. The same resolution decides what outbound requests receive, so this list and the intern\u0027s requests agree. \u0060scope\u0060 says which vault the entry comes from. Responses carry metadata only, never values. Results are ordered by name and paginated with \u0060limit\u0060 and \u0060offset\u0060. Returns 404 when the intern\u0027s attached vault is no longer available, since the intern then receives no secrets. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1662,7 +1651,7 @@
       "Setup": null
     },
     {
-      "Order": 152,
+      "Order": 151,
       "Title": "List intern secrets",
       "Slug": "listinternvaultsecrets",
       "Description": "Lists secret metadata stored for one intern. The list includes secrets stored from the dashboard or at provisioning before workspace-scoped storage; where both exist under one name, the one stored through this API is listed. Those older secrets cannot be deleted or copied through this API, and storing the same name through this API replaces them. Responses contain names, bound hosts, fingerprints and creation times, never secret values. Results are ordered by name and paginated with \u0060limit\u0060 and \u0060offset\u0060. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1673,7 +1662,7 @@
       "Setup": null
     },
     {
-      "Order": 153,
+      "Order": 152,
       "Title": "List workspace secrets",
       "Slug": "listvaultsecrets",
       "Description": "Lists secret metadata for the workspace of the authenticated API key. The list includes secrets stored from the dashboard or at provisioning before workspace-scoped storage; where both exist under one name, the one stored through this API is listed. Those older secrets cannot be deleted or copied through this API, and storing the same name through this API replaces them. Responses contain names, bound hosts, fingerprints and creation times, never secret values. Results are ordered by name and paginated with \u0060limit\u0060 and \u0060offset\u0060. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1684,7 +1673,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 154,
+      "Order": 153,
       "Title": "Store an intern secret",
       "Slug": "storeinternvaultsecret",
       "Description": "Creates or replaces a secret stored for one intern. The value is encrypted at rest and released only to the exact hostnames in \u0060hosts\u0060. The response carries metadata only. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1695,7 +1684,7 @@
       "Setup": null
     },
     {
-      "Order": 155,
+      "Order": 154,
       "Title": "Store a workspace secret",
       "Slug": "storevaultsecret",
       "Description": "Creates or replaces a secret in the workspace of the authenticated API key. The value is encrypted at rest and released only to the exact hostnames in \u0060hosts\u0060. The response carries metadata only. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1706,7 +1695,7 @@
       "Setup": null
     },
     {
-      "Order": 156,
+      "Order": 155,
       "Title": "Submit a video generation request",
       "Slug": "createvideos",
       "Description": "Submits a video generation request and returns a polling URL to check status",
@@ -1717,7 +1706,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 157,
+      "Order": 156,
       "Title": "Poll video generation status",
       "Slug": "getvideos",
       "Description": "Returns job status and content URLs when completed",
@@ -1728,7 +1717,7 @@
       "Setup": null
     },
     {
-      "Order": 158,
+      "Order": 157,
       "Title": "Download generated video content",
       "Slug": "listvideoscontent",
       "Description": "Streams the generated video content from the upstream provider",
@@ -1739,18 +1728,18 @@
       "Setup": null
     },
     {
-      "Order": 159,
+      "Order": 158,
       "Title": "List all video generation models",
       "Slug": "listvideosmodels",
       "Description": "Returns a list of all available video generation models and their properties",
       "Language": "csharp",
-      "Code": "using var client = new OpenRouterClient(apiKey);\nvar response = await client.VideoGeneration.ListVideosModelsAsync();\n\n// Example response:\n// {\n//   \u0022data\u0022: [\n//     {\n//       \u0022allowed_passthrough_parameters\u0022: [\n//         \u0022personGeneration\u0022,\n//         \u0022aspectRatio\u0022,\n//         \u0022negativePrompt\u0022,\n//         \u0022conditioningScale\u0022,\n//         \u0022enhancePrompt\u0022\n//       ],\n//       \u0022canonical_slug\u0022: \u0022google/veo-3.1-20260320\u0022,\n//       \u0022created\u0022: 1774277148,\n//       \u0022creativity\u0022: null,\n//       \u0022description\u0022: \u0022Google video generation model\u0022,\n//       \u0022generate_audio\u0022: true,\n//       \u0022hugging_face_id\u0022: null,\n//       \u0022id\u0022: \u0022google/veo-3.1\u0022,\n//       \u0022input_modalities\u0022: [\n//         {\n//           \u0022type\u0022: \u0022text\u0022\n//         },\n//         {\n//           \u0022supported_inputs\u0022: {\n//             \u0022role\u0022: {\n//               \u0022type\u0022: \u0022enum\u0022,\n//               \u0022values\u0022: [\n//                 \u0022first_frame\u0022,\n//                 \u0022last_frame\u0022\n//               ]\n//             }\n//           },\n//           \u0022type\u0022: \u0022image\u0022\n//         }\n//       ],\n//       \u0022name\u0022: \u0022Google: Veo 3.1\u0022,\n//       \u0022output_modalities\u0022: [\n//         {\n//           \u0022supported_parameters\u0022: {\n//             \u0022aspect_ratio\u0022: {\n//               \u0022type\u0022: \u0022enum\u0022,\n//               \u0022values\u0022: [\n//                 \u002216:9\u0022,\n//                 \u00229:16\u0022\n//               ]\n//             },\n//             \u0022duration\u0022: {\n//               \u0022type\u0022: \u0022enum\u0022,\n//               \u0022values\u0022: [\n//                 4,\n//                 6,\n//                 8\n//               ]\n//             },\n//             \u0022generate_audio\u0022: {\n//               \u0022type\u0022: \u0022boolean\u0022\n//             },\n//             \u0022resolution\u0022: {\n//               \u0022type\u0022: \u0022enum\u0022,\n//               \u0022values\u0022: [\n//                 \u0022720p\u0022,\n//                 \u00221080p\u0022,\n//                 \u00224K\u0022\n//               ]\n//             },\n//             \u0022seed\u0022: {\n//               \u0022type\u0022: \u0022integer\u0022\n//             },\n//             \u0022size\u0022: {\n//               \u0022type\u0022: \u0022enum\u0022,\n//               \u0022values\u0022: [\n//                 \u00221280x720\u0022,\n//                 \u00221080x1920\u0022,\n//                 \u00221920x1080\u0022,\n//                 \u0022720x1280\u0022,\n//                 \u00223840x2160\u0022,\n//                 \u00222160x3840\u0022\n//               ]\n//             }\n//           },\n//           \u0022type\u0022: \u0022video\u0022\n//         }\n//       ],\n//       \u0022pricing_skus\u0022: {\n//         \u0022duration_seconds_with_audio\u0022: \u00220.40\u0022,\n//         \u0022duration_seconds_with_audio_4k\u0022: \u00220.60\u0022,\n//         \u0022duration_seconds_without_audio\u0022: \u00220.20\u0022,\n//         \u0022duration_seconds_without_audio_4k\u0022: \u00220.40\u0022\n//       },\n//       \u0022seed\u0022: true,\n//       \u0022supported_aspect_ratios\u0022: [\n//         \u002216:9\u0022,\n//         \u00229:16\u0022\n//       ],\n//       \u0022supported_durations\u0022: [\n//         4,\n//         6,\n//         8\n//       ],\n//       \u0022supported_frame_images\u0022: [\n//         \u0022first_frame\u0022,\n//         \u0022last_frame\u0022\n//       ],\n//       \u0022supported_resolutions\u0022: [\n//         \u0022720p\u0022,\n//         \u00221080p\u0022,\n//         \u00224K\u0022\n//       ],\n//       \u0022supported_sizes\u0022: [\n//         \u00221280x720\u0022,\n//         \u00221080x1920\u0022,\n//         \u00221920x1080\u0022,\n//         \u0022720x1280\u0022,\n//         \u00223840x2160\u0022,\n//         \u00222160x3840\u0022\n//       ],\n//       \u0022upscale_factor\u0022: null\n//     }\n//   ]\n// }",
+      "Code": "using var client = new OpenRouterClient(apiKey);\nvar response = await client.VideoGeneration.ListVideosModelsAsync();\n\n// Example response:\n// {\n//   \u0022data\u0022: [\n//     {\n//       \u0022allowed_passthrough_parameters\u0022: [\n//         \u0022personGeneration\u0022,\n//         \u0022aspectRatio\u0022,\n//         \u0022negativePrompt\u0022,\n//         \u0022conditioningScale\u0022,\n//         \u0022enhancePrompt\u0022\n//       ],\n//       \u0022canonical_slug\u0022: \u0022google/veo-3.1-20260320\u0022,\n//       \u0022created\u0022: 1774277148,\n//       \u0022creativity\u0022: null,\n//       \u0022description\u0022: \u0022Google video generation model\u0022,\n//       \u0022generate_audio\u0022: true,\n//       \u0022hugging_face_id\u0022: null,\n//       \u0022id\u0022: \u0022google/veo-3.1\u0022,\n//       \u0022name\u0022: \u0022Google: Veo 3.1\u0022,\n//       \u0022pricing_skus\u0022: {\n//         \u0022duration_seconds_with_audio\u0022: \u00220.40\u0022,\n//         \u0022duration_seconds_with_audio_4k\u0022: \u00220.60\u0022,\n//         \u0022duration_seconds_without_audio\u0022: \u00220.20\u0022,\n//         \u0022duration_seconds_without_audio_4k\u0022: \u00220.40\u0022\n//       },\n//       \u0022seed\u0022: true,\n//       \u0022supported_aspect_ratios\u0022: [\n//         \u002216:9\u0022,\n//         \u00229:16\u0022\n//       ],\n//       \u0022supported_durations\u0022: [\n//         4,\n//         6,\n//         8\n//       ],\n//       \u0022supported_frame_images\u0022: [\n//         \u0022first_frame\u0022,\n//         \u0022last_frame\u0022\n//       ],\n//       \u0022supported_resolutions\u0022: [\n//         \u0022720p\u0022,\n//         \u00221080p\u0022,\n//         \u00224K\u0022\n//       ],\n//       \u0022supported_sizes\u0022: [\n//         \u00221280x720\u0022,\n//         \u00221080x1920\u0022,\n//         \u00221920x1080\u0022,\n//         \u0022720x1280\u0022,\n//         \u00223840x2160\u0022,\n//         \u00222160x3840\u0022\n//       ],\n//       \u0022upscale_factor\u0022: null\n//     }\n//   ]\n// }",
       "Format": "sdk",
       "OperationId": "listVideosModels",
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 160,
+      "Order": 159,
       "Title": "Bulk add members to a workspace",
       "Slug": "bulkaddworkspacemembers",
       "Description": "Add multiple organization members to a workspace. New members are assigned the workspace role that matches their organization role. Users who are already members of the workspace keep their current role and are not included in the response. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1761,7 +1750,7 @@
       "Setup": null
     },
     {
-      "Order": 161,
+      "Order": 160,
       "Title": "Bulk remove members from a workspace",
       "Slug": "bulkremoveworkspacemembers",
       "Description": "Remove multiple members from a workspace. Members with active API keys in the workspace cannot be removed. SCIM-managed members cannot be removed; changes must be made in your identity provider. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1772,7 +1761,7 @@
       "Setup": null
     },
     {
-      "Order": 162,
+      "Order": 161,
       "Title": "Create a workspace",
       "Slug": "createworkspace",
       "Description": "Create a new workspace for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1783,7 +1772,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 163,
+      "Order": 162,
       "Title": "Delete a workspace",
       "Slug": "deleteworkspace",
       "Description": "Delete an existing workspace. Workspaces with active API keys cannot be deleted; remove the keys first. Deleting the default workspace requires confirm_default_workspace_deletion=true. Deleting any workspace permanently deletes its budgets and guardrails and disables its classifiers and broadcast destinations. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1794,7 +1783,7 @@
       "Setup": null
     },
     {
-      "Order": 164,
+      "Order": 163,
       "Title": "Delete a workspace budget",
       "Slug": "deleteworkspacebudget",
       "Description": "Remove the budget for a given interval. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1805,7 +1794,7 @@
       "Setup": null
     },
     {
-      "Order": 165,
+      "Order": 164,
       "Title": "Get a workspace",
       "Slug": "getworkspace",
       "Description": "Get a single workspace by ID or slug. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1816,7 +1805,7 @@
       "Setup": null
     },
     {
-      "Order": 166,
+      "Order": 165,
       "Title": "Get a workspace budget",
       "Slug": "getworkspacebudget",
       "Description": "Retrieve the budget for a given interval. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1827,7 +1816,7 @@
       "Setup": null
     },
     {
-      "Order": 167,
+      "Order": 166,
       "Title": "List workspaces",
       "Slug": "listworkspaces",
       "Description": "List all workspaces for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1838,7 +1827,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 168,
+      "Order": 167,
       "Title": "List workspace budgets",
       "Slug": "listworkspacebudgets",
       "Description": "List all budgets configured for a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1849,7 +1838,7 @@
       "Setup": null
     },
     {
-      "Order": 169,
+      "Order": 168,
       "Title": "List workspace members",
       "Slug": "listworkspacemembers",
       "Description": "List all members of a workspace. Returns paginated results. For the default workspace, returns all organization members (implicit membership). [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1860,7 +1849,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 170,
+      "Order": 169,
       "Title": "Create or update a workspace budget",
       "Slug": "upsertworkspacebudget",
       "Description": "Create or update the budget for a given interval. Budget limits must strictly decrease as the interval narrows (lifetime \u003E monthly \u003E weekly \u003E daily). Requires an organization-scoped management key with both budgets:view and budgets:update. The optional \u0060include_byok_in_budgets\u0060 flag is a workspace-wide setting: when provided it applies to every budget interval for the workspace, not just the interval in this request. Note that a change made here is applied to budget enforcement immediately, but an already-open workspace settings page in the web dashboard may keep showing the previous value until it is reloaded. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1871,7 +1860,7 @@
       "Setup": null
     },
     {
-      "Order": 171,
+      "Order": 170,
       "Title": "Update a workspace",
       "Slug": "updateworkspace",
       "Description": "Update an existing workspace by ID or slug. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
