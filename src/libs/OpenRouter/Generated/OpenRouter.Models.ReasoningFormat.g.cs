@@ -34,6 +34,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ReasoningFormat BedrockAmazonResponsesV1 { get; } = new("bedrock-amazon-responses-v1");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ReasoningFormat BedrockOpenaiResponsesV1 { get; } = new("bedrock-openai-responses-v1");
 
         /// <summary>
@@ -91,6 +96,7 @@ namespace OpenRouter
             {
                 "anthropic-claude-v1" => AnthropicClaudeV1,
                 "azure-openai-responses-v1" => AzureOpenaiResponsesV1,
+                "bedrock-amazon-responses-v1" => BedrockAmazonResponsesV1,
                 "bedrock-openai-responses-v1" => BedrockOpenaiResponsesV1,
                 "bedrock-xai-responses-v1" => BedrockXaiResponsesV1,
                 "google-gemini-v1" => GoogleGeminiV1,
@@ -112,6 +118,7 @@ namespace OpenRouter
         {
             "anthropic-claude-v1" => true,
             "azure-openai-responses-v1" => true,
+            "bedrock-amazon-responses-v1" => true,
             "bedrock-openai-responses-v1" => true,
             "bedrock-xai-responses-v1" => true,
             "google-gemini-v1" => true,

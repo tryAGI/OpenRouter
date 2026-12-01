@@ -5,7 +5,7 @@ namespace OpenRouter
 {
     /// <summary>
     /// List of image generation models.<br/>
-    /// Example: {"data":[{"architecture":{"input_modalities":["text"],"output_modalities":["image"]},"created":1692901234,"description":"A text-to-image model.","endpoints":"/api/v1/images/models/bytedance-seed/seedream-4.5/endpoints","id":"bytedance-seed/seedream-4.5","input_modalities":[{"type":"text"},{"supported_inputs":{"references":{"max":14,"min":0,"type":"integer"}},"type":"image"}],"name":"Seedream 4.5","output_modalities":[{"streaming":false,"supported_parameters":{"resolution":{"type":"enum","values":["1K","2K","4K"]},"seed":{"type":"integer"}},"type":"image"}],"supported_parameters":{"input_references":{"max":14,"min":0,"type":"range"},"resolution":{"type":"enum","values":["1K","2K","4K"]},"seed":{"type":"boolean"}},"supports_streaming":false}]}
+    /// Example: {"data":[{"architecture":{"input_modalities":["text"],"output_modalities":["image"]},"created":1692901234,"description":"A text-to-image model.","endpoints":"/api/v1/images/models/bytedance-seed/seedream-4.5/endpoints","id":"bytedance-seed/seedream-4.5","name":"Seedream 4.5","supported_parameters":{"resolution":{"type":"enum","values":["1K","2K","4K"]}},"supports_streaming":false}]}
     /// </summary>
     public sealed partial class ImageModelsListResponse
     {

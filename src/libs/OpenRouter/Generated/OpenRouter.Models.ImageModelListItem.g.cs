@@ -5,7 +5,7 @@ namespace OpenRouter
 {
     /// <summary>
     /// A single image model in the discovery listing.<br/>
-    /// Example: {"architecture":{"input_modalities":["text","image"],"output_modalities":["image"]},"created":1692901234,"description":"A text-to-image model.","endpoints":"/api/v1/images/models/bytedance-seed/seedream-4.5/endpoints","id":"bytedance-seed/seedream-4.5","input_modalities":[{"type":"text"},{"supported_inputs":{"references":{"max":14,"min":0,"type":"integer"}},"type":"image"}],"name":"Seedream 4.5","output_modalities":[{"streaming":false,"supported_parameters":{"resolution":{"type":"enum","values":["1K","2K","4K"]},"seed":{"type":"integer"}},"type":"image"}],"supported_parameters":{"input_references":{"max":14,"min":0,"type":"range"},"resolution":{"type":"enum","values":["1K","2K","4K"]},"seed":{"type":"boolean"}},"supports_streaming":false}
+    /// Example: {"architecture":{"input_modalities":["text","image"],"output_modalities":["image"]},"created":1692901234,"description":"A text-to-image model.","endpoints":"/api/v1/images/models/bytedance-seed/seedream-4.5/endpoints","id":"bytedance-seed/seedream-4.5","name":"Seedream 4.5","supported_parameters":{"resolution":{"type":"enum","values":["1K","2K","4K"]},"seed":{"type":"boolean"}},"supports_streaming":false}
     /// </summary>
     public sealed partial class ImageModelListItem
     {
@@ -54,12 +54,6 @@ namespace OpenRouter
         public required string Id { get; set; }
 
         /// <summary>
-        /// Typed inputs the model accepts, following the Models API V2 document.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("input_modalities")]
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2>? InputModalities { get; set; }
-
-        /// <summary>
         /// Display name<br/>
         /// Example: Seedream 4.5
         /// </summary>
@@ -67,12 +61,6 @@ namespace OpenRouter
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Name { get; set; }
-
-        /// <summary>
-        /// Typed outputs with the request fields each accepts, following the Models API V2 document.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("output_modalities")]
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelOutputModalityV2>? OutputModalities { get; set; }
 
         /// <summary>
         /// Union of supported parameters across every endpoint of this model. Coarse discovery aid; the definitive per-endpoint set is behind the endpoints URL.<br/>
@@ -131,12 +119,6 @@ namespace OpenRouter
         /// Whether any endpoint of this model supports native SSE streaming on the dedicated Image API (i.e. `stream: true` in the request). OR across endpoints.<br/>
         /// Example: false
         /// </param>
-        /// <param name="inputModalities">
-        /// Typed inputs the model accepts, following the Models API V2 document.
-        /// </param>
-        /// <param name="outputModalities">
-        /// Typed outputs with the request fields each accepts, following the Models API V2 document.
-        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -148,18 +130,14 @@ namespace OpenRouter
             string id,
             string name,
             global::System.Collections.Generic.Dictionary<string, global::OpenRouter.CapabilityDescriptor> supportedParameters,
-            bool supportsStreaming,
-            global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2>? inputModalities,
-            global::System.Collections.Generic.IList<global::OpenRouter.ModelOutputModalityV2>? outputModalities)
+            bool supportsStreaming)
         {
             this.Architecture = architecture ?? throw new global::System.ArgumentNullException(nameof(architecture));
             this.Created = created;
             this.Description = description ?? throw new global::System.ArgumentNullException(nameof(description));
             this.Endpoints = endpoints ?? throw new global::System.ArgumentNullException(nameof(endpoints));
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
-            this.InputModalities = inputModalities;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
-            this.OutputModalities = outputModalities;
             this.SupportedParameters = supportedParameters ?? throw new global::System.ArgumentNullException(nameof(supportedParameters));
             this.SupportsStreaming = supportsStreaming;
         }
