@@ -319,6 +319,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ProviderName LangChain { get; } = new("LangChain");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ProviderName Liquid { get; } = new("Liquid");
 
         /// <summary>
@@ -718,6 +723,7 @@ namespace OpenRouter
                 "Ionstream" => Ionstream,
                 "KT" => Kt,
                 "Krea" => Krea,
+                "LangChain" => LangChain,
                 "Liquid" => Liquid,
                 "Makora" => Makora,
                 "Mancer 2" => Mancer2,
@@ -853,6 +859,7 @@ namespace OpenRouter
             "Ionstream" => true,
             "KT" => true,
             "Krea" => true,
+            "LangChain" => true,
             "Liquid" => true,
             "Makora" => true,
             "Mancer 2" => true,

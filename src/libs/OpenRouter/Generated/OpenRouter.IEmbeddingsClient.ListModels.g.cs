@@ -21,7 +21,7 @@ namespace OpenRouter
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::OpenRouter.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::OpenRouter.ModelsListResponse> ListModelsAsync(
+        global::System.Threading.Tasks.Task<global::OpenRouter.EmbeddingsModelsListResponse> ListModelsAsync(
             int? offset = default,
             int? limit = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
@@ -43,7 +43,7 @@ namespace OpenRouter
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::OpenRouter.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::OpenRouter.AutoSDKHttpResponse<global::OpenRouter.ModelsListResponse>> ListModelsAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::OpenRouter.AutoSDKHttpResponse<global::OpenRouter.EmbeddingsModelsListResponse>> ListModelsAsResponseAsync(
             int? offset = default,
             int? limit = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,

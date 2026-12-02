@@ -45,7 +45,7 @@ namespace OpenRouter
 
         /// <summary>
         /// Update a SCIM group mapping<br/>
-        /// Update a SCIM group mapping role. Assigning the `admin` role is dashboard-only and returns 403 for management keys. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Update a SCIM group mapping role. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="request"></param>
@@ -71,7 +71,7 @@ namespace OpenRouter
         }
         /// <summary>
         /// Update a SCIM group mapping<br/>
-        /// Update a SCIM group mapping role. Assigning the `admin` role is dashboard-only and returns 403 for management keys. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Update a SCIM group mapping role. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="request"></param>
@@ -629,7 +629,7 @@ namespace OpenRouter
         }
         /// <summary>
         /// Update a SCIM group mapping<br/>
-        /// Update a SCIM group mapping role. Assigning the `admin` role is dashboard-only and returns 403 for management keys. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Update a SCIM group mapping role. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="role"></param>

@@ -36,6 +36,14 @@ namespace OpenRouter
         public required global::System.DateTimeOffset ExpiresAt { get; set; }
 
         /// <summary>
+        /// Generation ID of this request. Look up its cost and details with `GET /api/v1/generation?id=&lt;id&gt;`.<br/>
+        /// Example: gen-batch-1748372400-3f1c9b2e7a5d4c8e0b61
+        /// </summary>
+        /// <example>gen-batch-1748372400-3f1c9b2e7a5d4c8e0b61</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("id")]
+        public string? Id { get; set; }
+
+        /// <summary>
         /// Token and cost usage for the image generation request, when available<br/>
         /// Example: {"completion_tokens":4175,"cost":0.04,"prompt_tokens":0,"total_tokens":4175}
         /// </summary>
@@ -61,6 +69,10 @@ namespace OpenRouter
         /// Unix timestamp (seconds) when the image URLs in `data` stop working. Download the images before then.<br/>
         /// Example: 1748458800
         /// </param>
+        /// <param name="id">
+        /// Generation ID of this request. Look up its cost and details with `GET /api/v1/generation?id=&lt;id&gt;`.<br/>
+        /// Example: gen-batch-1748372400-3f1c9b2e7a5d4c8e0b61
+        /// </param>
         /// <param name="usage">
         /// Token and cost usage for the image generation request, when available<br/>
         /// Example: {"completion_tokens":4175,"cost":0.04,"prompt_tokens":0,"total_tokens":4175}
@@ -72,11 +84,13 @@ namespace OpenRouter
             global::System.DateTimeOffset created,
             global::System.Collections.Generic.IList<global::OpenRouter.BatchImageGenerationImage> data,
             global::System.DateTimeOffset expiresAt,
+            string? id,
             global::OpenRouter.ImageGenerationUsage? usage)
         {
             this.Created = created;
             this.Data = data ?? throw new global::System.ArgumentNullException(nameof(data));
             this.ExpiresAt = expiresAt;
+            this.Id = id;
             this.Usage = usage;
         }
 
