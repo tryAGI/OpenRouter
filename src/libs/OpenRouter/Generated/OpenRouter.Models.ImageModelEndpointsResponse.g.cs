@@ -5,7 +5,7 @@ namespace OpenRouter
 {
     /// <summary>
     /// The full per-endpoint records for an image model.<br/>
-    /// Example: {"endpoints":[{"allowed_passthrough_parameters":[],"pricing":[{"billable":"output_image","cost_usd":0.05,"unit":"image"}],"provider_name":"Bytedance","provider_slug":"bytedance","provider_tag":"bytedance","supported_parameters":{"resolution":{"type":"enum","values":["1K","2K","4K"]}},"supports_streaming":false}],"id":"bytedance-seed/seedream-4.5"}
+    /// Example: {"endpoints":[{"allowed_passthrough_parameters":[],"input_modalities":[{"type":"text"},{"supported_inputs":{"references":{"max":14,"min":0,"type":"integer"}},"type":"image"}],"output_modalities":[{"streaming":false,"supported_parameters":{"resolution":{"type":"enum","values":["1K","2K","4K"]},"seed":{"type":"integer"}},"type":"image"}],"pricing":[{"billable":"output_image","cost_usd":0.05,"unit":"image"}],"provider_name":"Bytedance","provider_slug":"bytedance","provider_tag":"bytedance","supported_parameters":{"input_references":{"max":14,"min":0,"type":"range"},"resolution":{"type":"enum","values":["1K","2K","4K"]},"seed":{"type":"boolean"}},"supports_streaming":false}],"id":"bytedance-seed/seedream-4.5"}
     /// </summary>
     public sealed partial class ImageModelEndpointsResponse
     {

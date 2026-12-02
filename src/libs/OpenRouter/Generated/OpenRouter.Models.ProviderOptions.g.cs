@@ -456,6 +456,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("langchain")]
+        public object? Langchain { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("lepton")]
         public object? Lepton { get; set; }
 
@@ -1040,6 +1046,7 @@ namespace OpenRouter
         /// <param name="krea"></param>
         /// <param name="kt"></param>
         /// <param name="lambda"></param>
+        /// <param name="langchain"></param>
         /// <param name="lepton"></param>
         /// <param name="liquid"></param>
         /// <param name="lynn"></param>
@@ -1202,6 +1209,7 @@ namespace OpenRouter
             object? krea,
             object? kt,
             object? lambda,
+            object? langchain,
             object? lepton,
             object? liquid,
             object? lynn,
@@ -1361,6 +1369,7 @@ namespace OpenRouter
             this.Krea = krea;
             this.Kt = kt;
             this.Lambda = lambda;
+            this.Langchain = langchain;
             this.Lepton = lepton;
             this.Liquid = liquid;
             this.Lynn = lynn;

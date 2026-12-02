@@ -384,6 +384,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static MessagesStartEventMessageProvider LangChain { get; } = new("LangChain");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static MessagesStartEventMessageProvider Lepton { get; } = new("Lepton");
 
         /// <summary>
@@ -871,6 +876,7 @@ namespace OpenRouter
                 "Kluster" => Kluster,
                 "Krea" => Krea,
                 "Lambda" => Lambda,
+                "LangChain" => LangChain,
                 "Lepton" => Lepton,
                 "Liquid" => Liquid,
                 "Lynn" => Lynn,
@@ -1034,6 +1040,7 @@ namespace OpenRouter
             "Kluster" => true,
             "Krea" => true,
             "Lambda" => true,
+            "LangChain" => true,
             "Lepton" => true,
             "Liquid" => true,
             "Lynn" => true,

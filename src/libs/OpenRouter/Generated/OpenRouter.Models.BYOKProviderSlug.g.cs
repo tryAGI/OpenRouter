@@ -320,6 +320,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static BYOKProviderSlug Langchain { get; } = new("langchain");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static BYOKProviderSlug Liquid { get; } = new("liquid");
 
         /// <summary>
@@ -724,6 +729,7 @@ namespace OpenRouter
                 "ionstream" => Ionstream,
                 "krea" => Krea,
                 "kt" => Kt,
+                "langchain" => Langchain,
                 "liquid" => Liquid,
                 "makora" => Makora,
                 "mancer" => Mancer,
@@ -860,6 +866,7 @@ namespace OpenRouter
             "ionstream" => true,
             "krea" => true,
             "kt" => true,
+            "langchain" => true,
             "liquid" => true,
             "makora" => true,
             "mancer" => true,

@@ -18,6 +18,14 @@ namespace OpenRouter
         public required string Email { get; set; }
 
         /// <summary>
+        /// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.<br/>
+        /// Example: scim_usr_3J9P6a5UiLQcpRMGx4bdOVrKceF
+        /// </summary>
+        /// <example>scim_usr_3J9P6a5UiLQcpRMGx4bdOVrKceF</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("external_id")]
+        public string? ExternalId { get; set; }
+
+        /// <summary>
         /// First name of the member<br/>
         /// Example: Jane
         /// </summary>
@@ -73,6 +81,10 @@ namespace OpenRouter
         /// Role of the member in the organization. `org:viewer` is coming soon and not yet available. Once launched, it has read-only organization access: it can view organization settings, billing and workspaces but not change them. Workspace roles can still grant write access in specific workspaces.<br/>
         /// Example: org:member
         /// </param>
+        /// <param name="externalId">
+        /// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.<br/>
+        /// Example: scim_usr_3J9P6a5UiLQcpRMGx4bdOVrKceF
+        /// </param>
         /// <param name="firstName">
         /// First name of the member<br/>
         /// Example: Jane
@@ -88,10 +100,12 @@ namespace OpenRouter
             string email,
             string id,
             global::OpenRouter.ListOrganizationMembersResponseDataItemRole role,
+            string? externalId,
             string? firstName,
             string? lastName)
         {
             this.Email = email ?? throw new global::System.ArgumentNullException(nameof(email));
+            this.ExternalId = externalId;
             this.FirstName = firstName;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.LastName = lastName;

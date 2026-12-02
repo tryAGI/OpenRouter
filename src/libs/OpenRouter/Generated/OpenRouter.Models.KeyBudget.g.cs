@@ -18,7 +18,7 @@ namespace OpenRouter
         public string? BudgetId { get; set; }
 
         /// <summary>
-        /// ID of the guardrail that carries this budget; null for other scopes.<br/>
+        /// ID of the budget that applies at this layer: a guardrail policy ID (look it up with `GET /api/v1/guardrails/policies`) or, for accounts still on v1 guardrails, a guardrail ID. Null for the `workspace` and `key_limit` scopes.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
         /// </summary>
         /// <example>0df9e665-d932-5740-b2c7-b52af166bc11</example>
@@ -122,7 +122,7 @@ namespace OpenRouter
         /// Example: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="guardrailId">
-        /// ID of the guardrail that carries this budget; null for other scopes.<br/>
+        /// ID of the budget that applies at this layer: a guardrail policy ID (look it up with `GET /api/v1/guardrails/policies`) or, for accounts still on v1 guardrails, a guardrail ID. Null for the `workspace` and `key_limit` scopes.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
         /// </param>
         /// <param name="resetInterval">
