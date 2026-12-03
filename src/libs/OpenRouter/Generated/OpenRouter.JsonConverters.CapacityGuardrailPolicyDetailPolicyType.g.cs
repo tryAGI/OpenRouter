@@ -3,10 +3,10 @@
 namespace OpenRouter.JsonConverters
 {
     /// <inheritdoc />
-    public sealed class ReasoningFormatJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::OpenRouter.ReasoningFormat>
+    public sealed class CapacityGuardrailPolicyDetailPolicyTypeJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::OpenRouter.CapacityGuardrailPolicyDetailPolicyType>
     {
         /// <inheritdoc />
-        public override global::OpenRouter.ReasoningFormat Read(
+        public override global::OpenRouter.CapacityGuardrailPolicyDetailPolicyType Read(
             ref global::System.Text.Json.Utf8JsonReader reader,
             global::System.Type typeToConvert,
             global::System.Text.Json.JsonSerializerOptions options)
@@ -18,14 +18,19 @@ namespace OpenRouter.JsonConverters
                     var stringValue = reader.GetString();
                     if (stringValue != null)
                     {
-                        return global::OpenRouter.ReasoningFormatExtensions.ToEnum(stringValue) ?? default;
+                        return global::OpenRouter.CapacityGuardrailPolicyDetailPolicyTypeExtensions.ToEnum(stringValue) ?? default;
                     }
 
                     break;
                 }
+                case global::System.Text.Json.JsonTokenType.Number:
+                {
+                    var numValue = reader.GetInt32();
+                    return (global::OpenRouter.CapacityGuardrailPolicyDetailPolicyType)numValue;
+                }
                 case global::System.Text.Json.JsonTokenType.Null:
                 {
-                    return default(global::OpenRouter.ReasoningFormat);
+                    return default(global::OpenRouter.CapacityGuardrailPolicyDetailPolicyType);
                 }
                 default:
                     throw new global::System.ArgumentOutOfRangeException(nameof(reader));
@@ -37,12 +42,12 @@ namespace OpenRouter.JsonConverters
         /// <inheritdoc />
         public override void Write(
             global::System.Text.Json.Utf8JsonWriter writer,
-            global::OpenRouter.ReasoningFormat value,
+            global::OpenRouter.CapacityGuardrailPolicyDetailPolicyType value,
             global::System.Text.Json.JsonSerializerOptions options)
         {
             writer = writer ?? throw new global::System.ArgumentNullException(nameof(writer));
 
-            writer.WriteStringValue(global::OpenRouter.ReasoningFormatExtensions.ToValueString(value));
+            writer.WriteStringValue(global::OpenRouter.CapacityGuardrailPolicyDetailPolicyTypeExtensions.ToValueString(value));
         }
     }
 }

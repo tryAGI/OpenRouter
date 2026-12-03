@@ -55,7 +55,7 @@ namespace OpenRouter
 
         /// <summary>
         /// An output item containing reasoning<br/>
-        /// Example: {"content":[{"text":"First, we analyze the problem...","type":"reasoning_text"}],"format":"anthropic-claude-v1","id":"reasoning-123","signature":"EvcBCkgIChABGAIqQKkSDbRuVEQUk9qN1odC098l9SEj...","status":"completed","summary":[{"text":"Analyzed the problem and found the optimal solution.","type":"summary_text"}],"type":"reasoning"}
+        /// Example: {"content":[{"text":"First, we analyze the problem...","type":"reasoning_text"}],"id":"reasoning-123","signature":"EvcBCkgIChABGAIqQKkSDbRuVEQUk9qN1odC098l9SEj...","status":"completed","summary":[{"text":"Analyzed the problem and found the optimal solution.","type":"summary_text"}],"type":"reasoning"}
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::OpenRouter.OutputReasoningItem? Reasoning { get; init; }

@@ -29,6 +29,21 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ModelInputModalityV2Variant4SupportedInputsFormatsValue AudioPcm { get; } = new("audio/pcm");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ModelInputModalityV2Variant4SupportedInputsFormatsValue AudioPcma { get; } = new("audio/pcma");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ModelInputModalityV2Variant4SupportedInputsFormatsValue AudioPcmu { get; } = new("audio/pcmu");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ModelInputModalityV2Variant4SupportedInputsFormatsValue AudioWav { get; } = new("audio/wav");
         /// <summary>
         ///
@@ -40,6 +55,9 @@ namespace OpenRouter
             return value switch
             {
                 "audio/mpeg" => AudioMpeg,
+                "audio/pcm" => AudioPcm,
+                "audio/pcma" => AudioPcma,
+                "audio/pcmu" => AudioPcmu,
                 "audio/wav" => AudioWav,
                 _ => new ModelInputModalityV2Variant4SupportedInputsFormatsValue(value),
             };
@@ -51,6 +69,9 @@ namespace OpenRouter
         public bool IsKnown => Value switch
         {
             "audio/mpeg" => true,
+            "audio/pcm" => true,
+            "audio/pcma" => true,
+            "audio/pcmu" => true,
             "audio/wav" => true,
             _ => false,
         };

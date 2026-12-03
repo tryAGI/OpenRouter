@@ -35,7 +35,17 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ImageGenerationRequestResolution x25k { get; } = new("2.5K");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ImageGenerationRequestResolution x2k { get; } = new("2K");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ImageGenerationRequestResolution x35k { get; } = new("3.5K");
 
         /// <summary>
         ///
@@ -67,7 +77,9 @@ namespace OpenRouter
             {
                 "1.5K" => x15k,
                 "1K" => x1k,
+                "2.5K" => x25k,
                 "2K" => x2k,
+                "3.5K" => x35k,
                 "4K" => x4k,
                 "512" => x512,
                 "768" => x768,
@@ -83,7 +95,9 @@ namespace OpenRouter
         {
             "1.5K" => true,
             "1K" => true,
+            "2.5K" => true,
             "2K" => true,
+            "3.5K" => true,
             "4K" => true,
             "512" => true,
             "768" => true,

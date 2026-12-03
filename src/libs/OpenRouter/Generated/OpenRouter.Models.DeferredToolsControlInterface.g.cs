@@ -5,7 +5,7 @@ namespace OpenRouter
 {
 
     /// <summary>
-    /// How the universal profile exposes the hidden catalog to the provider. Absent or `wrappers`: the `tool_search` and `tool_exec` tools. `code_mode`: one `tool_code` tool that runs a short JavaScript program in which `search()` and `call()` reach the catalog, so several searches and calls complete in one tool result. Experimental.
+    /// How the universal profile exposes the hidden catalog to the provider. Absent or `wrappers`: the `tool_search` and `tool_exec` tools. `code_mode` is retired and rejected with HTTP 400 (kept in the enum for schema backward compatibility).
     /// </summary>
     public readonly partial struct DeferredToolsControlInterface : global::System.IEquatable<DeferredToolsControlInterface>
     {
@@ -22,12 +22,12 @@ namespace OpenRouter
         /// </summary>
         public string Value { get; }
         /// <summary>
-        /// the `tool_search` and `tool_exec` tools. `code_mode`: one `tool_code` tool that runs a short JavaScript program in which `search()` and `call()` reach the catalog, so several searches and calls complete in one tool result. Experimental.
+        /// the `tool_search` and `tool_exec` tools. `code_mode` is retired and rejected with HTTP 400 (kept in the enum for schema backward compatibility).
         /// </summary>
         public static DeferredToolsControlInterface CodeMode { get; } = new("code_mode");
 
         /// <summary>
-        /// the `tool_search` and `tool_exec` tools. `code_mode`: one `tool_code` tool that runs a short JavaScript program in which `search()` and `call()` reach the catalog, so several searches and calls complete in one tool result. Experimental.
+        /// the `tool_search` and `tool_exec` tools. `code_mode` is retired and rejected with HTTP 400 (kept in the enum for schema backward compatibility).
         /// </summary>
         public static DeferredToolsControlInterface Wrappers { get; } = new("wrappers");
         /// <summary>

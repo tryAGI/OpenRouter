@@ -48,6 +48,9 @@ namespace OpenRouter
         /// Organization member user IDs<br/>
         /// Example: [user_2abcDEFghiJKLmnoPQRstu]
         /// </param>
+        /// <param name="moveExistingAssignments">
+        /// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.
+        /// </param>
         /// <param name="name">
         /// Policy name<br/>
         /// Example: Engineering monthly budget
@@ -74,6 +77,7 @@ namespace OpenRouter
             global::System.Collections.Generic.IList<string>? apiKeyHashes = default,
             bool? isWorkspaceDefault = default,
             global::System.Collections.Generic.IList<string>? memberIds = default,
+            bool? moveExistingAssignments = default,
             global::System.Collections.Generic.IList<string>? optedOutApiKeyHashes = default,
             global::System.Collections.Generic.IList<string>? optedOutMemberIds = default,
             global::OpenRouter.CreateModerationGuardrailPolicyRequestPolicyType policyType = default,

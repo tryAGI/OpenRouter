@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace OpenRouter
@@ -17,12 +19,11 @@ namespace OpenRouter
         public required string Arguments { get; set; }
 
         /// <summary>
-        /// Example: unknown
+        ///
         /// </summary>
-        /// <example>unknown</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("format")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.ReasoningFormatJsonConverter))]
-        public global::OpenRouter.ReasoningFormat? Format { get; set; }
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public string? Format { get; set; }
 
         /// <summary>
         ///
@@ -75,9 +76,6 @@ namespace OpenRouter
         /// <param name="arguments"></param>
         /// <param name="result"></param>
         /// <param name="toolName"></param>
-        /// <param name="format">
-        /// Example: unknown
-        /// </param>
         /// <param name="id"></param>
         /// <param name="index"></param>
         /// <param name="toolCallId"></param>
@@ -89,14 +87,12 @@ namespace OpenRouter
             string arguments,
             string result,
             string toolName,
-            global::OpenRouter.ReasoningFormat? format,
             string? id,
             int? index,
             string? toolCallId,
             global::OpenRouter.ReasoningDetailServerToolCallType type)
         {
             this.Arguments = arguments ?? throw new global::System.ArgumentNullException(nameof(arguments));
-            this.Format = format;
             this.Id = id;
             this.Index = index;
             this.Result = result ?? throw new global::System.ArgumentNullException(nameof(result));

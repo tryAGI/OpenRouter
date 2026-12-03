@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace OpenRouter
@@ -15,12 +17,11 @@ namespace OpenRouter
         public global::System.Collections.Generic.IList<global::OpenRouter.ReasoningTextContent>? Content { get; set; }
 
         /// <summary>
-        /// Example: unknown
+        ///
         /// </summary>
-        /// <example>unknown</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("format")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.ReasoningFormatJsonConverter))]
-        public global::OpenRouter.ReasoningFormat? Format { get; set; }
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public string? Format { get; set; }
 
         /// <summary>
         ///
@@ -38,20 +39,15 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="ReasoningItemVariant2" /> class.
         /// </summary>
         /// <param name="content"></param>
-        /// <param name="format">
-        /// Example: unknown
-        /// </param>
         /// <param name="signature"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ReasoningItemVariant2(
             global::System.Collections.Generic.IList<global::OpenRouter.ReasoningTextContent>? content,
-            global::OpenRouter.ReasoningFormat? format,
             string? signature)
         {
             this.Content = content;
-            this.Format = format;
             this.Signature = signature;
         }
 

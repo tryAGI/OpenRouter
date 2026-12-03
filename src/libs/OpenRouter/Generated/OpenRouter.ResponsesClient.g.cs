@@ -49,7 +49,7 @@ namespace OpenRouter
         /// </summary>
         public global::System.Text.Json.Serialization.JsonSerializerContext JsonSerializerContext
         {
-            get => JsonSerializerContextProvider?.Value ?? global::OpenRouter.SourceGenerationContext.Default;
+            get => JsonSerializerContextProvider?.Value ?? global::OpenRouter.ResponsesSourceGenerationContext.Default;
             set => JsonSerializerContextProvider = new(() => value);
         }
 

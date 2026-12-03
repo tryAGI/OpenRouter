@@ -15,14 +15,6 @@ namespace OpenRouter
         public global::System.Collections.Generic.IList<global::OpenRouter.ReasoningTextContent>? Content { get; set; }
 
         /// <summary>
-        /// Example: unknown
-        /// </summary>
-        /// <example>unknown</example>
-        [global::System.Text.Json.Serialization.JsonPropertyName("format")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.ReasoningFormatJsonConverter))]
-        public global::OpenRouter.ReasoningFormat? Format { get; set; }
-
-        /// <summary>
         /// A signature for the reasoning content, used for verification<br/>
         /// Example: EvcBCkgIChABGAIqQKkSDbRuVEQUk9qN1odC098l9SEj...
         /// </summary>
@@ -40,9 +32,6 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="OutputReasoningItemVariant2" /> class.
         /// </summary>
         /// <param name="content"></param>
-        /// <param name="format">
-        /// Example: unknown
-        /// </param>
         /// <param name="signature">
         /// A signature for the reasoning content, used for verification<br/>
         /// Example: EvcBCkgIChABGAIqQKkSDbRuVEQUk9qN1odC098l9SEj...
@@ -52,11 +41,9 @@ namespace OpenRouter
 #endif
         public OutputReasoningItemVariant2(
             global::System.Collections.Generic.IList<global::OpenRouter.ReasoningTextContent>? content,
-            global::OpenRouter.ReasoningFormat? format,
             string? signature)
         {
             this.Content = content;
-            this.Format = format;
             this.Signature = signature;
         }
 

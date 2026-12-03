@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace OpenRouter
@@ -8,6 +10,13 @@ namespace OpenRouter
     /// </summary>
     public sealed partial class InputsVariant2ItemVariant92
     {
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("format")]
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public string? Format { get; set; }
+
         /// <summary>
         ///
         /// </summary>

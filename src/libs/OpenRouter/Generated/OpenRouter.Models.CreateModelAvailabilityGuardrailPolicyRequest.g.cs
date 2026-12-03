@@ -39,6 +39,12 @@ namespace OpenRouter
         public global::System.Collections.Generic.IList<string>? MemberIds { get; set; }
 
         /// <summary>
+        /// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("move_existing_assignments")]
+        public bool? MoveExistingAssignments { get; set; }
+
+        /// <summary>
         /// Policy name<br/>
         /// Example: Engineering monthly budget
         /// </summary>
@@ -105,6 +111,9 @@ namespace OpenRouter
         /// Organization member user IDs<br/>
         /// Example: [user_2abcDEFghiJKLmnoPQRstu]
         /// </param>
+        /// <param name="moveExistingAssignments">
+        /// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.
+        /// </param>
         /// <param name="optedOutApiKeyHashes">
         /// API keys that should not inherit the policy when it is the workspace default<br/>
         /// Example: [c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93]
@@ -127,6 +136,7 @@ namespace OpenRouter
             global::System.Collections.Generic.IList<string>? apiKeyHashes,
             bool? isWorkspaceDefault,
             global::System.Collections.Generic.IList<string>? memberIds,
+            bool? moveExistingAssignments,
             global::System.Collections.Generic.IList<string>? optedOutApiKeyHashes,
             global::System.Collections.Generic.IList<string>? optedOutMemberIds,
             global::OpenRouter.CreateModelAvailabilityGuardrailPolicyRequestPolicyType policyType,
@@ -136,6 +146,7 @@ namespace OpenRouter
             this.Config = config ?? throw new global::System.ArgumentNullException(nameof(config));
             this.IsWorkspaceDefault = isWorkspaceDefault;
             this.MemberIds = memberIds;
+            this.MoveExistingAssignments = moveExistingAssignments;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.OptedOutApiKeyHashes = optedOutApiKeyHashes;
             this.OptedOutMemberIds = optedOutMemberIds;
