@@ -24,6 +24,14 @@ namespace OpenRouter
         public int? AppId { get; set; }
 
         /// <summary>
+        /// Billed duration in milliseconds for duration-metered generations, or null if not applicable<br/>
+        /// Example: 60000
+        /// </summary>
+        /// <example>60000</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("billed_duration_ms")]
+        public int? BilledDurationMs { get; set; }
+
+        /// <summary>
         /// Discount applied due to caching<br/>
         /// Example: 0.0002F
         /// </summary>
@@ -414,6 +422,10 @@ namespace OpenRouter
         /// ID of the app that made the request<br/>
         /// Example: 12345
         /// </param>
+        /// <param name="billedDurationMs">
+        /// Billed duration in milliseconds for duration-metered generations, or null if not applicable<br/>
+        /// Example: 60000
+        /// </param>
         /// <param name="cacheDiscount">
         /// Discount applied due to caching<br/>
         /// Example: 0.0002F
@@ -563,6 +575,7 @@ namespace OpenRouter
             double usage,
             global::OpenRouter.GenerationResponseDataApiType? apiType,
             int? appId,
+            int? billedDurationMs,
             double? cacheDiscount,
             bool? cancelled,
             string? externalUser,
@@ -601,6 +614,7 @@ namespace OpenRouter
         {
             this.ApiType = apiType;
             this.AppId = appId;
+            this.BilledDurationMs = billedDurationMs;
             this.CacheDiscount = cacheDiscount;
             this.Cancelled = cancelled;
             this.CreatedAt = createdAt ?? throw new global::System.ArgumentNullException(nameof(createdAt));

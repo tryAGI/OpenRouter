@@ -150,6 +150,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("celeris")]
+        public object? Celeris { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("centml")]
         public object? Centml { get; set; }
 
@@ -995,6 +1001,7 @@ namespace OpenRouter
         /// <param name="baseten"></param>
         /// <param name="blackForestLabs"></param>
         /// <param name="byteplus"></param>
+        /// <param name="celeris"></param>
         /// <param name="centml"></param>
         /// <param name="cerebras"></param>
         /// <param name="chutes"></param>
@@ -1158,6 +1165,7 @@ namespace OpenRouter
             object? baseten,
             object? blackForestLabs,
             object? byteplus,
+            object? celeris,
             object? centml,
             object? cerebras,
             object? chutes,
@@ -1318,6 +1326,7 @@ namespace OpenRouter
             this.Baseten = baseten;
             this.BlackForestLabs = blackForestLabs;
             this.Byteplus = byteplus;
+            this.Celeris = celeris;
             this.Centml = centml;
             this.Cerebras = cerebras;
             this.Chutes = chutes;

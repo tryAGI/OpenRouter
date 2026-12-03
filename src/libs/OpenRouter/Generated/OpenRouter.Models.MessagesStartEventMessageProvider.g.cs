@@ -129,6 +129,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static MessagesStartEventMessageProvider Celeris { get; } = new("Celeris");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static MessagesStartEventMessageProvider CentMl { get; } = new("Cent-ML");
 
         /// <summary>
@@ -825,6 +830,7 @@ namespace OpenRouter
                 "BaseTen" => BaseTen,
                 "Black Forest Labs" => BlackForestLabs,
                 "BytePlus" => BytePlus,
+                "Celeris" => Celeris,
                 "Cent-ML" => CentMl,
                 "Cerebras" => Cerebras,
                 "Chutes" => Chutes,
@@ -989,6 +995,7 @@ namespace OpenRouter
             "BaseTen" => true,
             "Black Forest Labs" => true,
             "BytePlus" => true,
+            "Celeris" => true,
             "Cent-ML" => true,
             "Cerebras" => true,
             "Chutes" => true,

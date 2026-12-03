@@ -114,6 +114,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ProviderName Celeris { get; } = new("Celeris");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ProviderName Cerebras { get; } = new("Cerebras");
 
         /// <summary>
@@ -682,6 +687,7 @@ namespace OpenRouter
                 "BaseTen" => BaseTen,
                 "Black Forest Labs" => BlackForestLabs,
                 "BytePlus" => BytePlus,
+                "Celeris" => Celeris,
                 "Cerebras" => Cerebras,
                 "Chutes" => Chutes,
                 "Cirrascale" => Cirrascale,
@@ -818,6 +824,7 @@ namespace OpenRouter
             "BaseTen" => true,
             "Black Forest Labs" => true,
             "BytePlus" => true,
+            "Celeris" => true,
             "Cerebras" => true,
             "Chutes" => true,
             "Cirrascale" => true,

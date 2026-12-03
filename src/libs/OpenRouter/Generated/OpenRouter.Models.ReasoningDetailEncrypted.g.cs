@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace OpenRouter
@@ -17,12 +19,11 @@ namespace OpenRouter
         public required string Data { get; set; }
 
         /// <summary>
-        /// Example: unknown
+        ///
         /// </summary>
-        /// <example>unknown</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("format")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.ReasoningFormatJsonConverter))]
-        public global::OpenRouter.ReasoningFormat? Format { get; set; }
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public string? Format { get; set; }
 
         /// <summary>
         ///
@@ -53,9 +54,6 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="ReasoningDetailEncrypted" /> class.
         /// </summary>
         /// <param name="data"></param>
-        /// <param name="format">
-        /// Example: unknown
-        /// </param>
         /// <param name="id"></param>
         /// <param name="index"></param>
         /// <param name="type"></param>
@@ -64,13 +62,11 @@ namespace OpenRouter
 #endif
         public ReasoningDetailEncrypted(
             string data,
-            global::OpenRouter.ReasoningFormat? format,
             string? id,
             int? index,
             global::OpenRouter.ReasoningDetailEncryptedType type)
         {
             this.Data = data ?? throw new global::System.ArgumentNullException(nameof(data));
-            this.Format = format;
             this.Id = id;
             this.Index = index;
             this.Type = type;

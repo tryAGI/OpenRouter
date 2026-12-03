@@ -125,7 +125,7 @@
       "Order": 12,
       "Title": "Cancel a batch",
       "Slug": "cancelbatch",
-      "Description": "Asks the provider to stop a batch that is still running. Cancellation is enabled per organization; other organizations get \u0060403\u0060. The response is the batch in its current status: it stays \u0060in_progress\u0060 until the provider confirms, then becomes \u0060cancelled\u0060, or \u0060completed\u0060, \u0060failed\u0060, or \u0060expired\u0060 when the provider job ended first. Poll until the batch has any final status. Repeating the call is safe while the batch is still \u0060in_progress\u0060; once it has a final status the call returns \u0060409\u0060. OpenRouter returns no result rows for a cancelled batch, and the provider still charges for the requests that finished before the cancellation. When the batch wrote its output to your own storage, retrieving the batch can still return that location, and the rows the provider wrote there stay yours to read. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).",
+      "Description": "Asks the provider to stop a batch that is still running. Cancellation is enabled per organization; other organizations get \u0060403\u0060. The response is the batch in its current status: it stays \u0060in_progress\u0060 until the provider confirms, then becomes \u0060cancelled\u0060, or \u0060completed\u0060, \u0060failed\u0060, or \u0060expired\u0060 when the provider job ended first. Poll until the batch has any final status. Repeating the call is safe while the batch is still \u0060in_progress\u0060; once it has a final status the call returns \u0060409\u0060. On OpenAI a cancelled batch keeps the requests that finished before the cancellation when OpenAI returns them: they are in \u0060results\u0060 and billed like the rows of a completed batch. On every other provider OpenRouter returns no result rows for a cancelled batch, and the provider still charges for the requests that finished. When the batch wrote its output to your own storage, retrieving the batch can still return that location, and the rows the provider wrote there stay yours to read. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).",
       "Language": "http",
       "Code": "### Cancel a batch\n# @name cancelBatch\nPOST {{host}}/batches/{{id}}/cancel\nAuthorization: Bearer {{token}}\nAccept: application/json\n\n## Responses\n# 200\n# Description: The provider accepted the cancellation, or the provider job had already ended while OpenRouter still stores the batch as running. Poll the batch for its final status.\n# Content-Type: application/json\n# 400\n# Description: The API key resolved no active workspace.\n# Content-Type: application/json\n# 401\n# Description: Missing or invalid API key.\n# Content-Type: application/json\n# 403\n# Description: Batch cancellation is not enabled for the organization.\n# Content-Type: application/json\n# 404\n# Description: No batch exists for the given id.\n# Content-Type: application/json\n# 409\n# Description: The batch has already ended, has not reached the provider yet, runs on a provider without a cancel call, or its required provider key is unavailable.\n# Content-Type: application/json\n# 429\n# Description: Batch API rate limit exceeded for the billable entity.\n# Content-Type: application/json\n# 500\n# Description: Unexpected error in the ingress or upstream batch-api.\n# Content-Type: application/json\n# 502\n# Description: The batch service is unavailable, or an upstream provider operation failed.\n# Content-Type: application/json\n# 503\n# Description: OpenRouter could not check whether the caller may cancel the batch. No cancellation is sent to the provider. Retry the request.\n# Content-Type: application/json",
       "Format": "http",
@@ -589,35 +589,46 @@
       "Slug": "createbudgetpolicy",
       "Description": "Create a budget policy in a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "http",
-      "Code": "### Create a budget policy\n# @name createBudgetPolicy\nPOST {{host}}/guardrails/policies/budget\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022config\u0022: {\n    \u0022include_byok_in_budgets\u0022: false,\n    \u0022limit_usd\u0022: 200,\n    \u0022reset_interval\u0022: \u0022monthly\u0022\n  },\n  \u0022is_workspace_default\u0022: true,\n  \u0022member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022name\u0022: \u0022Engineering monthly budget\u0022,\n  \u0022opted_out_api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022opted_out_member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022policy_type\u0022: \u0022budget\u0022,\n  \u0022workspace_id\u0022: \u00220df9e665-d932-5740-b2c7-b52af166bc11\u0022\n}\n\n## Responses\n# 201\n# Description: budget policy created\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
+      "Code": "### Create a budget policy\n# @name createBudgetPolicy\nPOST {{host}}/guardrails/policies/budget\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022config\u0022: {\n    \u0022include_byok_in_budgets\u0022: false,\n    \u0022limit_usd\u0022: 200,\n    \u0022reset_interval\u0022: \u0022monthly\u0022\n  },\n  \u0022is_workspace_default\u0022: true,\n  \u0022member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022move_existing_assignments\u0022: true,\n  \u0022name\u0022: \u0022Engineering monthly budget\u0022,\n  \u0022opted_out_api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022opted_out_member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022policy_type\u0022: \u0022budget\u0022,\n  \u0022workspace_id\u0022: \u00220df9e665-d932-5740-b2c7-b52af166bc11\u0022\n}\n\n## Responses\n# 201\n# Description: budget policy created\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
       "Format": "http",
       "OperationId": "createBudgetPolicy",
       "Setup": null
     },
     {
       "Order": 55,
+      "Title": "Create a capacity policy",
+      "Slug": "createcapacitypolicy",
+      "Description": "Create a capacity policy in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Language": "http",
+      "Code": "### Create a capacity policy\n# @name createCapacityPolicy\nPOST {{host}}/guardrails/policies/capacity\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022config\u0022: {\n    \u0022bucket_by\u0022: [\n      \u0022member\u0022,\n      \u0022model\u0022\n    ],\n    \u0022limits\u0022: [\n      {\n        \u0022limit\u0022: 100000,\n        \u0022models\u0022: \u0022all\u0022,\n        \u0022unit\u0022: \u0022tokens\u0022\n      }\n    ]\n  },\n  \u0022is_workspace_default\u0022: true,\n  \u0022member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022move_existing_assignments\u0022: true,\n  \u0022name\u0022: \u0022Engineering monthly budget\u0022,\n  \u0022opted_out_api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022opted_out_member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022policy_type\u0022: \u0022rate_limit\u0022,\n  \u0022workspace_id\u0022: \u00220df9e665-d932-5740-b2c7-b52af166bc11\u0022\n}\n\n## Responses\n# 201\n# Description: capacity policy created\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "createCapacityPolicy",
+      "Setup": null
+    },
+    {
+      "Order": 56,
       "Title": "Create a model availability policy",
       "Slug": "createmodelavailabilitypolicy",
       "Description": "Create a model availability policy in a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "http",
-      "Code": "### Create a model availability policy\n# @name createModelAvailabilityPolicy\nPOST {{host}}/guardrails/policies/model-availability\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022config\u0022: {\n    \u0022allowed_models\u0022: [\n      \u0022openai/gpt-4o\u0022,\n      \u0022anthropic/claude-sonnet-4\u0022\n    ],\n    \u0022allowed_providers\u0022: [\n      \u0022openai\u0022,\n      \u0022anthropic\u0022\n    ],\n    \u0022enforce_zdr_anthropic\u0022: true,\n    \u0022enforce_zdr_openai\u0022: true\n  },\n  \u0022is_workspace_default\u0022: true,\n  \u0022member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022name\u0022: \u0022Engineering monthly budget\u0022,\n  \u0022opted_out_api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022opted_out_member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022policy_type\u0022: \u0022model_availability\u0022,\n  \u0022workspace_id\u0022: \u00220df9e665-d932-5740-b2c7-b52af166bc11\u0022\n}\n\n## Responses\n# 201\n# Description: model availability policy created\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
+      "Code": "### Create a model availability policy\n# @name createModelAvailabilityPolicy\nPOST {{host}}/guardrails/policies/model-availability\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022config\u0022: {\n    \u0022allowed_models\u0022: [\n      \u0022openai/gpt-4o\u0022,\n      \u0022anthropic/claude-sonnet-4\u0022\n    ],\n    \u0022allowed_providers\u0022: [\n      \u0022openai\u0022,\n      \u0022anthropic\u0022\n    ],\n    \u0022enforce_zdr_anthropic\u0022: true,\n    \u0022enforce_zdr_openai\u0022: true\n  },\n  \u0022is_workspace_default\u0022: true,\n  \u0022member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022move_existing_assignments\u0022: true,\n  \u0022name\u0022: \u0022Engineering monthly budget\u0022,\n  \u0022opted_out_api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022opted_out_member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022policy_type\u0022: \u0022model_availability\u0022,\n  \u0022workspace_id\u0022: \u00220df9e665-d932-5740-b2c7-b52af166bc11\u0022\n}\n\n## Responses\n# 201\n# Description: model availability policy created\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
       "Format": "http",
       "OperationId": "createModelAvailabilityPolicy",
       "Setup": null
     },
     {
-      "Order": 56,
+      "Order": 57,
       "Title": "Create a moderation policy",
       "Slug": "createmoderationpolicy",
       "Description": "Create a moderation policy in a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "http",
-      "Code": "### Create a moderation policy\n# @name createModerationPolicy\nPOST {{host}}/guardrails/policies/moderation\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022config\u0022: {\n    \u0022content_filter_builtins\u0022: [\n      {\n        \u0022action\u0022: \u0022block\u0022,\n        \u0022slug\u0022: \u0022secrets\u0022\n      }\n    ]\n  },\n  \u0022is_workspace_default\u0022: true,\n  \u0022member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022name\u0022: \u0022Engineering monthly budget\u0022,\n  \u0022opted_out_api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022opted_out_member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022policy_type\u0022: \u0022moderation\u0022,\n  \u0022workspace_id\u0022: \u00220df9e665-d932-5740-b2c7-b52af166bc11\u0022\n}\n\n## Responses\n# 201\n# Description: moderation policy created\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
+      "Code": "### Create a moderation policy\n# @name createModerationPolicy\nPOST {{host}}/guardrails/policies/moderation\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022config\u0022: {\n    \u0022content_filter_builtins\u0022: [\n      {\n        \u0022action\u0022: \u0022block\u0022,\n        \u0022slug\u0022: \u0022secrets\u0022\n      }\n    ]\n  },\n  \u0022is_workspace_default\u0022: true,\n  \u0022member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022move_existing_assignments\u0022: true,\n  \u0022name\u0022: \u0022Engineering monthly budget\u0022,\n  \u0022opted_out_api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022opted_out_member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022policy_type\u0022: \u0022moderation\u0022,\n  \u0022workspace_id\u0022: \u00220df9e665-d932-5740-b2c7-b52af166bc11\u0022\n}\n\n## Responses\n# 201\n# Description: moderation policy created\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
       "Format": "http",
       "OperationId": "createModerationPolicy",
       "Setup": null
     },
     {
-      "Order": 57,
+      "Order": 58,
       "Title": "Delete a workspace-wide policy",
       "Slug": "deleteaccountpolicy",
       "Description": "Delete a workspace-wide policy. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -628,7 +639,7 @@
       "Setup": null
     },
     {
-      "Order": 58,
+      "Order": 59,
       "Title": "Delete a budget policy",
       "Slug": "deletebudgetpolicy",
       "Description": "Delete a budget policy. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -639,7 +650,18 @@
       "Setup": null
     },
     {
-      "Order": 59,
+      "Order": 60,
+      "Title": "Delete a capacity policy",
+      "Slug": "deletecapacitypolicy",
+      "Description": "Delete a capacity policy. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Language": "http",
+      "Code": "### Delete a capacity policy\n# @name deleteCapacityPolicy\nDELETE {{host}}/guardrails/policies/capacity/{{id}}?workspace_id={{workspace_id}}\nAuthorization: Bearer {{token}}\nAccept: application/json\n\n## Responses\n# 200\n# Description: capacity policy deleted\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "deleteCapacityPolicy",
+      "Setup": null
+    },
+    {
+      "Order": 61,
       "Title": "Delete a model availability policy",
       "Slug": "deletemodelavailabilitypolicy",
       "Description": "Delete a model availability policy. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -650,7 +672,7 @@
       "Setup": null
     },
     {
-      "Order": 60,
+      "Order": 62,
       "Title": "Delete a moderation policy",
       "Slug": "deletemoderationpolicy",
       "Description": "Delete a moderation policy. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -661,10 +683,10 @@
       "Setup": null
     },
     {
-      "Order": 61,
+      "Order": 63,
       "Title": "Restore a member to a SCIM group policy",
       "Slug": "deletescimgrouppolicyoptout",
-      "Description": "Remove a member\u0027s opt-out for one policy type, so the member receives their groups\u0027 policy again right away. The member must be in the mapping\u0027s group and the mapping must set a policy of that type. Requires \u0060scim:view\u0060, \u0060guardrails:view\u0060 and \u0060guardrails:update\u0060. This is an Enterprise private beta feature: it returns 404 unless OpenRouter has enabled SCIM group guardrail policies for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Description": "Remove a member\u0027s opt-out for one policy type, so the member receives their groups\u0027 policy again right away. The member must be in the mapping\u0027s group and the mapping must set a policy of that type. Requires \u0060scim:view\u0060, \u0060guardrails:view\u0060 and \u0060guardrails:update\u0060. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "http",
       "Code": "### Restore a member to a SCIM group policy\n# @name deleteScimGroupPolicyOptOut\nDELETE {{host}}/guardrails/policies/assignments/scim-groups/{{mapping_id}}/opt-outs?user_id={{user_id}}\u0026policy_type=budget\nAuthorization: Bearer {{token}}\nAccept: application/json\n\n## Responses\n# 200\n# Description: Opt-out removed\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
       "Format": "http",
@@ -672,7 +694,7 @@
       "Setup": null
     },
     {
-      "Order": 62,
+      "Order": 64,
       "Title": "Get an API key policy assignment",
       "Slug": "getapikeypolicyassignment",
       "Description": "Get the policies of one type that apply to an API key in a workspace. Requires a management key with write access. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -683,7 +705,7 @@
       "Setup": null
     },
     {
-      "Order": 63,
+      "Order": 65,
       "Title": "Get a budget policy",
       "Slug": "getbudgetpolicy",
       "Description": "Get a budget policy with its member and API key assignments. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -694,7 +716,18 @@
       "Setup": null
     },
     {
-      "Order": 64,
+      "Order": 66,
+      "Title": "Get a capacity policy",
+      "Slug": "getcapacitypolicy",
+      "Description": "Get a capacity policy with its member and API key assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Language": "http",
+      "Code": "### Get a capacity policy\n# @name getCapacityPolicy\nGET {{host}}/guardrails/policies/capacity/{{id}}?workspace_id={{workspace_id}}\nAuthorization: Bearer {{token}}\nAccept: application/json\n\n## Responses\n# 200\n# Description: capacity policy details\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "getCapacityPolicy",
+      "Setup": null
+    },
+    {
+      "Order": 67,
       "Title": "Get a member policy assignment",
       "Slug": "getmemberpolicyassignment",
       "Description": "Get the policies of one type that apply to a member in a workspace. Requires a management key with write access. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -705,7 +738,7 @@
       "Setup": null
     },
     {
-      "Order": 65,
+      "Order": 68,
       "Title": "Get a model availability policy",
       "Slug": "getmodelavailabilitypolicy",
       "Description": "Get a model availability policy with its member and API key assignments. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -716,7 +749,7 @@
       "Setup": null
     },
     {
-      "Order": 66,
+      "Order": 69,
       "Title": "Get a moderation policy",
       "Slug": "getmoderationpolicy",
       "Description": "Get a moderation policy with its member and API key assignments. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -727,10 +760,10 @@
       "Setup": null
     },
     {
-      "Order": 67,
+      "Order": 70,
       "Title": "Get a SCIM group policy assignment",
       "Slug": "getscimgrouppolicyassignment",
-      "Description": "Get the guardrail policies attached to one SCIM group mapping. Requires \u0060scim:view\u0060 and \u0060guardrails:view\u0060. This is an Enterprise private beta feature: it returns 404 unless OpenRouter has enabled SCIM group guardrail policies for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Description": "Get the guardrail policies attached to one SCIM group mapping. Requires \u0060scim:view\u0060 and \u0060guardrails:view\u0060. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "http",
       "Code": "### Get a SCIM group policy assignment\n# @name getScimGroupPolicyAssignment\nGET {{host}}/guardrails/policies/assignments/scim-groups/{{mapping_id}}\nAuthorization: Bearer {{token}}\nAccept: application/json\n\n## Responses\n# 200\n# Description: Policy assignment for the SCIM group mapping\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
       "Format": "http",
@@ -738,7 +771,7 @@
       "Setup": null
     },
     {
-      "Order": 68,
+      "Order": 71,
       "Title": "List workspace-wide policies",
       "Slug": "listaccountpolicies",
       "Description": "List the workspace-wide policies that apply across workspaces in the account. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -749,7 +782,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 69,
+      "Order": 72,
       "Title": "List budget policies",
       "Slug": "listbudgetpolicies",
       "Description": "List the budget policies in a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -760,7 +793,18 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 70,
+      "Order": 73,
+      "Title": "List capacity policies",
+      "Slug": "listcapacitypolicies",
+      "Description": "List the capacity policies in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Language": "http",
+      "Code": "### List capacity policies\n# @name listCapacityPolicies\nGET {{host}}/guardrails/policies/capacity?offset={{offset}}\u0026limit={{limit}}\u0026workspace_id={{workspace_id}}\nAuthorization: Bearer {{token}}\nAccept: application/json\n\n## Responses\n# 200\n# Description: List of capacity policies\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "listCapacityPolicies",
+      "Setup": null
+    },
+    {
+      "Order": 74,
       "Title": "List model availability policies",
       "Slug": "listmodelavailabilitypolicies",
       "Description": "List the model availability policies in a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -771,7 +815,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 71,
+      "Order": 75,
       "Title": "List moderation policies",
       "Slug": "listmoderationpolicies",
       "Description": "List the moderation policies in a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -782,10 +826,10 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 72,
+      "Order": 76,
       "Title": "List SCIM group policy assignments",
       "Slug": "listscimgrouppolicyassignments",
-      "Description": "List the guardrail policies attached to each SCIM group mapping in the organization. Requires \u0060scim:view\u0060 and \u0060guardrails:view\u0060. This is an Enterprise private beta feature: it returns 404 unless OpenRouter has enabled SCIM group guardrail policies for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Description": "List the guardrail policies attached to each SCIM group mapping in the organization. Requires \u0060scim:view\u0060 and \u0060guardrails:view\u0060. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "csharp",
       "Code": "using var client = new OpenRouterClient(apiKey);\nvar response = await client.GuardrailPolicies.ListScimGroupPolicyAssignmentsAsync();",
       "Format": "sdk",
@@ -793,10 +837,10 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 73,
+      "Order": 77,
       "Title": "List opt-outs from a SCIM group policy assignment",
       "Slug": "listscimgrouppolicyoptouts",
-      "Description": "List the group\u0027s members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires \u0060scim:view\u0060 and \u0060guardrails:view\u0060. This is an Enterprise private beta feature: it returns 404 unless OpenRouter has enabled SCIM group guardrail policies for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Description": "List the group\u0027s members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires \u0060scim:view\u0060 and \u0060guardrails:view\u0060. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "http",
       "Code": "### List opt-outs from a SCIM group policy assignment\n# @name listScimGroupPolicyOptOuts\nGET {{host}}/guardrails/policies/assignments/scim-groups/{{mapping_id}}/opt-outs\nAuthorization: Bearer {{token}}\nAccept: application/json\n\n## Responses\n# 200\n# Description: Opt-outs from the group policies\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
       "Format": "http",
@@ -804,7 +848,7 @@
       "Setup": null
     },
     {
-      "Order": 74,
+      "Order": 78,
       "Title": "Update a workspace-wide policy",
       "Slug": "updateaccountpolicy",
       "Description": "Replace a workspace-wide policy and its workspace coverage. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -815,7 +859,7 @@
       "Setup": null
     },
     {
-      "Order": 75,
+      "Order": 79,
       "Title": "Update a budget policy",
       "Slug": "updatebudgetpolicy",
       "Description": "Replace a budget policy\u0027s name and config, and optionally its assignments. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -826,7 +870,18 @@
       "Setup": null
     },
     {
-      "Order": 76,
+      "Order": 80,
+      "Title": "Update a capacity policy",
+      "Slug": "updatecapacitypolicy",
+      "Description": "Replace a capacity policy\u0027s name and config, and optionally its assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Language": "http",
+      "Code": "### Update a capacity policy\n# @name updateCapacityPolicy\nPUT {{host}}/guardrails/policies/capacity/{{id}}\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022config\u0022: {\n    \u0022bucket_by\u0022: [\n      \u0022member\u0022,\n      \u0022model\u0022\n    ],\n    \u0022limits\u0022: [\n      {\n        \u0022limit\u0022: 100000,\n        \u0022models\u0022: \u0022all\u0022,\n        \u0022unit\u0022: \u0022tokens\u0022\n      }\n    ]\n  },\n  \u0022is_workspace_default\u0022: true,\n  \u0022member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022name\u0022: \u0022Engineering monthly budget\u0022,\n  \u0022opted_out_api_key_hashes\u0022: [\n    \u0022c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93\u0022\n  ],\n  \u0022opted_out_member_ids\u0022: [\n    \u0022user_2abcDEFghiJKLmnoPQRstu\u0022\n  ],\n  \u0022workspace_id\u0022: \u00220df9e665-d932-5740-b2c7-b52af166bc11\u0022\n}\n\n## Responses\n# 200\n# Description: capacity policy updated\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "updateCapacityPolicy",
+      "Setup": null
+    },
+    {
+      "Order": 81,
       "Title": "Update a model availability policy",
       "Slug": "updatemodelavailabilitypolicy",
       "Description": "Replace a model availability policy\u0027s name and config, and optionally its assignments. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -837,7 +892,7 @@
       "Setup": null
     },
     {
-      "Order": 77,
+      "Order": 82,
       "Title": "Update a moderation policy",
       "Slug": "updatemoderationpolicy",
       "Description": "Replace a moderation policy\u0027s name and config, and optionally its assignments. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -848,10 +903,10 @@
       "Setup": null
     },
     {
-      "Order": 78,
+      "Order": 83,
       "Title": "Update a SCIM group policy assignment",
       "Slug": "updatescimgrouppolicyassignment",
-      "Description": "Attach or remove guardrail policies on one SCIM group mapping, then update its members\u0027 policies. Every type in the request is applied, or none is. Requires \u0060scim:view\u0060, \u0060guardrails:view\u0060 and \u0060guardrails:update\u0060. This is an Enterprise private beta feature: it returns 404 unless OpenRouter has enabled SCIM group guardrail policies for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Description": "Attach or remove guardrail policies on one SCIM group mapping, then update its members\u0027 policies. Every type in the request is applied, or none is. Requires \u0060scim:view\u0060, \u0060guardrails:view\u0060 and \u0060guardrails:update\u0060. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "http",
       "Code": "### Update a SCIM group policy assignment\n# @name updateScimGroupPolicyAssignment\nPATCH {{host}}/guardrails/policies/assignments/scim-groups/{{mapping_id}}\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022budget\u0022: \u00226f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f\u0022,\n  \u0022moderation\u0022: null\n}\n\n## Responses\n# 200\n# Description: Updated policy assignment\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
       "Format": "http",
@@ -859,7 +914,7 @@
       "Setup": null
     },
     {
-      "Order": 79,
+      "Order": 84,
       "Title": "Bulk assign keys to a guardrail",
       "Slug": "bulkassignkeystoguardrail",
       "Description": "Assign multiple API keys to a specific guardrail. A key may hold at most one guardrail; assigning replaces any existing assignment. A workspace-scoped management key reaches only guardrails in its own workspace (any other returns 404), and a batch naming an unknown or out-of-workspace key hash is rejected with 400 before anything changes. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -870,7 +925,7 @@
       "Setup": null
     },
     {
-      "Order": 80,
+      "Order": 85,
       "Title": "Bulk assign members to a guardrail",
       "Slug": "bulkassignmemberstoguardrail",
       "Description": "Assign multiple organization members to a specific guardrail. Requires an organization-scoped management key; workspace-scoped management keys return 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -881,7 +936,7 @@
       "Setup": null
     },
     {
-      "Order": 81,
+      "Order": 86,
       "Title": "Bulk unassign keys from a guardrail",
       "Slug": "bulkunassignkeysfromguardrail",
       "Description": "Unassign multiple API keys from a specific guardrail. A workspace-scoped management key reaches only guardrails in its own workspace (any other returns 404), and a batch naming an unknown or out-of-workspace key hash is rejected with 400 before anything changes. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -892,7 +947,7 @@
       "Setup": null
     },
     {
-      "Order": 82,
+      "Order": 87,
       "Title": "Bulk unassign members from a guardrail",
       "Slug": "bulkunassignmembersfromguardrail",
       "Description": "Unassign multiple organization members from a specific guardrail. Requires an organization-scoped management key; workspace-scoped management keys return 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -903,7 +958,7 @@
       "Setup": null
     },
     {
-      "Order": 83,
+      "Order": 88,
       "Title": "Create a guardrail",
       "Slug": "createguardrail",
       "Description": "Create a new guardrail for the authenticated user. A newly created guardrail enforces nothing until it is assigned to API keys or organization members; \u0060workspace_id\u0060 places the guardrail in a workspace but does not apply it to that workspace\u0027s traffic. To restrict all traffic in a workspace, update the workspace\u0027s default guardrail instead. Set \u0060allowed_data_regions\u0060 to enforce [In-Region Routing](/docs/guides/features/in-region-routing#enforcing-in-region-routing-with-guardrails): governed requests must arrive through one of the listed OpenRouter domains and are rejected with a 403 otherwise. A workspace-scoped management key creates in its own workspace, which \u0060workspace_id\u0060 defaults to; naming another workspace returns 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -914,7 +969,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 84,
+      "Order": 89,
       "Title": "Delete a guardrail",
       "Slug": "deleteguardrail",
       "Description": "Delete an existing guardrail. A workspace-scoped management key reaches only guardrails in its own workspace; any other guardrail returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -925,7 +980,7 @@
       "Setup": null
     },
     {
-      "Order": 85,
+      "Order": 90,
       "Title": "Get a guardrail",
       "Slug": "getguardrail",
       "Description": "Get a single guardrail by ID. A workspace-scoped management key reaches only guardrails in its own workspace; any other guardrail returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -936,7 +991,7 @@
       "Setup": null
     },
     {
-      "Order": 86,
+      "Order": 91,
       "Title": "List guardrails",
       "Slug": "listguardrails",
       "Description": "List all guardrails for the authenticated user. A workspace-scoped management key lists only its own workspace, which \u0060workspace_id\u0060 defaults to; naming another workspace returns 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -947,7 +1002,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 87,
+      "Order": 92,
       "Title": "List key assignments for a guardrail",
       "Slug": "listguardrailkeyassignments",
       "Description": "List all API key assignments for a specific guardrail. A workspace-scoped management key reaches only guardrails in its own workspace; any other guardrail returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -958,7 +1013,7 @@
       "Setup": null
     },
     {
-      "Order": 88,
+      "Order": 93,
       "Title": "List member assignments for a guardrail",
       "Slug": "listguardrailmemberassignments",
       "Description": "List all organization member assignments for a specific guardrail. A workspace-scoped management key reaches only guardrails in its own workspace; any other guardrail returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -969,7 +1024,7 @@
       "Setup": null
     },
     {
-      "Order": 89,
+      "Order": 94,
       "Title": "List all key assignments",
       "Slug": "listkeyassignments",
       "Description": "List all API key guardrail assignments for the authenticated user. A workspace-scoped management key lists only its own workspace, which \u0060workspace_id\u0060 defaults to; naming another workspace returns 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -980,7 +1035,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 90,
+      "Order": 95,
       "Title": "List all member assignments",
       "Slug": "listmemberassignments",
       "Description": "List all organization member guardrail assignments for the authenticated user. A workspace-scoped management key lists only its own workspace, which \u0060workspace_id\u0060 defaults to; naming another workspace returns 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -991,7 +1046,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 91,
+      "Order": 96,
       "Title": "Update a guardrail",
       "Slug": "updateguardrail",
       "Description": "Update an existing guardrail, or materialize an unconfigured workspace default guardrail. Collection fields use replace semantics: send the full desired set on every update. A workspace-scoped management key reaches only guardrails in its own workspace; any other guardrail returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1002,7 +1057,7 @@
       "Setup": null
     },
     {
-      "Order": 92,
+      "Order": 97,
       "Title": "Generate an image",
       "Slug": "createimages",
       "Description": "Generates an image from a text prompt via the image generation router",
@@ -1013,7 +1068,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 93,
+      "Order": 98,
       "Title": "List endpoints for an image model",
       "Slug": "listimagemodelendpoints",
       "Description": "Returns the full per-endpoint records for an image model: each endpoint\u0027s definitive supported parameters, pricing, and passthrough allowlist.",
@@ -1024,7 +1079,7 @@
       "Setup": null
     },
     {
-      "Order": 94,
+      "Order": 99,
       "Title": "List image generation models",
       "Slug": "listimagemodels",
       "Description": "Lists every image generation model with its top-level supported-parameter superset and a URL to its full per-endpoint records.",
@@ -1035,7 +1090,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 95,
+      "Order": 100,
       "Title": "Get total count of available models",
       "Slug": "listmodelscount",
       "Description": "Generated from OpenAPI examples.",
@@ -1046,7 +1101,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 96,
+      "Order": 101,
       "Title": "Get a model by its slug",
       "Slug": "getmodel",
       "Description": "Returns full details for a single model identified by its author and slug (e.g. openai/gpt-4). Supports variant suffixes (e.g. openai/gpt-4:free) and resolves known slug aliases.",
@@ -1057,7 +1112,7 @@
       "Setup": null
     },
     {
-      "Order": 97,
+      "Order": 102,
       "Title": "List all models and their properties",
       "Slug": "getmodels",
       "Description": "Lists the models available to the caller with their pricing, context length, modalities, and supported parameters, plus presets when the caller is authenticated. An unfiltered call returns every text-output model (often several hundred KB of JSON or more; set \u0060output_modalities\u0060 to list models with other outputs); use \u0060limit\u0060 and \u0060offset\u0060 to cap the result and filters such as \u0060q\u0060, \u0060output_modalities\u0060, \u0060input_modalities\u0060, or \u0060supported_parameters\u0060 to narrow it (\u0060sort\u0060 only reorders), or call \u0060GET /api/v1/model/{author}/{slug}\u0060 to inspect a single catalog model. \u0060category\u0060 is a usage shortlist, not a catalog filter: it returns only the top 20 models in that category by past-week token usage, never presets, and cannot be combined with \u0060limit\u0060, \u0060offset\u0060, or \u0060supported_parameters\u0060.",
@@ -1068,7 +1123,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 98,
+      "Order": 103,
       "Title": "List models filtered by user provider preferences, privacy settings, and guardrails",
       "Slug": "listmodelsuser",
       "Description": "List models filtered by user provider preferences, [privacy settings](https://openrouter.ai/docs/guides/privacy/provider-logging), and [guardrails](https://openrouter.ai/docs/guides/features/guardrails). Returns text-output models by default; pass \u0060output_modalities\u0060 (a comma-separated list of \u0060text\u0060, \u0060image\u0060, \u0060embeddings\u0060, \u0060audio\u0060, \u0060video\u0060, \u0060rerank\u0060, \u0060speech\u0060, \u0060transcription\u0060, or \u0060all\u0060) to include other modalities. If requesting through a regional hostname, the results will be filtered to models that satisfy in-region routing for that region.",
@@ -1079,7 +1134,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 99,
+      "Order": 104,
       "Title": "Create authorization code",
       "Slug": "createauthkeyscode",
       "Description": "Create an authorization code for the PKCE flow to generate a user-controlled API key. Requires a Clerk session that completed reverification recently (Clerk \u0060lax\u0060 level); otherwise the response is \u0060403\u0060 with \u0060error.metadata.reverification\u0060 set to \u0060lax\u0060, and the caller must reverify the session before retrying.",
@@ -1090,7 +1145,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 100,
+      "Order": 105,
       "Title": "Exchange a workload identity token",
       "Slug": "createoauthtoken",
       "Description": "RFC 8693 token exchange. Presents a JWT from an issuer your organization trusts (Settings \u2192 Workload identity) and receives a short-lived OpenRouter access token that acts as the API key the matching federation policy targets.",
@@ -1101,7 +1156,7 @@
       "Setup": null
     },
     {
-      "Order": 101,
+      "Order": 106,
       "Title": "Exchange authorization code for API key",
       "Slug": "exchangeauthcodeforapikey",
       "Description": "Exchange an authorization code from the PKCE flow for a user-controlled API key",
@@ -1112,7 +1167,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 102,
+      "Order": 107,
       "Title": "OpenRouter access token signing keys",
       "Slug": "listoauthjwks",
       "Description": "RFC 7517 JWK Set containing the public keys OpenRouter signs access tokens with.",
@@ -1123,7 +1178,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 103,
+      "Order": 108,
       "Title": "Create an observability destination",
       "Slug": "createobservabilitydestination",
       "Description": "Create a new observability destination. A maximum of 5 enabled destinations per workspace, across all types, is allowed; disabled destinations do not count. A workspace already above the cap keeps its enabled destinations but cannot create or enable more until fewer than 5 are enabled. Defaults to the authenticated entity\u0027s default workspace, or a workspace-scoped management key\u0027s own workspace; use the \u0060workspace_id\u0060 body field to scope to a different workspace. A workspace-scoped management key can only create in its own workspace; any other \u0060workspace_id\u0060 returns 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1134,7 +1189,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 104,
+      "Order": 109,
       "Title": "Delete an observability destination",
       "Slug": "deleteobservabilitydestination",
       "Description": "Delete an existing observability destination. This performs a soft delete. A workspace-scoped management key only reaches destinations in its own workspace; any other \u0060id\u0060 returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1145,7 +1200,7 @@
       "Setup": null
     },
     {
-      "Order": 105,
+      "Order": 110,
       "Title": "Get an observability destination",
       "Slug": "getobservabilitydestination",
       "Description": "Fetch a single observability destination by its UUID. A workspace-scoped management key only reaches destinations in its own workspace; any other \u0060id\u0060 returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1156,7 +1211,7 @@
       "Setup": null
     },
     {
-      "Order": 106,
+      "Order": 111,
       "Title": "List observability destinations",
       "Slug": "listobservabilitydestinations",
       "Description": "List the observability destinations configured for the authenticated entity\u0027s default workspace, or a workspace-scoped management key\u0027s own workspace. Use the \u0060workspace_id\u0060 query parameter to scope the result to a different workspace. A workspace-scoped management key can only list its own workspace; any other \u0060workspace_id\u0060 returns 403. Only destinations with stable release status are surfaced \u2014 destinations of other types are excluded. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1167,7 +1222,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 107,
+      "Order": 112,
       "Title": "Update an observability destination",
       "Slug": "updateobservabilitydestination",
       "Description": "Update an existing observability destination. Only the fields provided in the request body are updated. Enabling a disabled destination returns 400 while the workspace already has 5 enabled destinations. A workspace-scoped management key only reaches destinations in its own workspace; any other \u0060id\u0060 returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1178,7 +1233,7 @@
       "Setup": null
     },
     {
-      "Order": 108,
+      "Order": 113,
       "Title": "Get organization settings",
       "Slug": "getorganizationsettings",
       "Description": "Get the settings of the organization associated with the authenticated management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1189,18 +1244,18 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 109,
+      "Order": 114,
       "Title": "List organization members",
       "Slug": "listorganizationmembers",
       "Description": "List all members of the organization associated with the authenticated management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "csharp",
-      "Code": "using var client = new OpenRouterClient(apiKey);\nvar response = await client.Organization.ListMembersAsync();\n\n// Example response:\n// {\n//   \u0022data\u0022: [\n//     {\n//       \u0022email\u0022: \u0022jane.doe@example.com\u0022,\n//       \u0022external_id\u0022: \u0022scim_usr_3J9P6a5UiLQcpRMGx4bdOVrKceF\u0022,\n//       \u0022first_name\u0022: \u0022Jane\u0022,\n//       \u0022id\u0022: \u0022user_2dHFtVWx2n56w6HkM0000000000\u0022,\n//       \u0022last_name\u0022: \u0022Doe\u0022,\n//       \u0022role\u0022: \u0022org:member\u0022\n//     }\n//   ],\n//   \u0022total_count\u0022: 25\n// }",
+      "Code": "using var client = new OpenRouterClient(apiKey);\nvar response = await client.Organization.ListMembersAsync();\n\n// Example response:\n// {\n//   \u0022data\u0022: [\n//     {\n//       \u0022email\u0022: \u0022jane.doe@example.com\u0022,\n//       \u0022external_id\u0022: \u002200u1a2b3c4D5e6F7g8h9\u0022,\n//       \u0022first_name\u0022: \u0022Jane\u0022,\n//       \u0022id\u0022: \u0022user_2dHFtVWx2n56w6HkM0000000000\u0022,\n//       \u0022last_name\u0022: \u0022Doe\u0022,\n//       \u0022role\u0022: \u0022org:member\u0022\n//     }\n//   ],\n//   \u0022total_count\u0022: 25\n// }",
       "Format": "sdk",
       "OperationId": "listOrganizationMembers",
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 110,
+      "Order": 115,
       "Title": "Update organization settings",
       "Slug": "updateorganizationsettings",
       "Description": "Update the settings of the organization associated with the authenticated management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1211,7 +1266,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 111,
+      "Order": 116,
       "Title": "Create a preset from a chat-completions request body",
       "Slug": "createpresetschatcompletions",
       "Description": "Creates a preset (or a new version of an existing one) from an inference request body. Only fields that overlap with the preset config are persisted; other fields (e.g. \u0060messages\u0060, \u0060stream\u0060, \u0060prompt\u0060) are silently ignored. Requires a read-write [management key](/docs/guides/overview/auth/management-api-keys); inference API keys are rejected.",
@@ -1222,7 +1277,7 @@
       "Setup": null
     },
     {
-      "Order": 112,
+      "Order": 117,
       "Title": "Create a preset from a messages request body",
       "Slug": "createpresetsmessages",
       "Description": "Creates a preset (or a new version of an existing one) from an inference request body. Only fields that overlap with the preset config are persisted; other fields (e.g. \u0060messages\u0060, \u0060stream\u0060, \u0060prompt\u0060) are silently ignored. Requires a read-write [management key](/docs/guides/overview/auth/management-api-keys); inference API keys are rejected.",
@@ -1233,7 +1288,7 @@
       "Setup": null
     },
     {
-      "Order": 113,
+      "Order": 118,
       "Title": "Create a preset from a responses request body",
       "Slug": "createpresetsresponses",
       "Description": "Creates a preset (or a new version of an existing one) from an inference request body. Only fields that overlap with the preset config are persisted; other fields (e.g. \u0060messages\u0060, \u0060stream\u0060, \u0060prompt\u0060) are silently ignored. Requires a read-write [management key](/docs/guides/overview/auth/management-api-keys); inference API keys are rejected.",
@@ -1244,7 +1299,7 @@
       "Setup": null
     },
     {
-      "Order": 114,
+      "Order": 119,
       "Title": "Delete a preset",
       "Slug": "deletepreset",
       "Description": "Archives a preset: it no longer resolves for inference and is hidden from get and list. The preset and its versions are kept, so the slug stays taken; restore it with \u0060POST /presets/{slug}/restore\u0060. Deleting an already-archived preset succeeds again. A disabled preset returns 409. Requires a read-write [management key](/docs/guides/overview/auth/management-api-keys); inference API keys are rejected. \u0060workspace_id\u0060 may be sent as a query parameter or a JSON body field.",
@@ -1255,7 +1310,7 @@
       "Setup": null
     },
     {
-      "Order": 115,
+      "Order": 120,
       "Title": "Get a preset",
       "Slug": "getpreset",
       "Description": "Retrieves a preset by its slug with its currently designated version inline.",
@@ -1266,7 +1321,7 @@
       "Setup": null
     },
     {
-      "Order": 116,
+      "Order": 121,
       "Title": "Get a specific version of a preset",
       "Slug": "getpresetversion",
       "Description": "Retrieves a specific version of a preset by its slug and version number.",
@@ -1277,7 +1332,7 @@
       "Setup": null
     },
     {
-      "Order": 117,
+      "Order": 122,
       "Title": "List presets",
       "Slug": "listpresets",
       "Description": "Lists all presets for the authenticated user, ordered by most recently updated first.",
@@ -1288,7 +1343,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 118,
+      "Order": 123,
       "Title": "List versions of a preset",
       "Slug": "listpresetversions",
       "Description": "Lists all versions of a preset, ordered by version number ascending (oldest first).",
@@ -1299,7 +1354,7 @@
       "Setup": null
     },
     {
-      "Order": 119,
+      "Order": 124,
       "Title": "Restore a preset",
       "Slug": "restorepreset",
       "Description": "Re-activates an archived preset so it resolves for inference again. No version is created and the designated version is unchanged. Restoring an active preset returns it unchanged. A disabled preset returns 409. Requires a read-write [management key](/docs/guides/overview/auth/management-api-keys); inference API keys are rejected. \u0060workspace_id\u0060 may be sent as a query parameter or a JSON body field.",
@@ -1310,7 +1365,7 @@
       "Setup": null
     },
     {
-      "Order": 120,
+      "Order": 125,
       "Title": "Activate a validated private endpoint",
       "Slug": "activateprivateendpoint",
       "Description": "Make a validated draft routable. Returns 409 when the endpoint was never validated, the validation is stale, or it is already active. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1321,10 +1376,10 @@
       "Setup": null
     },
     {
-      "Order": 121,
+      "Order": 126,
       "Title": "Create a private endpoint",
       "Slug": "createprivateendpoint",
-      "Description": "Create a private endpoint as a draft. Drafts are not routable: validate one with \u0060POST /private-endpoints/{id}/validate\u0060, then activate it with \u0060POST /private-endpoints/{id}/activate\u0060. Pass \u0060activate\u0060 to do all three in one call; if validation fails the draft is kept and returned with the failed checks. Custom management keys with \u0060private_endpoints:create\u0060 can only create drafts; passing \u0060activate\u0060 requires a full organization Read/write management key and otherwise returns 403. Send an \u0060Idempotency-Key\u0060 header to make retries safe: a repeated key with the same request returns the endpoint the first request created; reusing it with different fields returns 422 \u0060idempotency_key_reused\u0060. Returns 400 \u0060parameters_invalid\u0060 when \u0060tool_choice\u0060 is declared without \u0060tools\u0060. The response does not echo \u0060declared_parameters\u0060 or \u0060tested_parameters\u0060; read them with \u0060GET /private-endpoints/{id}\u0060. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Description": "Create a private endpoint as a draft. Drafts are not routable: validate one with \u0060POST /private-endpoints/{id}/validate\u0060, then activate it with \u0060POST /private-endpoints/{id}/activate\u0060. Pass \u0060activate\u0060 to do all three in one call; if validation fails the draft is kept and returned with the failed checks. Custom management keys with \u0060private_endpoints:write\u0060 can create drafts; passing \u0060activate\u0060 also requires \u0060byok:write\u0060 (or a full organization Read/write management key) and otherwise returns 403. Send an \u0060Idempotency-Key\u0060 header to make retries safe: a repeated key with the same request returns the endpoint the first request created; reusing it with different fields returns 422 \u0060idempotency_key_reused\u0060. Returns 400 \u0060parameters_invalid\u0060 when \u0060tool_choice\u0060 is declared without \u0060tools\u0060. The response does not echo \u0060declared_parameters\u0060 or \u0060tested_parameters\u0060; read them with \u0060GET /private-endpoints/{id}\u0060. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "http",
       "Code": "### Create a private endpoint\n# @name createPrivateEndpoint\nPOST {{host}}/private-endpoints\nAuthorization: Bearer {{token}}\nidempotency-key: {{idempotency-key}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022activate\u0022: {\n    \u0022workspace_id\u0022: \u0022550e8400-e29b-41d4-a716-446655440000\u0022\n  },\n  \u0022base_url\u0022: \u0022https://contoso.openai.azure.com\u0022,\n  \u0022declared_parameters\u0022: [\n    \u0022temperature\u0022,\n    \u0022seed\u0022\n  ],\n  \u0022declared_region\u0022: \u0022us\u0022,\n  \u0022declared_zdr\u0022: true,\n  \u0022model_permaslug\u0022: \u0022openai/gpt-4o-2024-08-06\u0022,\n  \u0022pricing\u0022: {\n    \u0022cache_read\u0022: \u00220.00000025\u0022,\n    \u0022cache_write\u0022: \u00220.000003125\u0022,\n    \u0022completion\u0022: \u00220.00001\u0022,\n    \u0022prompt\u0022: \u00220.0000025\u0022\n  },\n  \u0022provider_slug\u0022: \u0022azure\u0022,\n  \u0022settings\u0022: {\n    \u0022context_length\u0022: 128000,\n    \u0022reasoning\u0022: {\n      \u0022supported\u0022: true\n    }\n  },\n  \u0022upstream_model_id\u0022: \u0022gpt-4o-prod\u0022\n}\n\n## Responses\n# 201\n# Description: The created endpoint: a draft, or active when \u0060activate\u0060 was passed\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: The model, provider, or validation workspace was not found. When \u0060activate\u0060 was passed and the draft was created, \u0060data\u0060 carries it and any validation checks.\n# Content-Type: application/json\n# 408\n# Description: Request Timeout - Operation exceeded time limit\n# Content-Type: application/json\n# 409\n# Description: The request conflicts with the endpoint state, such as a stale validation. When \u0060activate\u0060 was passed and the draft was created, \u0060data\u0060 carries it and any validation checks.\n# Content-Type: application/json\n# 422\n# Description: The request was invalid, or validation failed. When \u0060activate\u0060 was passed and the draft was created, \u0060data\u0060 carries it and any validation checks.\n# Content-Type: application/json\n# 500\n# Description: Internal server error. When \u0060activate\u0060 was passed and the draft was created, \u0060data\u0060 carries it and any validation checks.\n# Content-Type: application/json\n# 502\n# Description: An upstream dependency failed. When \u0060activate\u0060 was passed and the draft was created, \u0060data\u0060 carries it and any validation checks.\n# Content-Type: application/json",
       "Format": "http",
@@ -1332,7 +1387,7 @@
       "Setup": null
     },
     {
-      "Order": 122,
+      "Order": 127,
       "Title": "Delete a private endpoint",
       "Slug": "deleteprivateendpoint",
       "Description": "Delete a private endpoint and stop routing to it. Pass \u0060draft_only=true\u0060 to refuse (409) when the endpoint has been activated. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1343,7 +1398,7 @@
       "Setup": null
     },
     {
-      "Order": 123,
+      "Order": 128,
       "Title": "Disable a private endpoint",
       "Slug": "disableprivateendpoint",
       "Description": "Stop routing to an active endpoint without deleting it. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1354,7 +1409,7 @@
       "Setup": null
     },
     {
-      "Order": 124,
+      "Order": 129,
       "Title": "Enable a private endpoint",
       "Slug": "enableprivateendpoint",
       "Description": "Resume routing to a disabled endpoint. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1365,7 +1420,7 @@
       "Setup": null
     },
     {
-      "Order": 125,
+      "Order": 130,
       "Title": "Get a private endpoint",
       "Slug": "getprivateendpoint",
       "Description": "Get one private endpoint with its upstream configuration and current pricing. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1376,7 +1431,7 @@
       "Setup": null
     },
     {
-      "Order": 126,
+      "Order": 131,
       "Title": "List private endpoints",
       "Slug": "listprivateendpoints",
       "Description": "List the organization\u0027s private endpoints, including drafts. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1387,7 +1442,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 127,
+      "Order": 132,
       "Title": "Update a private endpoint",
       "Slug": "updateprivateendpoint",
       "Description": "Change any of the endpoint fields you own in one call; only the fields present change, and the response is the whole endpoint. \u0060pricing\u0060 and \u0060declared_parameters\u0060 replace their stored value, \u0060settings\u0060 changes only the fields it names (\u0060null\u0060 clears a limit or restores the provider default); routing picks these up for subsequent requests on drafts and active endpoints alike. \u0060declared_zdr\u0060 and \u0060declared_region\u0060 change on drafts and active endpoints alike; on an active endpoint the change keeps its validation and tested parameters, and routing applies it to subsequent requests. \u0060upstream_model_id\u0060 and \u0060base_url\u0060 re-point a draft: an omitted \u0060upstream_model_id\u0060 or \u0060base_url\u0060 keeps the stored one, omitted data-policy declarations are kept while the upstream is unchanged and cleared when it changes, and any change to the upstream or declarations of a draft clears earlier validation. Naming \u0060upstream_model_id\u0060 or \u0060base_url\u0060 on an active endpoint returns 409 \u0060already_active\u0060 and writes nothing, even alongside other fields; delete and re-create instead. Every group is checked before anything is written: 400 \u0060parameters_invalid\u0060 when \u0060tool_choice\u0060 is declared without \u0060tools\u0060 tested or declared, 400 \u0060settings_invalid\u0060 when \u0060max_prompt_tokens\u0060 exceeds the context length, both completion APIs are off, or \u0060excluded_parameters\u0060 names a tested parameter, 422 \u0060pricing_invalid\u0060 for rates the provider strategy cannot represent, or \u0060pricing_cache_read_unsupported\u0060 or \u0060pricing_cache_write_unsupported\u0060 when that rate is a cache rate the strategy has no SKU for. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1398,10 +1453,10 @@
       "Setup": null
     },
     {
-      "Order": 128,
+      "Order": 133,
       "Title": "Validate a draft private endpoint",
       "Slug": "validateprivateendpoint",
-      "Description": "Send a live test request to the draft endpoint using the given workspace\u0027s BYOK credential for its provider. A passing validation is required before activation. Failed checks return 200 with \u0060passed: false\u0060. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+      "Description": "Send a live test request to the draft endpoint using the given workspace\u0027s BYOK credential for its provider. A passing validation is required before activation. Failed checks return 200 with \u0060passed: false\u0060. Custom management keys require both \u0060private_endpoints:write\u0060 and \u0060byok:write\u0060. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
       "Language": "http",
       "Code": "### Validate a draft private endpoint\n# @name validatePrivateEndpoint\nPOST {{host}}/private-endpoints/{{id}}/validate\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022workspace_id\u0022: \u0022550e8400-e29b-41d4-a716-446655440000\u0022\n}\n\n## Responses\n# 200\n# Description: Validation checks\n# Content-Type: application/json\n# 400\n# Description: Bad Request - Invalid request parameters or malformed input\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 408\n# Description: Request Timeout - Operation exceeded time limit\n# Content-Type: application/json\n# 409\n# Description: Conflict - Resource conflict or concurrent modification\n# Content-Type: application/json\n# 422\n# Description: Unprocessable Entity - Semantic validation failure\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json\n# 502\n# Description: Bad Gateway - Provider/upstream API failure\n# Content-Type: application/json",
       "Format": "http",
@@ -1409,7 +1464,7 @@
       "Setup": null
     },
     {
-      "Order": 129,
+      "Order": 134,
       "Title": "Create a private provider",
       "Slug": "createprivateprovider",
       "Description": "Create a private, bring-your-own-key provider visible only to your organization. Use its slug as \u0060provider_slug\u0060 when creating private endpoints. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1420,7 +1475,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 130,
+      "Order": 135,
       "Title": "Delete a private provider",
       "Slug": "deleteprivateprovider",
       "Description": "Delete a private provider. Refuses (409) while any private endpoint still runs under it. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1431,7 +1486,7 @@
       "Setup": null
     },
     {
-      "Order": 131,
+      "Order": 136,
       "Title": "Get a private provider",
       "Slug": "getprivateprovider",
       "Description": "Get one of the organization\u2019s private providers by slug. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1442,7 +1497,7 @@
       "Setup": null
     },
     {
-      "Order": 132,
+      "Order": 137,
       "Title": "List private providers",
       "Slug": "listprivateproviders",
       "Description": "List the organization\u0027s private providers. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1453,7 +1508,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 133,
+      "Order": 138,
       "Title": "Update a private provider",
       "Slug": "updateprivateprovider",
       "Description": "Update a private provider\u2019s display name or base URL. The name and slug cannot change, and the data policy is fixed by OpenRouter, so a body with no editable field is rejected (400). [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1464,7 +1519,7 @@
       "Setup": null
     },
     {
-      "Order": 134,
+      "Order": 139,
       "Title": "List all providers",
       "Slug": "listproviders",
       "Description": "Generated from OpenAPI examples.",
@@ -1475,7 +1530,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 135,
+      "Order": 140,
       "Title": "List all rerank models",
       "Slug": "listrerankmodels",
       "Description": "Returns a list of all available rerank models and their properties",
@@ -1486,7 +1541,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 136,
+      "Order": 141,
       "Title": "Submit a rerank request",
       "Slug": "creatererank",
       "Description": "Submits a rerank request to the rerank router",
@@ -1497,7 +1552,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 137,
+      "Order": 142,
       "Title": "Create a response",
       "Slug": "createresponses",
       "Description": "Creates a streaming or non-streaming response using OpenResponses API format",
@@ -1508,7 +1563,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 138,
+      "Order": 143,
       "Title": "Create a SCIM group mapping",
       "Slug": "createscimgroupmapping",
       "Description": "Create a SCIM group-to-workspace role mapping. Creating a mapping that already exists with the same role succeeds and re-applies the mapping to the group members. Requesting a different role for an existing mapping returns 409. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1519,7 +1574,7 @@
       "Setup": null
     },
     {
-      "Order": 139,
+      "Order": 144,
       "Title": "Create a SCIM organization role mapping",
       "Slug": "createscimorganizationrolemapping",
       "Description": "Map a SCIM group to an organization role (\u0060admin\u0060 or \u0060member\u0060). Members of the group receive that organization role on their next SCIM sync. Organization role mapping must be enabled for the SCIM directory in the dashboard; otherwise writes return \u0060409\u0060. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1530,7 +1585,7 @@
       "Setup": null
     },
     {
-      "Order": 140,
+      "Order": 145,
       "Title": "Start a SCIM directory sync",
       "Slug": "createscimsyncjob",
       "Description": "Start a SCIM directory sync. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1541,7 +1596,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 141,
+      "Order": 146,
       "Title": "Delete a SCIM group mapping",
       "Slug": "deletescimgroupmapping",
       "Description": "Delete a SCIM group-to-workspace mapping. Deleting a mapping that has guardrail policies attached returns \u0060403\u0060 unless the organization has guardrail policy management enabled and the key also has guardrail-update authority, in which case deleting the mapping releases its attached guardrail assignments. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1552,7 +1607,7 @@
       "Setup": null
     },
     {
-      "Order": 142,
+      "Order": 147,
       "Title": "Delete a SCIM organization role mapping",
       "Slug": "deletescimorganizationrolemapping",
       "Description": "Delete a SCIM group-to-organization-role mapping. Deleting the last \u0060admin\u0060 mapping returns \u0060409\u0060. Organization role mapping must be enabled for the SCIM directory in the dashboard; otherwise writes return \u0060409\u0060. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1563,7 +1618,7 @@
       "Setup": null
     },
     {
-      "Order": 143,
+      "Order": 148,
       "Title": "Get SCIM directory sync status",
       "Slug": "getscimsyncjob",
       "Description": "Get SCIM directory sync status. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1574,7 +1629,7 @@
       "Setup": null
     },
     {
-      "Order": 144,
+      "Order": 149,
       "Title": "List SCIM groups",
       "Slug": "listscimgroups",
       "Description": "List SCIM groups for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1585,7 +1640,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 145,
+      "Order": 150,
       "Title": "List SCIM group mappings",
       "Slug": "listscimgroupmappings",
       "Description": "List SCIM group-to-workspace mappings for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1596,7 +1651,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 146,
+      "Order": 151,
       "Title": "List SCIM organization role mappings",
       "Slug": "listscimorganizationrolemappings",
       "Description": "List the SCIM group-to-organization-role mappings for the organization, and whether organization role mapping is enabled. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1607,7 +1662,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 147,
+      "Order": 152,
       "Title": "Get a SCIM group mapping",
       "Slug": "getscimgroupmapping",
       "Description": "Get a SCIM group-to-workspace mapping. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1618,7 +1673,7 @@
       "Setup": null
     },
     {
-      "Order": 148,
+      "Order": 153,
       "Title": "Update a SCIM group mapping",
       "Slug": "updatescimgroupmapping",
       "Description": "Update a SCIM group mapping role. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1629,7 +1684,7 @@
       "Setup": null
     },
     {
-      "Order": 149,
+      "Order": 154,
       "Title": "Create transcription",
       "Slug": "createaudiotranscriptions",
       "Description": "Transcribes audio into text. Accepts base64-encoded audio input as JSON, an OpenAI-style multipart/form-data file upload, or a URL the provider downloads directly, and returns the transcribed text.",
@@ -1640,7 +1695,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 150,
+      "Order": 155,
       "Title": "Get a speech-to-text model",
       "Slug": "gettranscriptionmodel",
       "Description": "Returns a speech-to-text model with each endpoint\u0027s own typed members.",
@@ -1651,7 +1706,7 @@
       "Setup": null
     },
     {
-      "Order": 151,
+      "Order": 156,
       "Title": "List speech-to-text models",
       "Slug": "listtranscriptionmodels",
       "Description": "Lists every speech-to-text model with its typed Models API V2 input and output members, merged across its endpoints, plus each endpoint with its own.",
@@ -1662,7 +1717,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 152,
+      "Order": 157,
       "Title": "Submit a System One request",
       "Slug": "createsystemone",
       "Description": "Sends state and typed questions to a System One model such as Jev and returns its answers. Compatible with the TypeSafe SDKs. Bare System One model IDs such as \u0060jev-1.13\u0060 and \u0060jev-latest\u0060 are mapped onto the \u0060typesafe/\u0060 namespace.",
@@ -1673,7 +1728,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 153,
+      "Order": 158,
       "Title": "Get a server tool",
       "Slug": "gettool",
       "Description": "One server tool by canonical name or any accepted alias, with the models that run it natively.",
@@ -1684,7 +1739,7 @@
       "Setup": null
     },
     {
-      "Order": 154,
+      "Order": 159,
       "Title": "List server tools",
       "Slug": "listtools",
       "Description": "Lists every server tool OpenRouter can run on behalf of a model: accepted \u0060tools[].type\u0060 spellings per API format, the engines behind it with their pricing, and how many endpoints run it natively.",
@@ -1695,7 +1750,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 155,
+      "Order": 160,
       "Title": "Create speech",
       "Slug": "createaudiospeech",
       "Description": "Synthesizes audio from the input text. Returns a raw audio bytestream in the requested format (e.g. mp3, pcm) by default, or a JSON response with a 24-hour signed download URL when \u0060output_delivery\u0060 is set to \u0060\u0022url\u0022\u0060.",
@@ -1706,7 +1761,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 156,
+      "Order": 161,
       "Title": "Get a text-to-speech model",
       "Slug": "getspeechmodel",
       "Description": "Returns a text-to-speech model with each endpoint\u0027s own inputs and speech output parameters.",
@@ -1717,7 +1772,7 @@
       "Setup": null
     },
     {
-      "Order": 157,
+      "Order": 162,
       "Title": "List text-to-speech models",
       "Slug": "listspeechmodels",
       "Description": "Lists every text-to-speech model with the inputs it accepts and its speech output parameters, merged across its endpoints, plus each endpoint with its own.",
@@ -1728,7 +1783,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 158,
+      "Order": 163,
       "Title": "Copy workspace secrets to an intern",
       "Slug": "copyvaultsecretstointern",
       "Description": "Copies the named workspace secrets into one intern\u0027s scope, replacing any intern secret with the same name. Each copy keeps the source value and host bindings. Every name must exist in the workspace scope or the request fails with 404 and nothing is copied. A workspace secret whose \u0060hosts\u0060 is \u0060null\u0060 cannot be copied: the request fails with 409 and nothing is copied until that secret is stored again with hosts. The response carries metadata only. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1739,7 +1794,7 @@
       "Setup": null
     },
     {
-      "Order": 159,
+      "Order": 164,
       "Title": "Delete an intern secret",
       "Slug": "deleteinternvaultsecret",
       "Description": "Deletes a secret stored for one intern. Returns 204 with no body on success and 404 when the secret does not exist in the selected scope. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1750,7 +1805,7 @@
       "Setup": null
     },
     {
-      "Order": 160,
+      "Order": 165,
       "Title": "Delete a workspace secret",
       "Slug": "deletevaultsecret",
       "Description": "Deletes a secret from the workspace of the authenticated API key. Returns 204 with no body on success and 404 when the secret does not exist in the selected scope. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1761,7 +1816,7 @@
       "Setup": null
     },
     {
-      "Order": 161,
+      "Order": 166,
       "Title": "List the connections an intern can use",
       "Slug": "listinternconnections",
       "Description": "Lists the connections in scope for the intern, by the key of their card on the dashboard\u0027s Connections tab: \u0060github\u0060, \u0060slack\u0060, \u0060google\u0060, a catalog MCP server such as \u0060linear\u0060 or \u0060notion\u0060, or \u0060mcp:\u003Chost\u003E\u0060 for a custom MCP server. A connection is listed when it is stored, enabled, and not turned off or hidden for this intern, as the Connections tab lists it; whether its last test passed is not part of the rule. \u0060ori features add\u0060 checks a feature\u0027s \u0060ori.requires.connections\u0060 against this list. \u0060routing\u0060 is the vault\u0027s routing table for the intern: the credentials it holds and what it would inject each for, from the same lookups the egress proxy picks a credential with, GitHub repository coverage read through the installation token and cached. \u0060routing_text\u0060 is that table as the lines the intern reads in its instructions. Never credentials. Returns 404 for an intern the key cannot see. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1772,7 +1827,7 @@
       "Setup": null
     },
     {
-      "Order": 162,
+      "Order": 167,
       "Title": "List the secrets an intern receives",
       "Slug": "listinterneffectivevaultsecrets",
       "Description": "Lists, one entry per name, the secret the intern\u0027s outbound requests receive: its own secrets, secrets from an attached vault, and workspace secrets, including ones stored before workspace-scoped storage. Where several vaults hold a name, the entry is the one that wins, in the order intern, attached, workspace. The same resolution decides what outbound requests receive, so this list and the intern\u0027s requests agree. \u0060scope\u0060 says which vault the entry comes from. Responses carry metadata only, never values. Results are ordered by name and paginated with \u0060limit\u0060 and \u0060offset\u0060. Returns 404 when the intern\u0027s attached vault is no longer available, since the intern then receives no secrets. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1783,7 +1838,7 @@
       "Setup": null
     },
     {
-      "Order": 163,
+      "Order": 168,
       "Title": "List intern secrets",
       "Slug": "listinternvaultsecrets",
       "Description": "Lists secret metadata stored for one intern. The list includes secrets stored from the dashboard or at provisioning before workspace-scoped storage; where both exist under one name, the one stored through this API is listed. Those older secrets cannot be deleted or copied through this API, and storing the same name through this API replaces them. Responses contain names, bound hosts, fingerprints and creation times, never secret values. Results are ordered by name and paginated with \u0060limit\u0060 and \u0060offset\u0060. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1794,7 +1849,7 @@
       "Setup": null
     },
     {
-      "Order": 164,
+      "Order": 169,
       "Title": "List workspace secrets",
       "Slug": "listvaultsecrets",
       "Description": "Lists secret metadata for the workspace of the authenticated API key. The list includes secrets stored from the dashboard or at provisioning before workspace-scoped storage; where both exist under one name, the one stored through this API is listed. Those older secrets cannot be deleted or copied through this API, and storing the same name through this API replaces them. Responses contain names, bound hosts, fingerprints and creation times, never secret values. Results are ordered by name and paginated with \u0060limit\u0060 and \u0060offset\u0060. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1805,7 +1860,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 165,
+      "Order": 170,
       "Title": "Store an intern secret",
       "Slug": "storeinternvaultsecret",
       "Description": "Creates or replaces a secret stored for one intern. The value is encrypted at rest and released only to the exact hostnames in \u0060hosts\u0060. The response carries metadata only. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1816,7 +1871,7 @@
       "Setup": null
     },
     {
-      "Order": 166,
+      "Order": 171,
       "Title": "Store a workspace secret",
       "Slug": "storevaultsecret",
       "Description": "Creates or replaces a secret in the workspace of the authenticated API key. The value is encrypted at rest and released only to the exact hostnames in \u0060hosts\u0060. The response carries metadata only. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1827,7 +1882,7 @@
       "Setup": null
     },
     {
-      "Order": 167,
+      "Order": 172,
       "Title": "Submit a video generation request",
       "Slug": "createvideos",
       "Description": "Submits a video generation request and returns a polling URL to check status",
@@ -1838,7 +1893,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 168,
+      "Order": 173,
       "Title": "Poll video generation status",
       "Slug": "getvideos",
       "Description": "Returns job status and content URLs when completed",
@@ -1849,7 +1904,7 @@
       "Setup": null
     },
     {
-      "Order": 169,
+      "Order": 174,
       "Title": "Download generated video content",
       "Slug": "listvideoscontent",
       "Description": "Streams the generated video content from the upstream provider",
@@ -1860,7 +1915,7 @@
       "Setup": null
     },
     {
-      "Order": 170,
+      "Order": 175,
       "Title": "List all video generation models",
       "Slug": "listvideosmodels",
       "Description": "Returns a list of all available video generation models and their properties",
@@ -1871,7 +1926,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 171,
+      "Order": 176,
       "Title": "Bulk add members to a workspace",
       "Slug": "bulkaddworkspacemembers",
       "Description": "Add multiple organization members to a workspace. New members are assigned the workspace role that matches their organization role. Users who are already members of the workspace keep their current role and are not included in the response. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1882,7 +1937,7 @@
       "Setup": null
     },
     {
-      "Order": 172,
+      "Order": 177,
       "Title": "Bulk remove members from a workspace",
       "Slug": "bulkremoveworkspacemembers",
       "Description": "Remove multiple members from a workspace. Members with active API keys in the workspace cannot be removed. SCIM-managed members cannot be removed; changes must be made in your identity provider. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1893,7 +1948,7 @@
       "Setup": null
     },
     {
-      "Order": 173,
+      "Order": 178,
       "Title": "Create a workspace",
       "Slug": "createworkspace",
       "Description": "Create a new workspace for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1904,7 +1959,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 174,
+      "Order": 179,
       "Title": "Delete a workspace",
       "Slug": "deleteworkspace",
       "Description": "Delete an existing workspace. Workspaces with active API keys cannot be deleted; remove the keys first. Deleting the default workspace requires confirm_default_workspace_deletion=true. Deleting any workspace permanently deletes its budgets and guardrails and disables its classifiers and broadcast destinations. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1915,7 +1970,7 @@
       "Setup": null
     },
     {
-      "Order": 175,
+      "Order": 180,
       "Title": "Delete a workspace budget",
       "Slug": "deleteworkspacebudget",
       "Description": "Remove the budget for a given interval. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1926,7 +1981,7 @@
       "Setup": null
     },
     {
-      "Order": 176,
+      "Order": 181,
       "Title": "Get a workspace",
       "Slug": "getworkspace",
       "Description": "Get a single workspace by ID or slug. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1937,7 +1992,7 @@
       "Setup": null
     },
     {
-      "Order": 177,
+      "Order": 182,
       "Title": "Get a workspace budget",
       "Slug": "getworkspacebudget",
       "Description": "Retrieve the budget for a given interval. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1948,7 +2003,7 @@
       "Setup": null
     },
     {
-      "Order": 178,
+      "Order": 183,
       "Title": "List workspaces",
       "Slug": "listworkspaces",
       "Description": "List all workspaces for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1959,7 +2014,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 179,
+      "Order": 184,
       "Title": "List workspace budgets",
       "Slug": "listworkspacebudgets",
       "Description": "List all budgets configured for a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1970,7 +2025,7 @@
       "Setup": null
     },
     {
-      "Order": 180,
+      "Order": 185,
       "Title": "List workspace members",
       "Slug": "listworkspacemembers",
       "Description": "List all members of a workspace. Returns paginated results. For the default workspace, returns all organization members (implicit membership). [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1981,7 +2036,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 181,
+      "Order": 186,
       "Title": "Create or update a workspace budget",
       "Slug": "upsertworkspacebudget",
       "Description": "Create or update the budget for a given interval. Budget limits must strictly decrease as the interval narrows (lifetime \u003E monthly \u003E weekly \u003E daily). Requires an organization-scoped management key with both budgets:view and budgets:update. The optional \u0060include_byok_in_budgets\u0060 flag is a workspace-wide setting: when provided it applies to every budget interval for the workspace, not just the interval in this request. Note that a change made here is applied to budget enforcement immediately, but an already-open workspace settings page in the web dashboard may keep showing the previous value until it is reloaded. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1992,7 +2047,7 @@
       "Setup": null
     },
     {
-      "Order": 182,
+      "Order": 187,
       "Title": "Update a workspace",
       "Slug": "updateworkspace",
       "Description": "Update an existing workspace by ID or slug. [Management key](/docs/guides/overview/auth/management-api-keys) required.",

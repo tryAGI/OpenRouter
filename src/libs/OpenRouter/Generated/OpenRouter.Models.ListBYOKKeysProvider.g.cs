@@ -125,6 +125,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ListBYOKKeysProvider Celeris { get; } = new("celeris");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ListBYOKKeysProvider Cerebras { get; } = new("cerebras");
 
         /// <summary>
@@ -690,6 +695,7 @@ namespace OpenRouter
                 "baseten" => Baseten,
                 "black-forest-labs" => BlackForestLabs,
                 "byteplus" => Byteplus,
+                "celeris" => Celeris,
                 "cerebras" => Cerebras,
                 "chutes" => Chutes,
                 "cirrascale" => Cirrascale,
@@ -827,6 +833,7 @@ namespace OpenRouter
             "baseten" => true,
             "black-forest-labs" => true,
             "byteplus" => true,
+            "celeris" => true,
             "cerebras" => true,
             "chutes" => true,
             "cirrascale" => true,

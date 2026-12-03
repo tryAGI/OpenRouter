@@ -18,10 +18,10 @@ namespace OpenRouter
         public required string Email { get; set; }
 
         /// <summary>
-        /// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.<br/>
-        /// Example: scim_usr_3J9P6a5UiLQcpRMGx4bdOVrKceF
+        /// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.<br/>
+        /// Example: 00u1a2b3c4D5e6F7g8h9
         /// </summary>
-        /// <example>scim_usr_3J9P6a5UiLQcpRMGx4bdOVrKceF</example>
+        /// <example>00u1a2b3c4D5e6F7g8h9</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("external_id")]
         public string? ExternalId { get; set; }
 
@@ -82,8 +82,8 @@ namespace OpenRouter
         /// Example: org:member
         /// </param>
         /// <param name="externalId">
-        /// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.<br/>
-        /// Example: scim_usr_3J9P6a5UiLQcpRMGx4bdOVrKceF
+        /// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.<br/>
+        /// Example: 00u1a2b3c4D5e6F7g8h9
         /// </param>
         /// <param name="firstName">
         /// First name of the member<br/>

@@ -10971,6 +10971,7 @@
           "baseten",
           "black-forest-labs",
           "byteplus",
+          "celeris",
           "cerebras",
           "chutes",
           "cirrascale",
@@ -11115,6 +11116,247 @@
           }
         ]
       },
+      "CapacityGuardrailPolicy": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/GuardrailCapacityPolicyConfig"
+          },
+          "id": {
+            "description": "Policy ID",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "description": "Policy name",
+            "example": "Engineering monthly budget",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "policy_type": {
+            "enum": [
+              "rate_limit"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "policy_type",
+          "config"
+        ],
+        "type": "object"
+      },
+      "CapacityGuardrailPolicyDetail": {
+        "properties": {
+          "api_key_hashes": {
+            "description": "API key hashes",
+            "example": [
+              "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "config": {
+            "$ref": "#/components/schemas/GuardrailCapacityPolicyConfig"
+          },
+          "id": {
+            "description": "Policy ID",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "format": "uuid",
+            "type": "string"
+          },
+          "is_workspace_default": {
+            "type": "boolean"
+          },
+          "member_ids": {
+            "description": "Organization member user IDs",
+            "example": [
+              "user_2abcDEFghiJKLmnoPQRstu"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "Policy name",
+            "example": "Engineering monthly budget",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "opted_out_api_key_hashes": {
+            "description": "API key hashes",
+            "example": [
+              "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "opted_out_member_ids": {
+            "description": "Organization member user IDs",
+            "example": [
+              "user_2abcDEFghiJKLmnoPQRstu"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "overridden_api_key_hashes": {
+            "description": "API keys that have a different policy of this type assigned directly",
+            "example": [
+              "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "overridden_member_ids": {
+            "description": "Members that have a different policy of this type assigned directly",
+            "example": [
+              "user_2abcDEFghiJKLmnoPQRstu"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "policy_type": {
+            "enum": [
+              "rate_limit"
+            ],
+            "type": "string"
+          },
+          "reference": {
+            "default": null,
+            "description": "`legacy_mapping` when the policy is synced from a v1 guardrail, `account_default` when it is an account-wide default, otherwise `null`",
+            "enum": [
+              "legacy_mapping",
+              "account_default",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-speakeasy-unknown-values": "allow"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "policy_type",
+          "config",
+          "updated_at",
+          "member_ids",
+          "api_key_hashes",
+          "opted_out_api_key_hashes",
+          "overridden_api_key_hashes"
+        ],
+        "type": "object"
+      },
+      "CapacityGuardrailPolicyDetailResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CapacityGuardrailPolicyDetail"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "CapacityGuardrailPolicyResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CapacityGuardrailPolicy"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "CapacityGuardrailPolicySummary": {
+        "properties": {
+          "api_key_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "config": {
+            "$ref": "#/components/schemas/GuardrailCapacityPolicyConfig"
+          },
+          "id": {
+            "description": "Policy ID",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "format": "uuid",
+            "type": "string"
+          },
+          "is_workspace_default": {
+            "type": "boolean"
+          },
+          "member_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Policy name",
+            "example": "Engineering monthly budget",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "policy_type": {
+            "enum": [
+              "rate_limit"
+            ],
+            "type": "string"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "policy_type",
+          "config",
+          "updated_at",
+          "member_count",
+          "api_key_count"
+        ],
+        "type": "object"
+      },
       "ChangeGuardrailPolicyAssignmentRequest": {
         "properties": {
           "assigned": {
@@ -11139,7 +11381,7 @@
             "type": "string"
           },
           "policy_type": {
-            "description": "Policy type the assignment is read or changed for",
+            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.",
             "enum": [
               "budget",
               "model_availability",
@@ -15449,6 +15691,10 @@
             },
             "type": "array"
           },
+          "move_existing_assignments": {
+            "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.",
+            "type": "boolean"
+          },
           "name": {
             "description": "Policy name",
             "example": "Engineering monthly budget",
@@ -15662,6 +15908,95 @@
         },
         "required": [
           "data"
+        ],
+        "type": "object"
+      },
+      "CreateCapacityGuardrailPolicyRequest": {
+        "properties": {
+          "api_key_hashes": {
+            "description": "API key hashes",
+            "example": [
+              "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "config": {
+            "$ref": "#/components/schemas/GuardrailCapacityPolicyConfig"
+          },
+          "is_workspace_default": {
+            "description": "Make this the workspace default for its policy type. Defaults to `false`.",
+            "type": "boolean"
+          },
+          "member_ids": {
+            "description": "Organization member user IDs",
+            "example": [
+              "user_2abcDEFghiJKLmnoPQRstu"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "move_existing_assignments": {
+            "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Policy name",
+            "example": "Engineering monthly budget",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "opted_out_api_key_hashes": {
+            "description": "API keys that should not inherit the policy when it is the workspace default",
+            "example": [
+              "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "opted_out_member_ids": {
+            "description": "Members that should not inherit the policy when it is the workspace default",
+            "example": [
+              "user_2abcDEFghiJKLmnoPQRstu"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "policy_type": {
+            "enum": [
+              "rate_limit"
+            ],
+            "type": "string"
+          },
+          "workspace_id": {
+            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "policy_type",
+          "config",
+          "workspace_id"
         ],
         "type": "object"
       },
@@ -16128,6 +16463,10 @@
             },
             "type": "array"
           },
+          "move_existing_assignments": {
+            "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.",
+            "type": "boolean"
+          },
           "name": {
             "description": "Policy name",
             "example": "Engineering monthly budget",
@@ -16211,6 +16550,10 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "move_existing_assignments": {
+            "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.",
+            "type": "boolean"
           },
           "name": {
             "description": "Policy name",
@@ -18291,7 +18634,7 @@
             "type": "string"
           },
           "interface": {
-            "description": "How the universal profile exposes the hidden catalog to the provider. Absent or `wrappers`: the `tool_search` and `tool_exec` tools. `code_mode`: one `tool_code` tool that runs a short JavaScript program in which `search()` and `call()` reach the catalog, so several searches and calls complete in one tool result. Experimental.",
+            "description": "How the universal profile exposes the hidden catalog to the provider. Absent or `wrappers`: the `tool_search` and `tool_exec` tools. `code_mode` is retired and rejected with HTTP 400 (kept in the enum for schema backward compatibility).",
             "enum": [
               "wrappers",
               "code_mode"
@@ -22763,6 +23106,7 @@
                   "stt",
                   "image",
                   "tools_invoke",
+                  "realtime",
                   null
                 ],
                 "type": [
@@ -22774,6 +23118,14 @@
               "app_id": {
                 "description": "ID of the app that made the request",
                 "example": 12345,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "billed_duration_ms": {
+                "description": "Billed duration in milliseconds for duration-metered generations, or null if not applicable",
+                "example": 60000,
                 "type": [
                   "integer",
                   "null"
@@ -23923,6 +24275,110 @@
             "$ref": "#/components/schemas/GuardrailInterval"
           }
         },
+        "type": "object"
+      },
+      "GuardrailCapacityLimit": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Bucket capacity and per-minute refill rate.",
+            "example": 100000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "models": {
+            "anyOf": [
+              {
+                "description": "Apply this limit to every model.",
+                "enum": [
+                  "all"
+                ],
+                "type": "string"
+              },
+              {
+                "description": "Exact model slugs covered by this limit (wildcards are not supported).",
+                "example": [
+                  "openai/gpt-4o"
+                ],
+                "items": {
+                  "maxLength": 255,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              }
+            ],
+            "description": "Either `\"all\"` to cover every model or a non-empty list of exact model slugs.",
+            "example": "all"
+          },
+          "unit": {
+            "description": "Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).",
+            "enum": [
+              "tokens",
+              "requests"
+            ],
+            "example": "tokens",
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          }
+        },
+        "required": [
+          "unit",
+          "limit",
+          "models"
+        ],
+        "type": "object"
+      },
+      "GuardrailCapacityPolicyConfig": {
+        "additionalProperties": false,
+        "example": {
+          "bucket_by": [
+            "member",
+            "model"
+          ],
+          "limits": [
+            {
+              "limit": 100000,
+              "models": "all",
+              "unit": "tokens"
+            }
+          ]
+        },
+        "properties": {
+          "bucket_by": {
+            "description": "Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.",
+            "example": [
+              "member",
+              "model"
+            ],
+            "items": {
+              "enum": [
+                "workspace",
+                "member",
+                "api_key",
+                "model"
+              ],
+              "type": "string",
+              "x-speakeasy-unknown-values": "allow"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "limits": {
+            "description": "One or more per-minute token or request limits (up to 200 entries and 200 listed models total).",
+            "items": {
+              "$ref": "#/components/schemas/GuardrailCapacityLimit"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "bucket_by",
+          "limits"
+        ],
         "type": "object"
       },
       "GuardrailDataRegion": {
@@ -25413,6 +25869,8 @@
               "1K",
               "1.5K",
               "2K",
+              "2.5K",
+              "3.5K",
               "4K",
               "8K"
             ],
@@ -26892,6 +27350,13 @@
                     },
                     {
                       "properties": {
+                        "format": {
+                          "deprecated": true,
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "summary": {
                           "items": {
                             "$ref": "#/components/schemas/ReasoningSummaryText"
@@ -26913,7 +27378,6 @@
                         "type": "reasoning_text"
                       }
                     ],
-                    "format": "anthropic-claude-v1",
                     "id": "reasoning-123",
                     "signature": "EvcBCkgIChABGAIqQKkSDbRuVEQUk9qN1odC098l9SEj...",
                     "status": "completed",
@@ -27663,6 +28127,27 @@
           "total_count": {
             "description": "Total number of BYOK credentials matching the filters.",
             "example": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total_count"
+        ],
+        "type": "object"
+      },
+      "ListCapacityGuardrailPoliciesResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/CapacityGuardrailPolicySummary"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of policies",
+            "example": 1,
+            "minimum": 0,
             "type": "integer"
           }
         },
@@ -31750,6 +32235,7 @@
                   "BaseTen",
                   "BytePlus",
                   "Black Forest Labs",
+                  "Celeris",
                   "Cerebras",
                   "Chutes",
                   "Cirrascale",
@@ -33640,7 +34126,10 @@
                         "items": {
                           "enum": [
                             "audio/wav",
-                            "audio/mpeg"
+                            "audio/mpeg",
+                            "audio/pcm",
+                            "audio/pcmu",
+                            "audio/pcma"
                           ],
                           "type": "string",
                           "x-speakeasy-unknown-values": "allow"
@@ -43201,9 +43690,6 @@
                   "null"
                 ]
               },
-              "format": {
-                "$ref": "#/components/schemas/ReasoningFormat"
-              },
               "signature": {
                 "description": "A signature for the reasoning content, used for verification",
                 "example": "EvcBCkgIChABGAIqQKkSDbRuVEQUk9qN1odC098l9SEj...",
@@ -43224,7 +43710,6 @@
               "type": "reasoning_text"
             }
           ],
-          "format": "anthropic-claude-v1",
           "id": "reasoning-123",
           "signature": "EvcBCkgIChABGAIqQKkSDbRuVEQUk9qN1odC098l9SEj...",
           "status": "completed",
@@ -46111,6 +46596,7 @@
           "BaseTen",
           "BytePlus",
           "Black Forest Labs",
+          "Celeris",
           "Cerebras",
           "Chutes",
           "Cirrascale",
@@ -46321,6 +46807,10 @@
             "type": "object"
           },
           "byteplus": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "celeris": {
             "additionalProperties": {},
             "type": "object"
           },
@@ -47205,6 +47695,7 @@
               "BaseTen",
               "BytePlus",
               "Black Forest Labs",
+              "Celeris",
               "Cerebras",
               "Chutes",
               "Cirrascale",
@@ -48031,7 +48522,11 @@
             "type": "string"
           },
           "format": {
-            "$ref": "#/components/schemas/ReasoningFormat"
+            "deprecated": true,
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "type": [
@@ -48069,7 +48564,11 @@
             "type": "string"
           },
           "format": {
-            "$ref": "#/components/schemas/ReasoningFormat"
+            "deprecated": true,
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "type": [
@@ -48115,7 +48614,11 @@
         },
         "properties": {
           "format": {
-            "$ref": "#/components/schemas/ReasoningFormat"
+            "deprecated": true,
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "type": [
@@ -48151,7 +48654,11 @@
         },
         "properties": {
           "format": {
-            "$ref": "#/components/schemas/ReasoningFormat"
+            "deprecated": true,
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "id": {
             "type": [
@@ -48254,30 +48761,6 @@
         ],
         "x-speakeasy-unknown-values": "allow"
       },
-      "ReasoningFormat": {
-        "enum": [
-          "unknown",
-          "openai-responses-v1",
-          "azure-openai-responses-v1",
-          "bedrock-amazon-responses-v1",
-          "bedrock-openai-responses-v1",
-          "bedrock-xai-responses-v1",
-          "xai-responses-v1",
-          "meta-responses-v1",
-          "google-vertex-meta-responses-v1",
-          "google-vertex-xai-responses-v1",
-          "openrouter-stealth-v1",
-          "anthropic-claude-v1",
-          "google-gemini-v1",
-          null
-        ],
-        "example": "unknown",
-        "type": [
-          "string",
-          "null"
-        ],
-        "x-speakeasy-unknown-values": "allow"
-      },
       "ReasoningItem": {
         "allOf": [
           {
@@ -48295,7 +48778,11 @@
                 ]
               },
               "format": {
-                "$ref": "#/components/schemas/ReasoningFormat"
+                "deprecated": true,
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "signature": {
                 "type": [
@@ -48307,7 +48794,7 @@
             "type": "object"
           }
         ],
-        "description": "Reasoning output item with signature and format extensions",
+        "description": "Reasoning output item with signature extension",
         "example": {
           "id": "reasoning-abc123",
           "summary": [
@@ -56136,6 +56623,84 @@
         },
         "required": [
           "data"
+        ],
+        "type": "object"
+      },
+      "UpdateCapacityGuardrailPolicyRequest": {
+        "properties": {
+          "api_key_hashes": {
+            "description": "Complete new list of assigned API keys. Send together with `member_ids`, or omit both to keep the stored assignments.",
+            "example": [
+              "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "config": {
+            "$ref": "#/components/schemas/GuardrailCapacityPolicyConfig"
+          },
+          "is_workspace_default": {
+            "description": "Omit to keep the stored default status; `false` unsets the policy as the workspace default.",
+            "type": "boolean"
+          },
+          "member_ids": {
+            "description": "Complete new list of assigned members. Send together with `api_key_hashes`, or omit both to keep the stored assignments.",
+            "example": [
+              "user_2abcDEFghiJKLmnoPQRstu"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "Policy name",
+            "example": "Engineering monthly budget",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "opted_out_api_key_hashes": {
+            "description": "API key hashes",
+            "example": [
+              "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "opted_out_member_ids": {
+            "description": "Organization member user IDs",
+            "example": [
+              "user_2abcDEFghiJKLmnoPQRstu"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "workspace_id": {
+            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "config",
+          "workspace_id"
         ],
         "type": "object"
       },
@@ -64260,7 +64825,7 @@
     },
     "/batches/{id}/cancel": {
       "post": {
-        "description": "Asks the provider to stop a batch that is still running. Cancellation is enabled per organization; other organizations get `403`. The response is the batch in its current status: it stays `in_progress` until the provider confirms, then becomes `cancelled`, or `completed`, `failed`, or `expired` when the provider job ended first. Poll until the batch has any final status. Repeating the call is safe while the batch is still `in_progress`; once it has a final status the call returns `409`. OpenRouter returns no result rows for a cancelled batch, and the provider still charges for the requests that finished before the cancellation. When the batch wrote its output to your own storage, retrieving the batch can still return that location, and the rows the provider wrote there stay yours to read. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).",
+        "description": "Asks the provider to stop a batch that is still running. Cancellation is enabled per organization; other organizations get `403`. The response is the batch in its current status: it stays `in_progress` until the provider confirms, then becomes `cancelled`, or `completed`, `failed`, or `expired` when the provider job ended first. Poll until the batch has any final status. Repeating the call is safe while the batch is still `in_progress`; once it has a final status the call returns `409`. On OpenAI a cancelled batch keeps the requests that finished before the cancellation when OpenAI returns them: they are in `results` and billed like the rows of a completed batch. On every other provider OpenRouter returns no result rows for a cancelled batch, and the provider still charges for the requests that finished. When the batch wrote its output to your own storage, retrieving the batch can still return that location, and the rows the provider wrote there stay yours to read. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).",
         "operationId": "cancelBatch",
         "parameters": [
           {
@@ -65053,6 +65618,7 @@
                 "baseten",
                 "black-forest-labs",
                 "byteplus",
+                "celeris",
                 "cerebras",
                 "chutes",
                 "cirrascale",
@@ -74645,12 +75211,12 @@
             }
           },
           {
-            "description": "Policy type the assignment is read or changed for",
+            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.",
             "in": "query",
             "name": "policy_type",
             "required": true,
             "schema": {
-              "description": "Policy type the assignment is read or changed for",
+              "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.",
               "enum": [
                 "budget",
                 "model_availability",
@@ -74944,12 +75510,12 @@
             }
           },
           {
-            "description": "Policy type the assignment is read or changed for",
+            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.",
             "in": "query",
             "name": "policy_type",
             "required": true,
             "schema": {
-              "description": "Policy type the assignment is read or changed for",
+              "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.",
               "enum": [
                 "budget",
                 "model_availability",
@@ -75215,7 +75781,7 @@
     },
     "/guardrails/policies/assignments/scim-groups": {
       "get": {
-        "description": "List the guardrail policies attached to each SCIM group mapping in the organization. Requires `scim:view` and `guardrails:view`. This is an Enterprise private beta feature: it returns 404 unless OpenRouter has enabled SCIM group guardrail policies for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "List the guardrail policies attached to each SCIM group mapping in the organization. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "listScimGroupPolicyAssignments",
         "responses": {
           "200": {
@@ -75345,7 +75911,7 @@
     },
     "/guardrails/policies/assignments/scim-groups/{mapping_id}": {
       "get": {
-        "description": "Get the guardrail policies attached to one SCIM group mapping. Requires `scim:view` and `guardrails:view`. This is an Enterprise private beta feature: it returns 404 unless OpenRouter has enabled SCIM group guardrail policies for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Get the guardrail policies attached to one SCIM group mapping. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "getScimGroupPolicyAssignment",
         "parameters": [
           {
@@ -75472,7 +76038,7 @@
         ]
       },
       "patch": {
-        "description": "Attach or remove guardrail policies on one SCIM group mapping, then update its members' policies. Every type in the request is applied, or none is. Requires `scim:view`, `guardrails:view` and `guardrails:update`. This is an Enterprise private beta feature: it returns 404 unless OpenRouter has enabled SCIM group guardrail policies for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Attach or remove guardrail policies on one SCIM group mapping, then update its members' policies. Every type in the request is applied, or none is. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "updateScimGroupPolicyAssignment",
         "parameters": [
           {
@@ -75622,7 +76188,7 @@
     },
     "/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs": {
       "delete": {
-        "description": "Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. This is an Enterprise private beta feature: it returns 404 unless OpenRouter has enabled SCIM group guardrail policies for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "deleteScimGroupPolicyOptOut",
         "parameters": [
           {
@@ -75774,7 +76340,7 @@
         ]
       },
       "get": {
-        "description": "List the group's members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires `scim:view` and `guardrails:view`. This is an Enterprise private beta feature: it returns 404 unless OpenRouter has enabled SCIM group guardrail policies for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "List the group's members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "listScimGroupPolicyOptOuts",
         "parameters": [
           {
@@ -76622,6 +77188,729 @@
           "Guardrail Policies"
         ],
         "x-speakeasy-name-override": "updateBudgetPolicy"
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
+    },
+    "/guardrails/policies/capacity": {
+      "get": {
+        "description": "List the capacity policies in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "operationId": "listCapacityPolicies",
+        "parameters": [
+          {
+            "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
+              "example": 0,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of records to return (max 100). When both offset and limit are omitted, the full list is returned",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "description": "Maximum number of records to return (max 100). When both offset and limit are omitted, the full list is returned",
+              "example": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "in": "query",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+              "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCapacityGuardrailPoliciesResponse"
+                }
+              }
+            },
+            "description": "List of capacity policies"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "List capacity policies",
+        "tags": [
+          "Guardrail Policies"
+        ],
+        "x-speakeasy-name-override": "listCapacityPolicies",
+        "x-speakeasy-pagination": {
+          "inputs": [
+            {
+              "in": "parameters",
+              "name": "offset",
+              "type": "offset"
+            },
+            {
+              "in": "parameters",
+              "name": "limit",
+              "type": "limit"
+            }
+          ],
+          "outputs": {
+            "results": "$.data"
+          },
+          "type": "offsetLimit"
+        }
+      },
+      "post": {
+        "description": "Create a capacity policy in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "operationId": "createCapacityPolicy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCapacityGuardrailPolicyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapacityGuardrailPolicyResponse"
+                }
+              }
+            },
+            "description": "capacity policy created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Create a capacity policy",
+        "tags": [
+          "Guardrail Policies"
+        ],
+        "x-speakeasy-name-override": "createCapacityPolicy",
+        "parameters": []
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
+    },
+    "/guardrails/policies/capacity/{id}": {
+      "delete": {
+        "description": "Delete a capacity policy. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "operationId": "deleteCapacityPolicy",
+        "parameters": [
+          {
+            "description": "Policy ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Policy ID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "in": "query",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+              "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteGuardrailPolicyResponse"
+                }
+              }
+            },
+            "description": "capacity policy deleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Delete a capacity policy",
+        "tags": [
+          "Guardrail Policies"
+        ],
+        "x-speakeasy-name-override": "deleteCapacityPolicy"
+      },
+      "get": {
+        "description": "Get a capacity policy with its member and API key assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "operationId": "getCapacityPolicy",
+        "parameters": [
+          {
+            "description": "Policy ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Policy ID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "in": "query",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+              "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapacityGuardrailPolicyDetailResponse"
+                }
+              }
+            },
+            "description": "capacity policy details"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Get a capacity policy",
+        "tags": [
+          "Guardrail Policies"
+        ],
+        "x-speakeasy-name-override": "getCapacityPolicy"
+      },
+      "put": {
+        "description": "Replace a capacity policy's name and config, and optionally its assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "operationId": "updateCapacityPolicy",
+        "parameters": [
+          {
+            "description": "Policy ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Policy ID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCapacityGuardrailPolicyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapacityGuardrailPolicyResponse"
+                }
+              }
+            },
+            "description": "capacity policy updated"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Update a capacity policy",
+        "tags": [
+          "Guardrail Policies"
+        ],
+        "x-speakeasy-name-override": "updateCapacityPolicy"
       },
       "parameters": [
         {
@@ -84142,7 +85431,7 @@
                   "data": [
                     {
                       "email": "jane.doe@example.com",
-                      "external_id": "scim_usr_3J9P6a5UiLQcpRMGx4bdOVrKceF",
+                      "external_id": "00u1a2b3c4D5e6F7g8h9",
                       "first_name": "Jane",
                       "id": "user_2dHFtVWx2n56w6HkM0000000000",
                       "last_name": "Doe",
@@ -84163,8 +85452,8 @@
                             "type": "string"
                           },
                           "external_id": {
-                            "description": "The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.",
-                            "example": "scim_usr_3J9P6a5UiLQcpRMGx4bdOVrKceF",
+                            "description": "The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.",
+                            "example": "00u1a2b3c4D5e6F7g8h9",
                             "type": [
                               "string",
                               "null"
@@ -86413,7 +87702,7 @@
         "parameters": []
       },
       "post": {
-        "description": "Create a private endpoint as a draft. Drafts are not routable: validate one with `POST /private-endpoints/{id}/validate`, then activate it with `POST /private-endpoints/{id}/activate`. Pass `activate` to do all three in one call; if validation fails the draft is kept and returned with the failed checks. Custom management keys with `private_endpoints:create` can only create drafts; passing `activate` requires a full organization Read/write management key and otherwise returns 403. Send an `Idempotency-Key` header to make retries safe: a repeated key with the same request returns the endpoint the first request created; reusing it with different fields returns 422 `idempotency_key_reused`. Returns 400 `parameters_invalid` when `tool_choice` is declared without `tools`. The response does not echo `declared_parameters` or `tested_parameters`; read them with `GET /private-endpoints/{id}`. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Create a private endpoint as a draft. Drafts are not routable: validate one with `POST /private-endpoints/{id}/validate`, then activate it with `POST /private-endpoints/{id}/activate`. Pass `activate` to do all three in one call; if validation fails the draft is kept and returned with the failed checks. Custom management keys with `private_endpoints:write` can create drafts; passing `activate` also requires `byok:write` (or a full organization Read/write management key) and otherwise returns 403. Send an `Idempotency-Key` header to make retries safe: a repeated key with the same request returns the endpoint the first request created; reusing it with different fields returns 422 `idempotency_key_reused`. Returns 400 `parameters_invalid` when `tool_choice` is declared without `tools`. The response does not echo `declared_parameters` or `tested_parameters`; read them with `GET /private-endpoints/{id}`. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "createPrivateEndpoint",
         "parameters": [
           {
@@ -87708,7 +88997,7 @@
     },
     "/private-endpoints/{id}/validate": {
       "post": {
-        "description": "Send a live test request to the draft endpoint using the given workspace's BYOK credential for its provider. A passing validation is required before activation. Failed checks return 200 with `passed: false`. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Send a live test request to the draft endpoint using the given workspace's BYOK credential for its provider. A passing validation is required before activation. Failed checks return 200 with `passed: false`. Custom management keys require both `private_endpoints:write` and `byok:write`. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "validatePrivateEndpoint",
         "parameters": [
           {

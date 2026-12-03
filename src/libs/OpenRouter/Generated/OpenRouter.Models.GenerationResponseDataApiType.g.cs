@@ -49,6 +49,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static GenerationResponseDataApiType Realtime { get; } = new("realtime");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static GenerationResponseDataApiType Rerank { get; } = new("rerank");
 
         /// <summary>
@@ -84,6 +89,7 @@ namespace OpenRouter
                 "embeddings" => Embeddings,
                 "extractions" => Extractions,
                 "image" => Image,
+                "realtime" => Realtime,
                 "rerank" => Rerank,
                 "stt" => Stt,
                 "tools_invoke" => ToolsInvoke,
@@ -103,6 +109,7 @@ namespace OpenRouter
             "embeddings" => true,
             "extractions" => true,
             "image" => true,
+            "realtime" => true,
             "rerank" => true,
             "stt" => true,
             "tools_invoke" => true,

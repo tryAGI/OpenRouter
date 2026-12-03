@@ -35,7 +35,7 @@ namespace OpenRouter
         public required global::System.Guid PolicyId { get; set; }
 
         /// <summary>
-        /// Policy type the assignment is read or changed for<br/>
+        /// Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.<br/>
         /// Example: budget
         /// </summary>
         /// <example>budget</example>
@@ -71,7 +71,7 @@ namespace OpenRouter
         /// Example: 550e8400-e29b-41d4-a716-446655440000
         /// </param>
         /// <param name="policyType">
-        /// Policy type the assignment is read or changed for<br/>
+        /// Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.<br/>
         /// Example: budget
         /// </param>
         /// <param name="workspaceId">

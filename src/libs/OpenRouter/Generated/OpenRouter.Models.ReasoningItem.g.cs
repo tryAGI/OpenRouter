@@ -5,7 +5,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Reasoning output item with signature and format extensions<br/>
+    /// Reasoning output item with signature extension<br/>
     /// Example: {"id":"reasoning-abc123","summary":[{"text":"Step by step analysis","type":"summary_text"}],"type":"reasoning"}
     /// </summary>
     public readonly partial struct ReasoningItem : global::System.IEquatable<ReasoningItem>
