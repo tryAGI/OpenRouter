@@ -128,6 +128,44 @@ namespace OpenRouter
         public global::OpenRouter.SpeechInputReferenceImage PickImageUrl() => ImageUrl is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ImageUrl' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Reference video the generated audio is made for (sound and voice matched to the footage, same length as the clip). At most one per request; it may come with one to three `input_audio` parts (voices for the footage, with `input` giving the words they speak) but never with an `image_url` part. Only routed to endpoints that support video references, which bill at their video rate.<br/>
+        /// Example: {"type":"video_url","video_url":{"url":"https://example.com/clip.mp4"}}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.SpeechInputReferenceVideo? VideoUrl { get; init; }
+#else
+        public global::OpenRouter.SpeechInputReferenceVideo? VideoUrl { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(VideoUrl))]
+#endif
+        public bool IsVideoUrl => VideoUrl != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickVideoUrl(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.SpeechInputReferenceVideo? value)
+        {
+            value = VideoUrl;
+            return IsVideoUrl;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.SpeechInputReferenceVideo PickVideoUrl() => VideoUrl is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'VideoUrl' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -200,11 +238,35 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator SpeechInputReference(global::OpenRouter.SpeechInputReferenceVideo value) => new SpeechInputReference((global::OpenRouter.SpeechInputReferenceVideo?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.SpeechInputReferenceVideo?(SpeechInputReference @this) => @this.VideoUrl;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public SpeechInputReference(global::OpenRouter.SpeechInputReferenceVideo? value)
+        {
+            VideoUrl = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static SpeechInputReference FromVideoUrl(global::OpenRouter.SpeechInputReferenceVideo? value) => new SpeechInputReference(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public SpeechInputReference(
             global::OpenRouter.SpeechInputReferenceDiscriminatorType? type,
             global::OpenRouter.SpeechInputReferenceAudio? inputAudio,
             global::OpenRouter.SpeechInputReferenceText? text,
-            global::OpenRouter.SpeechInputReferenceImage? imageUrl
+            global::OpenRouter.SpeechInputReferenceImage? imageUrl,
+            global::OpenRouter.SpeechInputReferenceVideo? videoUrl
             )
         {
             Type = type;
@@ -212,12 +274,14 @@ namespace OpenRouter
             InputAudio = inputAudio;
             Text = text;
             ImageUrl = imageUrl;
+            VideoUrl = videoUrl;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            VideoUrl as object ??
             ImageUrl as object ??
             Text as object ??
             InputAudio as object
@@ -229,7 +293,8 @@ namespace OpenRouter
         public override string? ToString() =>
             InputAudio?.ToString() ??
             Text?.ToString() ??
-            ImageUrl?.ToString()
+            ImageUrl?.ToString() ??
+            VideoUrl?.ToString()
             ;
 
         /// <summary>
@@ -237,7 +302,7 @@ namespace OpenRouter
         /// </summary>
         public bool Validate()
         {
-            return IsInputAudio && !IsText && !IsImageUrl || !IsInputAudio && IsText && !IsImageUrl || !IsInputAudio && !IsText && IsImageUrl;
+            return IsInputAudio && !IsText && !IsImageUrl && !IsVideoUrl || !IsInputAudio && IsText && !IsImageUrl && !IsVideoUrl || !IsInputAudio && !IsText && IsImageUrl && !IsVideoUrl || !IsInputAudio && !IsText && !IsImageUrl && IsVideoUrl;
         }
 
         /// <summary>
@@ -247,6 +312,7 @@ namespace OpenRouter
             global::System.Func<global::OpenRouter.SpeechInputReferenceAudio, TResult>? inputAudio = null,
             global::System.Func<global::OpenRouter.SpeechInputReferenceText, TResult>? text = null,
             global::System.Func<global::OpenRouter.SpeechInputReferenceImage, TResult>? imageUrl = null,
+            global::System.Func<global::OpenRouter.SpeechInputReferenceVideo, TResult>? videoUrl = null,
             bool validate = true)
         {
             if (validate)
@@ -266,6 +332,10 @@ namespace OpenRouter
             {
                 return imageUrl(__value2);
             }
+            else if (VideoUrl is { } __value3 && videoUrl != null)
+            {
+                return videoUrl(__value3);
+            }
 
             return default(TResult);
         }
@@ -279,6 +349,8 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.SpeechInputReferenceText>? text = null,
 
             global::System.Action<global::OpenRouter.SpeechInputReferenceImage>? imageUrl = null,
+
+            global::System.Action<global::OpenRouter.SpeechInputReferenceVideo>? videoUrl = null,
             bool validate = true)
         {
             if (validate)
@@ -297,6 +369,10 @@ namespace OpenRouter
             else if (ImageUrl is { } __value2)
             {
                 imageUrl?.Invoke(__value2);
+            }
+            else if (VideoUrl is { } __value3)
+            {
+                videoUrl?.Invoke(__value3);
             }
         }
 
@@ -307,6 +383,7 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.SpeechInputReferenceAudio>? inputAudio = null,
             global::System.Action<global::OpenRouter.SpeechInputReferenceText>? text = null,
             global::System.Action<global::OpenRouter.SpeechInputReferenceImage>? imageUrl = null,
+            global::System.Action<global::OpenRouter.SpeechInputReferenceVideo>? videoUrl = null,
             bool validate = true)
         {
             if (validate)
@@ -325,6 +402,10 @@ namespace OpenRouter
             else if (ImageUrl is { } __value2)
             {
                 imageUrl?.Invoke(__value2);
+            }
+            else if (VideoUrl is { } __value3)
+            {
+                videoUrl?.Invoke(__value3);
             }
         }
 
@@ -341,6 +422,8 @@ namespace OpenRouter
                 typeof(global::OpenRouter.SpeechInputReferenceText),
                 ImageUrl,
                 typeof(global::OpenRouter.SpeechInputReferenceImage),
+                VideoUrl,
+                typeof(global::OpenRouter.SpeechInputReferenceVideo),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -359,7 +442,8 @@ namespace OpenRouter
             return
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.SpeechInputReferenceAudio?>.Default.Equals(InputAudio, other.InputAudio) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.SpeechInputReferenceText?>.Default.Equals(Text, other.Text) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.SpeechInputReferenceImage?>.Default.Equals(ImageUrl, other.ImageUrl)
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.SpeechInputReferenceImage?>.Default.Equals(ImageUrl, other.ImageUrl) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.SpeechInputReferenceVideo?>.Default.Equals(VideoUrl, other.VideoUrl)
                 ;
         }
 

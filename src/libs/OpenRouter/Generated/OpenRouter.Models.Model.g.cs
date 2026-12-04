@@ -5,7 +5,7 @@ namespace OpenRouter
 {
     /// <summary>
     /// Information about an AI model available on OpenRouter<br/>
-    /// Example: {"architecture":{"input_modalities":["text"],"instruct_type":"chatml","modality":"text-\u003Etext","output_modalities":["text"],"tokenizer":"GPT"},"canonical_slug":"openai/gpt-4","context_length":8192,"created":1692901234,"default_parameters":null,"description":"GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.","expiration_date":null,"id":"openai/gpt-4","knowledge_cutoff":null,"links":{"details":"/api/v1/models/openai/gpt-5.4/endpoints"},"name":"GPT-4","per_request_limits":null,"pricing":{"completion":"0.00006","image":"0","prompt":"0.00003","request":"0"},"reasoning":{"default_effort":"medium","default_enabled":true,"mandatory":false,"supported_efforts":["high","medium","low","minimal"]},"supported_parameters":["temperature","top_p","max_tokens"],"supported_voices":null,"top_provider":{"context_length":8192,"is_moderated":true,"max_completion_tokens":4096}}
+    /// Example: {"architecture":{"input_modalities":["text"],"instruct_type":"chatml","modality":"text-\u003Etext","output_modalities":["text"],"tokenizer":"GPT"},"canonical_slug":"openai/gpt-4","context_length":8192,"created":1692901234,"default_parameters":null,"description":"GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.","endpoints":["/api/v1/chat/completions","/api/v1/completions","/api/v1/messages","/api/v1/responses"],"expiration_date":null,"id":"openai/gpt-4","is_open_weight":false,"knowledge_cutoff":null,"links":{"details":"/api/v1/models/openai/gpt-4/endpoints"},"name":"GPT-4","per_request_limits":null,"pricing":{"completion":"0.00006","image":"0","prompt":"0.00003","request":"0"},"supported_parameters":["temperature","top_p","max_tokens"],"supported_voices":null,"top_provider":{"context_length":8192,"is_moderated":true,"max_completion_tokens":4096}}
     /// </summary>
     public sealed partial class Model
     {
@@ -110,6 +110,14 @@ namespace OpenRouter
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
+
+        /// <summary>
+        /// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.<br/>
+        /// Example: false
+        /// </summary>
+        /// <example>false</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("is_open_weight")]
+        public bool? IsOpenWeight { get; set; }
 
         /// <summary>
         /// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.<br/>
@@ -262,6 +270,10 @@ namespace OpenRouter
         /// Hugging Face model identifier, if applicable<br/>
         /// Example: microsoft/DialoGPT-medium
         /// </param>
+        /// <param name="isOpenWeight">
+        /// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.<br/>
+        /// Example: false
+        /// </param>
         /// <param name="knowledgeCutoff">
         /// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.<br/>
         /// Example: 2024-10-01
@@ -299,6 +311,7 @@ namespace OpenRouter
             string? description,
             string? expirationDate,
             string? huggingFaceId,
+            bool? isOpenWeight,
             string? knowledgeCutoff,
             global::OpenRouter.PerRequestLimits? perRequestLimits,
             global::OpenRouter.ModelReasoning? reasoning,
@@ -316,6 +329,7 @@ namespace OpenRouter
             this.ExpirationDate = expirationDate;
             this.HuggingFaceId = huggingFaceId;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.IsOpenWeight = isOpenWeight;
             this.KnowledgeCutoff = knowledgeCutoff;
             this.Links = links ?? throw new global::System.ArgumentNullException(nameof(links));
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

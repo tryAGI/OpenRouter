@@ -46,15 +46,21 @@ namespace OpenRouter.JsonConverters
             if (__jsonProps.Contains("supported_inputs.audio")) __score2++;
             if (__jsonProps.Contains("supported_inputs.references")) __score2++;
             if (__jsonProps.Contains("type")) __score2++;
+            var __score3 = 0;
+            if (__jsonProps.Contains("supported_inputs")) __score3++;
+            if (__jsonProps.Contains("supported_inputs.references")) __score3++;
+            if (__jsonProps.Contains("type")) __score3++;
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
             if (__score1 > __bestScore) { __bestScore = __score1; __bestIndex = 1; }
             if (__score2 > __bestScore) { __bestScore = __score2; __bestIndex = 2; }
+            if (__score3 > __bestScore) { __bestScore = __score3; __bestIndex = 3; }
 
             global::OpenRouter.SpeechInputModalityVariant1? speechInputModalityVariant1 = default;
             global::OpenRouter.SpeechInputModalityVariant2? speechInputModalityVariant2 = default;
             global::OpenRouter.SpeechInputModalityVariant3? speechInputModalityVariant3 = default;
+            global::OpenRouter.SpeechInputModalityVariant4? speechInputModalityVariant4 = default;
             if (__bestIndex >= 0)
             {
                 if (__bestIndex == 0)
@@ -114,9 +120,28 @@ namespace OpenRouter.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
+                else if (__bestIndex == 3)
+                {
+                    try
+                    {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.SpeechInputModalityVariant4), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.SpeechInputModalityVariant4> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.SpeechInputModalityVariant4).Name}");
+                        speechInputModalityVariant4 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
             }
 
-            if (speechInputModalityVariant1 == null && speechInputModalityVariant2 == null && speechInputModalityVariant3 == null)
+            if (speechInputModalityVariant1 == null && speechInputModalityVariant2 == null && speechInputModalityVariant3 == null && speechInputModalityVariant4 == null)
             {
                 try
                 {
@@ -137,7 +162,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (speechInputModalityVariant1 == null && speechInputModalityVariant2 == null && speechInputModalityVariant3 == null)
+            if (speechInputModalityVariant1 == null && speechInputModalityVariant2 == null && speechInputModalityVariant3 == null && speechInputModalityVariant4 == null)
             {
                 try
                 {
@@ -158,7 +183,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (speechInputModalityVariant1 == null && speechInputModalityVariant2 == null && speechInputModalityVariant3 == null)
+            if (speechInputModalityVariant1 == null && speechInputModalityVariant2 == null && speechInputModalityVariant3 == null && speechInputModalityVariant4 == null)
             {
                 try
                 {
@@ -179,12 +204,35 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
+            if (speechInputModalityVariant1 == null && speechInputModalityVariant2 == null && speechInputModalityVariant3 == null && speechInputModalityVariant4 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.SpeechInputModalityVariant4), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.SpeechInputModalityVariant4> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.SpeechInputModalityVariant4).Name}");
+                    speechInputModalityVariant4 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
             var __value = new global::OpenRouter.SpeechInputModality(
                 speechInputModalityVariant1,
 
                 speechInputModalityVariant2,
 
-                speechInputModalityVariant3
+                speechInputModalityVariant3,
+
+                speechInputModalityVariant4
                 );
 
             return __value;
@@ -216,6 +264,12 @@ namespace OpenRouter.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.SpeechInputModalityVariant3), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.SpeechInputModalityVariant3?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.SpeechInputModalityVariant3).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickSpeechInputModalityVariant3(), typeInfo);
+            }
+            else if (value.IsSpeechInputModalityVariant4)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.SpeechInputModalityVariant4), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.SpeechInputModalityVariant4?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.SpeechInputModalityVariant4).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickSpeechInputModalityVariant4(), typeInfo);
             }
         }
     }

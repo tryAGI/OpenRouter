@@ -855,7 +855,7 @@ namespace OpenRouter
         /// Example: png
         /// </param>
         /// <param name="prompt">
-        /// Text description of the desired image<br/>
+        /// Text description of the desired image. Required by every model except image-only tools such as background removal, which reject requests without an input image instead.<br/>
         /// Example: a red panda astronaut floating in space, studio lighting
         /// </param>
         /// <param name="provider">
@@ -898,7 +898,6 @@ namespace OpenRouter
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Collections.Generic.IAsyncEnumerable<global::OpenRouter.ImageStreamingResponse> GenerateAsStreamAsync(
             string model,
-            string prompt,
             global::OpenRouter.ImageGenerationRequestAspectRatio? aspectRatio = default,
             global::OpenRouter.ImageGenerationRequestBackground? background = default,
             int? frameCount = default,
@@ -908,6 +907,7 @@ namespace OpenRouter
             int? n = default,
             int? outputCompression = default,
             global::OpenRouter.ImageGenerationRequestOutputFormat? outputFormat = default,
+            string? prompt = default,
             global::OpenRouter.ImageGenerationProviderPreferences? provider = default,
             global::OpenRouter.ImageGenerationRequestQuality? quality = default,
             global::OpenRouter.ImageGenerationRequestResolution? resolution = default,

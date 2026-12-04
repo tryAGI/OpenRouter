@@ -20,6 +20,10 @@ namespace OpenRouter
         ///
         /// </summary>
         Text,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoUrl,
     }
 
     /// <summary>
@@ -37,6 +41,7 @@ namespace OpenRouter
                 SpeechInputReferenceDiscriminatorType.ImageUrl => "image_url",
                 SpeechInputReferenceDiscriminatorType.InputAudio => "input_audio",
                 SpeechInputReferenceDiscriminatorType.Text => "text",
+                SpeechInputReferenceDiscriminatorType.VideoUrl => "video_url",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -50,6 +55,7 @@ namespace OpenRouter
                 "image_url" => SpeechInputReferenceDiscriminatorType.ImageUrl,
                 "input_audio" => SpeechInputReferenceDiscriminatorType.InputAudio,
                 "text" => SpeechInputReferenceDiscriminatorType.Text,
+                "video_url" => SpeechInputReferenceDiscriminatorType.VideoUrl,
                 _ => null,
             };
         }
