@@ -622,6 +622,10 @@ namespace OpenRouter
         /// Query analytics data<br/>
         /// Execute an analytics query with specified metrics, dimensions, filters, and time range. Custom access requires an organization-scoped key with `analytics:view`; grouping or filtering by `api_key_id` or `api_key_tag` also requires `api_keys:view_all`, and by `user` requires `org_members:view`. Key hash filters resolve only non-deleted ordinary keys. Workspace-scoped keys with base Read Only or Read Write access can query only their own workspace: a `workspace` filter naming another workspace is refused, legacy rows with no workspace are excluded (including for the default workspace), and possible-cache metrics such as `possible_cached_tokens` return 400. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
+        /// <param name="apiKeyTagKey">
+        /// Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, keys with the tag but no value under the key name, and keys without it under an empty string. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.<br/>
+        /// Example: team
+        /// </param>
         /// <param name="classifierDimensions">
         /// Group results by custom classifier tags, breaking down metrics by the specified dimension values. Requires an active classifier on the workspace.
         /// </param>
@@ -649,6 +653,7 @@ namespace OpenRouter
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<global::OpenRouter.QueryAnalyticsResponse> QueryAnalyticsAsync(
             global::System.Collections.Generic.IList<string> metrics,
+            string? apiKeyTagKey = default,
             global::OpenRouter.QueryAnalyticsRequestClassifierDimensions? classifierDimensions = default,
             global::OpenRouter.QueryAnalyticsRequestClassifierFilters? classifierFilters = default,
             global::System.Collections.Generic.IList<string>? dimensions = default,
@@ -663,6 +668,7 @@ namespace OpenRouter
         {
             var __request = new global::OpenRouter.QueryAnalyticsRequest
             {
+                ApiKeyTagKey = apiKeyTagKey,
                 ClassifierDimensions = classifierDimensions,
                 ClassifierFilters = classifierFilters,
                 Dimensions = dimensions,

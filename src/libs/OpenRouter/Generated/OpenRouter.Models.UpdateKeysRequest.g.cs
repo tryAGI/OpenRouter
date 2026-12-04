@@ -50,6 +50,14 @@ namespace OpenRouter
         public string? Name { get; set; }
 
         /// <summary>
+        /// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.<br/>
+        /// Example: [{"key":"team","value":"billing"}, {"key":"beta"}]
+        /// </summary>
+        /// <example>[{"key":"team","value":"billing"}, {"key":"beta"}]</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tags")]
+        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateKeysRequestTag>? Tags { get; set; }
+
+        /// <summary>
         /// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
         /// </summary>
@@ -86,6 +94,10 @@ namespace OpenRouter
         /// New name for the API key<br/>
         /// Example: Updated API Key Name
         /// </param>
+        /// <param name="tags">
+        /// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.<br/>
+        /// Example: [{"key":"team","value":"billing"}, {"key":"beta"}]
+        /// </param>
         /// <param name="workspaceId">
         /// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
@@ -99,6 +111,7 @@ namespace OpenRouter
             double? limit,
             global::OpenRouter.UpdateKeysRequestLimitReset? limitReset,
             string? name,
+            global::System.Collections.Generic.IList<global::OpenRouter.UpdateKeysRequestTag>? tags,
             global::System.Guid? workspaceId)
         {
             this.Disabled = disabled;
@@ -106,6 +119,7 @@ namespace OpenRouter
             this.Limit = limit;
             this.LimitReset = limitReset;
             this.Name = name;
+            this.Tags = tags;
             this.WorkspaceId = workspaceId;
         }
 

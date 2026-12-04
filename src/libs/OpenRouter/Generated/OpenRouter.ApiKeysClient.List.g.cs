@@ -31,6 +31,7 @@ namespace OpenRouter
             ref bool? includeExpired,
             ref int? offset,
             ref global::System.Guid? workspaceId,
+            ref string? tag,
             ref string? creatorUserId);
         partial void PrepareListRequest(
             global::System.Net.Http.HttpClient httpClient,
@@ -39,6 +40,7 @@ namespace OpenRouter
             bool? includeExpired,
             int? offset,
             global::System.Guid? workspaceId,
+            string? tag,
             string? creatorUserId);
         partial void ProcessListResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -69,6 +71,10 @@ namespace OpenRouter
         /// Filter API keys by workspace ID. By default an organization-scoped management key gets the default workspace; a workspace-scoped management key always gets its own workspace and cannot list another.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
         /// </param>
+        /// <param name="tag">
+        /// Only return API keys with this tag: `team` matches the tag key with any value, `team:billing` that exact value (case-insensitive).<br/>
+        /// Example: team:billing
+        /// </param>
         /// <param name="creatorUserId">
         /// Only return API keys created by this user ID (the `creator_user_id` on each key). Requires a management key that can view key creators.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
@@ -81,6 +87,7 @@ namespace OpenRouter
             bool? includeExpired = default,
             int? offset = default,
             global::System.Guid? workspaceId = default,
+            string? tag = default,
             string? creatorUserId = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -90,6 +97,7 @@ namespace OpenRouter
                 includeExpired: includeExpired,
                 offset: offset,
                 workspaceId: workspaceId,
+                tag: tag,
                 creatorUserId: creatorUserId,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
@@ -117,6 +125,10 @@ namespace OpenRouter
         /// Filter API keys by workspace ID. By default an organization-scoped management key gets the default workspace; a workspace-scoped management key always gets its own workspace and cannot list another.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
         /// </param>
+        /// <param name="tag">
+        /// Only return API keys with this tag: `team` matches the tag key with any value, `team:billing` that exact value (case-insensitive).<br/>
+        /// Example: team:billing
+        /// </param>
         /// <param name="creatorUserId">
         /// Only return API keys created by this user ID (the `creator_user_id` on each key). Requires a management key that can view key creators.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
@@ -129,6 +141,7 @@ namespace OpenRouter
             bool? includeExpired = default,
             int? offset = default,
             global::System.Guid? workspaceId = default,
+            string? tag = default,
             string? creatorUserId = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -141,6 +154,7 @@ namespace OpenRouter
                 includeExpired: ref includeExpired,
                 offset: ref offset,
                 workspaceId: ref workspaceId,
+                tag: ref tag,
                 creatorUserId: ref creatorUserId);
 
 
@@ -174,6 +188,7 @@ namespace OpenRouter
                                 .AddOptionalParameter("include_expired", includeExpired?.ToString().ToLowerInvariant())
                                 .AddOptionalParameter("offset", offset?.ToString())
                                 .AddOptionalParameter("workspace_id", workspaceId?.ToString())
+                                .AddOptionalParameter("tag", tag)
                                 .AddOptionalParameter("creator_user_id", creatorUserId)
                                 ;
                             var __path = __pathBuilder.ToString();
@@ -220,6 +235,7 @@ namespace OpenRouter
                     includeExpired: includeExpired,
                     offset: offset,
                     workspaceId: workspaceId,
+                    tag: tag,
                     creatorUserId: creatorUserId);
 
                 return __httpRequest;

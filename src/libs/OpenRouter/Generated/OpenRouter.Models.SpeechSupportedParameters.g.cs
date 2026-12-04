@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Example: {"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"timestamp_granularities":{"type":"enum","values":["word","character"]},"voice":{"type":"enum","values":["alloy","coral"]}}
+    /// Example: {"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"stream_format":{"type":"enum","values":["audio","sse"]},"timestamp_granularities":{"type":"enum","values":["word","character"]},"voice":{"type":"enum","values":["alloy","coral"]}}
     /// </summary>
     public sealed partial class SpeechSupportedParameters
     {
@@ -29,6 +29,13 @@ namespace OpenRouter
         /// <example>{"max":4,"min":0.25,"type":"range"}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("speed")]
         public global::OpenRouter.SpeechRangeParameter? Speed { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("stream_format")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.AllOfJsonConverter<global::OpenRouter.SpeechEnumParameter, object>))]
+        public global::OpenRouter.AllOf<global::OpenRouter.SpeechEnumParameter, object>? StreamFormat { get; set; }
 
         /// <summary>
         ///
@@ -64,6 +71,7 @@ namespace OpenRouter
         /// The accepted `speed` range. Absent: the provider documents no range; some providers still forward `speed`.<br/>
         /// Example: {"max":4,"min":0.25,"type":"range"}
         /// </param>
+        /// <param name="streamFormat"></param>
         /// <param name="timestampGranularities"></param>
         /// <param name="voice">
         /// `enum` lists the documented voices in `values`; some providers also accept voice IDs not listed there (custom or cloned voices). `unknown` means the field is accepted but no voices are listed.<br/>
@@ -76,12 +84,14 @@ namespace OpenRouter
             global::OpenRouter.SpeechUnknownParameter? instructions,
             global::OpenRouter.SpeechEnumParameter? responseFormat,
             global::OpenRouter.SpeechRangeParameter? speed,
+            global::OpenRouter.AllOf<global::OpenRouter.SpeechEnumParameter, object>? streamFormat,
             global::OpenRouter.AllOf<global::OpenRouter.SpeechEnumParameter, object>? timestampGranularities,
             global::OpenRouter.SpeechVoiceParameter? voice)
         {
             this.Instructions = instructions;
             this.ResponseFormat = responseFormat;
             this.Speed = speed;
+            this.StreamFormat = streamFormat;
             this.TimestampGranularities = timestampGranularities;
             this.Voice = voice;
         }

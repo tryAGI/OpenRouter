@@ -156,6 +156,15 @@ namespace OpenRouter
         public required string Name { get; set; }
 
         /// <summary>
+        /// Custom key-value tags attached to this API key.<br/>
+        /// Example: [{"key":"team","value":"billing"}, {"key":"beta","value":null}]
+        /// </summary>
+        /// <example>[{"key":"team","value":"billing"}, {"key":"beta","value":null}]</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tags")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysResponseDataTag> Tags { get; set; }
+
+        /// <summary>
         /// ISO 8601 timestamp of when the API key was last updated<br/>
         /// Example: 2025-08-24T15:45:00Z
         /// </summary>
@@ -257,6 +266,10 @@ namespace OpenRouter
         /// Name of the API key<br/>
         /// Example: My Production Key
         /// </param>
+        /// <param name="tags">
+        /// Custom key-value tags attached to this API key.<br/>
+        /// Example: [{"key":"team","value":"billing"}, {"key":"beta","value":null}]
+        /// </param>
         /// <param name="usage">
         /// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.<br/>
         /// Example: 25.5F
@@ -323,6 +336,7 @@ namespace OpenRouter
             bool includeByokInLimit,
             string label,
             string name,
+            global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysResponseDataTag> tags,
             double usage,
             double usageDaily,
             double usageMonthly,
@@ -354,6 +368,7 @@ namespace OpenRouter
             this.LimitRemaining = limitRemaining;
             this.LimitReset = limitReset;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
+            this.Tags = tags ?? throw new global::System.ArgumentNullException(nameof(tags));
             this.UpdatedAt = updatedAt;
             this.Usage = usage;
             this.UsageDaily = usageDaily;

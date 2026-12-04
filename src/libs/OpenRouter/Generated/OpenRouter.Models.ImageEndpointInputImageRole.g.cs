@@ -5,14 +5,15 @@ namespace OpenRouter
 {
 
     /// <summary>
-    /// Payment protocol. Defaults to MPP on Tempo. x402 is disabled by default and blocked in production even when enabled; the nonproduction test environment requires test USDC on Base Sepolia (eip155:84532), not Base mainnet USDC. Keep the protocol and Idempotency-Key unchanged on retries.
+    /// How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.<br/>
+    /// Example: edit
     /// </summary>
-    public readonly partial struct CreateCreditPurchaseRequestProtocol : global::System.IEquatable<CreateCreditPurchaseRequestProtocol>
+    public readonly partial struct ImageEndpointInputImageRole : global::System.IEquatable<ImageEndpointInputImageRole>
     {
         /// <summary>
         ///
         /// </summary>
-        public CreateCreditPurchaseRequestProtocol(string value)
+        public ImageEndpointInputImageRole(string value)
         {
             Value = value ?? throw new global::System.ArgumentNullException(nameof(value));
         }
@@ -22,26 +23,26 @@ namespace OpenRouter
         /// </summary>
         public string Value { get; }
         /// <summary>
-        ///
+        /// edit transforms the input image; reference guides a new generation.
         /// </summary>
-        public static CreateCreditPurchaseRequestProtocol Mpp { get; } = new("mpp");
+        public static ImageEndpointInputImageRole Edit { get; } = new("edit");
 
         /// <summary>
-        /// 84532), not Base mainnet USDC. Keep the protocol and Idempotency-Key unchanged on retries.
+        /// edit transforms the input image; reference guides a new generation.
         /// </summary>
-        public static CreateCreditPurchaseRequestProtocol X402 { get; } = new("x402");
+        public static ImageEndpointInputImageRole Reference { get; } = new("reference");
         /// <summary>
         ///
         /// </summary>
-        public static CreateCreditPurchaseRequestProtocol FromValue(string value)
+        public static ImageEndpointInputImageRole FromValue(string value)
         {
             value = value ?? throw new global::System.ArgumentNullException(nameof(value));
 
             return value switch
             {
-                "mpp" => Mpp,
-                "x402" => X402,
-                _ => new CreateCreditPurchaseRequestProtocol(value),
+                "edit" => Edit,
+                "reference" => Reference,
+                _ => new ImageEndpointInputImageRole(value),
             };
         }
 
@@ -50,8 +51,8 @@ namespace OpenRouter
         /// </summary>
         public bool IsKnown => Value switch
         {
-            "mpp" => true,
-            "x402" => true,
+            "edit" => true,
+            "reference" => true,
             _ => false,
         };
 
@@ -63,7 +64,7 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public bool Equals(CreateCreditPurchaseRequestProtocol other)
+        public bool Equals(ImageEndpointInputImageRole other)
         {
             return string.Equals(Value, other.Value, global::System.StringComparison.Ordinal);
         }
@@ -73,7 +74,7 @@ namespace OpenRouter
         /// </summary>
         public override bool Equals(object? obj)
         {
-            return obj is CreateCreditPurchaseRequestProtocol other && Equals(other);
+            return obj is ImageEndpointInputImageRole other && Equals(other);
         }
 
         /// <summary>
@@ -87,24 +88,24 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static bool operator ==(CreateCreditPurchaseRequestProtocol left, CreateCreditPurchaseRequestProtocol right) => left.Equals(right);
+        public static bool operator ==(ImageEndpointInputImageRole left, ImageEndpointInputImageRole right) => left.Equals(right);
 
         /// <summary>
         ///
         /// </summary>
-        public static bool operator !=(CreateCreditPurchaseRequestProtocol left, CreateCreditPurchaseRequestProtocol right) => !left.Equals(right);
+        public static bool operator !=(ImageEndpointInputImageRole left, ImageEndpointInputImageRole right) => !left.Equals(right);
     }
 
 
     /// <summary>
     /// Enum extensions to do fast conversions without the reflection.
     /// </summary>
-    public static class CreateCreditPurchaseRequestProtocolExtensions
+    public static class ImageEndpointInputImageRoleExtensions
     {
         /// <summary>
         /// Converts an enum to a string.
         /// </summary>
-        public static string ToValueString(this CreateCreditPurchaseRequestProtocol value)
+        public static string ToValueString(this ImageEndpointInputImageRole value)
         {
             return value.Value ?? throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null);
         }
@@ -112,9 +113,9 @@ namespace OpenRouter
         /// <summary>
         /// Converts an string to a enum.
         /// </summary>
-        public static CreateCreditPurchaseRequestProtocol? ToEnum(string value)
+        public static ImageEndpointInputImageRole? ToEnum(string value)
         {
-            return CreateCreditPurchaseRequestProtocol.FromValue(value);
+            return ImageEndpointInputImageRole.FromValue(value);
         }
     }
 }

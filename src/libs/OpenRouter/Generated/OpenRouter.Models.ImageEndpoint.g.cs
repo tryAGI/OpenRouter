@@ -19,6 +19,15 @@ namespace OpenRouter
         public required global::System.Collections.Generic.IList<string> AllowedPassthroughParameters { get; set; }
 
         /// <summary>
+        /// How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.<br/>
+        /// Example: edit
+        /// </summary>
+        /// <example>edit</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("input_image_role")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.ImageEndpointInputImageRoleJsonConverter))]
+        public global::OpenRouter.ImageEndpointInputImageRole? InputImageRole { get; set; }
+
+        /// <summary>
         /// Typed inputs the model accepts, following the Models API V2 document.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("input_modalities")]
@@ -112,6 +121,10 @@ namespace OpenRouter
         /// Whether this endpoint supports native SSE streaming (`stream: true` in the request).<br/>
         /// Example: false
         /// </param>
+        /// <param name="inputImageRole">
+        /// How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.<br/>
+        /// Example: edit
+        /// </param>
         /// <param name="inputModalities">
         /// Typed inputs the model accepts, following the Models API V2 document.
         /// </param>
@@ -132,11 +145,13 @@ namespace OpenRouter
             string providerSlug,
             global::OpenRouter.AllOf<global::System.Collections.Generic.Dictionary<string, global::OpenRouter.CapabilityDescriptor>, object> supportedParameters,
             bool supportsStreaming,
+            global::OpenRouter.ImageEndpointInputImageRole? inputImageRole,
             global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2>? inputModalities,
             global::System.Collections.Generic.IList<global::OpenRouter.ModelOutputModalityV2>? outputModalities,
             string? providerTag)
         {
             this.AllowedPassthroughParameters = allowedPassthroughParameters ?? throw new global::System.ArgumentNullException(nameof(allowedPassthroughParameters));
+            this.InputImageRole = inputImageRole;
             this.InputModalities = inputModalities;
             this.OutputModalities = outputModalities;
             this.Pricing = pricing ?? throw new global::System.ArgumentNullException(nameof(pricing));
