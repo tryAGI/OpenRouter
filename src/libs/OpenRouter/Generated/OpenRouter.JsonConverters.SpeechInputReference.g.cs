@@ -42,6 +42,13 @@ namespace OpenRouter.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.SpeechInputReferenceImage)}");
                 imageUrl = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::OpenRouter.SpeechInputReferenceVideo? videoUrl = default;
+            if (discriminator?.Type == global::OpenRouter.SpeechInputReferenceDiscriminatorType.VideoUrl)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.SpeechInputReferenceVideo), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.SpeechInputReferenceVideo> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.SpeechInputReferenceVideo)}");
+                videoUrl = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
 
             var __value = new global::OpenRouter.SpeechInputReference(
                 discriminator?.Type,
@@ -49,7 +56,9 @@ namespace OpenRouter.JsonConverters
 
                 text,
 
-                imageUrl
+                imageUrl,
+
+                videoUrl
                 );
 
             return __value;
@@ -81,6 +90,12 @@ namespace OpenRouter.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.SpeechInputReferenceImage), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.SpeechInputReferenceImage?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.SpeechInputReferenceImage).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickImageUrl(), typeInfo);
+            }
+            else if (value.IsVideoUrl)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.SpeechInputReferenceVideo), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.SpeechInputReferenceVideo?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.SpeechInputReferenceVideo).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickVideoUrl(), typeInfo);
             }
         }
     }

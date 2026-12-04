@@ -17,9 +17,9 @@ namespace OpenRouter
         public global::System.Collections.Generic.IList<string>? Languages { get; set; }
 
         /// <summary>
-        /// Example: {"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"voice":{"type":"enum","values":["alloy","coral"]}}
+        /// Example: {"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"timestamp_granularities":{"type":"enum","values":["word","character"]},"voice":{"type":"enum","values":["alloy","coral"]}}
         /// </summary>
-        /// <example>{"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"voice":{"type":"enum","values":["alloy","coral"]}}</example>
+        /// <example>{"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"timestamp_granularities":{"type":"enum","values":["word","character"]},"voice":{"type":"enum","values":["alloy","coral"]}}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("supported_parameters")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::OpenRouter.SpeechSupportedParameters SupportedParameters { get; set; }
@@ -41,7 +41,7 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="SpeechOutputModality" /> class.
         /// </summary>
         /// <param name="supportedParameters">
-        /// Example: {"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"voice":{"type":"enum","values":["alloy","coral"]}}
+        /// Example: {"instructions":{"type":"unknown"},"response_format":{"type":"enum","values":["mp3","pcm"]},"speed":{"max":4,"min":0.25,"type":"range"},"timestamp_granularities":{"type":"enum","values":["word","character"]},"voice":{"type":"enum","values":["alloy","coral"]}}
         /// </param>
         /// <param name="languages">
         /// BCP 47 tags of the languages the provider documents for this output, for example `en`, `hi` or `pt-BR`. How the language is chosen (from the text, the voice, or a provider option) varies by provider. Absent: not described.<br/>

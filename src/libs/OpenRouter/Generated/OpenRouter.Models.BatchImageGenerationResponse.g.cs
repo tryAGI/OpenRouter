@@ -44,6 +44,12 @@ namespace OpenRouter
         public string? Id { get; set; }
 
         /// <summary>
+        /// Images the provider returned without usable image data. Present only when some images of the request are missing; `data` lists the rest.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("missing_images")]
+        public global::System.Collections.Generic.IList<global::OpenRouter.BatchImageGenerationMissingImage>? MissingImages { get; set; }
+
+        /// <summary>
         /// Token and cost usage for the image generation request, when available<br/>
         /// Example: {"completion_tokens":4175,"cost":0.04,"prompt_tokens":0,"total_tokens":4175}
         /// </summary>
@@ -73,6 +79,9 @@ namespace OpenRouter
         /// Generation ID of this request. Look up its cost and details with `GET /api/v1/generation?id=&lt;id&gt;`.<br/>
         /// Example: gen-batch-1748372400-3f1c9b2e7a5d4c8e0b61
         /// </param>
+        /// <param name="missingImages">
+        /// Images the provider returned without usable image data. Present only when some images of the request are missing; `data` lists the rest.
+        /// </param>
         /// <param name="usage">
         /// Token and cost usage for the image generation request, when available<br/>
         /// Example: {"completion_tokens":4175,"cost":0.04,"prompt_tokens":0,"total_tokens":4175}
@@ -85,12 +94,14 @@ namespace OpenRouter
             global::System.Collections.Generic.IList<global::OpenRouter.BatchImageGenerationImage> data,
             global::System.DateTimeOffset expiresAt,
             string? id,
+            global::System.Collections.Generic.IList<global::OpenRouter.BatchImageGenerationMissingImage>? missingImages,
             global::OpenRouter.ImageGenerationUsage? usage)
         {
             this.Created = created;
             this.Data = data ?? throw new global::System.ArgumentNullException(nameof(data));
             this.ExpiresAt = expiresAt;
             this.Id = id;
+            this.MissingImages = missingImages;
             this.Usage = usage;
         }
 

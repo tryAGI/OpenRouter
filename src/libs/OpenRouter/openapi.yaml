@@ -28,6 +28,28 @@
         "description": "Comma-separated list of app categories (e.g. \"cli-agent,cloud-agent\"). Used for marketplace rankings.\n"
       }
     },
+    "responses": {
+      "SpeechTimedAudio": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SpeechTimedAudioResponse"
+            }
+          }
+        },
+        "description": "Speech request with `timestamp_granularities`: base64 audio plus the requested timings."
+      },
+      "SpeechTimedUrl": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SpeechTimedUrlResponse"
+            }
+          }
+        },
+        "description": "Speech request with `timestamp_granularities` and `output_delivery: url`: the signed download URL plus the requested timings."
+      }
+    },
     "schemas": {
       "AABenchmarkEntry": {
         "description": "Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.",
@@ -7834,6 +7856,26 @@
         ],
         "type": "object"
       },
+      "BatchImageGenerationMissingImage": {
+        "description": "An image the provider returned that OpenRouter could not store. It is not billed.",
+        "properties": {
+          "index": {
+            "description": "Position of the image among the images returned for this request, from 0",
+            "example": 1,
+            "type": "integer"
+          },
+          "message": {
+            "description": "Why the image is missing",
+            "example": "The provider returned this image without readable image data.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "message"
+        ],
+        "type": "object"
+      },
       "BatchImageGenerationResponse": {
         "description": "Image generation result of a batch request: image links and when they expire",
         "properties": {
@@ -7857,6 +7899,13 @@
             "description": "Generation ID of this request. Look up its cost and details with `GET /api/v1/generation?id=<id>`.",
             "example": "gen-batch-1748372400-3f1c9b2e7a5d4c8e0b61",
             "type": "string"
+          },
+          "missing_images": {
+            "description": "Images the provider returned without usable image data. Present only when some images of the request are missing; `data` lists the rest.",
+            "items": {
+              "$ref": "#/components/schemas/BatchImageGenerationMissingImage"
+            },
+            "type": "array"
           },
           "usage": {
             "$ref": "#/components/schemas/ImageGenerationUsage"
@@ -9492,6 +9541,32 @@
                         },
                         "type": "array"
                       },
+                      "context_management": {
+                        "properties": {
+                          "applied_edits": {
+                            "items": {
+                              "additionalProperties": {},
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "applied_edits"
+                        ],
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
                       "id": {
                         "type": "string"
                       },
@@ -9507,11 +9582,26 @@
                       "model": {
                         "type": "string"
                       },
+                      "openrouter_metadata": {
+                        "$ref": "#/components/schemas/OpenRouterMetadata"
+                      },
+                      "provider": {
+                        "type": "string"
+                      },
                       "role": {
                         "enum": [
                           "assistant"
                         ],
                         "type": "string"
+                      },
+                      "safeguard_results": {
+                        "items": {
+                          "$ref": "#/components/schemas/AnthropicSafeguardResult"
+                        },
+                        "type": [
+                          "array",
+                          "null"
+                        ]
                       },
                       "stop_details": {
                         "$ref": "#/components/schemas/AnthropicRefusalStopDetails"
@@ -9532,36 +9622,110 @@
                         "type": "string"
                       },
                       "usage": {
-                        "allOf": [
-                          {
-                            "$ref": "#/components/schemas/AnthropicUsage"
+                        "properties": {
+                          "cache_creation": {
+                            "$ref": "#/components/schemas/AnthropicCacheCreation"
                           },
-                          {
+                          "cache_creation_input_tokens": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "cache_read_input_tokens": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "cost": {
+                            "format": "double",
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "cost_details": {
+                            "$ref": "#/components/schemas/CostDetails"
+                          },
+                          "deferred_tools_details": {
                             "properties": {
-                              "iterations": {
-                                "items": {
-                                  "$ref": "#/components/schemas/AnthropicUsageIteration"
-                                },
-                                "type": "array"
+                              "completion_tokens": {
+                                "description": "Completion tokens summed over every upstream call",
+                                "type": "integer"
                               },
-                              "speed": {
-                                "$ref": "#/components/schemas/AnthropicSpeed"
+                              "prompt_tokens": {
+                                "description": "Prompt tokens summed over every upstream call",
+                                "type": "integer"
+                              },
+                              "total_tokens": {
+                                "description": "Sum of the above two fields",
+                                "type": "integer"
+                              },
+                              "turns": {
+                                "description": "Upstream model calls the run made",
+                                "exclusiveMinimum": true,
+                                "minimum": 0,
+                                "type": "integer"
                               }
                             },
+                            "required": [
+                              "turns",
+                              "prompt_tokens",
+                              "completion_tokens",
+                              "total_tokens"
+                            ],
                             "type": "object"
+                          },
+                          "inference_geo": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "input_tokens": {
+                            "type": "integer"
+                          },
+                          "is_byok": {
+                            "type": "boolean"
+                          },
+                          "iterations": {
+                            "items": {
+                              "$ref": "#/components/schemas/AnthropicUsageIteration"
+                            },
+                            "type": "array"
+                          },
+                          "output_tokens": {
+                            "type": "integer"
+                          },
+                          "output_tokens_details": {
+                            "$ref": "#/components/schemas/AnthropicOutputTokensDetails"
+                          },
+                          "server_tool_use": {
+                            "$ref": "#/components/schemas/ORAnthropicServerToolUsage"
+                          },
+                          "service_tier": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "speed": {
+                            "$ref": "#/components/schemas/AnthropicSpeed"
                           }
+                        },
+                        "required": [
+                          "input_tokens",
+                          "output_tokens",
+                          "output_tokens_details",
+                          "cache_creation_input_tokens",
+                          "cache_read_input_tokens",
+                          "cache_creation",
+                          "inference_geo",
+                          "server_tool_use",
+                          "service_tier"
                         ],
-                        "example": {
-                          "cache_creation": null,
-                          "cache_creation_input_tokens": null,
-                          "cache_read_input_tokens": null,
-                          "inference_geo": null,
-                          "input_tokens": 100,
-                          "output_tokens": 50,
-                          "output_tokens_details": null,
-                          "server_tool_use": null,
-                          "service_tier": "standard"
-                        }
+                        "type": "object"
                       }
                     },
                     "required": [
@@ -16006,6 +16170,15 @@
             "description": "Credits to buy, in USD with at most two decimals. The platform fee is added on top and shown in the challenge and the receipt.",
             "example": "25.00",
             "type": "string"
+          },
+          "protocol": {
+            "description": "Payment protocol. Defaults to MPP on Tempo. x402 is disabled by default and blocked in production even when enabled; the nonproduction test environment requires test USDC on Base Sepolia (eip155:84532), not Base mainnet USDC. Keep the protocol and Idempotency-Key unchanged on retries.",
+            "enum": [
+              "mpp",
+              "x402"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
           }
         },
         "required": [
@@ -17245,6 +17418,7 @@
             "type": "string"
           },
           "failure_reason": {
+            "description": "Why fulfillment failed. A Tempo payout failure does not reverse the Base payment; contact support with the purchase ID instead of paying again.",
             "type": [
               "string",
               "null"
@@ -19193,6 +19367,7 @@
               "type": "text"
             }
           ],
+          "is_open_weight": false,
           "knowledge_cutoff": null,
           "links": {
             "details": "/api/v1/models/openai/text-embedding-3-small/endpoints"
@@ -19282,6 +19457,7 @@
                   "type": "text"
                 }
               ],
+              "is_open_weight": false,
               "knowledge_cutoff": null,
               "links": {
                 "details": "/api/v1/models/openai/text-embedding-3-small/endpoints"
@@ -25839,7 +26015,7 @@
             "x-speakeasy-unknown-values": "allow"
           },
           "prompt": {
-            "description": "Text description of the desired image",
+            "description": "Text description of the desired image. Required by every model except image-only tools such as background removal, which reject requests without an input image instead.",
             "example": "a red panda astronaut floating in space, studio lighting",
             "minLength": 1,
             "type": "string"
@@ -25918,8 +26094,7 @@
           }
         },
         "required": [
-          "model",
-          "prompt"
+          "model"
         ],
         "type": "object"
       },
@@ -27863,7 +28038,7 @@
             ]
           },
           "guardrail_id": {
-            "description": "ID of the budget that applies at this layer: a guardrail policy ID (look it up with `GET /api/v1/guardrails/policies`) or, for accounts still on v1 guardrails, a guardrail ID. Null for the `workspace` and `key_limit` scopes.",
+            "description": "ID of the guardrail policy whose budget applies at this layer. A budget still managed through v1 guardrails reports its synced policy ID, not its guardrail ID. Null for the `workspace` and `key_limit` scopes. Look up a policy ID with a management key that has guardrail read access (for a Custom key, select the `guardrails:read` grant): `GET /api/v1/guardrails/policies/budget/{id}` (an organization-wide key must add `?workspace_id=`, for example the `workspace_id` this endpoint returns), or find an account-level policy in `GET /api/v1/guardrails/policies/account` (organization-wide key only). A workspace-scoped key can read only policies its workspace owns, so it gets 404 for an account-level policy, such as an inherited account default or a policy synced from a v1 guardrail assigned only to members or API keys; look those up with an organization-wide key and `?workspace_id=`. Policies synced from v1 guardrails assigned only to members or API keys can be missing from the account-level list.",
             "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
             "type": [
               "string",
@@ -30598,6 +30773,90 @@
         ],
         "type": "object"
       },
+      "MessagesMcpToolResultBlock": {
+        "description": "MCP tool result block paired with a prior `mcp_tool_use` block for replay.",
+        "example": {
+          "content": "Sunny, 21C",
+          "is_error": false,
+          "tool_use_id": "mcptoolu_01abc",
+          "type": "mcp_tool_result"
+        },
+        "properties": {
+          "cache_control": {
+            "$ref": "#/components/schemas/AnthropicCacheControlDirective"
+          },
+          "content": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AnthropicTextBlockParam"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "is_error": {
+            "type": "boolean"
+          },
+          "tool_use_id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "mcp_tool_result"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "tool_use_id"
+        ],
+        "type": "object"
+      },
+      "MessagesMcpToolUseBlock": {
+        "description": "MCP tool call emitted by an upstream Anthropic assistant turn for replay.",
+        "example": {
+          "id": "mcptoolu_01abc",
+          "input": {
+            "city": "Paris"
+          },
+          "name": "get_forecast",
+          "server_name": "weather",
+          "type": "mcp_tool_use"
+        },
+        "properties": {
+          "cache_control": {
+            "$ref": "#/components/schemas/AnthropicCacheControlDirective"
+          },
+          "id": {
+            "type": "string"
+          },
+          "input": {},
+          "name": {
+            "type": "string"
+          },
+          "server_name": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "mcp_tool_use"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "name",
+          "server_name"
+        ],
+        "type": "object"
+      },
       "MessagesMessageParam": {
         "description": "Anthropic message with OpenRouter extensions",
         "example": {
@@ -30897,6 +31156,12 @@
                     },
                     {
                       "$ref": "#/components/schemas/MessagesToolSearchToolResultBlock"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MessagesMcpToolUseBlock"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MessagesMcpToolResultBlock"
                     }
                   ]
                 },
@@ -32910,11 +33175,18 @@
           "created": 1692901234,
           "default_parameters": null,
           "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+          "endpoints": [
+            "/api/v1/chat/completions",
+            "/api/v1/completions",
+            "/api/v1/messages",
+            "/api/v1/responses"
+          ],
           "expiration_date": null,
           "id": "openai/gpt-4",
+          "is_open_weight": false,
           "knowledge_cutoff": null,
           "links": {
-            "details": "/api/v1/models/openai/gpt-5.4/endpoints"
+            "details": "/api/v1/models/openai/gpt-4/endpoints"
           },
           "name": "GPT-4",
           "per_request_limits": null,
@@ -32923,17 +33195,6 @@
             "image": "0",
             "prompt": "0.00003",
             "request": "0"
-          },
-          "reasoning": {
-            "default_effort": "medium",
-            "default_enabled": true,
-            "mandatory": false,
-            "supported_efforts": [
-              "high",
-              "medium",
-              "low",
-              "minimal"
-            ]
           },
           "supported_parameters": [
             "temperature",
@@ -33016,6 +33277,11 @@
             "description": "Unique identifier for the model",
             "example": "openai/gpt-4",
             "type": "string"
+          },
+          "is_open_weight": {
+            "description": "Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.",
+            "example": false,
+            "type": "boolean"
           },
           "knowledge_cutoff": {
             "description": "The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.",
@@ -34785,6 +35051,7 @@
             ],
             "expiration_date": null,
             "id": "openai/gpt-4",
+            "is_open_weight": false,
             "knowledge_cutoff": null,
             "links": {
               "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -34872,8 +35139,15 @@
               "created": 1692901234,
               "default_parameters": null,
               "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+              "endpoints": [
+                "/api/v1/chat/completions",
+                "/api/v1/completions",
+                "/api/v1/messages",
+                "/api/v1/responses"
+              ],
               "expiration_date": null,
               "id": "openai/gpt-4",
+              "is_open_weight": false,
               "knowledge_cutoff": null,
               "links": {
                 "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -34889,9 +35163,7 @@
               "supported_parameters": [
                 "temperature",
                 "top_p",
-                "max_tokens",
-                "frequency_penalty",
-                "presence_penalty"
+                "max_tokens"
               ],
               "supported_voices": null,
               "top_provider": {
@@ -34960,8 +35232,15 @@
             "created": 1692901234,
             "default_parameters": null,
             "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+            "endpoints": [
+              "/api/v1/chat/completions",
+              "/api/v1/completions",
+              "/api/v1/messages",
+              "/api/v1/responses"
+            ],
             "expiration_date": null,
             "id": "openai/gpt-4",
+            "is_open_weight": false,
             "knowledge_cutoff": null,
             "links": {
               "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -45550,7 +45829,7 @@
             "type": "string"
           },
           "request": {
-            "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.",
+            "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.",
             "type": "string"
           },
           "web_search": {
@@ -48191,7 +48470,7 @@
             "type": "string"
           },
           "request": {
-            "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.",
+            "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.",
             "type": "string"
           },
           "web_search": {
@@ -49184,11 +49463,18 @@
           "created": 1692901234,
           "default_parameters": null,
           "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+          "endpoints": [
+            "/api/v1/chat/completions",
+            "/api/v1/completions",
+            "/api/v1/messages",
+            "/api/v1/responses"
+          ],
           "expiration_date": null,
           "id": "openai/gpt-4",
+          "is_open_weight": false,
           "knowledge_cutoff": null,
           "links": {
-            "details": "/api/v1/models/openai/gpt-5.4/endpoints"
+            "details": "/api/v1/models/openai/gpt-4/endpoints"
           },
           "name": "GPT-4",
           "per_request_limits": null,
@@ -49197,17 +49483,6 @@
             "image": "0",
             "prompt": "0.00003",
             "request": "0"
-          },
-          "reasoning": {
-            "default_effort": "medium",
-            "default_enabled": true,
-            "mandatory": false,
-            "supported_efforts": [
-              "high",
-              "medium",
-              "low",
-              "minimal"
-            ]
           },
           "supported_parameters": [
             "temperature",
@@ -49260,8 +49535,15 @@
               "created": 1692901234,
               "default_parameters": null,
               "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
+              "endpoints": [
+                "/api/v1/chat/completions",
+                "/api/v1/completions",
+                "/api/v1/messages",
+                "/api/v1/responses"
+              ],
               "expiration_date": null,
               "id": "openai/gpt-4",
+              "is_open_weight": false,
               "knowledge_cutoff": null,
               "links": {
                 "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -49277,9 +49559,7 @@
               "supported_parameters": [
                 "temperature",
                 "top_p",
-                "max_tokens",
-                "frequency_penalty",
-                "presence_penalty"
+                "max_tokens"
               ],
               "supported_voices": null,
               "top_provider": {
@@ -50375,7 +50655,7 @@
         "type": "object"
       },
       "ScimGroupPolicyAssignment": {
-        "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or `null` when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the least restrictive policy of each type applies. `rate_limit` is `null` unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).",
+        "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or `null` when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. `rate_limit` is `null` unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).",
         "example": {
           "budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f",
           "model_availability": null,
@@ -51707,7 +51987,7 @@
         "example": "Hello world"
       },
       "SpeechInputModality": {
-        "description": "An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design.",
+        "description": "An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design; `video` is a reference video the generated audio is made for.",
         "example": {
           "type": "text"
         },
@@ -51797,6 +52077,33 @@
               "supported_inputs"
             ],
             "type": "object"
+          },
+          {
+            "properties": {
+              "supported_inputs": {
+                "description": "`references` is how many `video_url` parts a request may send. A video may come with `input_audio` clips, never with an image, but only on an endpoint that accepts both itself: the model lists each modality from any endpoint, so check the endpoint's own `audio` modality for its clip limit; and the request bills at the endpoint's video rate.",
+                "properties": {
+                  "references": {
+                    "$ref": "#/components/schemas/SpeechReferenceCount"
+                  }
+                },
+                "required": [
+                  "references"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "enum": [
+                  "video"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "supported_inputs"
+            ],
+            "type": "object"
           }
         ]
       },
@@ -51806,7 +52113,8 @@
           "mapping": {
             "image_url": "#/components/schemas/SpeechInputReferenceImage",
             "input_audio": "#/components/schemas/SpeechInputReferenceAudio",
-            "text": "#/components/schemas/SpeechInputReferenceText"
+            "text": "#/components/schemas/SpeechInputReferenceText",
+            "video_url": "#/components/schemas/SpeechInputReferenceVideo"
           },
           "propertyName": "type"
         },
@@ -51825,6 +52133,9 @@
           },
           {
             "$ref": "#/components/schemas/SpeechInputReferenceImage"
+          },
+          {
+            "$ref": "#/components/schemas/SpeechInputReferenceVideo"
           }
         ]
       },
@@ -51948,6 +52259,50 @@
         "required": [
           "type",
           "text"
+        ],
+        "type": "object"
+      },
+      "SpeechInputReferenceVideo": {
+        "description": "Reference video the generated audio is made for (sound and voice matched to the footage, same length as the clip). At most one per request; it may come with one to three `input_audio` parts (voices for the footage, with `input` giving the words they speak) but never with an `image_url` part. Only routed to endpoints that support video references, which bill at their video rate.",
+        "example": {
+          "type": "video_url",
+          "video_url": {
+            "url": "https://example.com/clip.mp4"
+          }
+        },
+        "properties": {
+          "type": {
+            "enum": [
+              "video_url"
+            ],
+            "type": "string"
+          },
+          "video_url": {
+            "$ref": "#/components/schemas/SpeechInputReferenceVideoInput"
+          }
+        },
+        "required": [
+          "type",
+          "video_url"
+        ],
+        "type": "object"
+      },
+      "SpeechInputReferenceVideoInput": {
+        "description": "Reference video input object",
+        "example": {
+          "url": "https://example.com/clip.mp4"
+        },
+        "properties": {
+          "url": {
+            "description": "Public http(s) URL of the reference video. The provider downloads it; OpenRouter does not fetch it, and data URIs are rejected.",
+            "example": "https://example.com/clip.mp4",
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
         ],
         "type": "object"
       },
@@ -52364,7 +52719,7 @@
             "$ref": "#/components/schemas/SpeechInput"
           },
           "input_references": {
-            "description": "Reference content for stateless voice cloning or voice design. Audio mode: one to three `input_audio` parts, each optionally paired with a `text` part carrying its transcript (a single clip accepts its transcript before or after it; with multiple clips each transcript immediately follows its clip), plus at most one `image_url` part as a scene image on providers that condition the cloned voice on its setting; only routed to endpoints that support voice cloning (and multiple references or image references when those parts are sent). Image mode: exactly one `image_url` part; only routed to endpoints that support image references. An empty array is treated as no reference.",
+            "description": "Reference content for stateless voice cloning or voice design. Audio mode: one to three `input_audio` parts, each optionally paired with a `text` part carrying its transcript (a single clip accepts its transcript before or after it; with multiple clips each transcript immediately follows its clip), plus at most one `image_url` part as a scene image on providers that condition the cloned voice on its setting; only routed to endpoints that support voice cloning (and multiple references or image references when those parts are sent). Image mode: exactly one `image_url` part; only routed to endpoints that support image references. Video mode: exactly one `video_url` part with a public http(s) URL, optionally with one to three `input_audio` parts (and their `text` transcripts) grouped as in audio mode, and no `image_url` part; Seed Audio 1.5 ignores those transcripts, so the words the voices speak go in `input`; only routed to endpoints that support video references (and voice cloning when clips are sent, plus multiple references for two or three clips). An empty array is treated as no reference.",
             "example": [
               {
                 "input_audio": {
@@ -52393,7 +52748,7 @@
             "type": "string"
           },
           "output_delivery": {
-            "description": "`stream` (default) streams the audio bytes directly in the response body. `url` stores the generated audio in OpenRouter storage and returns a JSON response with a signed download `url`, `expires_at`, and `media_type`. The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. Falls back to streaming raw audio bytes when a URL cannot be issued because zero-data-retention applies (account settings, guardrails, `provider.zdr`, or a ZDR endpoint) or the request has no workspace.",
+            "description": "`stream` (default) streams the audio bytes directly in the response body (or returns inline base64 JSON when `timestamp_granularities` is nonempty). `url` stores the generated audio in OpenRouter storage and returns a JSON response with a signed download `url`, `expires_at`, and `media_type` (plus `words` and/or `characters` when `timestamp_granularities` is nonempty). The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. When a URL cannot be issued (zero-data-retention via account settings, guardrails, `provider.zdr`, or a ZDR endpoint; no workspace; or storage failure), untimed requests fall back to streaming raw audio bytes (except on a storage failure for responses larger than 10 MiB, which returns an error), and timed requests fall back to inline base64 JSON (`{audio, media_type, words?, characters?}`) with no `url`.",
             "enum": [
               "stream",
               "url"
@@ -52506,7 +52861,7 @@
           },
           "response_format": {
             "default": "pcm",
-            "description": "Audio output format",
+            "description": "Audio output format. Defaults to `pcm`, or to `mp3` when `timestamp_granularities` is nonempty.",
             "enum": [
               "mp3",
               "pcm",
@@ -52527,6 +52882,21 @@
             "example": 1,
             "format": "double",
             "type": "number"
+          },
+          "timestamp_granularities": {
+            "description": "Timings to return with the audio. When nonempty, the response is JSON instead of raw audio bytes: `{audio, media_type, words?, characters?}` with base64 audio, or `{url, expires_at, media_type, words?, characters?}` when `output_delivery` is `url`. If a signed URL cannot be issued (ZDR, no workspace, or storage failure), timed `url` requests fall back to the inline `{audio, media_type, ...}` envelope with no `url`. The audio defaults to `mp3` unless `response_format` is set. Each timing entry is `{text, start, end}` in seconds. Only routed to endpoints that support every requested granularity (`supported_parameters.timestamp_granularities` on the speech models list). A timed response is sent once the whole audio is generated, not streamed, and is capped at 10 MiB of decoded audio for both inline and `url` delivery (the provider timed response, including its alignment data, is capped too); longer outputs return an error, so use a shorter input or a smaller audio format. Generated SDKs still type the 200 response as binary audio for compatibility; call the HTTP endpoint directly and parse the JSON response when using `timestamp_granularities`. An empty array is treated as no timings.",
+            "example": [
+              "word"
+            ],
+            "items": {
+              "enum": [
+                "word",
+                "character"
+              ],
+              "type": "string",
+              "x-speakeasy-unknown-values": "allow"
+            },
+            "type": "array"
           },
           "trace": {
             "$ref": "#/components/schemas/TraceConfig"
@@ -52550,6 +52920,37 @@
         ],
         "type": "object"
       },
+      "SpeechSignedUrlResponse": {
+        "description": "JSON response containing a signed download URL for generated speech audio.",
+        "example": {
+          "expires_at": 1748458800,
+          "media_type": "audio/mpeg",
+          "url": "https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg"
+        },
+        "properties": {
+          "expires_at": {
+            "description": "Unix timestamp (seconds) when the signed download URL expires.",
+            "example": 1748458800,
+            "type": "integer"
+          },
+          "media_type": {
+            "description": "MIME type of the generated audio (for example `audio/mpeg` for mp3 or `audio/pcm;rate=24000;channels=1` for pcm).",
+            "example": "audio/mpeg",
+            "type": "string"
+          },
+          "url": {
+            "description": "Signed download URL for the generated audio, valid until `expires_at` (up to 24 hours).",
+            "example": "https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "expires_at",
+          "media_type"
+        ],
+        "type": "object"
+      },
       "SpeechSupportedParameters": {
         "example": {
           "instructions": {
@@ -52566,6 +52967,13 @@
             "max": 4,
             "min": 0.25,
             "type": "range"
+          },
+          "timestamp_granularities": {
+            "type": "enum",
+            "values": [
+              "word",
+              "character"
+            ]
           },
           "voice": {
             "type": "enum",
@@ -52585,10 +52993,131 @@
           "speed": {
             "$ref": "#/components/schemas/SpeechRangeParameter"
           },
+          "timestamp_granularities": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SpeechEnumParameter"
+              },
+              {
+                "description": "The `timestamp_granularities` values the endpoint can return (`word`, `character`). Absent: timings are not supported."
+              }
+            ]
+          },
           "voice": {
             "$ref": "#/components/schemas/SpeechVoiceParameter"
           }
         },
+        "type": "object"
+      },
+      "SpeechTimedAudioResponse": {
+        "description": "JSON response for a request with `timestamp_granularities`: the audio as base64 plus the requested timings.",
+        "example": {
+          "audio": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYw",
+          "media_type": "audio/mpeg",
+          "words": [
+            {
+              "end": 0.42,
+              "start": 0,
+              "text": "Hello"
+            }
+          ]
+        },
+        "properties": {
+          "audio": {
+            "description": "Base64-encoded audio in the format named by `media_type`.",
+            "example": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYw",
+            "type": "string"
+          },
+          "characters": {
+            "description": "Character timings, present when `timestamp_granularities` includes `character`.",
+            "items": {
+              "$ref": "#/components/schemas/SpeechTimestamp"
+            },
+            "type": "array"
+          },
+          "media_type": {
+            "description": "MIME type of the generated audio (for example `audio/mpeg` for mp3 or `audio/pcm;rate=24000;channels=1` for pcm).",
+            "example": "audio/mpeg",
+            "type": "string"
+          },
+          "words": {
+            "description": "Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run.",
+            "items": {
+              "$ref": "#/components/schemas/SpeechTimestamp"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "audio",
+          "media_type"
+        ],
+        "type": "object"
+      },
+      "SpeechTimedUrlResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SpeechSignedUrlResponse"
+          },
+          {
+            "properties": {
+              "characters": {
+                "description": "Character timings, present when `timestamp_granularities` includes `character`.",
+                "items": {
+                  "$ref": "#/components/schemas/SpeechTimestamp"
+                },
+                "type": "array"
+              },
+              "words": {
+                "description": "Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run.",
+                "items": {
+                  "$ref": "#/components/schemas/SpeechTimestamp"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          }
+        ],
+        "description": "Signed download URL response for a request with `timestamp_granularities`, plus the requested timings.",
+        "example": {
+          "characters": [
+            {
+              "end": 0.064,
+              "start": 0,
+              "text": "H"
+            }
+          ],
+          "expires_at": 1748458800,
+          "media_type": "audio/mpeg",
+          "url": "https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg"
+        }
+      },
+      "SpeechTimestamp": {
+        "properties": {
+          "end": {
+            "description": "End time in seconds from the beginning of the audio",
+            "example": 0.42,
+            "format": "double",
+            "type": "number"
+          },
+          "start": {
+            "description": "Start time in seconds from the beginning of the audio",
+            "example": 0,
+            "format": "double",
+            "type": "number"
+          },
+          "text": {
+            "description": "The aligned input word or character (follows the input text, not normalized spoken text)",
+            "example": "Hello",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "start",
+          "end"
+        ],
         "type": "object"
       },
       "SpeechTurn": {
@@ -62301,7 +62830,7 @@
                 }
               }
             },
-            "description": "Raw audio bytes stream (`audio/*`) by default. When `output_delivery` is `\"url\"`, returns `application/json` with `{ url, expires_at, media_type }` (a 24-hour signed download URL) unless zero-data-retention or missing workspace causes fallback to raw audio streaming."
+            "description": "Raw audio bytes stream (`audio/*`) by default. When `output_delivery` is `\"url\"`, returns `application/json` with `{ url, expires_at, media_type }` (a 24-hour signed download URL) unless zero-data-retention or missing workspace causes fallback to raw audio streaming. When `timestamp_granularities` is nonempty, always returns `application/json`: `{ audio, media_type }` with base64 audio (`SpeechTimedAudioResponse`), or `{ url, expires_at, media_type }` with URL delivery (`SpeechTimedUrlResponse`), each with the requested `words` and/or `characters` timings. A timed `url` request that cannot get a signed URL (zero-data-retention, missing workspace, or storage failure) returns the inline `{ audio, media_type }` envelope with no `url`."
           },
           "400": {
             "content": {
@@ -62462,6 +62991,22 @@
               }
             },
             "description": "Service Unavailable - Service temporarily unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 504,
+                    "message": "The operation was aborted due to timeout"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout - Provider did not respond before the upstream deadline"
           },
           "524": {
             "content": {
@@ -67882,9 +68427,29 @@
         "parameters": []
       },
       "post": {
-        "description": "Starts an agent credit purchase paid with a Machine Payments Protocol (MPP) credential. Open USD (OUSD) is the default token on Tempo when available. Bridged USDC (USDC.e) is an alternative, and card is available when offered. Discover currencies in `x-payment-info.offers`; select a runtime challenge by its `request.currency` contract address, not a purchase-body field. The first call answers `402` with one `WWW-Authenticate: Payment ...` challenge per payment option; pay one of them and retry the same request, same `Idempotency-Key`, with the signed credential in `Payment-Authorization: Payment ...` (or in `Authorization: Payment ...` when the management key is sent as `X-Api-Key`). A paid request answers `202`: the transfer was broadcast or the card was charged, and the payment is still being confirmed, so credits arrive asynchronously. Poll the URL in the `Location` header, `GET /api/v1/credits/purchases/{id}`, until `status` is `credited` or `failed`.",
+        "description": "Starts an agent credit purchase paid with a Machine Payments Protocol (MPP) credential. Open USD (OUSD) is the default token on Tempo when available. Bridged USDC (USDC.e) is an alternative, and card is available when offered. Discover currencies in `x-payment-info.offers`; select a runtime challenge by its `request.currency` contract address, not a purchase-body field. The first call answers `402` with one `WWW-Authenticate: Payment ...` challenge per payment option; pay one of them and retry the same request, same `Idempotency-Key`, with the signed credential in `Payment-Authorization: Payment ...` (or in `Authorization: Payment ...` when the management key is sent as `X-Api-Key`). x402 is disabled by default and blocked in production even when enabled. For enabled nonproduction accounts, set `protocol: \"x402\"` and use test USDC on Base Sepolia (eip155:84532), not Base mainnet USDC: sign the `PAYMENT-REQUIRED` challenge and retry with `PAYMENT-SIGNATURE`; a newly settled retry includes `PAYMENT-RESPONSE`, but an already-paid recovery may omit it. Do not mix the protocols. A paid request answers `202`: the transfer was broadcast or the card was charged, and the payment is still being confirmed, so credits arrive asynchronously. Poll the URL in the `Location` header, `GET /api/v1/credits/purchases/{id}`, until `status` is `credited` or `failed`.",
         "operationId": "createCreditsPurchases",
         "parameters": [
+          {
+            "description": "The signed x402 credential; only for protocol x402. Keep the management key in Authorization or X-Api-Key.",
+            "in": "header",
+            "name": "payment-signature",
+            "required": false,
+            "schema": {
+              "description": "The signed x402 credential; only for protocol x402. Keep the management key in Authorization or X-Api-Key.",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The MPP Payment credential; only for protocol mpp. Do not combine it with PAYMENT-SIGNATURE.",
+            "in": "header",
+            "name": "payment-authorization",
+            "required": false,
+            "schema": {
+              "description": "The MPP Payment credential; only for protocol mpp. Do not combine it with PAYMENT-SIGNATURE.",
+              "type": "string"
+            }
+          },
           {
             "description": "Identifies the purchase. Send the same value on the unpaid request and on the paid retry; use a new value for a new purchase.",
             "in": "header",
@@ -67930,11 +68495,19 @@
                 }
               },
               "Payment-Receipt": {
-                "description": "The payment reference, on the request that paid: the transaction hash for a Tempo payment, or the PaymentIntent ID for a card. Absent when an earlier request already paid this purchase.",
+                "description": "The payment reference on the request that paid: the transaction hash for a Tempo stablecoin or Base USDC payment, or the PaymentIntent ID for a card. An x402 payment also includes PAYMENT-RESPONSE. Absent when an earlier request already paid this purchase.",
                 "required": false,
                 "schema": {
-                  "description": "The payment reference, on the request that paid: the transaction hash for a Tempo payment, or the PaymentIntent ID for a card. Absent when an earlier request already paid this purchase.",
+                  "description": "The payment reference on the request that paid: the transaction hash for a Tempo stablecoin or Base USDC payment, or the PaymentIntent ID for a card. An x402 payment also includes PAYMENT-RESPONSE. Absent when an earlier request already paid this purchase.",
                   "example": "0x8f3c2b1a9e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3",
+                  "type": "string"
+                }
+              },
+              "PAYMENT-RESPONSE": {
+                "description": "The x402 settlement receipt. Credits still depend on Stripe confirmation; poll Location.",
+                "required": false,
+                "schema": {
+                  "description": "The x402 settlement receipt. Credits still depend on Stripe confirmation; poll Location.",
                   "type": "string"
                 }
               }
@@ -67980,7 +68553,7 @@
                 }
               }
             },
-            "description": "Payment required. An unpaid request carries the MPP challenge in `WWW-Authenticate`, and a `Link: rel=\"help\"` header plus a `setup` field pointing at the agent setup guide, `GET /api/v1/credits/purchases/setup`.",
+            "description": "Payment required. The challenge is in `WWW-Authenticate` for MPP or `PAYMENT-REQUIRED` for x402; `Link: rel=\"help\"` and the `setup` field point to the agent setup guide.",
             "headers": {
               "Link": {
                 "description": "The agent setup guide.",
@@ -67991,9 +68564,25 @@
                   "type": "string"
                 }
               },
+              "Location": {
+                "description": "For x402, save this purchase URL before paying. Within 24 hours, a retry without payment headers using the same body, key and protocol can recover it if the quoted total is unchanged and the account remains eligible to buy credits. Fee changes can cause a conflict and new funding restrictions can return 403 before recovery; use the saved URL or support then, never another payment.",
+                "required": false,
+                "schema": {
+                  "description": "For x402, save this purchase URL before paying. Within 24 hours, a retry without payment headers using the same body, key and protocol can recover it if the quoted total is unchanged and the account remains eligible to buy credits. Fee changes can cause a conflict and new funding restrictions can return 403 before recovery; use the saved URL or support then, never another payment.",
+                  "type": "string"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base USDC x402 challenge. Use a bound-client-capable mppx EVM client and retry with PAYMENT-SIGNATURE.",
+                "required": false,
+                "schema": {
+                  "description": "Base USDC x402 challenge. Use a bound-client-capable mppx EVM client and retry with PAYMENT-SIGNATURE.",
+                  "type": "string"
+                }
+              },
               "WWW-Authenticate": {
                 "description": "The MPP challenges, one per way to pay: `Payment id=\"...\", method=\"tempo\", intent=\"charge\", ...` for the selected stablecoin on Tempo and, when cards are offered, `Payment id=\"...\", method=\"stripe\", intent=\"charge\", ...` for a card. Pay one of them.",
-                "required": true,
+                "required": false,
                 "schema": {
                   "description": "The MPP challenges, one per way to pay: `Payment id=\"...\", method=\"tempo\", intent=\"charge\", ...` for the selected stablecoin on Tempo and, when cards are offered, `Payment id=\"...\", method=\"stripe\", intent=\"charge\", ...` for a card. Pay one of them.",
                   "type": "string"
@@ -68039,7 +68628,7 @@
                 "example": {
                   "error": {
                     "code": 409,
-                    "message": "Resource conflict. Please try again later."
+                    "message": "This purchase is canceled and cannot accept payment. Do not pay again; use the original purchase URL or contact support to reconcile any uncertain earlier submission."
                   }
                 },
                 "schema": {
@@ -68047,7 +68636,17 @@
                 }
               }
             },
-            "description": "Conflict - Resource conflict or concurrent modification"
+            "description": "The purchase quote conflicts, or an x402 purchase is terminal: canceled, failed, or unable to accept OUSD. Terminal purchases cannot accept another payment and retrying cannot create a challenge. Follow the message; do not pay again if an earlier submission is uncertain. Quote conflicts require the original purchase URL or support, not a fresh payment.",
+            "headers": {
+              "Location": {
+                "description": "The original purchase URL when known, including terminal x402 purchases.",
+                "required": false,
+                "schema": {
+                  "description": "The original purchase URL when known, including terminal x402 purchases.",
+                  "type": "string"
+                }
+              }
+            }
           },
           "429": {
             "content": {
@@ -68089,13 +68688,13 @@
                 }
               }
             },
-            "description": "Temporarily unavailable, or the outcome of a paid request is unknown. When the outcome is unknown and the purchase is known, `Location` and `error.metadata.purchase_id` name the purchase: poll it before paying again.",
+            "description": "Temporarily unavailable, or the outcome of a payment is unknown. Follow the response message: `Location` alone does not identify the recovery action. Before settlement, retry the same POST with the same protocol, body and Idempotency-Key when instructed, preserving the same still-valid PAYMENT-SIGNATURE if supplied; GET cannot issue a missing challenge. Status GET never submits payments. A lost x402 settlement result may be recovered by retrying the exact original signed POST while the same purchase remains recoverable under the 24-hour and eligibility rules. Existing reservations keep their original price even if current fees change; an unsigned retry may instead conflict with the new quote. Never create another signature or payment. Otherwise poll the known purchase or contact support with `error.metadata.purchase_id`.",
             "headers": {
               "Location": {
-                "description": "The purchase to poll: `GET /api/v1/credits/purchases/{id}`. Present when the outcome of a paid request is unknown and its purchase is known.",
+                "description": "Known purchase URL: `GET /api/v1/credits/purchases/{id}`. May accompany a pre-settlement preparation failure or an unknown payment outcome. Follow the response message to choose same-POST retry versus polling; this header alone does not establish payment submission.",
                 "required": false,
                 "schema": {
-                  "description": "The purchase to poll: `GET /api/v1/credits/purchases/{id}`. Present when the outcome of a paid request is unknown and its purchase is known.",
+                  "description": "Known purchase URL: `GET /api/v1/credits/purchases/{id}`. May accompany a pre-settlement preparation failure or an unknown payment outcome. Follow the response message to choose same-POST retry versus polling; this header alone does not establish payment submission.",
                   "example": "/api/v1/credits/purchases/pi_3PqXyZ2eZvKYlo2C0abc1234",
                   "type": "string"
                 }
@@ -68152,7 +68751,7 @@
     },
     "/credits/purchases/{id}": {
       "get": {
-        "description": "Returns one agent credit purchase of the calling account, read from its Stripe PaymentIntent. Poll this after a `202` until `status` is `credited` or `failed`.",
+        "description": "Returns one agent credit purchase of the calling account, read from its Stripe PaymentIntent and any pending x402 Tempo payout. Poll this after a `202` until `status` is `credited` or `failed`. A failed Tempo payout can follow a completed Base payment: do not pay again; contact support with the purchase ID for reconciliation.",
         "operationId": "listCreditsPurchases",
         "parameters": [
           {
@@ -68278,15 +68877,36 @@
                 "example": {
                   "error": {
                     "code": 503,
-                    "message": "Service temporarily unavailable"
+                    "message": "The payment could not be confirmed. Do not pay again; poll this purchase URL or contact support with this purchase ID.",
+                    "metadata": {
+                      "purchase_id": "pi_3PqXyZ2eZvKYlo2C0abc1234"
+                    }
                   }
                 },
                 "schema": {
-                  "$ref": "#/components/schemas/ServiceUnavailableResponse"
+                  "$ref": "#/components/schemas/CreditPurchaseUnavailableResponse"
                 }
               }
             },
-            "description": "Service Unavailable - Service temporarily unavailable"
+            "description": "The purchase cannot currently be reconciled. An x402 reservation without a saved provider reference returns this error with Location and Retry-After, not a purchase data.status. GET only reads status; it never submits an authorization. A write-authorized retry of the exact original signed POST can recover a missing settlement result while that purchase remains recoverable; never sign another payment. Otherwise keep polling or contact support. Some provider mismatches and persistence failures omit Retry-After and require support instead; follow the response message.",
+            "headers": {
+              "Location": {
+                "description": "The owned purchase to recover.",
+                "required": false,
+                "schema": {
+                  "description": "The owned purchase to recover.",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds before polling again when the failure is retryable.",
+                "required": false,
+                "schema": {
+                  "description": "Seconds before polling again when the failure is retryable.",
+                  "type": "string"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -69832,6 +70452,7 @@
                           "type": "text"
                         }
                       ],
+                      "is_open_weight": false,
                       "knowledge_cutoff": null,
                       "links": {
                         "details": "/api/v1/models/openai/text-embedding-3-small/endpoints"
@@ -82716,57 +83337,6 @@
           "200": {
             "content": {
               "application/json": {
-                "example": {
-                  "data": {
-                    "architecture": {
-                      "input_modalities": [
-                        "text"
-                      ],
-                      "instruct_type": "chatml",
-                      "modality": "text->text",
-                      "output_modalities": [
-                        "text"
-                      ],
-                      "tokenizer": "GPT"
-                    },
-                    "canonical_slug": "openai/gpt-4",
-                    "context_length": 8192,
-                    "created": 1692901234,
-                    "default_parameters": null,
-                    "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.",
-                    "endpoints": [
-                      "/api/v1/chat/completions",
-                      "/api/v1/completions",
-                      "/api/v1/messages",
-                      "/api/v1/responses"
-                    ],
-                    "expiration_date": null,
-                    "id": "openai/gpt-4",
-                    "knowledge_cutoff": null,
-                    "links": {
-                      "details": "/api/v1/models/openai/gpt-4/endpoints"
-                    },
-                    "name": "GPT-4",
-                    "per_request_limits": null,
-                    "pricing": {
-                      "completion": "0.00006",
-                      "image": "0",
-                      "prompt": "0.00003",
-                      "request": "0"
-                    },
-                    "supported_parameters": [
-                      "temperature",
-                      "top_p",
-                      "max_tokens"
-                    ],
-                    "supported_voices": null,
-                    "top_provider": {
-                      "context_length": 8192,
-                      "is_moderated": true,
-                      "max_completion_tokens": 4096
-                    }
-                  }
-                },
                 "schema": {
                   "$ref": "#/components/schemas/ModelResponse"
                 }
@@ -83634,6 +84204,7 @@
                       ],
                       "expiration_date": null,
                       "id": "openai/gpt-4",
+                      "is_open_weight": false,
                       "knowledge_cutoff": null,
                       "links": {
                         "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -84305,6 +84876,7 @@
                       ],
                       "expiration_date": null,
                       "id": "openai/gpt-4",
+                      "is_open_weight": false,
                       "knowledge_cutoff": null,
                       "links": {
                         "details": "/api/v1/models/openai/gpt-4/endpoints"
@@ -91235,6 +91807,7 @@
                           "type": "text"
                         }
                       ],
+                      "is_open_weight": false,
                       "knowledge_cutoff": null,
                       "links": {
                         "details": "/api/v1/models/cohere/rerank-v3.5/endpoints"

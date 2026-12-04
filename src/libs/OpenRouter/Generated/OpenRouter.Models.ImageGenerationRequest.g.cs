@@ -93,13 +93,12 @@ namespace OpenRouter
         public global::OpenRouter.ImageGenerationRequestOutputFormat? OutputFormat { get; set; }
 
         /// <summary>
-        /// Text description of the desired image<br/>
+        /// Text description of the desired image. Required by every model except image-only tools such as background removal, which reject requests without an input image instead.<br/>
         /// Example: a red panda astronaut floating in space, studio lighting
         /// </summary>
         /// <example>a red panda astronaut floating in space, studio lighting</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("prompt")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required string Prompt { get; set; }
+        public string? Prompt { get; set; }
 
         /// <summary>
         /// Provider routing preferences and provider-specific passthrough configuration.<br/>
@@ -193,10 +192,6 @@ namespace OpenRouter
         /// The image generation model to use<br/>
         /// Example: bytedance-seed/seedream-4.5
         /// </param>
-        /// <param name="prompt">
-        /// Text description of the desired image<br/>
-        /// Example: a red panda astronaut floating in space, studio lighting
-        /// </param>
         /// <param name="aspectRatio">
         /// Normalized aspect ratio of the generated image. Providers clamp to their supported subset.<br/>
         /// Example: 16:9
@@ -231,6 +226,10 @@ namespace OpenRouter
         /// <param name="outputFormat">
         /// Encoding of the returned image bytes. Most models produce raster formats (png, jpeg, webp). SVG is supported by vectorization models (e.g. Quiver) — the SVG markup is UTF-8 base64-encoded in `b64_json`. GIF produces an animation on models that support it (OpenAI gpt-image-2.6; see `frame_count`).<br/>
         /// Example: png
+        /// </param>
+        /// <param name="prompt">
+        /// Text description of the desired image. Required by every model except image-only tools such as background removal, which reject requests without an input image instead.<br/>
+        /// Example: a red panda astronaut floating in space, studio lighting
         /// </param>
         /// <param name="provider">
         /// Provider routing preferences and provider-specific passthrough configuration.<br/>
@@ -275,7 +274,6 @@ namespace OpenRouter
 #endif
         public ImageGenerationRequest(
             string model,
-            string prompt,
             global::OpenRouter.ImageGenerationRequestAspectRatio? aspectRatio,
             global::OpenRouter.ImageGenerationRequestBackground? background,
             int? frameCount,
@@ -285,6 +283,7 @@ namespace OpenRouter
             int? n,
             int? outputCompression,
             global::OpenRouter.ImageGenerationRequestOutputFormat? outputFormat,
+            string? prompt,
             global::OpenRouter.ImageGenerationProviderPreferences? provider,
             global::OpenRouter.ImageGenerationRequestQuality? quality,
             global::OpenRouter.ImageGenerationRequestResolution? resolution,
@@ -306,7 +305,7 @@ namespace OpenRouter
             this.N = n;
             this.OutputCompression = outputCompression;
             this.OutputFormat = outputFormat;
-            this.Prompt = prompt ?? throw new global::System.ArgumentNullException(nameof(prompt));
+            this.Prompt = prompt;
             this.Provider = provider;
             this.Quality = quality;
             this.Resolution = resolution;
