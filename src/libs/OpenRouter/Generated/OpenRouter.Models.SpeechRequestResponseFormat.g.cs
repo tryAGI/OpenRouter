@@ -6,7 +6,6 @@ namespace OpenRouter
 
     /// <summary>
     /// Audio output format. Defaults to `pcm`, or to `mp3` when `timestamp_granularities` is nonempty.<br/>
-    /// Default Value: pcm<br/>
     /// Example: pcm
     /// </summary>
     public readonly partial struct SpeechRequestResponseFormat : global::System.IEquatable<SpeechRequestResponseFormat>

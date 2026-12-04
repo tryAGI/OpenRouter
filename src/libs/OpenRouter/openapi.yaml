@@ -16170,15 +16170,6 @@
             "description": "Credits to buy, in USD with at most two decimals. The platform fee is added on top and shown in the challenge and the receipt.",
             "example": "25.00",
             "type": "string"
-          },
-          "protocol": {
-            "description": "Payment protocol. Defaults to MPP on Tempo. x402 is disabled by default and blocked in production even when enabled; the nonproduction test environment requires test USDC on Base Sepolia (eip155:84532), not Base mainnet USDC. Keep the protocol and Idempotency-Key unchanged on retries.",
-            "enum": [
-              "mpp",
-              "x402"
-            ],
-            "type": "string",
-            "x-speakeasy-unknown-values": "allow"
           }
         },
         "required": [
@@ -17418,7 +17409,6 @@
             "type": "string"
           },
           "failure_reason": {
-            "description": "Why fulfillment failed. A Tempo payout failure does not reverse the Base payment; contact support with the purchase ID instead of paying again.",
             "type": [
               "string",
               "null"
@@ -25334,6 +25324,16 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "input_image_role": {
+            "description": "How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.",
+            "enum": [
+              "edit",
+              "reference"
+            ],
+            "example": "edit",
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
           },
           "input_modalities": {
             "description": "Typed inputs the model accepts, following the Models API V2 document.",
@@ -52738,7 +52738,7 @@
             "type": "array"
           },
           "instructions": {
-            "description": "Delivery instructions for the whole request, such as tone, pacing, or emotion. Supported by OpenAI gpt-4o-mini-tts, Gemini TTS, and Fish Audio models. Ignored by other providers.",
+            "description": "Delivery instructions for the whole request, such as tone, pacing, or emotion. For the selected endpoint in the [Speech Models API](https://openrouter.ai/docs/guides/overview/multimodal/tts#via-the-speech-models-api), look for `supported_parameters.instructions` in the `output_modalities` entry with `type: speech`.",
             "example": "Speak in a warm and friendly tone.",
             "type": "string"
           },
@@ -52748,7 +52748,7 @@
             "type": "string"
           },
           "output_delivery": {
-            "description": "`stream` (default) streams the audio bytes directly in the response body (or returns inline base64 JSON when `timestamp_granularities` is nonempty). `url` stores the generated audio in OpenRouter storage and returns a JSON response with a signed download `url`, `expires_at`, and `media_type` (plus `words` and/or `characters` when `timestamp_granularities` is nonempty). The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. When a URL cannot be issued (zero-data-retention via account settings, guardrails, `provider.zdr`, or a ZDR endpoint; no workspace; or storage failure), untimed requests fall back to streaming raw audio bytes (except on a storage failure for responses larger than 10 MiB, which returns an error), and timed requests fall back to inline base64 JSON (`{audio, media_type, words?, characters?}`) with no `url`.",
+            "description": "`stream` (default) streams the audio bytes directly in the response body (returns inline base64 JSON when `timestamp_granularities` is nonempty and `stream_format` is `\"audio\"`, or `text/event-stream` events when `stream_format` is `\"sse\"`). `url` stores the generated audio in OpenRouter storage and returns a JSON response with a signed download `url`, `expires_at`, and `media_type` (plus `words` and/or `characters` when `timestamp_granularities` is nonempty). The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. When a URL cannot be issued (zero-data-retention via account settings, guardrails, `provider.zdr`, or a ZDR endpoint; no workspace; or storage failure), untimed requests fall back to streaming raw audio bytes (except on a storage failure for responses larger than 10 MiB, which returns an error), and timed requests fall back to inline base64 JSON (`{audio, media_type, words?, characters?}`) with no `url`.",
             "enum": [
               "stream",
               "url"
@@ -52860,7 +52860,6 @@
             "type": "object"
           },
           "response_format": {
-            "default": "pcm",
             "description": "Audio output format. Defaults to `pcm`, or to `mp3` when `timestamp_granularities` is nonempty.",
             "enum": [
               "mp3",
@@ -52883,8 +52882,18 @@
             "format": "double",
             "type": "number"
           },
+          "stream_format": {
+            "description": "Wire framing for inline responses. `audio` (default) returns raw audio bytes (or a buffered JSON envelope when `timestamp_granularities` is nonempty). `sse` streams `text/event-stream` events (`speech.audio.delta`, `speech.timestamps.delta` when `timestamp_granularities` is nonempty, `speech.audio.done`, and `error` on mid-stream failure) with the effective audio media type in `X-Audio-Media-Type`. Cannot be combined with `output_delivery: \"url\"`. Only routed to endpoints that advertise `sse` in `supported_parameters.stream_format` (and every requested granularity when `timestamp_granularities` is nonempty). Generated SDKs still type the 200 response as binary audio for compatibility; when using `stream_format: \"sse\"`, call the HTTP endpoint directly and parse `text/event-stream`.",
+            "enum": [
+              "audio",
+              "sse"
+            ],
+            "example": "audio",
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          },
           "timestamp_granularities": {
-            "description": "Timings to return with the audio. When nonempty, the response is JSON instead of raw audio bytes: `{audio, media_type, words?, characters?}` with base64 audio, or `{url, expires_at, media_type, words?, characters?}` when `output_delivery` is `url`. If a signed URL cannot be issued (ZDR, no workspace, or storage failure), timed `url` requests fall back to the inline `{audio, media_type, ...}` envelope with no `url`. The audio defaults to `mp3` unless `response_format` is set. Each timing entry is `{text, start, end}` in seconds. Only routed to endpoints that support every requested granularity (`supported_parameters.timestamp_granularities` on the speech models list). A timed response is sent once the whole audio is generated, not streamed, and is capped at 10 MiB of decoded audio for both inline and `url` delivery (the provider timed response, including its alignment data, is capped too); longer outputs return an error, so use a shorter input or a smaller audio format. Generated SDKs still type the 200 response as binary audio for compatibility; call the HTTP endpoint directly and parse the JSON response when using `timestamp_granularities`. An empty array is treated as no timings.",
+            "description": "Timings to return with the audio. With the default `stream_format: \"audio\"`, the response is buffered JSON instead of raw audio bytes: `{audio, media_type, words?, characters?}` with base64 audio, or `{url, expires_at, media_type, words?, characters?}` when `output_delivery` is `url`. If a signed URL cannot be issued (ZDR, no workspace, or storage failure), timed `url` requests fall back to the inline `{audio, media_type, ...}` envelope with no `url`. Buffered timed responses are sent once the whole audio is generated and are capped at 10 MiB of decoded audio (the provider timed response, including its alignment data, is capped too); longer outputs return an error, so use a shorter input, a smaller audio format, or `stream_format: \"sse\"`. With `stream_format: \"sse\"`, the response is `text/event-stream` (`speech.audio.delta`, `speech.timestamps.delta`, `speech.audio.done`, and `error` on mid-stream failure) with the effective audio media type in `X-Audio-Media-Type` and no 10 MiB cap. The audio defaults to `mp3` unless `response_format` is set. Each timing entry is `{text, start, end}` in seconds. Only routed to endpoints that support every requested granularity for the requested `stream_format`. Generated SDKs still type the 200 response as binary audio for compatibility; call the HTTP endpoint directly and parse JSON (for `stream_format: \"audio\"`) or `text/event-stream` (for `stream_format: \"sse\"`). An empty array is treated as no timings.",
             "example": [
               "word"
             ],
@@ -52968,6 +52977,13 @@
             "min": 0.25,
             "type": "range"
           },
+          "stream_format": {
+            "type": "enum",
+            "values": [
+              "audio",
+              "sse"
+            ]
+          },
           "timestamp_granularities": {
             "type": "enum",
             "values": [
@@ -52992,6 +53008,16 @@
           },
           "speed": {
             "$ref": "#/components/schemas/SpeechRangeParameter"
+          },
+          "stream_format": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SpeechEnumParameter"
+              },
+              {
+                "description": "The `stream_format` values the endpoint supports (`audio`, `sse`)."
+              }
+            ]
           },
           "timestamp_granularities": {
             "allOf": [
@@ -61818,6 +61844,13 @@
               },
               "schema": {
                 "properties": {
+                  "api_key_tag_key": {
+                    "description": "Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, keys with the tag but no value under the key name, and keys without it under an empty string. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.",
+                    "example": "team",
+                    "maxLength": 32,
+                    "minLength": 1,
+                    "type": "string"
+                  },
                   "classifier_dimensions": {
                     "description": "Group results by custom classifier tags, breaking down metrics by the specified dimension values. Requires an active classifier on the workspace.",
                     "properties": {
@@ -62830,7 +62863,7 @@
                 }
               }
             },
-            "description": "Raw audio bytes stream (`audio/*`) by default. When `output_delivery` is `\"url\"`, returns `application/json` with `{ url, expires_at, media_type }` (a 24-hour signed download URL) unless zero-data-retention or missing workspace causes fallback to raw audio streaming. When `timestamp_granularities` is nonempty, always returns `application/json`: `{ audio, media_type }` with base64 audio (`SpeechTimedAudioResponse`), or `{ url, expires_at, media_type }` with URL delivery (`SpeechTimedUrlResponse`), each with the requested `words` and/or `characters` timings. A timed `url` request that cannot get a signed URL (zero-data-retention, missing workspace, or storage failure) returns the inline `{ audio, media_type }` envelope with no `url`."
+            "description": "Raw audio bytes stream (`audio/*`) by default. When `stream_format` is `\"sse\"`, returns `text/event-stream` with `X-Audio-Media-Type` set to the effective audio media type (exposed via `Access-Control-Expose-Headers`) and default SSE `data:` frames (no named `event:` field) carrying one JSON object per event discriminated by `type`: `{\"type\":\"speech.audio.delta\",\"audio\":\"<base64>\"}` (base64-encoded audio chunk; decode each delta separately before concatenating bytes), `{\"type\":\"speech.timestamps.delta\",\"words\"?:[{\"text\",\"start\",\"end\"}],\"characters\"?:[{\"text\",\"start\",\"end\"}]}` (when `timestamp_granularities` is nonempty; times in float seconds from start of output), `{\"type\":\"speech.audio.done\",\"media_type\":\"<mime>\",\"usage\"?:{\"input_characters\"?:number}}`, and `{\"type\":\"error\",\"error\":{\"message\":\"<string>\"}}` on mid-stream failure. When `output_delivery` is `\"url\"`, returns `application/json` with `{ url, expires_at, media_type }` (a 24-hour signed download URL) unless zero-data-retention or missing workspace causes fallback to raw audio streaming. When `timestamp_granularities` is nonempty and `stream_format` is `\"audio\"` (default), returns `application/json`: `{ audio, media_type }` with base64 audio (`SpeechTimedAudioResponse`), or `{ url, expires_at, media_type }` with URL delivery (`SpeechTimedUrlResponse`), each with the requested `words` and/or `characters` timings. A timed `url` request that cannot get a signed URL (zero-data-retention, missing workspace, or storage failure) returns the inline `{ audio, media_type }` envelope with no `url`."
           },
           "400": {
             "content": {
@@ -68427,29 +68460,9 @@
         "parameters": []
       },
       "post": {
-        "description": "Starts an agent credit purchase paid with a Machine Payments Protocol (MPP) credential. Open USD (OUSD) is the default token on Tempo when available. Bridged USDC (USDC.e) is an alternative, and card is available when offered. Discover currencies in `x-payment-info.offers`; select a runtime challenge by its `request.currency` contract address, not a purchase-body field. The first call answers `402` with one `WWW-Authenticate: Payment ...` challenge per payment option; pay one of them and retry the same request, same `Idempotency-Key`, with the signed credential in `Payment-Authorization: Payment ...` (or in `Authorization: Payment ...` when the management key is sent as `X-Api-Key`). x402 is disabled by default and blocked in production even when enabled. For enabled nonproduction accounts, set `protocol: \"x402\"` and use test USDC on Base Sepolia (eip155:84532), not Base mainnet USDC: sign the `PAYMENT-REQUIRED` challenge and retry with `PAYMENT-SIGNATURE`; a newly settled retry includes `PAYMENT-RESPONSE`, but an already-paid recovery may omit it. Do not mix the protocols. A paid request answers `202`: the transfer was broadcast or the card was charged, and the payment is still being confirmed, so credits arrive asynchronously. Poll the URL in the `Location` header, `GET /api/v1/credits/purchases/{id}`, until `status` is `credited` or `failed`.",
+        "description": "Starts an agent credit purchase paid with a Machine Payments Protocol (MPP) credential. Open USD (OUSD) is the default token on Tempo when available. Bridged USDC (USDC.e) is an alternative, and card is available when offered. Discover currencies in `x-payment-info.offers`; select a runtime challenge by its `request.currency` contract address, not a purchase-body field. The first call answers `402` with one `WWW-Authenticate: Payment ...` challenge per payment option; pay one of them and retry the same request, same `Idempotency-Key`, with the signed credential in `Payment-Authorization: Payment ...` (or in `Authorization: Payment ...` when the management key is sent as `X-Api-Key`). A paid request answers `202`: the transfer was broadcast or the card was charged, and the payment is still being confirmed, so credits arrive asynchronously. Poll the URL in the `Location` header, `GET /api/v1/credits/purchases/{id}`, until `status` is `credited` or `failed`.",
         "operationId": "createCreditsPurchases",
         "parameters": [
-          {
-            "description": "The signed x402 credential; only for protocol x402. Keep the management key in Authorization or X-Api-Key.",
-            "in": "header",
-            "name": "payment-signature",
-            "required": false,
-            "schema": {
-              "description": "The signed x402 credential; only for protocol x402. Keep the management key in Authorization or X-Api-Key.",
-              "type": "string"
-            }
-          },
-          {
-            "description": "The MPP Payment credential; only for protocol mpp. Do not combine it with PAYMENT-SIGNATURE.",
-            "in": "header",
-            "name": "payment-authorization",
-            "required": false,
-            "schema": {
-              "description": "The MPP Payment credential; only for protocol mpp. Do not combine it with PAYMENT-SIGNATURE.",
-              "type": "string"
-            }
-          },
           {
             "description": "Identifies the purchase. Send the same value on the unpaid request and on the paid retry; use a new value for a new purchase.",
             "in": "header",
@@ -68495,19 +68508,11 @@
                 }
               },
               "Payment-Receipt": {
-                "description": "The payment reference on the request that paid: the transaction hash for a Tempo stablecoin or Base USDC payment, or the PaymentIntent ID for a card. An x402 payment also includes PAYMENT-RESPONSE. Absent when an earlier request already paid this purchase.",
+                "description": "The payment reference, on the request that paid: the transaction hash for a Tempo payment, or the PaymentIntent ID for a card. Absent when an earlier request already paid this purchase.",
                 "required": false,
                 "schema": {
-                  "description": "The payment reference on the request that paid: the transaction hash for a Tempo stablecoin or Base USDC payment, or the PaymentIntent ID for a card. An x402 payment also includes PAYMENT-RESPONSE. Absent when an earlier request already paid this purchase.",
+                  "description": "The payment reference, on the request that paid: the transaction hash for a Tempo payment, or the PaymentIntent ID for a card. Absent when an earlier request already paid this purchase.",
                   "example": "0x8f3c2b1a9e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3",
-                  "type": "string"
-                }
-              },
-              "PAYMENT-RESPONSE": {
-                "description": "The x402 settlement receipt. Credits still depend on Stripe confirmation; poll Location.",
-                "required": false,
-                "schema": {
-                  "description": "The x402 settlement receipt. Credits still depend on Stripe confirmation; poll Location.",
                   "type": "string"
                 }
               }
@@ -68553,7 +68558,7 @@
                 }
               }
             },
-            "description": "Payment required. The challenge is in `WWW-Authenticate` for MPP or `PAYMENT-REQUIRED` for x402; `Link: rel=\"help\"` and the `setup` field point to the agent setup guide.",
+            "description": "Payment required. An unpaid request carries the MPP challenge in `WWW-Authenticate`, and a `Link: rel=\"help\"` header plus a `setup` field pointing at the agent setup guide, `GET /api/v1/credits/purchases/setup`.",
             "headers": {
               "Link": {
                 "description": "The agent setup guide.",
@@ -68564,25 +68569,9 @@
                   "type": "string"
                 }
               },
-              "Location": {
-                "description": "For x402, save this purchase URL before paying. Within 24 hours, a retry without payment headers using the same body, key and protocol can recover it if the quoted total is unchanged and the account remains eligible to buy credits. Fee changes can cause a conflict and new funding restrictions can return 403 before recovery; use the saved URL or support then, never another payment.",
-                "required": false,
-                "schema": {
-                  "description": "For x402, save this purchase URL before paying. Within 24 hours, a retry without payment headers using the same body, key and protocol can recover it if the quoted total is unchanged and the account remains eligible to buy credits. Fee changes can cause a conflict and new funding restrictions can return 403 before recovery; use the saved URL or support then, never another payment.",
-                  "type": "string"
-                }
-              },
-              "PAYMENT-REQUIRED": {
-                "description": "Base USDC x402 challenge. Use a bound-client-capable mppx EVM client and retry with PAYMENT-SIGNATURE.",
-                "required": false,
-                "schema": {
-                  "description": "Base USDC x402 challenge. Use a bound-client-capable mppx EVM client and retry with PAYMENT-SIGNATURE.",
-                  "type": "string"
-                }
-              },
               "WWW-Authenticate": {
                 "description": "The MPP challenges, one per way to pay: `Payment id=\"...\", method=\"tempo\", intent=\"charge\", ...` for the selected stablecoin on Tempo and, when cards are offered, `Payment id=\"...\", method=\"stripe\", intent=\"charge\", ...` for a card. Pay one of them.",
-                "required": false,
+                "required": true,
                 "schema": {
                   "description": "The MPP challenges, one per way to pay: `Payment id=\"...\", method=\"tempo\", intent=\"charge\", ...` for the selected stablecoin on Tempo and, when cards are offered, `Payment id=\"...\", method=\"stripe\", intent=\"charge\", ...` for a card. Pay one of them.",
                   "type": "string"
@@ -68628,7 +68617,7 @@
                 "example": {
                   "error": {
                     "code": 409,
-                    "message": "This purchase is canceled and cannot accept payment. Do not pay again; use the original purchase URL or contact support to reconcile any uncertain earlier submission."
+                    "message": "Resource conflict. Please try again later."
                   }
                 },
                 "schema": {
@@ -68636,17 +68625,7 @@
                 }
               }
             },
-            "description": "The purchase quote conflicts, or an x402 purchase is terminal: canceled, failed, or unable to accept OUSD. Terminal purchases cannot accept another payment and retrying cannot create a challenge. Follow the message; do not pay again if an earlier submission is uncertain. Quote conflicts require the original purchase URL or support, not a fresh payment.",
-            "headers": {
-              "Location": {
-                "description": "The original purchase URL when known, including terminal x402 purchases.",
-                "required": false,
-                "schema": {
-                  "description": "The original purchase URL when known, including terminal x402 purchases.",
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Conflict - Resource conflict or concurrent modification"
           },
           "429": {
             "content": {
@@ -68688,13 +68667,13 @@
                 }
               }
             },
-            "description": "Temporarily unavailable, or the outcome of a payment is unknown. Follow the response message: `Location` alone does not identify the recovery action. Before settlement, retry the same POST with the same protocol, body and Idempotency-Key when instructed, preserving the same still-valid PAYMENT-SIGNATURE if supplied; GET cannot issue a missing challenge. Status GET never submits payments. A lost x402 settlement result may be recovered by retrying the exact original signed POST while the same purchase remains recoverable under the 24-hour and eligibility rules. Existing reservations keep their original price even if current fees change; an unsigned retry may instead conflict with the new quote. Never create another signature or payment. Otherwise poll the known purchase or contact support with `error.metadata.purchase_id`.",
+            "description": "Temporarily unavailable, or the outcome of a paid request is unknown. When the outcome is unknown and the purchase is known, `Location` and `error.metadata.purchase_id` name the purchase: poll it before paying again.",
             "headers": {
               "Location": {
-                "description": "Known purchase URL: `GET /api/v1/credits/purchases/{id}`. May accompany a pre-settlement preparation failure or an unknown payment outcome. Follow the response message to choose same-POST retry versus polling; this header alone does not establish payment submission.",
+                "description": "The purchase to poll: `GET /api/v1/credits/purchases/{id}`. Present when the outcome of a paid request is unknown and its purchase is known.",
                 "required": false,
                 "schema": {
-                  "description": "Known purchase URL: `GET /api/v1/credits/purchases/{id}`. May accompany a pre-settlement preparation failure or an unknown payment outcome. Follow the response message to choose same-POST retry versus polling; this header alone does not establish payment submission.",
+                  "description": "The purchase to poll: `GET /api/v1/credits/purchases/{id}`. Present when the outcome of a paid request is unknown and its purchase is known.",
                   "example": "/api/v1/credits/purchases/pi_3PqXyZ2eZvKYlo2C0abc1234",
                   "type": "string"
                 }
@@ -68751,7 +68730,7 @@
     },
     "/credits/purchases/{id}": {
       "get": {
-        "description": "Returns one agent credit purchase of the calling account, read from its Stripe PaymentIntent and any pending x402 Tempo payout. Poll this after a `202` until `status` is `credited` or `failed`. A failed Tempo payout can follow a completed Base payment: do not pay again; contact support with the purchase ID for reconciliation.",
+        "description": "Returns one agent credit purchase of the calling account, read from its Stripe PaymentIntent. Poll this after a `202` until `status` is `credited` or `failed`.",
         "operationId": "listCreditsPurchases",
         "parameters": [
           {
@@ -68877,36 +68856,15 @@
                 "example": {
                   "error": {
                     "code": 503,
-                    "message": "The payment could not be confirmed. Do not pay again; poll this purchase URL or contact support with this purchase ID.",
-                    "metadata": {
-                      "purchase_id": "pi_3PqXyZ2eZvKYlo2C0abc1234"
-                    }
+                    "message": "Service temporarily unavailable"
                   }
                 },
                 "schema": {
-                  "$ref": "#/components/schemas/CreditPurchaseUnavailableResponse"
+                  "$ref": "#/components/schemas/ServiceUnavailableResponse"
                 }
               }
             },
-            "description": "The purchase cannot currently be reconciled. An x402 reservation without a saved provider reference returns this error with Location and Retry-After, not a purchase data.status. GET only reads status; it never submits an authorization. A write-authorized retry of the exact original signed POST can recover a missing settlement result while that purchase remains recoverable; never sign another payment. Otherwise keep polling or contact support. Some provider mismatches and persistence failures omit Retry-After and require support instead; follow the response message.",
-            "headers": {
-              "Location": {
-                "description": "The owned purchase to recover.",
-                "required": false,
-                "schema": {
-                  "description": "The owned purchase to recover.",
-                  "type": "string"
-                }
-              },
-              "Retry-After": {
-                "description": "Seconds before polling again when the failure is retryable.",
-                "required": false,
-                "schema": {
-                  "description": "Seconds before polling again when the failure is retryable.",
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Service Unavailable - Service temporarily unavailable"
           }
         },
         "security": [
@@ -81090,6 +81048,17 @@
             }
           },
           {
+            "description": "Only return API keys with this tag: `team` matches the tag key with any value, `team:billing` that exact value (case-insensitive).",
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "description": "Only return API keys with this tag: `team` matches the tag key with any value, `team:billing` that exact value (case-insensitive).",
+              "example": "team:billing",
+              "type": "string"
+            }
+          },
+          {
             "description": "Only return API keys created by this user ID (the `creator_user_id` on each key). Requires a management key that can view key creators.",
             "in": "query",
             "name": "creator_user_id",
@@ -81309,6 +81278,42 @@
                             "example": "My Production Key",
                             "type": "string"
                           },
+                          "tags": {
+                            "description": "Custom key-value tags attached to this API key.",
+                            "example": [
+                              {
+                                "key": "team",
+                                "value": "billing"
+                              },
+                              {
+                                "key": "beta",
+                                "value": null
+                              }
+                            ],
+                            "items": {
+                              "properties": {
+                                "key": {
+                                  "description": "Tag key, as it was entered.",
+                                  "example": "team",
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "description": "Tag value, as it was entered, or null when the tag is just a key.",
+                                  "example": "billing",
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "value"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
                           "updated_at": {
                             "description": "ISO 8601 timestamp of when the API key was last updated",
                             "example": "2025-08-24T15:45:00Z",
@@ -81369,7 +81374,8 @@
                           "last_used_at",
                           "external_user",
                           "creator_user_id",
-                          "workspace_id"
+                          "workspace_id",
+                          "tags"
                         ],
                         "type": "object"
                       },
@@ -81602,6 +81608,39 @@
                     "minLength": 1,
                     "type": "string"
                   },
+                  "tags": {
+                    "description": "Custom key-value tags for the API key (at most 5, each tag key at most once). Keys are 1-32 characters of letters, numbers, spaces and - _ . /; the optional value is 1-64 characters and may also contain ':'. Matching is case-insensitive. Your plan limits how many distinct tag keys your account uses and how many distinct values each key has.",
+                    "example": [
+                      {
+                        "key": "team",
+                        "value": "billing"
+                      },
+                      {
+                        "key": "beta"
+                      }
+                    ],
+                    "items": {
+                      "properties": {
+                        "key": {
+                          "example": "team",
+                          "type": "string"
+                        },
+                        "value": {
+                          "example": "billing",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "key"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 5,
+                    "type": "array"
+                  },
                   "workspace_id": {
                     "description": "The workspace to create the API key in. Defaults to the default workspace for an organization-scoped management key, or to the management key's own workspace for a workspace-scoped one, which cannot create keys elsewhere.",
                     "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
@@ -81822,6 +81861,42 @@
                           "example": "My Production Key",
                           "type": "string"
                         },
+                        "tags": {
+                          "description": "Custom key-value tags attached to this API key.",
+                          "example": [
+                            {
+                              "key": "team",
+                              "value": "billing"
+                            },
+                            {
+                              "key": "beta",
+                              "value": null
+                            }
+                          ],
+                          "items": {
+                            "properties": {
+                              "key": {
+                                "description": "Tag key, as it was entered.",
+                                "example": "team",
+                                "type": "string"
+                              },
+                              "value": {
+                                "description": "Tag value, as it was entered, or null when the tag is just a key.",
+                                "example": "billing",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "value"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "updated_at": {
                           "description": "ISO 8601 timestamp of when the API key was last updated",
                           "example": "2025-08-24T15:45:00Z",
@@ -81882,7 +81957,8 @@
                         "last_used_at",
                         "external_user",
                         "creator_user_id",
-                        "workspace_id"
+                        "workspace_id",
+                        "tags"
                       ],
                       "type": "object"
                     },
@@ -82351,6 +82427,42 @@
                           "example": "My Production Key",
                           "type": "string"
                         },
+                        "tags": {
+                          "description": "Custom key-value tags attached to this API key.",
+                          "example": [
+                            {
+                              "key": "team",
+                              "value": "billing"
+                            },
+                            {
+                              "key": "beta",
+                              "value": null
+                            }
+                          ],
+                          "items": {
+                            "properties": {
+                              "key": {
+                                "description": "Tag key, as it was entered.",
+                                "example": "team",
+                                "type": "string"
+                              },
+                              "value": {
+                                "description": "Tag value, as it was entered, or null when the tag is just a key.",
+                                "example": "billing",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "value"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "updated_at": {
                           "description": "ISO 8601 timestamp of when the API key was last updated",
                           "example": "2025-08-24T15:45:00Z",
@@ -82411,7 +82523,8 @@
                         "last_used_at",
                         "external_user",
                         "creator_user_id",
-                        "workspace_id"
+                        "workspace_id",
+                        "tags"
                       ],
                       "type": "object"
                     }
@@ -82589,6 +82702,39 @@
                     "maxLength": 256,
                     "minLength": 1,
                     "type": "string"
+                  },
+                  "tags": {
+                    "description": "Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.",
+                    "example": [
+                      {
+                        "key": "team",
+                        "value": "billing"
+                      },
+                      {
+                        "key": "beta"
+                      }
+                    ],
+                    "items": {
+                      "properties": {
+                        "key": {
+                          "example": "team",
+                          "type": "string"
+                        },
+                        "value": {
+                          "example": "billing",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "key"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 5,
+                    "type": "array"
                   },
                   "workspace_id": {
                     "description": "Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.",
@@ -82804,6 +82950,42 @@
                           "example": "My Production Key",
                           "type": "string"
                         },
+                        "tags": {
+                          "description": "Custom key-value tags attached to this API key.",
+                          "example": [
+                            {
+                              "key": "team",
+                              "value": "billing"
+                            },
+                            {
+                              "key": "beta",
+                              "value": null
+                            }
+                          ],
+                          "items": {
+                            "properties": {
+                              "key": {
+                                "description": "Tag key, as it was entered.",
+                                "example": "team",
+                                "type": "string"
+                              },
+                              "value": {
+                                "description": "Tag value, as it was entered, or null when the tag is just a key.",
+                                "example": "billing",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "value"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "updated_at": {
                           "description": "ISO 8601 timestamp of when the API key was last updated",
                           "example": "2025-08-24T15:45:00Z",
@@ -82864,7 +83046,8 @@
                         "last_used_at",
                         "external_user",
                         "creator_user_id",
-                        "workspace_id"
+                        "workspace_id",
+                        "tags"
                       ],
                       "type": "object"
                     }

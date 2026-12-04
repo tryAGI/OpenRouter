@@ -9,6 +9,14 @@ namespace OpenRouter
     public sealed partial class QueryAnalyticsRequest
     {
         /// <summary>
+        /// Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, keys with the tag but no value under the key name, and keys without it under an empty string. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.<br/>
+        /// Example: team
+        /// </summary>
+        /// <example>team</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("api_key_tag_key")]
+        public string? ApiKeyTagKey { get; set; }
+
+        /// <summary>
         /// Group results by custom classifier tags, breaking down metrics by the specified dimension values. Requires an active classifier on the workspace.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("classifier_dimensions")]
@@ -83,6 +91,10 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="QueryAnalyticsRequest" /> class.
         /// </summary>
         /// <param name="metrics"></param>
+        /// <param name="apiKeyTagKey">
+        /// Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, keys with the tag but no value under the key name, and keys without it under an empty string. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.<br/>
+        /// Example: team
+        /// </param>
         /// <param name="classifierDimensions">
         /// Group results by custom classifier tags, breaking down metrics by the specified dimension values. Requires an active classifier on the workspace.
         /// </param>
@@ -109,6 +121,7 @@ namespace OpenRouter
 #endif
         public QueryAnalyticsRequest(
             global::System.Collections.Generic.IList<string> metrics,
+            string? apiKeyTagKey,
             global::OpenRouter.QueryAnalyticsRequestClassifierDimensions? classifierDimensions,
             global::OpenRouter.QueryAnalyticsRequestClassifierFilters? classifierFilters,
             global::System.Collections.Generic.IList<string>? dimensions,
@@ -119,6 +132,7 @@ namespace OpenRouter
             global::OpenRouter.QueryAnalyticsRequestOrderBy? orderBy,
             global::OpenRouter.QueryAnalyticsRequestTimeRange? timeRange)
         {
+            this.ApiKeyTagKey = apiKeyTagKey;
             this.ClassifierDimensions = classifierDimensions;
             this.ClassifierFilters = classifierFilters;
             this.Dimensions = dimensions;

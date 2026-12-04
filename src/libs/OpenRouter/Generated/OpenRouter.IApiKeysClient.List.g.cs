@@ -24,6 +24,10 @@ namespace OpenRouter
         /// Filter API keys by workspace ID. By default an organization-scoped management key gets the default workspace; a workspace-scoped management key always gets its own workspace and cannot list another.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
         /// </param>
+        /// <param name="tag">
+        /// Only return API keys with this tag: `team` matches the tag key with any value, `team:billing` that exact value (case-insensitive).<br/>
+        /// Example: team:billing
+        /// </param>
         /// <param name="creatorUserId">
         /// Only return API keys created by this user ID (the `creator_user_id` on each key). Requires a management key that can view key creators.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
@@ -36,6 +40,7 @@ namespace OpenRouter
             bool? includeExpired = default,
             int? offset = default,
             global::System.Guid? workspaceId = default,
+            string? tag = default,
             string? creatorUserId = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -59,6 +64,10 @@ namespace OpenRouter
         /// Filter API keys by workspace ID. By default an organization-scoped management key gets the default workspace; a workspace-scoped management key always gets its own workspace and cannot list another.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
         /// </param>
+        /// <param name="tag">
+        /// Only return API keys with this tag: `team` matches the tag key with any value, `team:billing` that exact value (case-insensitive).<br/>
+        /// Example: team:billing
+        /// </param>
         /// <param name="creatorUserId">
         /// Only return API keys created by this user ID (the `creator_user_id` on each key). Requires a management key that can view key creators.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
@@ -71,6 +80,7 @@ namespace OpenRouter
             bool? includeExpired = default,
             int? offset = default,
             global::System.Guid? workspaceId = default,
+            string? tag = default,
             string? creatorUserId = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

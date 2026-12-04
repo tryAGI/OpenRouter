@@ -649,6 +649,10 @@ namespace OpenRouter
         /// Name for the new API key<br/>
         /// Example: My New API Key
         /// </param>
+        /// <param name="tags">
+        /// Custom key-value tags for the API key (at most 5, each tag key at most once). Keys are 1-32 characters of letters, numbers, spaces and - _ . /; the optional value is 1-64 characters and may also contain ':'. Matching is case-insensitive. Your plan limits how many distinct tag keys your account uses and how many distinct values each key has.<br/>
+        /// Example: [{"key":"team","value":"billing"}, {"key":"beta"}]
+        /// </param>
         /// <param name="workspaceId">
         /// The workspace to create the API key in. Defaults to the default workspace for an organization-scoped management key, or to the management key's own workspace for a workspace-scoped one, which cannot create keys elsewhere.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
@@ -664,6 +668,7 @@ namespace OpenRouter
             bool? includeByokInLimit = default,
             double? limit = default,
             global::OpenRouter.CreateKeysRequestLimitReset? limitReset = default,
+            global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysRequestTag>? tags = default,
             global::System.Guid? workspaceId = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -677,6 +682,7 @@ namespace OpenRouter
                 Limit = limit,
                 LimitReset = limitReset,
                 Name = name,
+                Tags = tags,
                 WorkspaceId = workspaceId,
             };
 

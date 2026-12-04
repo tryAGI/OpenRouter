@@ -3,10 +3,10 @@
 namespace OpenRouter.JsonConverters
 {
     /// <inheritdoc />
-    public sealed class CreateCreditPurchaseRequestProtocolNullableJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::OpenRouter.CreateCreditPurchaseRequestProtocol?>
+    public sealed class ImageEndpointInputImageRoleJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::OpenRouter.ImageEndpointInputImageRole>
     {
         /// <inheritdoc />
-        public override global::OpenRouter.CreateCreditPurchaseRequestProtocol? Read(
+        public override global::OpenRouter.ImageEndpointInputImageRole Read(
             ref global::System.Text.Json.Utf8JsonReader reader,
             global::System.Type typeToConvert,
             global::System.Text.Json.JsonSerializerOptions options)
@@ -18,14 +18,14 @@ namespace OpenRouter.JsonConverters
                     var stringValue = reader.GetString();
                     if (stringValue != null)
                     {
-                        return global::OpenRouter.CreateCreditPurchaseRequestProtocolExtensions.ToEnum(stringValue);
+                        return global::OpenRouter.ImageEndpointInputImageRoleExtensions.ToEnum(stringValue) ?? default;
                     }
 
                     break;
                 }
                 case global::System.Text.Json.JsonTokenType.Null:
                 {
-                    return default(global::OpenRouter.CreateCreditPurchaseRequestProtocol?);
+                    return default(global::OpenRouter.ImageEndpointInputImageRole);
                 }
                 default:
                     throw new global::System.ArgumentOutOfRangeException(nameof(reader));
@@ -37,19 +37,12 @@ namespace OpenRouter.JsonConverters
         /// <inheritdoc />
         public override void Write(
             global::System.Text.Json.Utf8JsonWriter writer,
-            global::OpenRouter.CreateCreditPurchaseRequestProtocol? value,
+            global::OpenRouter.ImageEndpointInputImageRole value,
             global::System.Text.Json.JsonSerializerOptions options)
         {
             writer = writer ?? throw new global::System.ArgumentNullException(nameof(writer));
 
-            if (value == null)
-            {
-                writer.WriteNullValue();
-            }
-            else
-            {
-                writer.WriteStringValue(global::OpenRouter.CreateCreditPurchaseRequestProtocolExtensions.ToValueString(value.Value));
-            }
+            writer.WriteStringValue(global::OpenRouter.ImageEndpointInputImageRoleExtensions.ToValueString(value));
         }
     }
 }
