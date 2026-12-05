@@ -69,7 +69,7 @@ namespace OpenRouter
         public required global::System.Collections.Generic.Dictionary<string, global::OpenRouter.NativeTools> NativeTools { get; set; }
 
         /// <summary>
-        /// Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields; image and video generation report end-to-end latency. Only visible when authenticated with an API key or cookie.
+        /// Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures job submission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("perf_last_30m_by_workload")]
         public global::OpenRouter.PerfLast30mByWorkload? PerfLast30mByWorkload { get; set; }
@@ -240,7 +240,7 @@ namespace OpenRouter
         /// </param>
         /// <param name="maxPromptTokens"></param>
         /// <param name="perfLast30mByWorkload">
-        /// Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields; image and video generation report end-to-end latency. Only visible when authenticated with an API key or cookie.
+        /// Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures job submission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.
         /// </param>
         /// <param name="quantization"></param>
         /// <param name="serviceTier">

@@ -4,10 +4,16 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields; image and video generation report end-to-end latency. Only visible when authenticated with an API key or cookie.
+    /// Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures job submission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.
     /// </summary>
     public sealed partial class PerfLast30mByWorkload
     {
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("3d_generation")]
+        public global::OpenRouter.ThreeDGeneration? x3dGeneration { get; set; }
+
         /// <summary>
         ///
         /// </summary>
@@ -77,6 +83,7 @@ namespace OpenRouter
         /// <summary>
         /// Initializes a new instance of the <see cref="PerfLast30mByWorkload" /> class.
         /// </summary>
+        /// <param name="x3dGeneration"></param>
         /// <param name="decisions"></param>
         /// <param name="embeddings"></param>
         /// <param name="extractions"></param>
@@ -91,6 +98,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public PerfLast30mByWorkload(
+            global::OpenRouter.ThreeDGeneration? x3dGeneration,
             global::OpenRouter.Decisions? decisions,
             global::OpenRouter.Embeddings? embeddings,
             global::OpenRouter.Extractions? extractions,
@@ -102,6 +110,7 @@ namespace OpenRouter
             global::OpenRouter.Unknown? unknown,
             global::OpenRouter.VideoGeneration? videoGeneration)
         {
+            this.x3dGeneration = x3dGeneration;
             this.Decisions = decisions;
             this.Embeddings = embeddings;
             this.Extractions = extractions;

@@ -5,7 +5,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design; `video` is a reference video the generated audio is made for.<br/>
+    /// An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design, and `audio` is also the clip `separate_tracks` splits; `video` is a reference video the generated audio is made for.<br/>
     /// Example: {"type":"text"}
     /// </summary>
     public readonly partial struct SpeechInputModality : global::System.IEquatable<SpeechInputModality>
