@@ -9,7 +9,7 @@ namespace OpenRouter
     public sealed partial class QueryAnalyticsRequest
     {
         /// <summary>
-        /// Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, keys with the tag but no value under the key name, and keys without it under an empty string. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.<br/>
+        /// Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, and keys with the tag but no value under the key name. Keys without the tag are left out of the results. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.<br/>
         /// Example: team
         /// </summary>
         /// <example>team</example>
@@ -92,7 +92,7 @@ namespace OpenRouter
         /// </summary>
         /// <param name="metrics"></param>
         /// <param name="apiKeyTagKey">
-        /// Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, keys with the tag but no value under the key name, and keys without it under an empty string. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.<br/>
+        /// Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, and keys with the tag but no value under the key name. Keys without the tag are left out of the results. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.<br/>
         /// Example: team
         /// </param>
         /// <param name="classifierDimensions">

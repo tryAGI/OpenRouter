@@ -88,6 +88,10 @@ namespace OpenRouter
         /// Audio output format. Defaults to `pcm`, or to `mp3` when `timestamp_granularities` is nonempty.<br/>
         /// Example: pcm
         /// </param>
+        /// <param name="separateTracks">
+        /// Split one existing audio clip into separate tracks (speech, sound effects, background music) instead of generating speech. Requires exactly one `input_audio` part in `input_references` and no other parts, `voice` or `timestamp_granularities`, and `speed` omitted or `1`; `input` describes how to split the clip (for example "all speech in one track, background music in one track, all sound effects in one track"). The response is always JSON (`SpeechSeparatedTracksResponse`): `{tracks: [{type, description, audio, media_type}]}` with base64 audio, or `url` and `expires_at` per track when `output_delivery` is `url`. The audio defaults to `mp3` unless `response_format` is set. The whole output is buffered and capped at 10 MiB of decoded audio across all tracks inline, or 32 MiB with `url` delivery. With `output_delivery: "url"`, tracks fall back to inline base64 `audio` (no `url`) under the 10 MiB inline cap when a signed URL cannot be issued (zero-data-retention, missing workspace, or storage failure), so the 32 MiB cap only applies when storage is available. Only routed to endpoints that price track separation (`supported_parameters.separate_tracks` on the speech models list). Generated SDKs type the 200 response as binary audio; call the HTTP endpoint directly and parse the JSON.<br/>
+        /// Example: true
+        /// </param>
         /// <param name="sessionId">
         /// A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.<br/>
         /// Example: session-1234
@@ -127,6 +131,7 @@ namespace OpenRouter
             global::OpenRouter.SpeechRequestOutputDelivery? outputDelivery = default,
             global::OpenRouter.SpeechRequestProvider? provider = default,
             global::OpenRouter.SpeechRequestResponseFormat? responseFormat = default,
+            bool? separateTracks = default,
             string? sessionId = default,
             double? speed = default,
             global::OpenRouter.SpeechRequestStreamFormat? streamFormat = default,

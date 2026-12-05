@@ -17,11 +17,23 @@ namespace OpenRouter
         public required double Max { get; set; }
 
         /// <summary>
+        /// `input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("max_pixels")]
+        public int? MaxPixels { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("min")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required double Min { get; set; }
+
+        /// <summary>
+        /// `input_references` only: smallest accepted shorter side of each reference image, in pixels. Absent when none is declared.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("min_edge")]
+        public int? MinEdge { get; set; }
 
         /// <summary>
         ///
@@ -41,6 +53,12 @@ namespace OpenRouter
         /// </summary>
         /// <param name="max"></param>
         /// <param name="min"></param>
+        /// <param name="maxPixels">
+        /// `input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.
+        /// </param>
+        /// <param name="minEdge">
+        /// `input_references` only: smallest accepted shorter side of each reference image, in pixels. Absent when none is declared.
+        /// </param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -48,10 +66,14 @@ namespace OpenRouter
         public RangeCapability(
             double max,
             double min,
+            int? maxPixels,
+            int? minEdge,
             global::OpenRouter.RangeCapabilityType type)
         {
             this.Max = max;
+            this.MaxPixels = maxPixels;
             this.Min = min;
+            this.MinEdge = minEdge;
             this.Type = type;
         }
 

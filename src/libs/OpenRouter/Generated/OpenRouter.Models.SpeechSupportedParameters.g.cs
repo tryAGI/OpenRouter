@@ -23,6 +23,13 @@ namespace OpenRouter
         public global::OpenRouter.SpeechEnumParameter? ResponseFormat { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("separate_tracks")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.AllOfJsonConverter<global::OpenRouter.SpeechUnknownParameter, object>))]
+        public global::OpenRouter.AllOf<global::OpenRouter.SpeechUnknownParameter, object>? SeparateTracks { get; set; }
+
+        /// <summary>
         /// The accepted `speed` range. Absent: the provider documents no range; some providers still forward `speed`.<br/>
         /// Example: {"max":4,"min":0.25,"type":"range"}
         /// </summary>
@@ -67,6 +74,7 @@ namespace OpenRouter
         /// <param name="responseFormat">
         /// Example: {"type":"enum","values":["alloy","coral"]}
         /// </param>
+        /// <param name="separateTracks"></param>
         /// <param name="speed">
         /// The accepted `speed` range. Absent: the provider documents no range; some providers still forward `speed`.<br/>
         /// Example: {"max":4,"min":0.25,"type":"range"}
@@ -83,6 +91,7 @@ namespace OpenRouter
         public SpeechSupportedParameters(
             global::OpenRouter.SpeechUnknownParameter? instructions,
             global::OpenRouter.SpeechEnumParameter? responseFormat,
+            global::OpenRouter.AllOf<global::OpenRouter.SpeechUnknownParameter, object>? separateTracks,
             global::OpenRouter.SpeechRangeParameter? speed,
             global::OpenRouter.AllOf<global::OpenRouter.SpeechEnumParameter, object>? streamFormat,
             global::OpenRouter.AllOf<global::OpenRouter.SpeechEnumParameter, object>? timestampGranularities,
@@ -90,6 +99,7 @@ namespace OpenRouter
         {
             this.Instructions = instructions;
             this.ResponseFormat = responseFormat;
+            this.SeparateTracks = separateTracks;
             this.Speed = speed;
             this.StreamFormat = streamFormat;
             this.TimestampGranularities = timestampGranularities;

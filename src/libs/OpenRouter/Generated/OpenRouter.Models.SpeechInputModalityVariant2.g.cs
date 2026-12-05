@@ -9,7 +9,7 @@ namespace OpenRouter
     public sealed partial class SpeechInputModalityVariant2
     {
         /// <summary>
-        /// `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
+        /// `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder. An endpoint may accept a clip only for voice cloning, only for `separate_tracks`, or both: check `supported_parameters` for `separate_tracks` and `voice` before cloning a voice.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("supported_inputs")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -32,7 +32,7 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="SpeechInputModalityVariant2" /> class.
         /// </summary>
         /// <param name="supportedInputs">
-        /// `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
+        /// `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder. An endpoint may accept a clip only for voice cloning, only for `separate_tracks`, or both: check `supported_parameters` for `separate_tracks` and `voice` before cloning a voice.
         /// </param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
