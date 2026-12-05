@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures job submission to artifact storage, excluding download. Other workloads report time to first token or result.
+    /// Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.
     /// </summary>
     public sealed partial class TtsLatency
     {

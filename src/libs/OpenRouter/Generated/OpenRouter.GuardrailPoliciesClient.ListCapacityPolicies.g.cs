@@ -47,7 +47,7 @@ namespace OpenRouter
 
         /// <summary>
         /// List capacity policies<br/>
-        /// List the capacity policies in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// List the capacity policies in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="offset">
         /// Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned<br/>
@@ -83,7 +83,7 @@ namespace OpenRouter
         }
         /// <summary>
         /// List capacity policies<br/>
-        /// List the capacity policies in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// List the capacity policies in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="offset">
         /// Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned<br/>
@@ -441,7 +441,7 @@ namespace OpenRouter
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Forbidden - Authentication successful but insufficient permissions
+                            // Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;

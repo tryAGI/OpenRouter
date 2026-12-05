@@ -45,7 +45,7 @@ namespace OpenRouter
 
         /// <summary>
         /// Delete a capacity policy<br/>
-        /// Delete a capacity policy. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="id">
         /// Policy ID<br/>
@@ -75,7 +75,7 @@ namespace OpenRouter
         }
         /// <summary>
         /// Delete a capacity policy<br/>
-        /// Delete a capacity policy. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="id">
         /// Policy ID<br/>
@@ -424,7 +424,7 @@ namespace OpenRouter
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Forbidden - Authentication successful but insufficient permissions
+                            // Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;
