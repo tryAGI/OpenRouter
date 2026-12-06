@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.
+    /// Latency percentiles in milliseconds for this workload. Image and video generation report full end-to-end generation time, because their raw latency only measures request acknowledgement; every other workload reports time to first token or result.
     /// </summary>
     public sealed partial class EmbeddingsLatency
     {
