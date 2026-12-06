@@ -12,7 +12,6 @@
       "AppDisplayName": {
         "name": "X-OpenRouter-Title",
         "in": "header",
-        "x-speakeasy-name-override": "appTitle",
         "schema": {
           "type": "string"
         },
@@ -21,7 +20,6 @@
       "AppCategories": {
         "name": "X-OpenRouter-Categories",
         "in": "header",
-        "x-speakeasy-name-override": "appCategories",
         "schema": {
           "type": "string"
         },
@@ -7205,8 +7203,7 @@
             "type": "integer"
           },
           "error": {
-            "$ref": "#/components/schemas/ResponsesErrorField",
-            "nullable": true
+            "$ref": "#/components/schemas/ResponsesErrorField"
           },
           "frequency_penalty": {
             "format": "double",
@@ -7219,26 +7216,22 @@
             "type": "string"
           },
           "incomplete_details": {
-            "$ref": "#/components/schemas/IncompleteDetails",
-            "nullable": true
+            "$ref": "#/components/schemas/IncompleteDetails"
           },
           "instructions": {
-            "$ref": "#/components/schemas/BaseInputs",
-            "nullable": true
+            "$ref": "#/components/schemas/BaseInputs"
           },
           "max_output_tokens": {
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "max_tool_calls": {
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "metadata": {
             "$ref": "#/components/schemas/RequestMetadata"
@@ -7352,8 +7345,7 @@
             "$ref": "#/components/schemas/PromptCacheOptions"
           },
           "reasoning": {
-            "$ref": "#/components/schemas/BaseReasoningConfig",
-            "nullable": true
+            "$ref": "#/components/schemas/BaseReasoningConfig"
           },
           "safety_identifier": {
             "type": [
@@ -7378,8 +7370,7 @@
             ]
           },
           "text": {
-            "$ref": "#/components/schemas/TextConfig",
-            "nullable": true
+            "$ref": "#/components/schemas/TextConfig"
           },
           "tool_choice": {
             "$ref": "#/components/schemas/OpenAIResponsesToolChoice"
@@ -7503,8 +7494,7 @@
             "type": "array"
           },
           "top_logprobs": {
-            "type": "integer",
-            "nullable": true
+            "type": "integer"
           },
           "top_p": {
             "format": "double",
@@ -7514,8 +7504,7 @@
             ]
           },
           "truncation": {
-            "$ref": "#/components/schemas/Truncation",
-            "nullable": true
+            "$ref": "#/components/schemas/Truncation"
           },
           "usage": {
             "$ref": "#/components/schemas/OpenAIResponsesUsage"
@@ -9674,8 +9663,7 @@
                               },
                               "turns": {
                                 "description": "Upstream model calls the run made",
-                                "exclusiveMinimum": true,
-                                "minimum": 0,
+                                "exclusiveMinimum": 0,
                                 "type": "integer"
                               }
                             },
@@ -9947,8 +9935,7 @@
                                 "type": "number"
                               },
                               "channels": {
-                                "exclusiveMinimum": true,
-                                "minimum": 0,
+                                "exclusiveMinimum": 0,
                                 "type": "integer"
                               },
                               "data": {
@@ -9963,8 +9950,7 @@
                                 "type": "string"
                               },
                               "sample_rate": {
-                                "exclusiveMinimum": true,
-                                "minimum": 0,
+                                "exclusiveMinimum": 0,
                                 "type": "integer"
                               }
                             },
@@ -9987,13 +9973,11 @@
                                 "type": "number"
                               },
                               "byte_length": {
-                                "exclusiveMinimum": true,
-                                "minimum": 0,
+                                "exclusiveMinimum": 0,
                                 "type": "integer"
                               },
                               "channels": {
-                                "exclusiveMinimum": true,
-                                "minimum": 0,
+                                "exclusiveMinimum": 0,
                                 "type": "integer"
                               },
                               "format": {
@@ -10003,8 +9987,7 @@
                                 "type": "string"
                               },
                               "sample_rate": {
-                                "exclusiveMinimum": true,
-                                "minimum": 0,
+                                "exclusiveMinimum": 0,
                                 "type": "integer"
                               },
                               "sha256": {
@@ -18631,32 +18614,28 @@
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "presence_penalty": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "repetition_penalty": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "temperature": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "top_k": {
             "type": [
@@ -18669,8 +18648,7 @@
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           }
         },
         "type": [
@@ -18886,8 +18864,7 @@
           },
           "turns": {
             "description": "Upstream model calls the run made",
-            "exclusiveMinimum": true,
-            "minimum": 0,
+            "exclusiveMinimum": 0,
             "type": "integer"
           }
         },
@@ -32217,8 +32194,7 @@
                           },
                           "turns": {
                             "description": "Upstream model calls the run made",
-                            "exclusiveMinimum": true,
-                            "minimum": 0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           }
                         },
@@ -56023,8 +55999,7 @@
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "is_moderated": {
             "description": "Whether the top provider moderates content",
@@ -56037,8 +56012,7 @@
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           }
         },
         "required": [
@@ -59851,9 +59825,8 @@
           "upscale_factor": {
             "description": "Upscale factor for video upscaling models only. This parameter is not supported by video generation models.",
             "example": 2,
-            "exclusiveMinimum": true,
+            "exclusiveMinimum": 0,
             "format": "double",
-            "minimum": 0,
             "type": "number"
           },
           "user": {
@@ -66300,7 +66273,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -69248,7 +69222,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           }
         ],
@@ -69705,7 +69680,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           }
         ],
@@ -70514,7 +70490,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -70909,7 +70886,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -71058,9 +71036,9 @@
         },
         "summary": "List registered external users",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "list",
         "x-speakeasy-pagination": {
           "inputs": [
@@ -71199,9 +71177,9 @@
         },
         "summary": "Register an external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "create",
         "parameters": []
       },
@@ -71308,9 +71286,9 @@
         },
         "summary": "Deactivate a registered external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "delete"
       },
       "get": {
@@ -71434,9 +71412,9 @@
         },
         "summary": "Get a registered external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "get"
       },
       "patch": {
@@ -71557,9 +71535,9 @@
         },
         "summary": "Update a registered external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "update"
       },
       "parameters": [
@@ -73311,7 +73289,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -74093,7 +74072,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -74546,7 +74526,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -74988,7 +74969,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -75178,7 +75160,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -75363,7 +75346,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -77232,7 +77216,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -77955,7 +77940,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -78678,7 +78664,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -79401,7 +79388,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -81193,7 +81181,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -83767,7 +83756,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -85101,7 +85091,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -85564,7 +85555,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -86315,7 +86307,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -86791,7 +86784,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -88139,7 +88133,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -92088,7 +92083,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -92695,7 +92691,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -93337,7 +93334,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -94407,7 +94405,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -95124,7 +95123,8 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           }
         ],
@@ -95480,7 +95480,8 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           }
         ],
@@ -96872,7 +96873,8 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           }
         ],
@@ -98576,7 +98578,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -99291,7 +99294,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -100463,11 +100467,8 @@
     },
     {
       "name": "beta.responses",
-      "description": "Deprecated alias of responses. Use responses instead; scheduled for removal (sunset date TBD)."
-    },
-    {
-      "name": "End Users",
-      "description": "Deprecated alias of externalUsers. Use externalUsers instead; scheduled for removal (sunset date TBD)."
+      "deprecated": true,
+      "description": "Deprecated alias for responses endpoints. Use responses instead. Scheduled for removal (sunset date TBD)."
     }
   ],
   "x-retry-strategy": {
