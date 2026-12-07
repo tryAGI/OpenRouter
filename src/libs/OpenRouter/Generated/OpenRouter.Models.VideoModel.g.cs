@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Example: {"allowed_passthrough_parameters":["personGeneration","aspectRatio","negativePrompt","conditioningScale","enhancePrompt"],"canonical_slug":"google/veo-3.1-20260320","created":1774277148,"creativity":null,"description":"Google video generation model","generate_audio":true,"hugging_face_id":null,"id":"google/veo-3.1","input_modalities":[{"type":"text"},{"supported_inputs":{"role":{"type":"enum","values":["first_frame","last_frame"]}},"type":"image"}],"name":"Google: Veo 3.1","output_modalities":[{"supported_parameters":{"aspect_ratio":{"type":"enum","values":["16:9","9:16"]},"duration":{"type":"enum","values":[4,6,8]},"generate_audio":{"type":"boolean"},"resolution":{"type":"enum","values":["720p","1080p","4K"]},"seed":{"type":"integer"},"size":{"type":"enum","values":["1280x720","1080x1920","1920x1080","720x1280","3840x2160","2160x3840"]}},"type":"video"}],"pricing_skus":{"duration_seconds_with_audio":"0.40","duration_seconds_with_audio_4k":"0.60","duration_seconds_without_audio":"0.20","duration_seconds_without_audio_4k":"0.40"},"seed":true,"supported_aspect_ratios":["16:9","9:16"],"supported_durations":[4,6,8],"supported_frame_images":["first_frame","last_frame"],"supported_resolutions":["720p","1080p","4K"],"supported_sizes":["1280x720","1080x1920","1920x1080","720x1280","3840x2160","2160x3840"],"upscale_factor":null}
+    /// Example: {"allowed_passthrough_parameters":["personGeneration","aspectRatio","negativePrompt","conditioningScale","enhancePrompt"],"canonical_slug":"google/veo-3.1-20260320","created":1774277148,"creativity":null,"description":"Google video generation model","generate_audio":true,"hugging_face_id":null,"id":"google/veo-3.1","input_modalities":[{"type":"text"},{"supported_inputs":{"role":{"type":"enum","values":["first_frame","last_frame"]}},"type":"image"}],"name":"Google: Veo 3.1","output_modalities":[{"supported_parameters":{"aspect_ratio":{"type":"enum","values":["16:9","9:16"]},"duration":{"type":"enum","values":[4,6,8]},"generate_audio":{"type":"boolean"},"resolution":{"type":"enum","values":["720p","1080p","4K"]},"seed":{"type":"integer"},"size":{"type":"enum","values":["1280x720","1080x1920","1920x1080","720x1280","3840x2160","2160x3840"]}},"type":"video"}],"pricing_skus":{"duration_seconds_with_audio":"0.40","duration_seconds_with_audio_4k":"0.60","duration_seconds_without_audio":"0.20","duration_seconds_without_audio_4k":"0.40"},"required_input_modalities":[],"seed":true,"supported_aspect_ratios":["16:9","9:16"],"supported_durations":[4,6,8],"supported_frame_images":["first_frame","last_frame"],"supported_resolutions":["720p","1080p","4K"],"supported_sizes":["1280x720","1080x1920","1920x1080","720x1280","3840x2160","2160x3840"],"upscale_factor":null}
     /// </summary>
     public sealed partial class VideoModel
     {
@@ -99,6 +99,13 @@ namespace OpenRouter
         public global::System.Collections.Generic.Dictionary<string, string>? PricingSkus { get; set; }
 
         /// <summary>
+        /// Input modalities every request to the model must include (union of model-declared and adapter-enforced requirements). Empty when none are required.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("required_input_modalities")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::System.Collections.Generic.IList<global::OpenRouter.VideoModelRequiredInputModalitie> RequiredInputModalities { get; set; }
+
+        /// <summary>
         /// Whether the model supports deterministic generation via seed parameter
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("seed")]
@@ -168,6 +175,9 @@ namespace OpenRouter
         /// Display name of the model<br/>
         /// Example: GPT-4
         /// </param>
+        /// <param name="requiredInputModalities">
+        /// Input modalities every request to the model must include (union of model-declared and adapter-enforced requirements). Empty when none are required.
+        /// </param>
         /// <param name="creativity">
         /// Supported creativity levels for video upscaling models
         /// </param>
@@ -221,6 +231,7 @@ namespace OpenRouter
             global::System.DateTimeOffset created,
             string id,
             string name,
+            global::System.Collections.Generic.IList<global::OpenRouter.VideoModelRequiredInputModalitie> requiredInputModalities,
             global::System.Collections.Generic.IList<int>? creativity,
             string? description,
             bool? generateAudio,
@@ -248,6 +259,7 @@ namespace OpenRouter
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.OutputModalities = outputModalities;
             this.PricingSkus = pricingSkus;
+            this.RequiredInputModalities = requiredInputModalities ?? throw new global::System.ArgumentNullException(nameof(requiredInputModalities));
             this.Seed = seed;
             this.SupportedAspectRatios = supportedAspectRatios;
             this.SupportedDurations = supportedDurations;

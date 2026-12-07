@@ -60051,6 +60051,7 @@
             "duration_seconds_without_audio": "0.20",
             "duration_seconds_without_audio_4k": "0.40"
           },
+          "required_input_modalities": [],
           "seed": true,
           "supported_aspect_ratios": [
             "16:9",
@@ -60163,6 +60164,20 @@
               "object",
               "null"
             ]
+          },
+          "required_input_modalities": {
+            "description": "Input modalities every request to the model must include (union of model-declared and adapter-enforced requirements). Empty when none are required.",
+            "items": {
+              "enum": [
+                "text",
+                "image",
+                "audio",
+                "video"
+              ],
+              "type": "string",
+              "x-speakeasy-unknown-values": "allow"
+            },
+            "type": "array"
           },
           "seed": {
             "description": "Whether the model supports deterministic generation via seed parameter",
@@ -60379,7 +60394,8 @@
           "creativity",
           "generate_audio",
           "seed",
-          "allowed_passthrough_parameters"
+          "allowed_passthrough_parameters",
+          "required_input_modalities"
         ],
         "type": "object"
       },
@@ -60472,6 +60488,7 @@
                 "duration_seconds_without_audio": "0.20",
                 "duration_seconds_without_audio_4k": "0.40"
               },
+              "required_input_modalities": [],
               "seed": true,
               "supported_aspect_ratios": [
                 "16:9",
@@ -98460,6 +98477,7 @@
                         "duration_seconds_without_audio": "0.20",
                         "duration_seconds_without_audio_4k": "0.40"
                       },
+                      "required_input_modalities": [],
                       "seed": true,
                       "supported_aspect_ratios": [
                         "16:9",
