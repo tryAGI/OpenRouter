@@ -860,6 +860,10 @@ namespace OpenRouter
         /// Exact pixel dimensions of the generated video in "WIDTHxHEIGHT" format (e.g. "1280x720"). Interchangeable with resolution + aspect_ratio.<br/>
         /// Example: 1280x720
         /// </param>
+        /// <param name="task">
+        /// What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.<br/>
+        /// Example: edit
+        /// </param>
         /// <param name="trace">
         /// Metadata for observability and tracing. Known keys (trace_id, trace_name, span_name, generation_name, parent_span_id) have special handling. Additional keys are passed through as custom metadata to configured broadcast destinations.<br/>
         /// Example: {"trace_id":"trace-abc123","trace_name":"my-app-trace"}
@@ -891,6 +895,7 @@ namespace OpenRouter
             int? seed = default,
             string? sessionId = default,
             string? size = default,
+            global::OpenRouter.VideoGenerationRequestTask? task = default,
             global::OpenRouter.TraceConfig? trace = default,
             double? upscaleFactor = default,
             string? user = default,
@@ -914,6 +919,7 @@ namespace OpenRouter
                 Seed = seed,
                 SessionId = sessionId,
                 Size = size,
+                Task = task,
                 Trace = trace,
                 UpscaleFactor = upscaleFactor,
                 User = user,

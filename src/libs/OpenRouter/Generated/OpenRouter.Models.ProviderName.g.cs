@@ -69,6 +69,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ProviderName AnyScale { get; } = new("AnyScale");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ProviderName ArceeAi { get; } = new("Arcee AI");
 
         /// <summary>
@@ -270,6 +275,11 @@ namespace OpenRouter
         ///
         /// </summary>
         public static ProviderName HeyGen { get; } = new("HeyGen");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ProviderName Hyperbolic { get; } = new("Hyperbolic");
 
         /// <summary>
         ///
@@ -678,6 +688,7 @@ namespace OpenRouter
                 "Ambient" => Ambient,
                 "Ant Digital" => AntDigital,
                 "Anthropic" => Anthropic,
+                "AnyScale" => AnyScale,
                 "Arcee AI" => ArceeAi,
                 "AssemblyAI" => AssemblyAI,
                 "AtlasCloud" => AtlasCloud,
@@ -719,6 +730,7 @@ namespace OpenRouter
                 "Google AI Studio" => GoogleAiStudio,
                 "Groq" => Groq,
                 "HeyGen" => HeyGen,
+                "Hyperbolic" => Hyperbolic,
                 "Inception" => Inception,
                 "Inceptron" => Inceptron,
                 "Inferact vLLM" => InferactVLLM,
@@ -815,6 +827,7 @@ namespace OpenRouter
             "Ambient" => true,
             "Ant Digital" => true,
             "Anthropic" => true,
+            "AnyScale" => true,
             "Arcee AI" => true,
             "AssemblyAI" => true,
             "AtlasCloud" => true,
@@ -856,6 +869,7 @@ namespace OpenRouter
             "Google AI Studio" => true,
             "Groq" => true,
             "HeyGen" => true,
+            "Hyperbolic" => true,
             "Inception" => true,
             "Inceptron" => true,
             "Inferact vLLM" => true,

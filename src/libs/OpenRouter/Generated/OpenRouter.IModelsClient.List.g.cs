@@ -187,12 +187,12 @@ namespace OpenRouter
         /// Example: 100
         /// </param>
         /// <param name="minMultilingualIndex">
-        /// Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.<br/>
-        /// Example: 0.5F
+        /// Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 50
         /// </param>
         /// <param name="maxMultilingualIndex">
-        /// Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.<br/>
-        /// Example: 1
+        /// Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 100
         /// </param>
         /// <param name="minDecisionIndex">
         /// Minimum Artificial Analysis Decision Index score (0-100); unscored models are excluded.<br/>
@@ -449,12 +449,12 @@ namespace OpenRouter
         /// Example: 100
         /// </param>
         /// <param name="minMultilingualIndex">
-        /// Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.<br/>
-        /// Example: 0.5F
+        /// Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 50
         /// </param>
         /// <param name="maxMultilingualIndex">
-        /// Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.<br/>
-        /// Example: 1
+        /// Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 100
         /// </param>
         /// <param name="minDecisionIndex">
         /// Minimum Artificial Analysis Decision Index score (0-100); unscored models are excluded.<br/>

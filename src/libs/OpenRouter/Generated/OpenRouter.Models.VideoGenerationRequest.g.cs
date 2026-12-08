@@ -122,6 +122,15 @@ namespace OpenRouter
         public string? Size { get; set; }
 
         /// <summary>
+        /// What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.<br/>
+        /// Example: edit
+        /// </summary>
+        /// <example>edit</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("task")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.VideoGenerationRequestTaskJsonConverter))]
+        public global::OpenRouter.VideoGenerationRequestTask? Task { get; set; }
+
+        /// <summary>
         /// Metadata for observability and tracing. Known keys (trace_id, trace_name, span_name, generation_name, parent_span_id) have special handling. Additional keys are passed through as custom metadata to configured broadcast destinations.<br/>
         /// Example: {"trace_id":"trace-abc123","trace_name":"my-app-trace"}
         /// </summary>
@@ -207,6 +216,10 @@ namespace OpenRouter
         /// Exact pixel dimensions of the generated video in "WIDTHxHEIGHT" format (e.g. "1280x720"). Interchangeable with resolution + aspect_ratio.<br/>
         /// Example: 1280x720
         /// </param>
+        /// <param name="task">
+        /// What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.<br/>
+        /// Example: edit
+        /// </param>
         /// <param name="trace">
         /// Metadata for observability and tracing. Known keys (trace_id, trace_name, span_name, generation_name, parent_span_id) have special handling. Additional keys are passed through as custom metadata to configured broadcast destinations.<br/>
         /// Example: {"trace_id":"trace-abc123","trace_name":"my-app-trace"}
@@ -238,6 +251,7 @@ namespace OpenRouter
             int? seed,
             string? sessionId,
             string? size,
+            global::OpenRouter.VideoGenerationRequestTask? task,
             global::OpenRouter.TraceConfig? trace,
             double? upscaleFactor,
             string? user)
@@ -257,6 +271,7 @@ namespace OpenRouter
             this.Seed = seed;
             this.SessionId = sessionId;
             this.Size = size;
+            this.Task = task;
             this.Trace = trace;
             this.UpscaleFactor = upscaleFactor;
             this.User = user;

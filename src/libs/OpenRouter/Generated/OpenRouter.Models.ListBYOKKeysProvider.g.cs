@@ -80,6 +80,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ListBYOKKeysProvider Anyscale { get; } = new("anyscale");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ListBYOKKeysProvider ArceeAi { get; } = new("arcee-ai");
 
         /// <summary>
@@ -271,6 +276,11 @@ namespace OpenRouter
         ///
         /// </summary>
         public static ListBYOKKeysProvider Heygen { get; } = new("heygen");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ListBYOKKeysProvider Hyperbolic { get; } = new("hyperbolic");
 
         /// <summary>
         ///
@@ -686,6 +696,7 @@ namespace OpenRouter
                 "antdigital" => Antdigital,
                 "anthropic" => Anthropic,
                 "anthropic/2" => Anthropic2,
+                "anyscale" => Anyscale,
                 "arcee-ai" => ArceeAi,
                 "assemblyai" => Assemblyai,
                 "atlas-cloud" => AtlasCloud,
@@ -725,6 +736,7 @@ namespace OpenRouter
                 "google-vertex" => GoogleVertex,
                 "groq" => Groq,
                 "heygen" => Heygen,
+                "hyperbolic" => Hyperbolic,
                 "inception" => Inception,
                 "inceptron" => Inceptron,
                 "inferact-vllm" => InferactVllm,
@@ -824,6 +836,7 @@ namespace OpenRouter
             "antdigital" => true,
             "anthropic" => true,
             "anthropic/2" => true,
+            "anyscale" => true,
             "arcee-ai" => true,
             "assemblyai" => true,
             "atlas-cloud" => true,
@@ -863,6 +876,7 @@ namespace OpenRouter
             "google-vertex" => true,
             "groq" => true,
             "heygen" => true,
+            "hyperbolic" => true,
             "inception" => true,
             "inceptron" => true,
             "inferact-vllm" => true,

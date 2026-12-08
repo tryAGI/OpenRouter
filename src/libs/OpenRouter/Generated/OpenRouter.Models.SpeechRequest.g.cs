@@ -126,7 +126,7 @@ namespace OpenRouter
         public string? User { get; set; }
 
         /// <summary>
-        /// Voice identifier (provider-specific). Required by most providers; only Seed Audio, HeyGen, Fish Audio, AssemblyAI, Speechify accept requests without it.<br/>
+        /// Voice identifier (provider-specific). Required by most providers; only Seed Audio, HeyGen, Fish Audio, AssemblyAI, Speechify, Qwen-Audio 3.1 TTS Next accept requests without it. Qwen-Audio 3.1 TTS Next ignores it; describe the speaker in `input` instead.<br/>
         /// Example: en_paul_neutral
         /// </summary>
         /// <example>en_paul_neutral</example>
@@ -198,7 +198,7 @@ namespace OpenRouter
         /// Example: user-1234
         /// </param>
         /// <param name="voice">
-        /// Voice identifier (provider-specific). Required by most providers; only Seed Audio, HeyGen, Fish Audio, AssemblyAI, Speechify accept requests without it.<br/>
+        /// Voice identifier (provider-specific). Required by most providers; only Seed Audio, HeyGen, Fish Audio, AssemblyAI, Speechify, Qwen-Audio 3.1 TTS Next accept requests without it. Qwen-Audio 3.1 TTS Next ignores it; describe the speaker in `input` instead.<br/>
         /// Example: en_paul_neutral
         /// </param>
 #if NET7_0_OR_GREATER
