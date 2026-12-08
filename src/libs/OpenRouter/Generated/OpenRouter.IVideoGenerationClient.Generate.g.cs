@@ -72,6 +72,10 @@ namespace OpenRouter
         /// <param name="provider">
         /// Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
         /// </param>
+        /// <param name="quality">
+        /// Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.<br/>
+        /// Example: high
+        /// </param>
         /// <param name="resolution">
         /// Resolution of the generated video<br/>
         /// Example: 720p
@@ -118,6 +122,7 @@ namespace OpenRouter
             string? previousJobId = default,
             string? prompt = default,
             global::OpenRouter.VideoGenerationRequestProvider? provider = default,
+            global::OpenRouter.VideoGenerationRequestQuality? quality = default,
             global::OpenRouter.VideoGenerationRequestResolution? resolution = default,
             int? seed = default,
             string? sessionId = default,

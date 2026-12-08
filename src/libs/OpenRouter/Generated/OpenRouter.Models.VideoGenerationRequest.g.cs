@@ -91,6 +91,15 @@ namespace OpenRouter
         public global::OpenRouter.VideoGenerationRequestProvider? Provider { get; set; }
 
         /// <summary>
+        /// Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.<br/>
+        /// Example: high
+        /// </summary>
+        /// <example>high</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("quality")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.VideoGenerationRequestQualityJsonConverter))]
+        public global::OpenRouter.VideoGenerationRequestQuality? Quality { get; set; }
+
+        /// <summary>
         /// Resolution of the generated video<br/>
         /// Example: 720p
         /// </summary>
@@ -201,6 +210,10 @@ namespace OpenRouter
         /// <param name="provider">
         /// Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
         /// </param>
+        /// <param name="quality">
+        /// Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.<br/>
+        /// Example: high
+        /// </param>
         /// <param name="resolution">
         /// Resolution of the generated video<br/>
         /// Example: 720p
@@ -247,6 +260,7 @@ namespace OpenRouter
             string? previousJobId,
             string? prompt,
             global::OpenRouter.VideoGenerationRequestProvider? provider,
+            global::OpenRouter.VideoGenerationRequestQuality? quality,
             global::OpenRouter.VideoGenerationRequestResolution? resolution,
             int? seed,
             string? sessionId,
@@ -267,6 +281,7 @@ namespace OpenRouter
             this.PreviousJobId = previousJobId;
             this.Prompt = prompt;
             this.Provider = provider;
+            this.Quality = quality;
             this.Resolution = resolution;
             this.Seed = seed;
             this.SessionId = sessionId;

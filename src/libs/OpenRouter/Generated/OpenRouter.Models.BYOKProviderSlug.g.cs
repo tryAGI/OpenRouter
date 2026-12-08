@@ -235,6 +235,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static BYOKProviderSlug Fal { get; } = new("fal");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static BYOKProviderSlug Featherless { get; } = new("featherless");
 
         /// <summary>
@@ -727,6 +732,7 @@ namespace OpenRouter
                 "digitalocean" => Digitalocean,
                 "doubleword" => Doubleword,
                 "elevenlabs" => Elevenlabs,
+                "fal" => Fal,
                 "featherless" => Featherless,
                 "fireworks" => Fireworks,
                 "fish-audio" => FishAudio,
@@ -867,6 +873,7 @@ namespace OpenRouter
             "digitalocean" => true,
             "doubleword" => true,
             "elevenlabs" => true,
+            "fal" => true,
             "featherless" => true,
             "fireworks" => true,
             "fish-audio" => true,

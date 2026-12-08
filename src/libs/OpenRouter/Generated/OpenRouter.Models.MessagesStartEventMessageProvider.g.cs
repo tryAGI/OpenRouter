@@ -259,6 +259,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static MessagesStartEventMessageProvider Fal { get; } = new("Fal");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static MessagesStartEventMessageProvider Featherless { get; } = new("Featherless");
 
         /// <summary>
@@ -856,6 +861,7 @@ namespace OpenRouter
                 "ElevenLabs" => ElevenLabs,
                 "Enfer" => Enfer,
                 "FakeProvider" => FakeProvider,
+                "Fal" => Fal,
                 "Featherless" => Featherless,
                 "Fireworks" => Fireworks,
                 "Fish Audio" => FishAudio,
@@ -1021,6 +1027,7 @@ namespace OpenRouter
             "ElevenLabs" => true,
             "Enfer" => true,
             "FakeProvider" => true,
+            "Fal" => true,
             "Featherless" => true,
             "Fireworks" => true,
             "Fish Audio" => true,
