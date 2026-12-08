@@ -234,6 +234,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ProviderName Fal { get; } = new("Fal");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ProviderName Featherless { get; } = new("Featherless");
 
         /// <summary>
@@ -721,6 +726,7 @@ namespace OpenRouter
                 "Doubleword" => Doubleword,
                 "ElevenLabs" => ElevenLabs,
                 "FakeProvider" => FakeProvider,
+                "Fal" => Fal,
                 "Featherless" => Featherless,
                 "Fireworks" => Fireworks,
                 "Fish Audio" => FishAudio,
@@ -860,6 +866,7 @@ namespace OpenRouter
             "Doubleword" => true,
             "ElevenLabs" => true,
             "FakeProvider" => true,
+            "Fal" => true,
             "Featherless" => true,
             "Fireworks" => true,
             "Fish Audio" => true,

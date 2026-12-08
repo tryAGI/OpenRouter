@@ -306,6 +306,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("fal")]
+        public object? Fal { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("featherless")]
         public object? Featherless { get; set; }
 
@@ -1027,6 +1033,7 @@ namespace OpenRouter
         /// <param name="elevenlabs"></param>
         /// <param name="enfer"></param>
         /// <param name="fakeProvider"></param>
+        /// <param name="fal"></param>
         /// <param name="featherless"></param>
         /// <param name="fireworks"></param>
         /// <param name="fishAudio"></param>
@@ -1191,6 +1198,7 @@ namespace OpenRouter
             object? elevenlabs,
             object? enfer,
             object? fakeProvider,
+            object? fal,
             object? featherless,
             object? fireworks,
             object? fishAudio,
@@ -1352,6 +1360,7 @@ namespace OpenRouter
             this.Elevenlabs = elevenlabs;
             this.Enfer = enfer;
             this.FakeProvider = fakeProvider;
+            this.Fal = fal;
             this.Featherless = featherless;
             this.Fireworks = fireworks;
             this.FishAudio = fishAudio;
