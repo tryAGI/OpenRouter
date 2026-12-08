@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Example: {"allowed_passthrough_parameters":["personGeneration","aspectRatio","negativePrompt","conditioningScale","enhancePrompt"],"canonical_slug":"google/veo-3.1-20260320","created":1774277148,"creativity":null,"description":"Google video generation model","generate_audio":true,"hugging_face_id":null,"id":"google/veo-3.1","input_modalities":[{"type":"text"},{"supported_inputs":{"role":{"type":"enum","values":["first_frame","last_frame"]}},"type":"image"}],"name":"Google: Veo 3.1","output_modalities":[{"supported_parameters":{"aspect_ratio":{"type":"enum","values":["16:9","9:16"]},"duration":{"type":"enum","values":[4,6,8]},"generate_audio":{"type":"boolean"},"resolution":{"type":"enum","values":["720p","1080p","4K"]},"seed":{"type":"integer"},"size":{"type":"enum","values":["1280x720","1080x1920","1920x1080","720x1280","3840x2160","2160x3840"]}},"type":"video"}],"pricing_skus":{"duration_seconds_with_audio":"0.40","duration_seconds_with_audio_4k":"0.60","duration_seconds_without_audio":"0.20","duration_seconds_without_audio_4k":"0.40"},"required_input_modalities":[],"seed":true,"supported_aspect_ratios":["16:9","9:16"],"supported_durations":[4,6,8],"supported_frame_images":["first_frame","last_frame"],"supported_resolutions":["720p","1080p","4K"],"supported_sizes":["1280x720","1080x1920","1920x1080","720x1280","3840x2160","2160x3840"],"upscale_factor":null}
+    /// Example: {"allowed_passthrough_parameters":["personGeneration","aspectRatio","negativePrompt","conditioningScale","enhancePrompt"],"canonical_slug":"google/veo-3.1-20260320","created":1774277148,"creativity":null,"description":"Google video generation model","generate_audio":true,"hugging_face_id":null,"id":"google/veo-3.1","input_modalities":[{"type":"text"},{"supported_inputs":{"role":{"type":"enum","values":["first_frame","last_frame"]}},"type":"image"}],"name":"Google: Veo 3.1","output_modalities":[{"supported_parameters":{"aspect_ratio":{"type":"enum","values":["16:9","9:16"]},"duration":{"type":"enum","values":[4,6,8]},"generate_audio":{"type":"boolean"},"resolution":{"type":"enum","values":["720p","1080p","4K"]},"seed":{"type":"integer"},"size":{"type":"enum","values":["1280x720","1080x1920","1920x1080","720x1280","3840x2160","2160x3840"]}},"type":"video"}],"pricing_skus":{"duration_seconds_with_audio":"0.40","duration_seconds_with_audio_4k":"0.60","duration_seconds_without_audio":"0.20","duration_seconds_without_audio_4k":"0.40"},"required_input_modalities":["text"],"seed":true,"supported_aspect_ratios":["16:9","9:16"],"supported_durations":[4,6,8],"supported_frame_images":["first_frame","last_frame"],"supported_resolutions":["720p","1080p","4K"],"supported_sizes":["1280x720","1080x1920","1920x1080","720x1280","3840x2160","2160x3840"],"supported_tasks":null,"upscale_factor":null}
     /// </summary>
     public sealed partial class VideoModel
     {
@@ -49,7 +49,7 @@ namespace OpenRouter
         public string? Description { get; set; }
 
         /// <summary>
-        /// Whether the model supports generating audio alongside video
+        /// Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("generate_audio")]
         public bool? GenerateAudio { get; set; }
@@ -99,7 +99,7 @@ namespace OpenRouter
         public global::System.Collections.Generic.Dictionary<string, string>? PricingSkus { get; set; }
 
         /// <summary>
-        /// Input modalities every request to the model must include (union of model-declared and adapter-enforced requirements). Empty when none are required.
+        /// Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("required_input_modalities")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -142,6 +142,12 @@ namespace OpenRouter
         public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedSize>? SupportedSizes { get; set; }
 
         /// <summary>
+        /// Request task values the model accepts (generate, edit, extend). Null means generate only.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("supported_tasks")]
+        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedTask>? SupportedTasks { get; set; }
+
+        /// <summary>
         /// Supported upscale factor range for video upscaling models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("upscale_factor")]
@@ -176,7 +182,7 @@ namespace OpenRouter
         /// Example: GPT-4
         /// </param>
         /// <param name="requiredInputModalities">
-        /// Input modalities every request to the model must include (union of model-declared and adapter-enforced requirements). Empty when none are required.
+        /// Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference).
         /// </param>
         /// <param name="creativity">
         /// Supported creativity levels for video upscaling models
@@ -186,7 +192,7 @@ namespace OpenRouter
         /// Example: GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.
         /// </param>
         /// <param name="generateAudio">
-        /// Whether the model supports generating audio alongside video
+        /// Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)
         /// </param>
         /// <param name="huggingFaceId">
         /// Hugging Face model identifier, if applicable<br/>
@@ -219,6 +225,9 @@ namespace OpenRouter
         /// <param name="supportedSizes">
         /// Supported output sizes (width x height)
         /// </param>
+        /// <param name="supportedTasks">
+        /// Request task values the model accepts (generate, edit, extend). Null means generate only.
+        /// </param>
         /// <param name="upscaleFactor">
         /// Supported upscale factor range for video upscaling models
         /// </param>
@@ -245,6 +254,7 @@ namespace OpenRouter
             global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedFrameImage>? supportedFrameImages,
             global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedResolution>? supportedResolutions,
             global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedSize>? supportedSizes,
+            global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedTask>? supportedTasks,
             global::OpenRouter.VideoModelUpscaleFactor? upscaleFactor)
         {
             this.AllowedPassthroughParameters = allowedPassthroughParameters ?? throw new global::System.ArgumentNullException(nameof(allowedPassthroughParameters));
@@ -266,6 +276,7 @@ namespace OpenRouter
             this.SupportedFrameImages = supportedFrameImages;
             this.SupportedResolutions = supportedResolutions;
             this.SupportedSizes = supportedSizes;
+            this.SupportedTasks = supportedTasks;
             this.UpscaleFactor = upscaleFactor;
         }
 

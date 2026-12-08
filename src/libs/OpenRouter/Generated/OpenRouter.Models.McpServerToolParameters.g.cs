@@ -23,6 +23,12 @@ namespace OpenRouter
         public string? Authorization { get; set; }
 
         /// <summary>
+        /// ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of server_url, authorization and headers. OpenRouter reaches the connection's server with its stored credential, which never leaves OpenRouter's vault. Needs deferred_tools. Not yet available: a request naming one is refused until stored connections are enabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("connection_id")]
+        public string? ConnectionId { get; set; }
+
+        /// <summary>
         /// Provider-defined connector identifier, forwarded as written to providers that run MCP themselves.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("connector_id")]
@@ -83,6 +89,9 @@ namespace OpenRouter
         /// <param name="authorization">
         /// OAuth access token sent as the Authorization bearer to the server.
         /// </param>
+        /// <param name="connectionId">
+        /// ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of server_url, authorization and headers. OpenRouter reaches the connection's server with its stored credential, which never leaves OpenRouter's vault. Needs deferred_tools. Not yet available: a request naming one is refused until stored connections are enabled.
+        /// </param>
         /// <param name="connectorId">
         /// Provider-defined connector identifier, forwarded as written to providers that run MCP themselves.
         /// </param>
@@ -106,6 +115,7 @@ namespace OpenRouter
             string serverLabel,
             global::OpenRouter.AnyOf<global::System.Collections.Generic.IList<string>, global::OpenRouter.McpServerToolParametersAllowedTools>? allowedTools,
             string? authorization,
+            string? connectionId,
             string? connectorId,
             global::System.Collections.Generic.Dictionary<string, string>? headers,
             global::OpenRouter.AnyOf<global::OpenRouter.McpServerToolParametersRequireApprovalVariant1, global::OpenRouter.McpServerToolParametersRequireApprovalVariant2?, global::OpenRouter.McpServerToolParametersRequireApprovalVariant3?>? requireApproval,
@@ -114,6 +124,7 @@ namespace OpenRouter
         {
             this.AllowedTools = allowedTools;
             this.Authorization = authorization;
+            this.ConnectionId = connectionId;
             this.ConnectorId = connectorId;
             this.Headers = headers;
             this.RequireApproval = requireApproval;

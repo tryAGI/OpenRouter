@@ -78,6 +78,9 @@ namespace OpenRouter
         /// Example: [{"model":"claude-opus-4-8"}]
         /// </param>
         /// <param name="maxTokens"></param>
+        /// <param name="mcpServers">
+        /// MCP servers whose tools the model can call. Used only with deferred_tools: OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored.
+        /// </param>
         /// <param name="messages"></param>
         /// <param name="metadata"></param>
         /// <param name="model"></param>
@@ -131,6 +134,7 @@ namespace OpenRouter
             global::OpenRouter.DeferredToolsControl? deferredTools = default,
             global::System.Collections.Generic.IList<global::OpenRouter.MessagesFallbackParam>? fallbacks = default,
             int? maxTokens = default,
+            global::System.Collections.Generic.IList<global::OpenRouter.MessagesMcpServer>? mcpServers = default,
             global::System.Collections.Generic.IList<global::OpenRouter.MessagesMessageParam>? messages = default,
             global::OpenRouter.MessagesRequestMetadata? metadata = default,
             global::System.Collections.Generic.IList<string>? models = default,

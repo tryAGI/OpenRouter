@@ -7,7 +7,7 @@ namespace OpenRouter
 {
     /// <summary>
     /// One model's Artificial Analysis index scores. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes.<br/>
-    /// Example: {"agentic_index":null,"coding_index":null,"cyber_index":36.4,"decision_index":75.7,"display_name":"GPT-4o","economics_index":57.2,"engineering_index":60.4,"finance_and_accounting_index":58.1,"healthcare_and_medical_index":56.9,"intelligence_index":71.4,"legal_index":52.3,"model_permaslug":"openai/gpt-4o","multilingual_index":0.82,"openness_index":33.3,"pricing":{"completion":"0.00001","prompt":"0.0000025"},"source":"artificial-analysis","strategy_and_ops_index":61.7}
+    /// Example: {"agentic_index":null,"coding_index":null,"cyber_index":36.4,"decision_index":75.7,"display_name":"GPT-4o","economics_index":57.2,"engineering_index":60.4,"finance_and_accounting_index":58.1,"healthcare_and_medical_index":56.9,"intelligence_index":71.4,"legal_index":52.3,"model_permaslug":"openai/gpt-4o","multilingual_index":82,"openness_index":33.3,"pricing":{"completion":"0.00001","prompt":"0.0000025"},"source":"artificial-analysis","strategy_and_ops_index":61.7}
     /// </summary>
     public sealed partial class UnifiedBenchmarksAAItem
     {
@@ -112,10 +112,10 @@ namespace OpenRouter
         public required string ModelPermaslug { get; set; }
 
         /// <summary>
-        /// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.<br/>
-        /// Example: 0.82F
+        /// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.<br/>
+        /// Example: 82
         /// </summary>
-        /// <example>0.82F</example>
+        /// <example>82</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("multilingual_index")]
         public double? MultilingualIndex { get; set; }
 
@@ -200,8 +200,8 @@ namespace OpenRouter
         /// Example: 52.3F
         /// </param>
         /// <param name="multilingualIndex">
-        /// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.<br/>
-        /// Example: 0.82F
+        /// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.<br/>
+        /// Example: 82
         /// </param>
         /// <param name="opennessIndex">
         /// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.<br/>

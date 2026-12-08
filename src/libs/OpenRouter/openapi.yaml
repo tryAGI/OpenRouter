@@ -74,7 +74,7 @@
           "healthcare_and_medical_index": 56.9,
           "intelligence_index": 71.4,
           "legal_index": 52.3,
-          "multilingual_index": 0.82,
+          "multilingual_index": 82,
           "openness_index": 33.3,
           "strategy_and_ops_index": 61.7
         },
@@ -172,8 +172,8 @@
             ]
           },
           "multilingual_index": {
-            "description": "Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.",
-            "example": 0.82,
+            "description": "Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.",
+            "example": 82,
             "format": "double",
             "type": [
               "number",
@@ -11130,6 +11130,7 @@
           "antdigital",
           "anthropic",
           "anthropic/2",
+          "anyscale",
           "arcee-ai",
           "assemblyai",
           "atlas-cloud",
@@ -11169,6 +11170,7 @@
           "google-vertex",
           "groq",
           "heygen",
+          "hyperbolic",
           "inception",
           "inceptron",
           "inferact-vllm",
@@ -29834,6 +29836,13 @@
           "authorization": {
             "type": "string"
           },
+          "connection_id": {
+            "description": "ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of server_url, authorization and headers. OpenRouter reaches the connection's server with its stored credential, which never leaves OpenRouter's vault. Needs deferred_tools. Not yet available: a request naming one is refused until stored connections are enabled.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "connector_id": {
             "type": "string"
           },
@@ -29988,6 +29997,13 @@
           "authorization": {
             "description": "OAuth access token sent as the Authorization bearer to the server.",
             "type": "string"
+          },
+          "connection_id": {
+            "description": "ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of server_url, authorization and headers. OpenRouter reaches the connection's server with its stored credential, which never leaves OpenRouter's vault. Needs deferred_tools. Not yet available: a request naming one is refused until stored connections are enabled.",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "connector_id": {
             "description": "Provider-defined connector identifier, forwarded as written to providers that run MCP themselves.",
@@ -30776,6 +30792,72 @@
         ],
         "type": "object"
       },
+      "MessagesMcpServer": {
+        "description": "A remote MCP server whose tools the model can call. OpenRouter connects to it and runs the calls.",
+        "example": {
+          "name": "linear",
+          "type": "url",
+          "url": "https://mcp.linear.app/mcp"
+        },
+        "properties": {
+          "authorization_token": {
+            "description": "OAuth access token sent to the server as a bearer token.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "connection_id": {
+            "description": "ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of url and authorization_token. Needs deferred_tools; without it the request is refused. Not yet available: a request naming one is refused until stored connections are enabled.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Name of the MCP server; prefixes its tools.",
+            "type": "string"
+          },
+          "tool_configuration": {
+            "properties": {
+              "allowed_tools": {
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "enabled": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "type": {
+            "enum": [
+              "url"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "description": "Streamable HTTP address of the server.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "name"
+        ],
+        "type": "object"
+      },
       "MessagesMcpToolResultBlock": {
         "description": "MCP tool result block paired with a prior `mcp_tool_use` block for replay.",
         "example": {
@@ -31492,6 +31574,13 @@
           },
           "max_tokens": {
             "type": "integer"
+          },
+          "mcp_servers": {
+            "description": "MCP servers whose tools the model can call. Used only with deferred_tools: OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored.",
+            "items": {
+              "$ref": "#/components/schemas/MessagesMcpServer"
+            },
+            "type": "array"
           },
           "messages": {
             "items": {
@@ -32455,7 +32544,6 @@
               },
               "provider": {
                 "enum": [
-                  "AnyScale",
                   "Atoma",
                   "Cent-ML",
                   "CrofAI",
@@ -32494,6 +32582,7 @@
                   "Amazon Bedrock",
                   "Amazon Nova",
                   "Anthropic",
+                  "AnyScale",
                   "Arcee AI",
                   "AssemblyAI",
                   "AtlasCloud",
@@ -33898,7 +33987,7 @@
             "healthcare_and_medical_index": 56.9,
             "intelligence_index": 71.4,
             "legal_index": 52.3,
-            "multilingual_index": 0.82,
+            "multilingual_index": 82,
             "openness_index": 33.3,
             "strategy_and_ops_index": 61.7
           },
@@ -46858,6 +46947,7 @@
       },
       "ProviderName": {
         "enum": [
+          "Hyperbolic",
           "Modal",
           "AkashML",
           "AI21",
@@ -46869,6 +46959,7 @@
           "Amazon Bedrock",
           "Amazon Nova",
           "Anthropic",
+          "AnyScale",
           "Arcee AI",
           "AssemblyAI",
           "AtlasCloud",
@@ -47929,7 +48020,6 @@
           "provider_name": {
             "description": "Name of the provider",
             "enum": [
-              "AnyScale",
               "Atoma",
               "Cent-ML",
               "CrofAI",
@@ -47968,6 +48058,7 @@
               "Amazon Bedrock",
               "Amazon Nova",
               "Anthropic",
+              "AnyScale",
               "Arcee AI",
               "AssemblyAI",
               "AtlasCloud",
@@ -53027,7 +53118,7 @@
             "type": "string"
           },
           "voice": {
-            "description": "Voice identifier (provider-specific). Required by most providers; only Seed Audio, HeyGen, Fish Audio, AssemblyAI, Speechify accept requests without it.",
+            "description": "Voice identifier (provider-specific). Required by most providers; only Seed Audio, HeyGen, Fish Audio, AssemblyAI, Speechify, Qwen-Audio 3.1 TTS Next accept requests without it. Qwen-Audio 3.1 TTS Next ignores it; describe the speaker in `input` instead.",
             "example": "en_paul_neutral",
             "minLength": 1,
             "type": "string"
@@ -56320,7 +56411,7 @@
           "intelligence_index": 71.4,
           "legal_index": 52.3,
           "model_permaslug": "openai/gpt-4o",
-          "multilingual_index": 0.82,
+          "multilingual_index": 82,
           "openness_index": 33.3,
           "pricing": {
             "completion": "0.00001",
@@ -56433,8 +56524,8 @@
             "type": "string"
           },
           "multilingual_index": {
-            "description": "Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.",
-            "example": 0.82,
+            "description": "Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.",
+            "example": 82,
             "format": "double",
             "type": [
               "number",
@@ -56804,7 +56895,7 @@
               "intelligence_index": 71.4,
               "legal_index": 52.3,
               "model_permaslug": "openai/gpt-4o",
-              "multilingual_index": 0.82,
+              "multilingual_index": 82,
               "openness_index": 33.3,
               "pricing": {
                 "completion": "0.00001",
@@ -59837,6 +59928,17 @@
             "example": "1280x720",
             "type": "string"
           },
+          "task": {
+            "description": "What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.",
+            "enum": [
+              "generate",
+              "edit",
+              "extend"
+            ],
+            "example": "edit",
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          },
           "trace": {
             "$ref": "#/components/schemas/TraceConfig"
           },
@@ -60051,7 +60153,9 @@
             "duration_seconds_without_audio": "0.20",
             "duration_seconds_without_audio_4k": "0.40"
           },
-          "required_input_modalities": [],
+          "required_input_modalities": [
+            "text"
+          ],
           "seed": true,
           "supported_aspect_ratios": [
             "16:9",
@@ -60079,6 +60183,7 @@
             "3840x2160",
             "2160x3840"
           ],
+          "supported_tasks": null,
           "upscale_factor": null
         },
         "properties": {
@@ -60115,7 +60220,7 @@
             "type": "string"
           },
           "generate_audio": {
-            "description": "Whether the model supports generating audio alongside video",
+            "description": "Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)",
             "type": [
               "boolean",
               "null"
@@ -60166,7 +60271,7 @@
             ]
           },
           "required_input_modalities": {
-            "description": "Input modalities every request to the model must include (union of model-declared and adapter-enforced requirements). Empty when none are required.",
+            "description": "Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference).",
             "items": {
               "enum": [
                 "text",
@@ -60356,6 +60461,22 @@
               "null"
             ]
           },
+          "supported_tasks": {
+            "description": "Request task values the model accepts (generate, edit, extend). Null means generate only.",
+            "items": {
+              "enum": [
+                "generate",
+                "edit",
+                "extend"
+              ],
+              "type": "string",
+              "x-speakeasy-unknown-values": "allow"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "upscale_factor": {
             "description": "Supported upscale factor range for video upscaling models",
             "properties": {
@@ -60390,6 +60511,7 @@
           "supported_sizes",
           "supported_durations",
           "supported_frame_images",
+          "supported_tasks",
           "upscale_factor",
           "creativity",
           "generate_audio",
@@ -60488,7 +60610,9 @@
                 "duration_seconds_without_audio": "0.20",
                 "duration_seconds_without_audio_4k": "0.40"
               },
-              "required_input_modalities": [],
+              "required_input_modalities": [
+                "text"
+              ],
               "seed": true,
               "supported_aspect_ratios": [
                 "16:9",
@@ -60516,6 +60640,7 @@
                 "3840x2160",
                 "2160x3840"
               ],
+              "supported_tasks": null,
               "upscale_factor": null
             }
           ]
@@ -61573,7 +61698,7 @@
   "paths": {
     "/activity": {
       "get": {
-        "description": "Returns user activity data grouped by endpoint for the last 30 (completed) UTC days. Pass `workspace_id` to scope the response to a single workspace. Pass `group_by=workspace` to split each row per workspace and include `workspace_id` on every item; by default rows are aggregated across workspaces and `workspace_id` is not returned. Activity recorded before workspace resolution existed is permanently attributed to the account default workspace (no backfill is possible). A workspace-scoped management key needs `activity:view_all` on its own workspace and reads only that workspace: an omitted `workspace_id` defaults to it, a `workspace_id` naming any other workspace returns 403, `api_key_hash` and `user_id` resolve only keys and members of that workspace, and legacy activity with no workspace is excluded (including for the default workspace). For Custom keys, `api_key_hash` also requires `api_keys:view_all` and does not resolve deleted keys, and organization-scoped Custom keys supplying `workspace_id` also require `workspace:view`. For `user_id`, non-default workspace-scoped Custom keys require `workspace_members:view` (whether or not `workspace_id` is passed), default-workspace Custom keys cannot use `user_id`, and organization-scoped Custom keys require `org_members:view` even when filtering by `workspace_id`. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Returns user activity data grouped by endpoint for the last 30 (completed) UTC days. Pass `workspace_id` to scope the response to a single workspace. Pass `group_by=workspace` to split each row per workspace and include `workspace_id` on every item; by default rows are aggregated across workspaces and `workspace_id` is not returned. Activity recorded before workspace resolution existed is permanently attributed to the account default workspace (no backfill is possible). A workspace-scoped management key needs `activity:read` (or Read only / Read/write access) on its own workspace and reads only that workspace: an omitted `workspace_id` defaults to it, a `workspace_id` naming any other workspace returns 403, `api_key_hash` and `user_id` resolve only keys and members of that workspace, and legacy activity with no workspace is excluded (including for the default workspace). For Custom keys, `api_key_hash` also requires `api_keys:read` and does not resolve deleted keys, and organization-scoped Custom keys supplying `workspace_id` also require `workspace:read`. For `user_id`, non-default workspace-scoped Custom keys require `workspace_members:read` (whether or not `workspace_id` is passed), default-workspace Custom keys cannot use `user_id`, and organization-scoped Custom keys require `org_members:read` even when filtering by `workspace_id`. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "getUserActivity",
         "parameters": [
           {
@@ -61765,7 +61890,7 @@
     },
     "/analytics/meta": {
       "get": {
-        "description": "Returns the available metrics, dimensions, filter operators, and granularities for the analytics query endpoint. Custom access requires an organization-scoped key with `analytics:view`. Workspace-scoped keys with base Read Only or Read Write access are also accepted. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Returns the available metrics, dimensions, filter operators, and granularities for the analytics query endpoint. Custom access requires an organization-scoped key with `analytics:read`. Workspace-scoped keys with base Read Only or Read Write access are also accepted. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "getAnalyticsMeta",
         "responses": {
           "200": {
@@ -61992,7 +62117,7 @@
     },
     "/analytics/query": {
       "post": {
-        "description": "Execute an analytics query with specified metrics, dimensions, filters, and time range. Custom access requires an organization-scoped key with `analytics:view`; grouping or filtering by `api_key_id` or `api_key_tag` also requires `api_keys:view_all`, and by `user` requires `org_members:view`. Key hash filters resolve only non-deleted ordinary keys. Workspace-scoped keys with base Read Only or Read Write access can query only their own workspace: a `workspace` filter naming another workspace is refused, legacy rows with no workspace are excluded (including for the default workspace), and possible-cache metrics such as `possible_cached_tokens` return 400. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Execute an analytics query with specified metrics, dimensions, filters, and time range. Custom access requires an organization-scoped key with `analytics:read`; grouping or filtering by `api_key_id` or `api_key_tag` also requires `api_keys:read`, and by `user` requires `org_members:read` for organization accounts. Key hash filters resolve only non-deleted ordinary keys. Workspace-scoped keys with base Read Only or Read Write access can query only their own workspace: a `workspace` filter naming another workspace is refused, legacy rows with no workspace are excluded (including for the default workspace), and possible-cache metrics such as `possible_cached_tokens` return 400. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "queryAnalytics",
         "requestBody": {
           "content": {
@@ -66170,7 +66295,7 @@
                       "intelligence_index": 71.4,
                       "legal_index": 52.3,
                       "model_permaslug": "openai/gpt-4o",
-                      "multilingual_index": 0.82,
+                      "multilingual_index": 82,
                       "openness_index": 33.3,
                       "pricing": {
                         "completion": "0.00001",
@@ -66356,6 +66481,7 @@
                 "antdigital",
                 "anthropic",
                 "anthropic/2",
+                "anyscale",
                 "arcee-ai",
                 "assemblyai",
                 "atlas-cloud",
@@ -66395,6 +66521,7 @@
                 "google-vertex",
                 "groq",
                 "heygen",
+                "hyperbolic",
                 "inception",
                 "inceptron",
                 "inferact-vllm",
@@ -76529,7 +76656,7 @@
     },
     "/guardrails/policies/assignments/scim-groups": {
       "get": {
-        "description": "List the guardrail policies attached to each SCIM group mapping in the organization. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "List the guardrail policies attached to each SCIM group mapping in the organization. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "listScimGroupPolicyAssignments",
         "responses": {
           "200": {
@@ -76659,7 +76786,7 @@
     },
     "/guardrails/policies/assignments/scim-groups/{mapping_id}": {
       "get": {
-        "description": "Get the guardrail policies attached to one SCIM group mapping. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Get the guardrail policies attached to one SCIM group mapping. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "getScimGroupPolicyAssignment",
         "parameters": [
           {
@@ -76786,7 +76913,7 @@
         ]
       },
       "patch": {
-        "description": "Attach or remove guardrail policies on one SCIM group mapping, then update its members' policies. Every type in the request is applied, or none is. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Attach or remove guardrail policies on one SCIM group mapping, then update its members' policies. Every type in the request is applied, or none is. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "updateScimGroupPolicyAssignment",
         "parameters": [
           {
@@ -76936,7 +77063,7 @@
     },
     "/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs": {
       "delete": {
-        "description": "Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "deleteScimGroupPolicyOptOut",
         "parameters": [
           {
@@ -77088,7 +77215,7 @@
         ]
       },
       "get": {
-        "description": "List the group's members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "List the group's members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "listScimGroupPolicyOptOuts",
         "parameters": [
           {
@@ -84425,14 +84552,13 @@
             }
           },
           {
-            "description": "Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.",
+            "description": "Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.",
             "in": "query",
             "name": "min_multilingual_index",
             "required": false,
             "schema": {
-              "description": "Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.",
-              "example": 0.5,
-              "maximum": 1,
+              "description": "Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.",
+              "example": 50,
               "minimum": 0,
               "type": [
                 "number",
@@ -84441,14 +84567,13 @@
             }
           },
           {
-            "description": "Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.",
+            "description": "Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.",
             "in": "query",
             "name": "max_multilingual_index",
             "required": false,
             "schema": {
-              "description": "Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.",
-              "example": 1,
-              "maximum": 1,
+              "description": "Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.",
+              "example": 100,
               "minimum": 0,
               "type": [
                 "number",
@@ -98477,7 +98602,9 @@
                         "duration_seconds_without_audio": "0.20",
                         "duration_seconds_without_audio_4k": "0.40"
                       },
-                      "required_input_modalities": [],
+                      "required_input_modalities": [
+                        "text"
+                      ],
                       "seed": true,
                       "supported_aspect_ratios": [
                         "16:9",
@@ -98505,6 +98632,7 @@
                         "3840x2160",
                         "2160x3840"
                       ],
+                      "supported_tasks": null,
                       "upscale_factor": null
                     }
                   ]
