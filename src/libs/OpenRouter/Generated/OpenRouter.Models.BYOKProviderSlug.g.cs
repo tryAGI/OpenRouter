@@ -430,6 +430,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static BYOKProviderSlug Nscale { get; } = new("nscale");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static BYOKProviderSlug Nvidia { get; } = new("nvidia");
 
         /// <summary>
@@ -771,6 +776,7 @@ namespace OpenRouter
                 "nex-agi" => NexAgi,
                 "nextbit" => Nextbit,
                 "novita" => Novita,
+                "nscale" => Nscale,
                 "nvidia" => Nvidia,
                 "ollama" => Ollama,
                 "open-inference" => OpenInference,
@@ -912,6 +918,7 @@ namespace OpenRouter
             "nex-agi" => true,
             "nextbit" => true,
             "novita" => true,
+            "nscale" => true,
             "nvidia" => true,
             "ollama" => true,
             "open-inference" => true,

@@ -515,6 +515,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ProviderResponseProviderName Nscale { get; } = new("Nscale");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ProviderResponseProviderName Nvidia { get; } = new("Nvidia");
 
         /// <summary>
@@ -913,6 +918,7 @@ namespace OpenRouter
                 "NextBit" => NextBit,
                 "Nineteen" => Nineteen,
                 "Novita" => Novita,
+                "Nscale" => Nscale,
                 "Nvidia" => Nvidia,
                 "OctoAI" => OctoAI,
                 "Ollama" => Ollama,
@@ -1079,6 +1085,7 @@ namespace OpenRouter
             "NextBit" => true,
             "Nineteen" => true,
             "Novita" => true,
+            "Nscale" => true,
             "Nvidia" => true,
             "OctoAI" => true,
             "Ollama" => true,

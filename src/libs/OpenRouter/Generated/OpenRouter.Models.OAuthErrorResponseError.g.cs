@@ -39,11 +39,6 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static OAuthErrorResponseError InvalidTarget { get; } = new("invalid_target");
-
-        /// <summary>
-        ///
-        /// </summary>
         public static OAuthErrorResponseError ServerError { get; } = new("server_error");
 
         /// <summary>
@@ -67,7 +62,6 @@ namespace OpenRouter
                 "invalid_grant" => InvalidGrant,
                 "invalid_request" => InvalidRequest,
                 "invalid_scope" => InvalidScope,
-                "invalid_target" => InvalidTarget,
                 "server_error" => ServerError,
                 "temporarily_unavailable" => TemporarilyUnavailable,
                 "unsupported_grant_type" => UnsupportedGrantType,
@@ -83,7 +77,6 @@ namespace OpenRouter
             "invalid_grant" => true,
             "invalid_request" => true,
             "invalid_scope" => true,
-            "invalid_target" => true,
             "server_error" => true,
             "temporarily_unavailable" => true,
             "unsupported_grant_type" => true,
