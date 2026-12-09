@@ -612,6 +612,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("nscale")]
+        public object? Nscale { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("nvidia")]
         public object? Nvidia { get; set; }
 
@@ -1084,6 +1090,7 @@ namespace OpenRouter
         /// <param name="nextbit"></param>
         /// <param name="nineteen"></param>
         /// <param name="novita"></param>
+        /// <param name="nscale"></param>
         /// <param name="nvidia"></param>
         /// <param name="octoai"></param>
         /// <param name="ollama"></param>
@@ -1249,6 +1256,7 @@ namespace OpenRouter
             object? nextbit,
             object? nineteen,
             object? novita,
+            object? nscale,
             object? nvidia,
             object? octoai,
             object? ollama,
@@ -1411,6 +1419,7 @@ namespace OpenRouter
             this.Nextbit = nextbit;
             this.Nineteen = nineteen;
             this.Novita = novita;
+            this.Nscale = nscale;
             this.Nvidia = nvidia;
             this.Octoai = octoai;
             this.Ollama = ollama;

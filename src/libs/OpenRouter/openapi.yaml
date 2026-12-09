@@ -11207,6 +11207,7 @@
           "nex-agi",
           "nextbit",
           "novita",
+          "nscale",
           "nvidia",
           "ollama",
           "open-inference",
@@ -32729,6 +32730,7 @@
                   "Nebius",
                   "Nex AGI",
                   "NextBit",
+                  "Nscale",
                   "Novita",
                   "Nvidia",
                   "Ollama",
@@ -36141,7 +36143,6 @@
               "invalid_grant",
               "unsupported_grant_type",
               "invalid_scope",
-              "invalid_target",
               "server_error",
               "temporarily_unavailable"
             ],
@@ -47118,6 +47119,7 @@
           "Nebius",
           "Nex AGI",
           "NextBit",
+          "Nscale",
           "Novita",
           "Nvidia",
           "Ollama",
@@ -47579,6 +47581,10 @@
             "type": "object"
           },
           "novita": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "nscale": {
             "additionalProperties": {},
             "type": "object"
           },
@@ -48222,6 +48228,7 @@
               "Nebius",
               "Nex AGI",
               "NextBit",
+              "Nscale",
               "Novita",
               "Nvidia",
               "Ollama",
@@ -55691,7 +55698,7 @@
         },
         "properties": {
           "federation_policy_id": {
-            "description": "The federation policy to evaluate, from Settings → Workload identity. Binds the exchange to one organization. Required unless `resource` is sent.",
+            "description": "The federation policy to evaluate, from Settings → Workload identity. Binds the exchange to one organization.",
             "example": "4b2f7d1e-8c3a-4e5f-9a6b-1c2d3e4f5a6b",
             "format": "uuid",
             "type": "string"
@@ -55710,11 +55717,6 @@
               "urn:ietf:params:oauth:token-type:access_token"
             ],
             "example": "urn:ietf:params:oauth:token-type:access_token",
-            "type": "string"
-          },
-          "resource": {
-            "description": "Optional RFC 8707 resource indicator: the workspace to issue for, as `https://openrouter.ai/workspaces/<workspace id>`. When sent without `federation_policy_id` it must be sent once and in exactly that form. Ignored when `federation_policy_id` names a policy that acts as an API key.",
-            "example": "https://openrouter.ai/workspaces/0b9c4f8e-3a2d-4c1b-9e8f-7a6b5c4d3e2f",
             "type": "string"
           },
           "scope": {
@@ -55747,6 +55749,7 @@
         "required": [
           "grant_type",
           "subject_token",
+          "federation_policy_id",
           "subject_token_type"
         ],
         "type": "object"
@@ -67098,6 +67101,7 @@
                 "nex-agi",
                 "nextbit",
                 "novita",
+                "nscale",
                 "nvidia",
                 "ollama",
                 "open-inference",
@@ -83295,11 +83299,13 @@
             "content": {
               "application/json": {
                 "example": {
-                  "deleted": true
+                  "deleted": true,
+                  "propagation_seconds": 300
                 },
                 "schema": {
                   "example": {
-                    "deleted": true
+                    "deleted": true,
+                    "propagation_seconds": 300
                   },
                   "properties": {
                     "deleted": {
@@ -83307,10 +83313,19 @@
                       "description": "Confirmation that the API key was deleted",
                       "example": true,
                       "type": "boolean"
+                    },
+                    "propagation_seconds": {
+                      "description": "Requests using the deleted key may still succeed for up to this many seconds while the change propagates.",
+                      "enum": [
+                        300
+                      ],
+                      "example": 300,
+                      "type": "number"
                     }
                   },
                   "required": [
-                    "deleted"
+                    "deleted",
+                    "propagation_seconds"
                   ],
                   "type": "object"
                 }
@@ -84245,6 +84260,14 @@
                         "tags"
                       ],
                       "type": "object"
+                    },
+                    "propagation_seconds": {
+                      "description": "Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates.",
+                      "enum": [
+                        300
+                      ],
+                      "example": 300,
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -86533,7 +86556,7 @@
                 }
               }
             },
-            "description": "Malformed request, unsupported grant, a resource that names no workspace, or the subject token was not accepted"
+            "description": "Malformed request, unsupported grant, or the subject token was not accepted"
           },
           "429": {
             "content": {
