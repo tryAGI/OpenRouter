@@ -4,10 +4,16 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
+    /// Provider routing preferences (order, allow_fallbacks, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic retry fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
     /// </summary>
     public sealed partial class VideoGenerationRequestProvider
     {
+        /// <summary>
+        /// Whether to allow routing to providers outside `provider.order` when none of the listed providers is eligible. Video generation submits to one endpoint and is not retried on a backup provider if submission fails. Setting `false` with `provider.order` fails with a routing 404 if none of the listed providers can serve the request.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("allow_fallbacks")]
+        public bool? AllowFallbacks { get; set; }
+
         /// <summary>
         /// Data collection setting. If no available model provider meets the requirement, your request will return an error.<br/>
         /// - allow: (default) allow providers that may train on user data<br/>
@@ -67,6 +73,9 @@ namespace OpenRouter
         /// <summary>
         /// Initializes a new instance of the <see cref="VideoGenerationRequestProvider" /> class.
         /// </summary>
+        /// <param name="allowFallbacks">
+        /// Whether to allow routing to providers outside `provider.order` when none of the listed providers is eligible. Video generation submits to one endpoint and is not retried on a backup provider if submission fails. Setting `false` with `provider.order` fails with a routing 404 if none of the listed providers can serve the request.
+        /// </param>
         /// <param name="dataCollection">
         /// Data collection setting. If no available model provider meets the requirement, your request will return an error.<br/>
         /// - allow: (default) allow providers that may train on user data<br/>
@@ -94,6 +103,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public VideoGenerationRequestProvider(
+            bool? allowFallbacks,
             global::OpenRouter.VideoGenerationRequestProviderDataCollection? dataCollection,
             global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.ProviderName?, string>>? ignore,
             global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.ProviderName?, string>>? only,
@@ -101,6 +111,7 @@ namespace OpenRouter
             global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.ProviderName?, string>>? order,
             bool? zdr)
         {
+            this.AllowFallbacks = allowFallbacks;
             this.DataCollection = dataCollection;
             this.Ignore = ignore;
             this.Only = only;

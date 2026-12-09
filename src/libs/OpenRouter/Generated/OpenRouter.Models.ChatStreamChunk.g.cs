@@ -74,10 +74,10 @@ namespace OpenRouter
         public global::OpenRouter.OpenRouterMetadata? OpenrouterMetadata { get; set; }
 
         /// <summary>
-        /// OpenRouter Armor's verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
+        /// The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("safeguard_results")]
-        public global::System.Collections.Generic.IList<global::OpenRouter.ArmorSafeguardResult>? SafeguardResults { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.AnthropicSafeguardResult, global::OpenRouter.ArmorSafeguardResult>>? SafeguardResults { get; set; }
 
         /// <summary>
         /// The service tier used by the upstream provider for this request<br/>
@@ -137,7 +137,7 @@ namespace OpenRouter
         /// Example: {"attempt":1,"endpoints":{"available":[{"model":"openai/gpt-4o","provider":"OpenAI","selected":true}],"total":1},"generation_time":2016,"is_byok":false,"region":"iad","requested":"openai/gpt-4o","strategy":"direct","summary":"available=1, selected=OpenAI"}
         /// </param>
         /// <param name="safeguardResults">
-        /// OpenRouter Armor's verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
+        /// The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
         /// </param>
         /// <param name="serviceTier">
         /// The service tier used by the upstream provider for this request<br/>
@@ -163,7 +163,7 @@ namespace OpenRouter
             global::OpenRouter.ChatStreamChunkError? error,
             global::OpenRouter.ChatStreamChunkObject @object,
             global::OpenRouter.OpenRouterMetadata? openrouterMetadata,
-            global::System.Collections.Generic.IList<global::OpenRouter.ArmorSafeguardResult>? safeguardResults,
+            global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.AnthropicSafeguardResult, global::OpenRouter.ArmorSafeguardResult>>? safeguardResults,
             string? serviceTier,
             string? systemFingerprint,
             global::OpenRouter.ChatUsage? usage)
