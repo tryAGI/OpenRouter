@@ -71,10 +71,10 @@ namespace OpenRouter
         public string? Provider { get; set; }
 
         /// <summary>
-        /// OpenRouter Armor's verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
+        /// The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("safeguard_results")]
-        public global::System.Collections.Generic.IList<global::OpenRouter.ArmorSafeguardResult>? SafeguardResults { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.AnthropicSafeguardResult, global::OpenRouter.ArmorSafeguardResult>>? SafeguardResults { get; set; }
 
         /// <summary>
         ///
@@ -118,7 +118,7 @@ namespace OpenRouter
         /// </param>
         /// <param name="provider"></param>
         /// <param name="safeguardResults">
-        /// OpenRouter Armor's verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
+        /// The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
         /// </param>
         /// <param name="serviceTier"></param>
         /// <param name="systemFingerprint"></param>
@@ -136,7 +136,7 @@ namespace OpenRouter
             global::OpenRouter.BatchResultResponseBodyVariant1Object @object,
             global::OpenRouter.OpenRouterMetadata? openrouterMetadata,
             string? provider,
-            global::System.Collections.Generic.IList<global::OpenRouter.ArmorSafeguardResult>? safeguardResults,
+            global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.AnthropicSafeguardResult, global::OpenRouter.ArmorSafeguardResult>>? safeguardResults,
             string? serviceTier,
             string? systemFingerprint,
             global::OpenRouter.BatchResultResponseBodyVariant1Usage? usage)

@@ -1060,7 +1060,7 @@
       "Order": 97,
       "Title": "Create an image generation job",
       "Slug": "createimagesjobs",
-      "Description": "Submits an asynchronous image generation job and returns \u0060202\u0060 with a job (\u0060ImageGenerationJobResponse\u0060) as soon as it is accepted. Poll \u0060GET /images/jobs/{jobId}\u0060 (the returned \u0060polling_url\u0060) until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060. Outputs are always delivered as signed download URLs (\u0060response_format\u0060 is treated as \u0060url\u0060), so the request is rejected with a 400 when URLs cannot be issued for the caller: \u0060stream: true\u0060, zero data retention (\u0060provider.zdr\u0060, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job never routes to a zero-data-retention endpoint, and fails when no other endpoint is available or the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060 (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or \u0060expires_at\u0060 (signed URL expiry); failed jobs stay readable for 24 hours.",
+      "Description": "Submits an asynchronous image generation job and returns \u0060202\u0060 with a job (\u0060ImageGenerationJobResponse\u0060) as soon as it is accepted. Poll \u0060GET /images/jobs/{jobId}\u0060 (the returned \u0060polling_url\u0060) until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060. Outputs are always delivered as signed download URLs (\u0060response_format\u0060 is treated as \u0060url\u0060), so the request is rejected with a 400 when URLs cannot be issued for the caller: \u0060stream: true\u0060, zero data retention (\u0060provider.zdr\u0060, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060 (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or \u0060expires_at\u0060 (signed URL expiry); failed jobs stay readable for 24 hours.",
       "Language": "csharp",
       "Code": "using var client = new OpenRouterClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::OpenRouter.ImageGenerationRequest\u003E(\n    @\u0022{\n  \u0022\u0022model\u0022\u0022: \u0022\u0022bytedance-seed/seedream-4.5\u0022\u0022,\n  \u0022\u0022prompt\u0022\u0022: \u0022\u0022a red panda astronaut floating in space, studio lighting\u0022\u0022\n}\u0022)!;\n\nvar response = await client.Images.CreateJobAsync(\n    request: request\n);\n\n// Example response:\n// {\n//   \u0022generation_id\u0022: \u0022gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt\u0022,\n//   \u0022id\u0022: \u0022gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt\u0022,\n//   \u0022polling_url\u0022: \u0022https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt\u0022,\n//   \u0022status\u0022: \u0022pending\u0022\n// }",
       "Format": "sdk",
@@ -1172,7 +1172,7 @@
       "Slug": "createoauthtoken",
       "Description": "RFC 8693 token exchange. Presents a JWT from an issuer your organization trusts (Settings \u2192 Workload identity) and receives a short-lived OpenRouter access token that acts as the API key the matching federation policy targets.",
       "Language": "http",
-      "Code": "### Exchange a workload identity token\n# @name createOauthToken\nPOST {{host}}/oauth/token\nAuthorization: Bearer {{token}}\nContent-Type: application/x-www-form-urlencoded\nAccept: application/json\n\nfederation_policy_id=4b2f7d1e-8c3a-4e5f-9a6b-1c2d3e4f5a6b\u0026grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange\u0026requested_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token\u0026scope=inference\u0026subject_token=%3Cjwt%20from%20your%20identity%20provider%3E\u0026subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Ajwt\n\n## Responses\n# 200\n# Description: Access token issued\n# Content-Type: application/json\n# 400\n# Description: Malformed request, unsupported grant, or the subject token was not accepted\n# Content-Type: application/json\n# 429\n# Description: Rate limited\n# Content-Type: application/json\n# 500\n# Description: The token could not be issued\n# Content-Type: application/json\n# 503\n# Description: The issuer\u2019s discovery document or JWKS could not be fetched\n# Content-Type: application/json",
+      "Code": "### Exchange a workload identity token\n# @name createOauthToken\nPOST {{host}}/oauth/token\nAuthorization: Bearer {{token}}\nContent-Type: application/x-www-form-urlencoded\nAccept: application/json\n\nfederation_policy_id=4b2f7d1e-8c3a-4e5f-9a6b-1c2d3e4f5a6b\u0026grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange\u0026requested_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token\u0026resource=https%3A%2F%2Fopenrouter.ai%2Fworkspaces%2F0b9c4f8e-3a2d-4c1b-9e8f-7a6b5c4d3e2f\u0026scope=inference\u0026subject_token=%3Cjwt%20from%20your%20identity%20provider%3E\u0026subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Ajwt\n\n## Responses\n# 200\n# Description: Access token issued\n# Content-Type: application/json\n# 400\n# Description: Malformed request, unsupported grant, a resource that names no workspace, or the subject token was not accepted\n# Content-Type: application/json\n# 429\n# Description: Rate limited\n# Content-Type: application/json\n# 500\n# Description: The token could not be issued\n# Content-Type: application/json\n# 503\n# Description: The issuer\u2019s discovery document or JWKS could not be fetched\n# Content-Type: application/json",
       "Format": "http",
       "OperationId": "createOauthToken",
       "Setup": null
@@ -1784,6 +1784,17 @@
     },
     {
       "Order": 163,
+      "Title": "Create a speech generation job",
+      "Slug": "createaudiospeechjobs",
+      "Description": "Submits an asynchronous speech generation job and returns \u0060202\u0060 with a job (\u0060SpeechGenerationJobResponse\u0060) as soon as it is accepted. Poll \u0060GET /audio/speech/jobs/{jobId}\u0060 (the returned \u0060polling_url\u0060) until \u0060status\u0060 is \u0060completed\u0060 or \u0060failed\u0060. The body is the \u0060POST /audio/speech\u0060 body. The audio is always delivered as a signed download URL (\u0060output_delivery\u0060 is treated as \u0060url\u0060), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (\u0060provider.zdr\u0060, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. \u0060stream_format: \u0022sse\u0022\u0060, \u0060timestamp_granularities\u0060 and \u0060separate_tracks\u0060 are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.",
+      "Language": "csharp",
+      "Code": "using var client = new OpenRouterClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::OpenRouter.SpeechRequest\u003E(\n    @\u0022{\n  \u0022\u0022input\u0022\u0022: \u0022\u0022Hello! This is a test of the speech API.\u0022\u0022,\n  \u0022\u0022model\u0022\u0022: \u0022\u0022openai/gpt-4o-mini-tts\u0022\u0022,\n  \u0022\u0022response_format\u0022\u0022: \u0022\u0022mp3\u0022\u0022,\n  \u0022\u0022voice\u0022\u0022: \u0022\u0022alloy\u0022\u0022\n}\u0022)!;\n\nvar response = await client.Tts.CreateSpeechJobAsync(\n    request: request\n);\n\n// Example response:\n// {\n//   \u0022generation_id\u0022: \u0022gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt\u0022,\n//   \u0022id\u0022: \u0022gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt\u0022,\n//   \u0022polling_url\u0022: \u0022https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt\u0022,\n//   \u0022status\u0022: \u0022pending\u0022\n// }",
+      "Format": "sdk",
+      "OperationId": "createAudioSpeechJobs",
+      "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
+    },
+    {
+      "Order": 164,
       "Title": "Get a text-to-speech model",
       "Slug": "getspeechmodel",
       "Description": "Returns a text-to-speech model with each endpoint\u0027s own inputs and speech output parameters.",
@@ -1794,7 +1805,18 @@
       "Setup": null
     },
     {
-      "Order": 164,
+      "Order": 165,
+      "Title": "Poll a speech generation job",
+      "Slug": "listaudiospeechjobs",
+      "Description": "Returns the status of an asynchronous speech generation job started via \u0060POST /audio/speech/jobs\u0060, and its signed download URL once completed when the caller is authorized to read the job\u2019s generated audio content. Management keys and workspace members without content access receive status only (without \u0060url\u0060 or \u0060expires_at\u0060); downloading audio requires an authorized inference key or session.",
+      "Language": "http",
+      "Code": "### Poll a speech generation job\n# @name listAudioSpeechJobs\nGET {{host}}/audio/speech/jobs/{{jobId}}\nAuthorization: Bearer {{token}}\nAccept: application/json\n\n## Responses\n# 200\n# Description: Speech generation job status\n# Content-Type: application/json\n# 401\n# Description: Unauthorized - Authentication required or invalid credentials\n# Content-Type: application/json\n# 403\n# Description: Forbidden - Authentication successful but insufficient permissions\n# Content-Type: application/json\n# 404\n# Description: Not Found - Resource does not exist\n# Content-Type: application/json\n# 500\n# Description: Internal Server Error - Unexpected server error\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "listAudioSpeechJobs",
+      "Setup": null
+    },
+    {
+      "Order": 166,
       "Title": "List text-to-speech models",
       "Slug": "listspeechmodels",
       "Description": "Lists every text-to-speech model with the inputs it accepts and its speech output parameters, merged across its endpoints, plus each endpoint with its own.",
@@ -1805,7 +1827,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 165,
+      "Order": 167,
       "Title": "Copy workspace secrets to an intern",
       "Slug": "copyvaultsecretstointern",
       "Description": "Copies the named workspace secrets into one intern\u0027s scope, replacing any intern secret with the same name. Each copy keeps the source value and host bindings. Every name must exist in the workspace scope or the request fails with 404 and nothing is copied. A workspace secret whose \u0060hosts\u0060 is \u0060null\u0060 cannot be copied: the request fails with 409 and nothing is copied until that secret is stored again with hosts. The response carries metadata only. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1816,7 +1838,7 @@
       "Setup": null
     },
     {
-      "Order": 166,
+      "Order": 168,
       "Title": "Delete an intern secret",
       "Slug": "deleteinternvaultsecret",
       "Description": "Deletes a secret stored for one intern. Returns 204 with no body on success and 404 when the secret does not exist in the selected scope. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1827,7 +1849,7 @@
       "Setup": null
     },
     {
-      "Order": 167,
+      "Order": 169,
       "Title": "Delete a workspace secret",
       "Slug": "deletevaultsecret",
       "Description": "Deletes a secret from the workspace of the authenticated API key. Returns 204 with no body on success and 404 when the secret does not exist in the selected scope. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1838,7 +1860,7 @@
       "Setup": null
     },
     {
-      "Order": 168,
+      "Order": 170,
       "Title": "List the connections an intern can use",
       "Slug": "listinternconnections",
       "Description": "Lists the connections in scope for the intern, by the key of their card on the dashboard\u0027s Connections tab: \u0060github\u0060, \u0060slack\u0060, \u0060google\u0060, a catalog MCP server such as \u0060linear\u0060 or \u0060notion\u0060, or \u0060mcp:\u003Chost\u003E\u0060 for a custom MCP server. A connection is listed when it is stored, enabled, and not turned off or hidden for this intern, as the Connections tab lists it; whether its last test passed is not part of the rule. \u0060ori features add\u0060 checks a feature\u0027s \u0060ori.requires.connections\u0060 against this list. \u0060routing\u0060 is the vault\u0027s routing table for the intern: the credentials it holds and what it would inject each for, from the same lookups the egress proxy picks a credential with, GitHub repository coverage read through the installation token and cached. \u0060routing_text\u0060 is that table as the lines the intern reads in its instructions. Never credentials. Returns 404 for an intern the key cannot see. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1849,7 +1871,7 @@
       "Setup": null
     },
     {
-      "Order": 169,
+      "Order": 171,
       "Title": "List the secrets an intern receives",
       "Slug": "listinterneffectivevaultsecrets",
       "Description": "Lists, one entry per name, the secret the intern\u0027s outbound requests receive: its own secrets, secrets from an attached vault, and workspace secrets, including ones stored before workspace-scoped storage. Where several vaults hold a name, the entry is the one that wins, in the order intern, attached, workspace. The same resolution decides what outbound requests receive, so this list and the intern\u0027s requests agree. \u0060scope\u0060 says which vault the entry comes from. Responses carry metadata only, never values. Results are ordered by name and paginated with \u0060limit\u0060 and \u0060offset\u0060. Returns 404 when the intern\u0027s attached vault is no longer available, since the intern then receives no secrets. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1860,7 +1882,7 @@
       "Setup": null
     },
     {
-      "Order": 170,
+      "Order": 172,
       "Title": "List intern secrets",
       "Slug": "listinternvaultsecrets",
       "Description": "Lists secret metadata stored for one intern. The list includes secrets stored from the dashboard or at provisioning before workspace-scoped storage; where both exist under one name, the one stored through this API is listed. Those older secrets cannot be deleted or copied through this API, and storing the same name through this API replaces them. Responses contain names, bound hosts, fingerprints and creation times, never secret values. Results are ordered by name and paginated with \u0060limit\u0060 and \u0060offset\u0060. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1871,7 +1893,7 @@
       "Setup": null
     },
     {
-      "Order": 171,
+      "Order": 173,
       "Title": "List workspace secrets",
       "Slug": "listvaultsecrets",
       "Description": "Lists secret metadata for the workspace of the authenticated API key. The list includes secrets stored from the dashboard or at provisioning before workspace-scoped storage; where both exist under one name, the one stored through this API is listed. Those older secrets cannot be deleted or copied through this API, and storing the same name through this API replaces them. Responses contain names, bound hosts, fingerprints and creation times, never secret values. Results are ordered by name and paginated with \u0060limit\u0060 and \u0060offset\u0060. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1882,7 +1904,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 172,
+      "Order": 174,
       "Title": "Store an intern secret",
       "Slug": "storeinternvaultsecret",
       "Description": "Creates or replaces a secret stored for one intern. The value is encrypted at rest and released only to the exact hostnames in \u0060hosts\u0060. The response carries metadata only. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1893,7 +1915,7 @@
       "Setup": null
     },
     {
-      "Order": 173,
+      "Order": 175,
       "Title": "Store a workspace secret",
       "Slug": "storevaultsecret",
       "Description": "Creates or replaces a secret in the workspace of the authenticated API key. The value is encrypted at rest and released only to the exact hostnames in \u0060hosts\u0060. The response carries metadata only. Writes return 503 while vault writes are disabled for the caller. The scope is selected by the API key: workspace routes act on the key\u0027s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern\u0027s own API key is confined to that intern: it can always read the intern\u0027s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as \u0060eu.openrouter.ai\u0060 are refused. [API key](/docs/api-reference/authentication) required.",
@@ -1904,7 +1926,7 @@
       "Setup": null
     },
     {
-      "Order": 174,
+      "Order": 176,
       "Title": "Submit a video generation request",
       "Slug": "createvideos",
       "Description": "Submits a video generation request and returns a polling URL to check status",
@@ -1915,7 +1937,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 175,
+      "Order": 177,
       "Title": "Poll video generation status",
       "Slug": "getvideos",
       "Description": "Returns job status and content URLs when completed",
@@ -1926,7 +1948,7 @@
       "Setup": null
     },
     {
-      "Order": 176,
+      "Order": 178,
       "Title": "Download generated video content",
       "Slug": "listvideoscontent",
       "Description": "Streams the generated video content from the upstream provider",
@@ -1937,7 +1959,7 @@
       "Setup": null
     },
     {
-      "Order": 177,
+      "Order": 179,
       "Title": "List all video generation models",
       "Slug": "listvideosmodels",
       "Description": "Returns a list of all available video generation models and their properties",
@@ -1948,7 +1970,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 178,
+      "Order": 180,
       "Title": "Bulk add members to a workspace",
       "Slug": "bulkaddworkspacemembers",
       "Description": "Add multiple organization members to a workspace. New members are assigned the workspace role that matches their organization role. Users who are already members of the workspace keep their current role and are not included in the response. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1959,7 +1981,7 @@
       "Setup": null
     },
     {
-      "Order": 179,
+      "Order": 181,
       "Title": "Bulk remove members from a workspace",
       "Slug": "bulkremoveworkspacemembers",
       "Description": "Remove multiple members from a workspace. Members with active API keys in the workspace cannot be removed. SCIM-managed members cannot be removed; changes must be made in your identity provider. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1970,7 +1992,7 @@
       "Setup": null
     },
     {
-      "Order": 180,
+      "Order": 182,
       "Title": "Create a workspace",
       "Slug": "createworkspace",
       "Description": "Create a new workspace for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1981,7 +2003,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 181,
+      "Order": 183,
       "Title": "Delete a workspace",
       "Slug": "deleteworkspace",
       "Description": "Delete an existing workspace. Workspaces with active API keys cannot be deleted; remove the keys first. Deleting the default workspace requires confirm_default_workspace_deletion=true. Deleting any workspace permanently deletes its budgets and guardrails and disables its classifiers and broadcast destinations. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -1992,7 +2014,7 @@
       "Setup": null
     },
     {
-      "Order": 182,
+      "Order": 184,
       "Title": "Delete a workspace budget",
       "Slug": "deleteworkspacebudget",
       "Description": "Remove the budget for a given interval. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -2003,7 +2025,7 @@
       "Setup": null
     },
     {
-      "Order": 183,
+      "Order": 185,
       "Title": "Get a workspace",
       "Slug": "getworkspace",
       "Description": "Get a single workspace by ID or slug. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -2014,7 +2036,7 @@
       "Setup": null
     },
     {
-      "Order": 184,
+      "Order": 186,
       "Title": "Get a workspace budget",
       "Slug": "getworkspacebudget",
       "Description": "Retrieve the budget for a given interval. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -2025,7 +2047,7 @@
       "Setup": null
     },
     {
-      "Order": 185,
+      "Order": 187,
       "Title": "List workspaces",
       "Slug": "listworkspaces",
       "Description": "List all workspaces for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -2036,7 +2058,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 186,
+      "Order": 188,
       "Title": "List workspace budgets",
       "Slug": "listworkspacebudgets",
       "Description": "List all budgets configured for a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -2047,7 +2069,7 @@
       "Setup": null
     },
     {
-      "Order": 187,
+      "Order": 189,
       "Title": "List workspace members",
       "Slug": "listworkspacemembers",
       "Description": "List all members of a workspace. Returns paginated results. For the default workspace, returns all organization members (implicit membership). [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -2058,7 +2080,7 @@
       "Setup": "This example assumes \u0060using OpenRouter;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 188,
+      "Order": 190,
       "Title": "Create or update a workspace budget",
       "Slug": "upsertworkspacebudget",
       "Description": "Create or update the budget for a given interval. Budget limits must strictly decrease as the interval narrows (lifetime \u003E monthly \u003E weekly \u003E daily). Requires an organization-scoped management key with both budgets:view and budgets:update. The optional \u0060include_byok_in_budgets\u0060 flag is a workspace-wide setting: when provided it applies to every budget interval for the workspace, not just the interval in this request. Note that a change made here is applied to budget enforcement immediately, but an already-open workspace settings page in the web dashboard may keep showing the previous value until it is reloaded. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -2069,7 +2091,7 @@
       "Setup": null
     },
     {
-      "Order": 189,
+      "Order": 191,
       "Title": "Update a workspace",
       "Slug": "updateworkspace",
       "Description": "Update an existing workspace by ID or slug. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
