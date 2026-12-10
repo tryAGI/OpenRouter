@@ -1,0 +1,99 @@
+
+#nullable enable
+
+namespace OpenRouter
+{
+    /// <summary>
+    ///
+    /// </summary>
+    public sealed partial class DecisionsV1ExtractEstimateQuestionCriteria
+    {
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("max")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.AnyOfJsonConverter<double?, string>))]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::OpenRouter.AnyOf<double?, string> Max { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("min")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.AnyOfJsonConverter<double?, string>))]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::OpenRouter.AnyOf<double?, string> Min { get; set; }
+
+        /// <summary>
+        /// Not read on this field type: no model takes a null threshold here, and a request that sets it fails with a 400.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("null_threshold")]
+        public double? NullThreshold { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("scale")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.DecisionsV1ExtractEstimateQuestionCriteriaScaleJsonConverter))]
+        public global::OpenRouter.DecisionsV1ExtractEstimateQuestionCriteriaScale? Scale { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("step")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.AnyOfJsonConverter<double?, global::OpenRouter.DecisionsV1ExtractEstimateQuestionCriteriaStepVariant2?, global::OpenRouter.DecisionsV1ExtractEstimateQuestionCriteriaStepVariant3?>))]
+        public global::OpenRouter.AnyOf<double?, global::OpenRouter.DecisionsV1ExtractEstimateQuestionCriteriaStepVariant2?, global::OpenRouter.DecisionsV1ExtractEstimateQuestionCriteriaStepVariant3?>? Step { get; set; }
+
+        /// <summary>
+        /// Unit label for the value.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("unit")]
+        public string? Unit { get; set; }
+
+        /// <summary>
+        /// Additional properties that are not explicitly defined in the schema
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.IDictionary<string, object> AdditionalProperties { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DecisionsV1ExtractEstimateQuestionCriteria" /> class.
+        /// </summary>
+        /// <param name="max"></param>
+        /// <param name="min"></param>
+        /// <param name="nullThreshold">
+        /// Not read on this field type: no model takes a null threshold here, and a request that sets it fails with a 400.
+        /// </param>
+        /// <param name="scale"></param>
+        /// <param name="step"></param>
+        /// <param name="unit">
+        /// Unit label for the value.
+        /// </param>
+#if NET7_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+#endif
+        public DecisionsV1ExtractEstimateQuestionCriteria(
+            global::OpenRouter.AnyOf<double?, string> max,
+            global::OpenRouter.AnyOf<double?, string> min,
+            double? nullThreshold,
+            global::OpenRouter.DecisionsV1ExtractEstimateQuestionCriteriaScale? scale,
+            global::OpenRouter.AnyOf<double?, global::OpenRouter.DecisionsV1ExtractEstimateQuestionCriteriaStepVariant2?, global::OpenRouter.DecisionsV1ExtractEstimateQuestionCriteriaStepVariant3?>? step,
+            string? unit)
+        {
+            this.Max = max;
+            this.Min = min;
+            this.NullThreshold = nullThreshold;
+            this.Scale = scale;
+            this.Step = step;
+            this.Unit = unit;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DecisionsV1ExtractEstimateQuestionCriteria" /> class.
+        /// </summary>
+        public DecisionsV1ExtractEstimateQuestionCriteria()
+        {
+        }
+
+    }
+}
