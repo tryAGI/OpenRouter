@@ -10067,6 +10067,9 @@
                     "type": "object"
                   },
                   {
+                    "$ref": "#/components/schemas/STTResponse"
+                  },
+                  {
                     "$ref": "#/components/schemas/BatchImageGenerationResponse"
                   }
                 ]
@@ -10161,6 +10164,7 @@
               "/v1/messages",
               "/v1/embeddings",
               "/v1/audio/speech",
+              "/v1/audio/transcriptions",
               "/v1/images/generations"
             ],
             "type": "string",
@@ -11155,6 +11159,7 @@
           "claude-on-aws",
           "cloudflare",
           "cohere",
+          "confidential-ai",
           "coreweave",
           "cosine",
           "crusoe",
@@ -15457,6 +15462,17 @@
               "null"
             ]
           },
+          "name": {
+            "description": "Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.",
+            "example": "API key",
+            "maxLength": 50,
+            "minLength": 1,
+            "pattern": "^[\\p{L}\\p{N} _.-]+$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "pattern": {
             "description": "A regex pattern to match against request content",
             "example": "\\b(sk-[a-zA-Z0-9]{48})\\b",
@@ -18705,11 +18721,6 @@
                 "minimum": 0,
                 "type": "number"
               },
-              "reference_date": {
-                "description": "ISO date that anchors dates written without a year. Every question in a request that sets it must set the same date.",
-                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-                "type": "string"
-              },
               "unit": {
                 "description": "Unit label for the value.",
                 "type": "string"
@@ -18804,11 +18815,6 @@
                 "maximum": 1,
                 "minimum": 0,
                 "type": "number"
-              },
-              "reference_date": {
-                "description": "ISO date that anchors dates written without a year. Every question in a request that sets it must set the same date.",
-                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-                "type": "string"
               },
               "unit": {
                 "description": "Unit label for the value.",
@@ -19161,6 +19167,254 @@
           "type": {
             "enum": [
               "extract_estimate"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "criteria"
+        ],
+        "type": "object"
+      },
+      "DecisionsV1ExtractForecastAnswer": {
+        "properties": {
+          "confidence": {
+            "format": "double",
+            "type": "number"
+          },
+          "guess": {
+            "description": "The most likely value even when `value` is null because `p_null` crossed the threshold.",
+            "items": {
+              "anyOf": [
+                {
+                  "format": "double",
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "mean": {
+            "items": {
+              "anyOf": [
+                {
+                  "format": "double",
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "median": {
+            "items": {
+              "anyOf": [
+                {
+                  "format": "double",
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "p_null": {
+            "description": "Probability that the state contains nothing for this field.",
+            "format": "double",
+            "type": "number"
+          },
+          "p10": {
+            "items": {
+              "anyOf": [
+                {
+                  "format": "double",
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "p90": {
+            "items": {
+              "anyOf": [
+                {
+                  "format": "double",
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "source": {
+            "description": "Set to `image` or `document` when the answer was read from an image or a PDF rather than the state text.",
+            "enum": [
+              "state",
+              "image",
+              "document"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          },
+          "spell_confidence": {
+            "description": "Confidence in the spelling of text read from an image.",
+            "format": "double",
+            "type": "number"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/ExtractionForecastStep"
+            },
+            "type": "array"
+          },
+          "type": {
+            "enum": [
+              "extract_forecast"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "items": {
+              "anyOf": [
+                {
+                  "format": "double",
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ],
+        "type": "object"
+      },
+      "DecisionsV1ExtractForecastQuestion": {
+        "additionalProperties": false,
+        "description": "A forecast: one estimate per step, `criteria.horizon` steps of `criteria.interval`.",
+        "properties": {
+          "criteria": {
+            "additionalProperties": false,
+            "properties": {
+              "horizon": {
+                "description": "Number of forecast steps.",
+                "maximum": 64,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "interval": {
+                "enum": [
+                  "step",
+                  "minute",
+                  "hour",
+                  "day",
+                  "week",
+                  "month",
+                  "quarter",
+                  "year"
+                ],
+                "type": "string",
+                "x-speakeasy-unknown-values": "allow"
+              },
+              "max": {
+                "anyOf": [
+                  {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "min": {
+                "anyOf": [
+                  {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "null_threshold": {
+                "description": "Not read on this field type: no model takes a null threshold here, and a request that sets it fails with a 400.",
+                "format": "double",
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "scale": {
+                "enum": [
+                  "linear",
+                  "log"
+                ],
+                "type": "string",
+                "x-speakeasy-unknown-values": "allow"
+              },
+              "step": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "format": "double",
+                    "type": "number"
+                  },
+                  {
+                    "enum": [
+                      "month"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "enum": [
+                      "year"
+                    ],
+                    "type": "string"
+                  }
+                ]
+              },
+              "unit": {
+                "description": "Unit label for the value.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "min",
+              "max",
+              "horizon",
+              "interval"
+            ],
+            "type": "object"
+          },
+          "instructions": {
+            "description": "What the answer should contain.",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "extract_forecast"
             ],
             "type": "string"
           }
@@ -19560,11 +19814,6 @@
                 "minimum": 0,
                 "type": "number"
               },
-              "reference_date": {
-                "description": "ISO date that anchors dates written without a year. Every question in a request that sets it must set the same date.",
-                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-                "type": "string"
-              },
               "unit": {
                 "description": "Unit label for the value.",
                 "type": "string"
@@ -19585,254 +19834,6 @@
         },
         "required": [
           "type"
-        ],
-        "type": "object"
-      },
-      "DecisionsV1MultiExtractEstimateAnswer": {
-        "properties": {
-          "confidence": {
-            "format": "double",
-            "type": "number"
-          },
-          "guess": {
-            "description": "The most likely value even when `value` is null because `p_null` crossed the threshold.",
-            "items": {
-              "anyOf": [
-                {
-                  "format": "double",
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "type": "array"
-          },
-          "mean": {
-            "items": {
-              "anyOf": [
-                {
-                  "format": "double",
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "type": "array"
-          },
-          "median": {
-            "items": {
-              "anyOf": [
-                {
-                  "format": "double",
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "type": "array"
-          },
-          "p_null": {
-            "description": "Probability that the state contains nothing for this field.",
-            "format": "double",
-            "type": "number"
-          },
-          "p10": {
-            "items": {
-              "anyOf": [
-                {
-                  "format": "double",
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "type": "array"
-          },
-          "p90": {
-            "items": {
-              "anyOf": [
-                {
-                  "format": "double",
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "type": "array"
-          },
-          "source": {
-            "description": "Set to `image` or `document` when the answer was read from an image or a PDF rather than the state text.",
-            "enum": [
-              "state",
-              "image",
-              "document"
-            ],
-            "type": "string",
-            "x-speakeasy-unknown-values": "allow"
-          },
-          "spell_confidence": {
-            "description": "Confidence in the spelling of text read from an image.",
-            "format": "double",
-            "type": "number"
-          },
-          "steps": {
-            "items": {
-              "$ref": "#/components/schemas/ExtractionForecastStep"
-            },
-            "type": "array"
-          },
-          "type": {
-            "enum": [
-              "multi_extract_estimate"
-            ],
-            "type": "string"
-          },
-          "value": {
-            "items": {
-              "anyOf": [
-                {
-                  "format": "double",
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "type": [
-              "array",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "value"
-        ],
-        "type": "object"
-      },
-      "DecisionsV1MultiExtractEstimateQuestion": {
-        "additionalProperties": false,
-        "description": "A forecast: one estimate per step, `criteria.horizon` steps of `criteria.interval`.",
-        "properties": {
-          "criteria": {
-            "additionalProperties": false,
-            "properties": {
-              "horizon": {
-                "description": "Number of forecast steps.",
-                "maximum": 64,
-                "minimum": 1,
-                "type": "integer"
-              },
-              "interval": {
-                "enum": [
-                  "step",
-                  "minute",
-                  "hour",
-                  "day",
-                  "week",
-                  "month",
-                  "quarter",
-                  "year"
-                ],
-                "type": "string",
-                "x-speakeasy-unknown-values": "allow"
-              },
-              "max": {
-                "anyOf": [
-                  {
-                    "format": "double",
-                    "type": "number"
-                  },
-                  {
-                    "type": "string"
-                  }
-                ]
-              },
-              "min": {
-                "anyOf": [
-                  {
-                    "format": "double",
-                    "type": "number"
-                  },
-                  {
-                    "type": "string"
-                  }
-                ]
-              },
-              "null_threshold": {
-                "description": "Not read on this field type: no model takes a null threshold here, and a request that sets it fails with a 400.",
-                "format": "double",
-                "maximum": 1,
-                "minimum": 0,
-                "type": "number"
-              },
-              "scale": {
-                "enum": [
-                  "linear",
-                  "log"
-                ],
-                "type": "string",
-                "x-speakeasy-unknown-values": "allow"
-              },
-              "step": {
-                "anyOf": [
-                  {
-                    "exclusiveMinimum": 0,
-                    "format": "double",
-                    "type": "number"
-                  },
-                  {
-                    "enum": [
-                      "month"
-                    ],
-                    "type": "string"
-                  },
-                  {
-                    "enum": [
-                      "year"
-                    ],
-                    "type": "string"
-                  }
-                ]
-              },
-              "unit": {
-                "description": "Unit label for the value.",
-                "type": "string"
-              }
-            },
-            "required": [
-              "min",
-              "max",
-              "horizon",
-              "interval"
-            ],
-            "type": "object"
-          },
-          "instructions": {
-            "description": "What the answer should contain.",
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "multi_extract_estimate"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "criteria"
         ],
         "type": "object"
       },
@@ -20078,6 +20079,83 @@
         ],
         "type": "object"
       },
+      "DecisionsV1PredicateQuestion": {
+        "description": "Another name for a `noul` question. It is answered exactly as `noul` and its answer has type `noul`.",
+        "properties": {
+          "criteria": {
+            "properties": {
+              "false": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "additionalProperties": {},
+                    "type": "object"
+                  },
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "A plain string, or a JSON object or array of structured guidance."
+              },
+              "true": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "additionalProperties": {},
+                    "type": "object"
+                  },
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "A plain string, or a JSON object or array of structured guidance."
+              }
+            },
+            "type": "object"
+          },
+          "instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": {},
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A plain string, or a JSON object or array of structured guidance."
+          },
+          "type": {
+            "enum": [
+              "predicate"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
       "DecisionsV1Request": {
         "properties": {
           "assets": {
@@ -20102,7 +20180,7 @@
           },
           "questions": {
             "additionalProperties": {
-              "description": "A typed question. `noul`, `choice`, `score` and `box` are the alpha Decisions questions, unchanged. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number`, `multi_extract_date` and `multi_extract_estimate` answer with several values.",
+              "description": "A typed question. `noul`, `choice`, `score` and `box` are the alpha Decisions questions, unchanged, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.",
               "discriminator": {
                 "mapping": {
                   "box": "#/components/schemas/DecisionsBoxQuestion",
@@ -20111,14 +20189,15 @@
                   "extract_datetime": "#/components/schemas/DecisionsV1ExtractDatetimeQuestion",
                   "extract_duration": "#/components/schemas/DecisionsV1ExtractDurationQuestion",
                   "extract_estimate": "#/components/schemas/DecisionsV1ExtractEstimateQuestion",
+                  "extract_forecast": "#/components/schemas/DecisionsV1ExtractForecastQuestion",
                   "extract_number": "#/components/schemas/DecisionsV1ExtractNumberQuestion",
                   "extract_text": "#/components/schemas/DecisionsV1ExtractTextQuestion",
                   "extract_time": "#/components/schemas/DecisionsV1ExtractTimeQuestion",
                   "multi_extract_date": "#/components/schemas/DecisionsV1MultiExtractDateQuestion",
-                  "multi_extract_estimate": "#/components/schemas/DecisionsV1MultiExtractEstimateQuestion",
                   "multi_extract_number": "#/components/schemas/DecisionsV1MultiExtractNumberQuestion",
                   "multi_extract_text": "#/components/schemas/DecisionsV1MultiExtractTextQuestion",
                   "noul": "#/components/schemas/DecisionsNoulQuestion",
+                  "predicate": "#/components/schemas/DecisionsV1PredicateQuestion",
                   "score": "#/components/schemas/DecisionsScoreQuestion"
                 },
                 "propertyName": "type"
@@ -20126,6 +20205,9 @@
               "oneOf": [
                 {
                   "$ref": "#/components/schemas/DecisionsNoulQuestion"
+                },
+                {
+                  "$ref": "#/components/schemas/DecisionsV1PredicateQuestion"
                 },
                 {
                   "$ref": "#/components/schemas/DecisionsChoiceQuestion"
@@ -20167,11 +20249,16 @@
                   "$ref": "#/components/schemas/DecisionsV1MultiExtractDateQuestion"
                 },
                 {
-                  "$ref": "#/components/schemas/DecisionsV1MultiExtractEstimateQuestion"
+                  "$ref": "#/components/schemas/DecisionsV1ExtractForecastQuestion"
                 }
               ]
             },
             "type": "object"
+          },
+          "reference_date": {
+            "description": "ISO date that anchors dates written without a year in `extract_date`, `extract_datetime` and `multi_extract_date` answers, as on `/api/alpha/extractions`. Other question types do not read it.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
           },
           "session_id": {
             "description": "A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.",
@@ -20230,11 +20317,11 @@
                   "extract_datetime": "#/components/schemas/DecisionsV1ExtractDatetimeAnswer",
                   "extract_duration": "#/components/schemas/DecisionsV1ExtractDurationAnswer",
                   "extract_estimate": "#/components/schemas/DecisionsV1ExtractEstimateAnswer",
+                  "extract_forecast": "#/components/schemas/DecisionsV1ExtractForecastAnswer",
                   "extract_number": "#/components/schemas/DecisionsV1ExtractNumberAnswer",
                   "extract_text": "#/components/schemas/DecisionsV1ExtractTextAnswer",
                   "extract_time": "#/components/schemas/DecisionsV1ExtractTimeAnswer",
                   "multi_extract_date": "#/components/schemas/DecisionsV1MultiExtractDateAnswer",
-                  "multi_extract_estimate": "#/components/schemas/DecisionsV1MultiExtractEstimateAnswer",
                   "multi_extract_number": "#/components/schemas/DecisionsV1MultiExtractNumberAnswer",
                   "multi_extract_text": "#/components/schemas/DecisionsV1MultiExtractTextAnswer",
                   "noul": "#/components/schemas/DecisionsNoulAnswer",
@@ -20281,6 +20368,9 @@
                   "$ref": "#/components/schemas/DecisionsV1ExtractEstimateAnswer"
                 },
                 {
+                  "$ref": "#/components/schemas/DecisionsV1ExtractForecastAnswer"
+                },
+                {
                   "$ref": "#/components/schemas/DecisionsV1MultiExtractTextAnswer"
                 },
                 {
@@ -20288,9 +20378,6 @@
                 },
                 {
                   "$ref": "#/components/schemas/DecisionsV1MultiExtractDateAnswer"
-                },
-                {
-                  "$ref": "#/components/schemas/DecisionsV1MultiExtractEstimateAnswer"
                 }
               ]
             },
@@ -20759,6 +20846,27 @@
         },
         "required": [
           "data"
+        ],
+        "type": "object"
+      },
+      "DeleteProviderRoutingConfigResponse": {
+        "properties": {
+          "deleted": {
+            "const": true,
+            "description": "True when the request deleted the routing configuration",
+            "example": true,
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Unique identifier of the deleted routing configuration",
+            "example": "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deleted",
+          "id"
         ],
         "type": "object"
       },
@@ -26831,6 +26939,15 @@
                     "null"
                   ]
                 },
+                "name": {
+                  "maxLength": 50,
+                  "minLength": 1,
+                  "pattern": "^[\\p{L}\\p{N} _.-]+$",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "pattern": {
                   "maxLength": 100000,
                   "minLength": 1,
@@ -30649,6 +30766,21 @@
         ],
         "type": "object"
       },
+      "ListProviderRoutingConfigsResponse": {
+        "properties": {
+          "data": {
+            "description": "Routing configurations that the management key can access",
+            "items": {
+              "$ref": "#/components/schemas/ProviderRoutingConfigSummary"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
       "ListScimGroupMappingsResponse": {
         "properties": {
           "data": {
@@ -34413,6 +34545,7 @@
                   "Clarifai",
                   "Cloudflare",
                   "Cohere",
+                  "Confidential AI",
                   "CoreWeave",
                   "Cosine",
                   "Crucible",
@@ -48802,6 +48935,7 @@
           "Clarifai",
           "Cloudflare",
           "Cohere",
+          "Confidential AI",
           "CoreWeave",
           "Cosine",
           "Crucible",
@@ -49043,6 +49177,10 @@
             "type": "object"
           },
           "cohere": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "confidential-ai": {
             "additionalProperties": {},
             "type": "object"
           },
@@ -49911,6 +50049,7 @@
               "Clarifai",
               "Cloudflare",
               "Cohere",
+              "Confidential AI",
               "CoreWeave",
               "Cosine",
               "Crucible",
@@ -50043,6 +50182,547 @@
           "status"
         ],
         "type": "object"
+      },
+      "ProviderRoutingConfig": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ProviderRoutingConfigSummary"
+          },
+          {
+            "properties": {
+              "problems": {
+                "description": "Catalog warnings for entries or models that OpenRouter cannot currently route.",
+                "items": {
+                  "$ref": "#/components/schemas/ProviderRoutingProblem"
+                },
+                "type": "array"
+              },
+              "problems_truncated": {
+                "description": "True when OpenRouter omitted additional model_not_served warnings beyond the cap.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "problems",
+              "problems_truncated"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "ProviderRoutingConfigResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ProviderRoutingConfig"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "ProviderRoutingConfigSummary": {
+        "properties": {
+          "created_at": {
+            "description": "ISO 8601 timestamp when the API created the configuration.",
+            "example": "2026-04-01T12:00:00.000Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "default": {
+            "description": "Ordered default provider list and optional traffic splits used when no per-model list matches. Null when unset. Split shares must total 100, and every split member counts toward the 8-route limit.",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "provider": {
+                      "maxLength": 128,
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "public",
+                        "byok",
+                        "onprem"
+                      ],
+                      "type": "string",
+                      "x-speakeasy-unknown-values": "allow"
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "split": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "provider": {
+                            "maxLength": 128,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                            "type": "string"
+                          },
+                          "share": {
+                            "maximum": 99,
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          "type": {
+                            "enum": [
+                              "public",
+                              "byok",
+                              "onprem"
+                            ],
+                            "type": "string",
+                            "x-speakeasy-unknown-values": "allow"
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "type",
+                          "share"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 8,
+                      "minItems": 2,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "split"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Unique identifier of the routing configuration",
+            "example": "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11",
+            "format": "uuid",
+            "type": "string"
+          },
+          "models": {
+            "additionalProperties": {
+              "items": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "provider": {
+                        "maxLength": 128,
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                        "type": "string"
+                      },
+                      "type": {
+                        "enum": [
+                          "public",
+                          "byok",
+                          "onprem"
+                        ],
+                        "type": "string",
+                        "x-speakeasy-unknown-values": "allow"
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "type"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "split": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "provider": {
+                              "maxLength": 128,
+                              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                              "type": "string"
+                            },
+                            "share": {
+                              "maximum": 99,
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            "type": {
+                              "enum": [
+                                "public",
+                                "byok",
+                                "onprem"
+                              ],
+                              "type": "string",
+                              "x-speakeasy-unknown-values": "allow"
+                            }
+                          },
+                          "required": [
+                            "provider",
+                            "type",
+                            "share"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 8,
+                        "minItems": 2,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "split"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "type": "array"
+            },
+            "description": "Per-model provider lists keyed by model permaslug. Empty object when unset. Each list holds at most 8 routes (counting every split member), and split shares must total 100.",
+            "type": "object"
+          },
+          "request_overrides": {
+            "additionalProperties": false,
+            "description": "Rules for client routing overrides (such as provider.order or provider.only) that allow, ignore, or reject each field. Null when unset.",
+            "properties": {
+              "default_action": {
+                "enum": [
+                  "ignore",
+                  "reject"
+                ],
+                "type": "string",
+                "x-speakeasy-unknown-values": "allow"
+              },
+              "fields": {
+                "properties": {
+                  "provider.allow_fallbacks": {
+                    "enum": [
+                      "allow",
+                      "ignore",
+                      "reject"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  },
+                  "provider.ignore": {
+                    "enum": [
+                      "allow",
+                      "ignore",
+                      "reject"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  },
+                  "provider.only": {
+                    "enum": [
+                      "allow",
+                      "ignore",
+                      "reject"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  },
+                  "provider.order": {
+                    "enum": [
+                      "allow",
+                      "ignore",
+                      "reject"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  },
+                  "provider.sort": {
+                    "enum": [
+                      "allow",
+                      "ignore",
+                      "reject"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "default_action",
+              "fields"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "description": "ISO 8601 timestamp of the last update. Send this value as updated_at on PATCH or DELETE to enforce optimistic concurrency.",
+            "example": "2026-04-02T15:30:00.000Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "workspace_id": {
+            "description": "Workspace ID for this routing configuration",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "workspace_id",
+          "default",
+          "models",
+          "request_overrides",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "ProviderRoutingListRef": {
+        "oneOf": [
+          {
+            "properties": {
+              "level": {
+                "description": "Default provider list for the workspace",
+                "enum": [
+                  "default"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "level"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "key": {
+                "description": "Model permaslug key in the models map",
+                "example": "openai/gpt-4o-2024-08-06",
+                "type": "string"
+              },
+              "level": {
+                "description": "Per-model provider list",
+                "enum": [
+                  "model"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "level",
+              "key"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "ProviderRoutingProblem": {
+        "oneOf": [
+          {
+            "properties": {
+              "code": {
+                "description": "No live provider matches this slug, or the private provider lacks a grant.",
+                "enum": [
+                  "provider_not_found"
+                ],
+                "type": "string"
+              },
+              "entry": {
+                "additionalProperties": false,
+                "properties": {
+                  "provider": {
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "public",
+                      "byok",
+                      "onprem"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "type"
+                ],
+                "type": "object"
+              },
+              "list": {
+                "$ref": "#/components/schemas/ProviderRoutingListRef"
+              }
+            },
+            "required": [
+              "code",
+              "list",
+              "entry"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "code": {
+                "description": "The provider has no live endpoint for this entry type.",
+                "enum": [
+                  "endpoint_not_found"
+                ],
+                "type": "string"
+              },
+              "entry": {
+                "additionalProperties": false,
+                "properties": {
+                  "provider": {
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "public",
+                      "byok",
+                      "onprem"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "type"
+                ],
+                "type": "object"
+              },
+              "list": {
+                "$ref": "#/components/schemas/ProviderRoutingListRef"
+              }
+            },
+            "required": [
+              "code",
+              "list",
+              "entry"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "code": {
+                "description": "The provider does not support this entry type (for example, the provider disables or requires BYOK).",
+                "enum": [
+                  "type_not_supported"
+                ],
+                "type": "string"
+              },
+              "entry": {
+                "additionalProperties": false,
+                "properties": {
+                  "provider": {
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "public",
+                      "byok",
+                      "onprem"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "type"
+                ],
+                "type": "object"
+              },
+              "list": {
+                "$ref": "#/components/schemas/ProviderRoutingListRef"
+              }
+            },
+            "required": [
+              "code",
+              "list",
+              "entry"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "code": {
+                "description": "No live model accessible to this account matches this permaslug.",
+                "enum": [
+                  "model_not_found"
+                ],
+                "type": "string"
+              },
+              "list": {
+                "$ref": "#/components/schemas/ProviderRoutingListRef"
+              }
+            },
+            "required": [
+              "code",
+              "list"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "code": {
+                "description": "An allowed model in the workspace guardrail has no per-model list and no matching entry in default.",
+                "enum": [
+                  "model_not_served"
+                ],
+                "type": "string"
+              },
+              "list": {
+                "properties": {
+                  "level": {
+                    "enum": [
+                      "default"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "level"
+                ],
+                "type": "object"
+              },
+              "model": {
+                "description": "Allowed model ID from the workspace guardrail",
+                "example": "anthropic/claude-sonnet-4",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "list",
+              "model"
+            ],
+            "type": "object"
+          }
+        ]
       },
       "ProviderSort": {
         "description": "The provider sorting strategy (price, throughput, latency)",
@@ -60391,6 +61071,255 @@
         },
         "type": "object"
       },
+      "UpdateProviderRoutingConfigRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "default": {
+            "description": "Ordered default provider list and optional traffic splits. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Omit to keep the current value. Send null to clear.",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "provider": {
+                      "maxLength": 128,
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "public",
+                        "byok",
+                        "onprem"
+                      ],
+                      "type": "string",
+                      "x-speakeasy-unknown-values": "allow"
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "split": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "provider": {
+                            "maxLength": 128,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                            "type": "string"
+                          },
+                          "share": {
+                            "maximum": 99,
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          "type": {
+                            "enum": [
+                              "public",
+                              "byok",
+                              "onprem"
+                            ],
+                            "type": "string",
+                            "x-speakeasy-unknown-values": "allow"
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "type",
+                          "share"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 8,
+                      "minItems": 2,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "split"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "models": {
+            "additionalProperties": {
+              "items": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "provider": {
+                        "maxLength": 128,
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                        "type": "string"
+                      },
+                      "type": {
+                        "enum": [
+                          "public",
+                          "byok",
+                          "onprem"
+                        ],
+                        "type": "string",
+                        "x-speakeasy-unknown-values": "allow"
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "type"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "split": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "provider": {
+                              "maxLength": 128,
+                              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/(?:org|user)_[a-z0-9]+)?$",
+                              "type": "string"
+                            },
+                            "share": {
+                              "maximum": 99,
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            "type": {
+                              "enum": [
+                                "public",
+                                "byok",
+                                "onprem"
+                              ],
+                              "type": "string",
+                              "x-speakeasy-unknown-values": "allow"
+                            }
+                          },
+                          "required": [
+                            "provider",
+                            "type",
+                            "share"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 8,
+                        "minItems": 2,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "split"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "type": "array"
+            },
+            "description": "Per-model provider lists keyed by model permaslug. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Replaces the entire models map when sent. Omit to keep the current value. Send null to clear all per-model lists.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "request_overrides": {
+            "additionalProperties": false,
+            "description": "Rules for client routing overrides. Replaces the entire request_overrides object when sent. Omit to keep the current value. Send null to clear.",
+            "properties": {
+              "default_action": {
+                "enum": [
+                  "ignore",
+                  "reject"
+                ],
+                "type": "string",
+                "x-speakeasy-unknown-values": "allow"
+              },
+              "fields": {
+                "properties": {
+                  "provider.allow_fallbacks": {
+                    "enum": [
+                      "allow",
+                      "ignore",
+                      "reject"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  },
+                  "provider.ignore": {
+                    "enum": [
+                      "allow",
+                      "ignore",
+                      "reject"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  },
+                  "provider.only": {
+                    "enum": [
+                      "allow",
+                      "ignore",
+                      "reject"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  },
+                  "provider.order": {
+                    "enum": [
+                      "allow",
+                      "ignore",
+                      "reject"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  },
+                  "provider.sort": {
+                    "enum": [
+                      "allow",
+                      "ignore",
+                      "reject"
+                    ],
+                    "type": "string",
+                    "x-speakeasy-unknown-values": "allow"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "default_action",
+              "fields"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "description": "Optional concurrency timestamp from a prior read. When sent, the update returns 409 Conflict if the stored configuration changed.",
+            "example": "2026-04-02T15:30:00.000Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "UpdateScimGroupMappingRequest": {
         "properties": {
           "role": {
@@ -62056,6 +62985,7 @@
           "canonical_slug": "google/veo-3.1-20260320",
           "created": 1774277148,
           "creativity": null,
+          "default_resolution": "720p",
           "description": "Google video generation model",
           "generate_audio": true,
           "hugging_face_id": null,
@@ -62100,6 +63030,7 @@
                   "type": "boolean"
                 },
                 "resolution": {
+                  "default": "720p",
                   "type": "enum",
                   "values": [
                     "720p",
@@ -62192,6 +63123,21 @@
               "array",
               "null"
             ]
+          },
+          "default_resolution": {
+            "description": "Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.",
+            "enum": [
+              "360p",
+              "480p",
+              "720p",
+              "768p",
+              "1080p",
+              "1K",
+              "2K",
+              "4K"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
           },
           "description": {
             "description": "Description of the model",
@@ -62530,6 +63476,7 @@
               "canonical_slug": "google/veo-3.1-20260320",
               "created": 1774277148,
               "creativity": null,
+              "default_resolution": "720p",
               "description": "Google video generation model",
               "generate_audio": true,
               "hugging_face_id": null,
@@ -62574,6 +63521,7 @@
                       "type": "boolean"
                     },
                     "resolution": {
+                      "default": "720p",
                       "type": "enum",
                       "values": [
                         "720p",
@@ -67372,7 +68320,7 @@
         }
       },
       "post": {
-        "description": "Creates a batch of requests that run asynchronously against a single endpoint (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/embeddings`, `/v1/audio/speech`, `/v1/images/generations`). Returns `202` with `status: \"validating\"`. Poll `GET /batches/{id}` for progress and results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).",
+        "description": "Creates a batch of requests that run asynchronously against a single endpoint (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/embeddings`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/images/generations`). Returns `202` with `status: \"validating\"`. Poll `GET /batches/{id}` for progress and results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).",
         "operationId": "createBatches",
         "requestBody": {
           "content": {
@@ -67960,6 +68908,22 @@
               }
             },
             "description": "The batch service is unavailable, or an upstream provider operation failed."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 503,
+                    "message": "Batch job batch_abc123 was just accepted and is not readable yet."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BatchErrorResponse"
+                }
+              }
+            },
+            "description": "The batch was just accepted and its job record is not readable yet. Retry after the number of seconds in the `Retry-After` response header."
           }
         },
         "summary": "Get a batch",
@@ -68377,6 +69341,22 @@
               }
             },
             "description": "The batch service is unavailable, or an upstream provider operation failed."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 503,
+                    "message": "Batch job batch_abc123 was just accepted and is not readable yet."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BatchErrorResponse"
+                }
+              }
+            },
+            "description": "The batch was just accepted and its job record is not readable yet. Retry after the number of seconds in the `Retry-After` response header."
           }
         },
         "summary": "Get batch results",
@@ -68783,6 +69763,7 @@
                 "claude-on-aws",
                 "cloudflare",
                 "cohere",
+                "confidential-ai",
                 "coreweave",
                 "cosine",
                 "crusoe",
@@ -72260,7 +73241,7 @@
     },
     "/decisions": {
       "post": {
-        "description": "Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged. On top of `noul`, `choice`, `score` and `box`, a question can ask for a value (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`), with its settings in `criteria`, and `multi_extract_text`, `multi_extract_number`, `multi_extract_date` and `multi_extract_estimate` (a forecast) return lists. `state` is a string, object or array for every question type, and may be omitted when every question is a value question and the request carries assets; value questions read images and PDFs from `assets`. A request that mixes value questions with `noul`, `choice`, `score` or `box` runs both and merges the answers, with summed usage. A type, setting or asset an endpoint cannot serve fails with `400` before anything is sent upstream; in a mixed request the two halves run in parallel, so when one half fails that way the other half can still run and be billed. Generated SDKs do not retry this operation automatically, since a retried mixed request runs both halves again.",
+        "description": "Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged. On top of `noul` (also accepted as `predicate`), `choice`, `score` and `box`, a question can ask for a value (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`), with its settings in `criteria`, and `multi_extract_text`, `multi_extract_number` and `multi_extract_date` return lists. An optional top-level `reference_date` anchors dates written without a year. `state` is a string, object or array for every question type, and may be omitted when every question is a value question and the request carries assets; value questions read images and PDFs from `assets`. A request that mixes value questions with `noul`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both, and merges the answers, with summed usage. A type, setting or asset an endpoint cannot serve fails with `400` before anything is sent upstream. A mixed request succeeds or fails as a whole, and a failed request is not billed. Generated SDKs retry this operation only on `429`, never on `5xx` or connection errors.",
         "operationId": "createDecisions",
         "requestBody": {
           "content": {
@@ -72558,7 +73539,11 @@
         ],
         "x-speakeasy-name-override": "create",
         "x-speakeasy-retries": {
-          "strategy": "none"
+          "retryConnectionErrors": false,
+          "statusCodes": [
+            "429"
+          ],
+          "strategy": "backoff"
         },
         "parameters": []
       },
@@ -85349,11 +86334,13 @@
             "content": {
               "application/json": {
                 "example": {
-                  "deleted": true
+                  "deleted": true,
+                  "propagation_seconds": 300
                 },
                 "schema": {
                   "example": {
-                    "deleted": true
+                    "deleted": true,
+                    "propagation_seconds": 300
                   },
                   "properties": {
                     "deleted": {
@@ -85361,10 +86348,19 @@
                       "description": "Confirmation that the API key was deleted",
                       "example": true,
                       "type": "boolean"
+                    },
+                    "propagation_seconds": {
+                      "description": "Requests using the deleted key may still succeed for up to this many seconds while the change propagates during normal operation.",
+                      "enum": [
+                        300
+                      ],
+                      "example": 300,
+                      "type": "number"
                     }
                   },
                   "required": [
-                    "deleted"
+                    "deleted",
+                    "propagation_seconds"
                   ],
                   "type": "object"
                 }
@@ -86299,6 +87295,14 @@
                         "tags"
                       ],
                       "type": "object"
+                    },
+                    "propagation_seconds": {
+                      "description": "Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.",
+                      "enum": [
+                        300
+                      ],
+                      "example": 300,
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -88124,6 +89128,22 @@
             },
             "description": "Bad Request - Invalid request parameters or malformed input"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
           "403": {
             "content": {
               "application/json": {
@@ -88140,6 +89160,54 @@
             },
             "description": "Forbidden - Authentication successful but insufficient permissions"
           },
+          "408": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 408,
+                    "message": "Operation timed out. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/RequestTimeoutResponse"
+                }
+              }
+            },
+            "description": "Request Timeout - Operation exceeded time limit"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 429,
+                    "message": "Rate limit exceeded"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
           "500": {
             "content": {
               "application/json": {
@@ -88155,6 +89223,22 @@
               }
             },
             "description": "Internal Server Error - Unexpected server error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 503,
+                    "message": "Service temporarily unavailable"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable - Service temporarily unavailable"
           }
         },
         "summary": "Get total count of available models",
@@ -88817,7 +89901,7 @@
         }
       },
       "post": {
-        "description": "Create a new observability destination. A maximum of 5 enabled destinations per workspace, across all types, is allowed; disabled destinations do not count. A workspace already above the cap keeps its enabled destinations but cannot create or enable more until fewer than 5 are enabled. Defaults to the authenticated entity's default workspace, or a workspace-scoped management key's own workspace; use the `workspace_id` body field to scope to a different workspace. A workspace-scoped management key can only create in its own workspace; any other `workspace_id` returns 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Create a new observability destination. The default of 5 enabled destinations per workspace applies across all destination types. Some workspaces have a higher limit. Disabled destinations do not count. A workspace above its limit keeps its enabled destinations but cannot add or enable more until the count drops below its limit. Defaults to the authenticated entity's default workspace, or a workspace-scoped management key's own workspace; use the `workspace_id` body field to scope to a different workspace. A workspace-scoped management key can only create in its own workspace; any other `workspace_id` returns 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "createObservabilityDestination",
         "requestBody": {
           "content": {
@@ -89206,7 +90290,7 @@
         "x-speakeasy-name-override": "get"
       },
       "patch": {
-        "description": "Update an existing observability destination. Only the fields provided in the request body are updated. Enabling a disabled destination returns 400 while the workspace already has 5 enabled destinations. A workspace-scoped management key only reaches destinations in its own workspace; any other `id` returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Update an existing observability destination. Only the fields provided in the request body are updated. Enabling a disabled destination returns 400 if the workspace is at or above its limit for enabled destinations. A workspace-scoped management key only reaches destinations in its own workspace; any other `id` returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "updateObservabilityDestination",
         "parameters": [
           {
@@ -95769,6 +96853,649 @@
         }
       ]
     },
+    "/routing/provider-configs": {
+      "get": {
+        "description": "List saved routing configurations that your management key can access. Each configuration sets provider order, traffic splits, and request override rules for one workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "operationId": "listProviderRoutingConfigs",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "created_at": "2026-04-01T12:00:00.000Z",
+                      "default": [
+                        {
+                          "split": [
+                            {
+                              "provider": "anthropic",
+                              "share": 70,
+                              "type": "byok"
+                            },
+                            {
+                              "provider": "amazon-bedrock",
+                              "share": 30,
+                              "type": "byok"
+                            }
+                          ]
+                        },
+                        {
+                          "provider": "anthropic",
+                          "type": "public"
+                        }
+                      ],
+                      "id": "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11",
+                      "models": {
+                        "openai/gpt-4o-2024-08-06": [
+                          {
+                            "provider": "openai",
+                            "type": "byok"
+                          }
+                        ]
+                      },
+                      "request_overrides": {
+                        "default_action": "ignore",
+                        "fields": {
+                          "provider.order": "reject"
+                        }
+                      },
+                      "updated_at": "2026-04-02T15:30:00.000Z",
+                      "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ListProviderRoutingConfigsResponse"
+                }
+              }
+            },
+            "description": "Saved routing configurations"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "List provider routing configurations",
+        "tags": [
+          "Provider Routing"
+        ],
+        "x-speakeasy-name-override": "list",
+        "parameters": []
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
+    },
+    "/routing/provider-configs/{workspace_id}": {
+      "delete": {
+        "description": "Delete the saved routing configuration for a workspace to restore default OpenRouter routing. Send updated_at as a query parameter to enforce optimistic concurrency. On restricted (HIPAA) workspaces, DELETE works only for configurations without request_overrides. If a restricted configuration contains request_overrides, clear provider lists in the workspace dashboard instead. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "operationId": "deleteProviderRoutingConfig",
+        "parameters": [
+          {
+            "description": "Workspace ID (UUID) or workspace slug",
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "description": "Workspace ID (UUID) or workspace slug",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional concurrency timestamp from a prior read. When sent, the delete returns 409 Conflict if the stored configuration changed.",
+            "in": "query",
+            "name": "updated_at",
+            "required": false,
+            "schema": {
+              "description": "Optional concurrency timestamp from a prior read. When sent, the delete returns 409 Conflict if the stored configuration changed.",
+              "example": "2026-04-02T15:30:00.000Z",
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteProviderRoutingConfigResponse"
+                }
+              }
+            },
+            "description": "Confirmation that the request deleted the routing configuration"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Delete a workspace provider routing configuration",
+        "tags": [
+          "Provider Routing"
+        ],
+        "x-speakeasy-name-override": "delete"
+      },
+      "get": {
+        "description": "Get the saved routing configuration for a workspace. The response includes provider order, traffic splits, request override rules, and catalog warnings. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "operationId": "getProviderRoutingConfig",
+        "parameters": [
+          {
+            "description": "Workspace ID (UUID) or workspace slug",
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "description": "Workspace ID (UUID) or workspace slug",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "created_at": "2026-04-01T12:00:00.000Z",
+                    "default": [
+                      {
+                        "split": [
+                          {
+                            "provider": "anthropic",
+                            "share": 70,
+                            "type": "byok"
+                          },
+                          {
+                            "provider": "amazon-bedrock",
+                            "share": 30,
+                            "type": "byok"
+                          }
+                        ]
+                      },
+                      {
+                        "provider": "anthropic",
+                        "type": "public"
+                      }
+                    ],
+                    "id": "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11",
+                    "models": {
+                      "openai/gpt-4o-2024-08-06": [
+                        {
+                          "provider": "openai",
+                          "type": "byok"
+                        }
+                      ]
+                    },
+                    "problems": [],
+                    "problems_truncated": false,
+                    "request_overrides": {
+                      "default_action": "ignore",
+                      "fields": {
+                        "provider.order": "reject"
+                      }
+                    },
+                    "updated_at": "2026-04-02T15:30:00.000Z",
+                    "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderRoutingConfigResponse"
+                }
+              }
+            },
+            "description": "Routing configuration for the workspace"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Get a workspace provider routing configuration",
+        "tags": [
+          "Provider Routing"
+        ],
+        "x-speakeasy-name-override": "get"
+      },
+      "patch": {
+        "description": "Create or partially update the routing configuration for a workspace. Omitted fields keep their current value, and null clears a section. At least one section (default, models, or request_overrides) must remain, or the request returns 400. Use DELETE to delete the whole configuration where allowed. Send updated_at from a prior read to enforce optimistic concurrency. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "operationId": "updateProviderRoutingConfig",
+        "parameters": [
+          {
+            "description": "Workspace ID (UUID) or workspace slug",
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "description": "Workspace ID (UUID) or workspace slug",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderRoutingConfigRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "created_at": "2026-04-01T12:00:00.000Z",
+                    "default": [
+                      {
+                        "split": [
+                          {
+                            "provider": "anthropic",
+                            "share": 70,
+                            "type": "byok"
+                          },
+                          {
+                            "provider": "amazon-bedrock",
+                            "share": 30,
+                            "type": "byok"
+                          }
+                        ]
+                      },
+                      {
+                        "provider": "anthropic",
+                        "type": "public"
+                      }
+                    ],
+                    "id": "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11",
+                    "models": {
+                      "openai/gpt-4o-2024-08-06": [
+                        {
+                          "provider": "openai",
+                          "type": "byok"
+                        }
+                      ]
+                    },
+                    "problems": [],
+                    "problems_truncated": false,
+                    "request_overrides": {
+                      "default_action": "ignore",
+                      "fields": {
+                        "provider.order": "reject"
+                      }
+                    },
+                    "updated_at": "2026-04-02T15:30:00.000Z",
+                    "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderRoutingConfigResponse"
+                }
+              }
+            },
+            "description": "Updated routing configuration for the workspace"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Create or update a workspace provider routing configuration",
+        "tags": [
+          "Provider Routing"
+        ],
+        "x-speakeasy-name-override": "update"
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
+    },
     "/scim/group-mappings": {
       "get": {
         "description": "List SCIM group-to-workspace mappings for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
@@ -101486,6 +103213,7 @@
                       "canonical_slug": "google/veo-3.1-20260320",
                       "created": 1774277148,
                       "creativity": null,
+                      "default_resolution": "720p",
                       "description": "Google video generation model",
                       "generate_audio": true,
                       "hugging_face_id": null,
@@ -101530,6 +103258,7 @@
                               "type": "boolean"
                             },
                             "resolution": {
+                              "default": "720p",
                               "type": "enum",
                               "values": [
                                 "720p",
@@ -103506,6 +105235,10 @@
     {
       "description": "Private Providers endpoints",
       "name": "Private Providers"
+    },
+    {
+      "description": "Manage provider routing configurations for a workspace. Configure provider order, traffic splits, and request override rules. Authenticate with a management key. Enterprise private beta feature.",
+      "name": "Provider Routing"
     },
     {
       "description": "Provider information endpoints",

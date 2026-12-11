@@ -211,6 +211,11 @@ namespace OpenRouter
         public PrivateProvidersClient PrivateProviders { get; }
 
         /// <summary>
+        /// Manage provider routing configurations for a workspace. Configure provider order, traffic splits, and request override rules. Authenticate with a management key. Enterprise private beta feature.
+        /// </summary>
+        public ProviderRoutingClient ProviderRouting { get; }
+
+        /// <summary>
         /// Provider information endpoints.
         /// </summary>
         public ProvidersClient Providers { get; }

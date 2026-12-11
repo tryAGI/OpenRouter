@@ -105,6 +105,13 @@ namespace OpenRouter.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.DecisionsV1ExtractEstimateAnswer)}");
                 extractEstimate = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::OpenRouter.DecisionsV1ExtractForecastAnswer? extractForecast = default;
+            if (discriminator?.Type == global::OpenRouter.DecisionsV1ResponseAnswersDiscriminatorType.ExtractForecast)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.DecisionsV1ExtractForecastAnswer), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.DecisionsV1ExtractForecastAnswer> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.DecisionsV1ExtractForecastAnswer)}");
+                extractForecast = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::OpenRouter.DecisionsV1MultiExtractTextAnswer? multiExtractText = default;
             if (discriminator?.Type == global::OpenRouter.DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractText)
             {
@@ -125,13 +132,6 @@ namespace OpenRouter.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.DecisionsV1MultiExtractDateAnswer), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.DecisionsV1MultiExtractDateAnswer> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.DecisionsV1MultiExtractDateAnswer)}");
                 multiExtractDate = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
-            }
-            global::OpenRouter.DecisionsV1MultiExtractEstimateAnswer? multiExtractEstimate = default;
-            if (discriminator?.Type == global::OpenRouter.DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractEstimate)
-            {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.DecisionsV1MultiExtractEstimateAnswer), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.DecisionsV1MultiExtractEstimateAnswer> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.DecisionsV1MultiExtractEstimateAnswer)}");
-                multiExtractEstimate = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
 
             var __value = new global::OpenRouter.Answers2(
@@ -160,13 +160,13 @@ namespace OpenRouter.JsonConverters
 
                 extractEstimate,
 
+                extractForecast,
+
                 multiExtractText,
 
                 multiExtractNumber,
 
-                multiExtractDate,
-
-                multiExtractEstimate
+                multiExtractDate
                 );
 
             return __value;
@@ -253,6 +253,12 @@ namespace OpenRouter.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.DecisionsV1ExtractEstimateAnswer).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickExtractEstimate(), typeInfo);
             }
+            else if (value.IsExtractForecast)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.DecisionsV1ExtractForecastAnswer), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.DecisionsV1ExtractForecastAnswer?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.DecisionsV1ExtractForecastAnswer).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickExtractForecast(), typeInfo);
+            }
             else if (value.IsMultiExtractText)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.DecisionsV1MultiExtractTextAnswer), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.DecisionsV1MultiExtractTextAnswer?> ??
@@ -270,12 +276,6 @@ namespace OpenRouter.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.DecisionsV1MultiExtractDateAnswer), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.DecisionsV1MultiExtractDateAnswer?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.DecisionsV1MultiExtractDateAnswer).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMultiExtractDate(), typeInfo);
-            }
-            else if (value.IsMultiExtractEstimate)
-            {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.DecisionsV1MultiExtractEstimateAnswer), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.DecisionsV1MultiExtractEstimateAnswer?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.DecisionsV1MultiExtractEstimateAnswer).Name}");
-                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMultiExtractEstimate(), typeInfo);
             }
         }
     }
