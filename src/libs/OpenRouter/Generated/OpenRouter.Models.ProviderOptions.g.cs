@@ -204,6 +204,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("confidential-ai")]
+        public object? ConfidentialAi { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("coreweave")]
         public object? Coreweave { get; set; }
 
@@ -1022,6 +1028,7 @@ namespace OpenRouter
         /// <param name="claudeOnAws"></param>
         /// <param name="cloudflare"></param>
         /// <param name="cohere"></param>
+        /// <param name="confidentialAi"></param>
         /// <param name="coreweave"></param>
         /// <param name="cosine"></param>
         /// <param name="crofai"></param>
@@ -1188,6 +1195,7 @@ namespace OpenRouter
             object? claudeOnAws,
             object? cloudflare,
             object? cohere,
+            object? confidentialAi,
             object? coreweave,
             object? cosine,
             object? crofai,
@@ -1351,6 +1359,7 @@ namespace OpenRouter
             this.ClaudeOnAws = claudeOnAws;
             this.Cloudflare = cloudflare;
             this.Cohere = cohere;
+            this.ConfidentialAi = confidentialAi;
             this.Coreweave = coreweave;
             this.Cosine = cosine;
             this.Crofai = crofai;

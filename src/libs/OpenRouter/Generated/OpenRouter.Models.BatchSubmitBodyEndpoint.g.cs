@@ -29,6 +29,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static BatchSubmitBodyEndpoint V1AudioTranscriptions { get; } = new("/v1/audio/transcriptions");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static BatchSubmitBodyEndpoint V1ChatCompletions { get; } = new("/v1/chat/completions");
 
         /// <summary>
@@ -60,6 +65,7 @@ namespace OpenRouter
             return value switch
             {
                 "/v1/audio/speech" => V1AudioSpeech,
+                "/v1/audio/transcriptions" => V1AudioTranscriptions,
                 "/v1/chat/completions" => V1ChatCompletions,
                 "/v1/embeddings" => V1Embeddings,
                 "/v1/images/generations" => V1ImagesGenerations,
@@ -75,6 +81,7 @@ namespace OpenRouter
         public bool IsKnown => Value switch
         {
             "/v1/audio/speech" => true,
+            "/v1/audio/transcriptions" => true,
             "/v1/chat/completions" => true,
             "/v1/embeddings" => true,
             "/v1/images/generations" => true,

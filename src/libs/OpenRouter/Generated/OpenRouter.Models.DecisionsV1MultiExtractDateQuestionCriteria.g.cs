@@ -15,12 +15,6 @@ namespace OpenRouter
         public double? NullThreshold { get; set; }
 
         /// <summary>
-        /// ISO date that anchors dates written without a year. Every question in a request that sets it must set the same date.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("reference_date")]
-        public string? ReferenceDate { get; set; }
-
-        /// <summary>
         /// Unit label for the value.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("unit")]
@@ -38,9 +32,6 @@ namespace OpenRouter
         /// <param name="nullThreshold">
         /// Probability of null above which `value` is null. Default 0.5.
         /// </param>
-        /// <param name="referenceDate">
-        /// ISO date that anchors dates written without a year. Every question in a request that sets it must set the same date.
-        /// </param>
         /// <param name="unit">
         /// Unit label for the value.
         /// </param>
@@ -49,11 +40,9 @@ namespace OpenRouter
 #endif
         public DecisionsV1MultiExtractDateQuestionCriteria(
             double? nullThreshold,
-            string? referenceDate,
             string? unit)
         {
             this.NullThreshold = nullThreshold;
-            this.ReferenceDate = referenceDate;
             this.Unit = unit;
         }
 

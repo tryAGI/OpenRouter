@@ -5,7 +5,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// A typed question. `noul`, `choice`, `score` and `box` are the alpha Decisions questions, unchanged. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number`, `multi_extract_date` and `multi_extract_estimate` answer with several values.
+    /// A typed question. `noul`, `choice`, `score` and `box` are the alpha Decisions questions, unchanged, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.
     /// </summary>
     public readonly partial struct Questions2 : global::System.IEquatable<Questions2>
     {
@@ -50,6 +50,43 @@ namespace OpenRouter
         public global::OpenRouter.DecisionsNoulQuestion PickNoul() => Noul is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Noul' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Another name for a `noul` question. It is answered exactly as `noul` and its answer has type `noul`.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.DecisionsV1PredicateQuestion? Predicate { get; init; }
+#else
+        public global::OpenRouter.DecisionsV1PredicateQuestion? Predicate { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Predicate))]
+#endif
+        public bool IsPredicate => Predicate != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickPredicate(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.DecisionsV1PredicateQuestion? value)
+        {
+            value = Predicate;
+            return IsPredicate;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.DecisionsV1PredicateQuestion PickPredicate() => Predicate is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Predicate' but the value was {ToString()}.");
 
         /// <summary>
         ///
@@ -536,38 +573,38 @@ namespace OpenRouter
         /// A forecast: one estimate per step, `criteria.horizon` steps of `criteria.interval`.
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion? MultiExtractEstimate { get; init; }
+        public global::OpenRouter.DecisionsV1ExtractForecastQuestion? ExtractForecast { get; init; }
 #else
-        public global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion? MultiExtractEstimate { get; }
+        public global::OpenRouter.DecisionsV1ExtractForecastQuestion? ExtractForecast { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(MultiExtractEstimate))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ExtractForecast))]
 #endif
-        public bool IsMultiExtractEstimate => MultiExtractEstimate != null;
+        public bool IsExtractForecast => ExtractForecast != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickMultiExtractEstimate(
+        public bool TryPickExtractForecast(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion? value)
+            out global::OpenRouter.DecisionsV1ExtractForecastQuestion? value)
         {
-            value = MultiExtractEstimate;
-            return IsMultiExtractEstimate;
+            value = ExtractForecast;
+            return IsExtractForecast;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion PickMultiExtractEstimate() => MultiExtractEstimate is { } value
+        public global::OpenRouter.DecisionsV1ExtractForecastQuestion PickExtractForecast() => ExtractForecast is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'MultiExtractEstimate' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ExtractForecast' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -590,6 +627,29 @@ namespace OpenRouter
         ///
         /// </summary>
         public static Questions2 FromNoul(global::OpenRouter.DecisionsNoulQuestion? value) => new Questions2(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator Questions2(global::OpenRouter.DecisionsV1PredicateQuestion value) => new Questions2((global::OpenRouter.DecisionsV1PredicateQuestion?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.DecisionsV1PredicateQuestion?(Questions2 @this) => @this.Predicate;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Questions2(global::OpenRouter.DecisionsV1PredicateQuestion? value)
+        {
+            Predicate = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Questions2 FromPredicate(global::OpenRouter.DecisionsV1PredicateQuestion? value) => new Questions2(value);
 
         /// <summary>
         ///
@@ -893,25 +953,25 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Questions2(global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion value) => new Questions2((global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion?)value);
+        public static implicit operator Questions2(global::OpenRouter.DecisionsV1ExtractForecastQuestion value) => new Questions2((global::OpenRouter.DecisionsV1ExtractForecastQuestion?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion?(Questions2 @this) => @this.MultiExtractEstimate;
+        public static implicit operator global::OpenRouter.DecisionsV1ExtractForecastQuestion?(Questions2 @this) => @this.ExtractForecast;
 
         /// <summary>
         ///
         /// </summary>
-        public Questions2(global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion? value)
+        public Questions2(global::OpenRouter.DecisionsV1ExtractForecastQuestion? value)
         {
-            MultiExtractEstimate = value;
+            ExtractForecast = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public static Questions2 FromMultiExtractEstimate(global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion? value) => new Questions2(value);
+        public static Questions2 FromExtractForecast(global::OpenRouter.DecisionsV1ExtractForecastQuestion? value) => new Questions2(value);
 
         /// <summary>
         ///
@@ -919,6 +979,7 @@ namespace OpenRouter
         public Questions2(
             global::OpenRouter.DecisionsV1RequestQuestionsDiscriminatorType? type,
             global::OpenRouter.DecisionsNoulQuestion? noul,
+            global::OpenRouter.DecisionsV1PredicateQuestion? predicate,
             global::OpenRouter.DecisionsChoiceQuestion? choice,
             global::OpenRouter.DecisionsScoreQuestion? score,
             global::OpenRouter.DecisionsBoxQuestion? box,
@@ -932,12 +993,13 @@ namespace OpenRouter
             global::OpenRouter.DecisionsV1MultiExtractTextQuestion? multiExtractText,
             global::OpenRouter.DecisionsV1MultiExtractNumberQuestion? multiExtractNumber,
             global::OpenRouter.DecisionsV1MultiExtractDateQuestion? multiExtractDate,
-            global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion? multiExtractEstimate
+            global::OpenRouter.DecisionsV1ExtractForecastQuestion? extractForecast
             )
         {
             Type = type;
 
             Noul = noul;
+            Predicate = predicate;
             Choice = choice;
             Score = score;
             Box = box;
@@ -951,14 +1013,14 @@ namespace OpenRouter
             MultiExtractText = multiExtractText;
             MultiExtractNumber = multiExtractNumber;
             MultiExtractDate = multiExtractDate;
-            MultiExtractEstimate = multiExtractEstimate;
+            ExtractForecast = extractForecast;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
-            MultiExtractEstimate as object ??
+            ExtractForecast as object ??
             MultiExtractDate as object ??
             MultiExtractNumber as object ??
             MultiExtractText as object ??
@@ -972,6 +1034,7 @@ namespace OpenRouter
             Box as object ??
             Score as object ??
             Choice as object ??
+            Predicate as object ??
             Noul as object
             ;
 
@@ -980,6 +1043,7 @@ namespace OpenRouter
         /// </summary>
         public override string? ToString() =>
             Noul?.ToString() ??
+            Predicate?.ToString() ??
             Choice?.ToString() ??
             Score?.ToString() ??
             Box?.ToString() ??
@@ -993,7 +1057,7 @@ namespace OpenRouter
             MultiExtractText?.ToString() ??
             MultiExtractNumber?.ToString() ??
             MultiExtractDate?.ToString() ??
-            MultiExtractEstimate?.ToString()
+            ExtractForecast?.ToString()
             ;
 
         /// <summary>
@@ -1001,7 +1065,7 @@ namespace OpenRouter
         /// </summary>
         public bool Validate()
         {
-            return IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && IsMultiExtractNumber && !IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && IsMultiExtractDate && !IsMultiExtractEstimate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && IsMultiExtractEstimate;
+            return IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && IsMultiExtractNumber && !IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && IsMultiExtractDate && !IsExtractForecast || !IsNoul && !IsPredicate && !IsChoice && !IsScore && !IsBox && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate && IsExtractForecast;
         }
 
         /// <summary>
@@ -1009,6 +1073,7 @@ namespace OpenRouter
         /// </summary>
         public TResult? Match<TResult>(
             global::System.Func<global::OpenRouter.DecisionsNoulQuestion, TResult>? noul = null,
+            global::System.Func<global::OpenRouter.DecisionsV1PredicateQuestion, TResult>? predicate = null,
             global::System.Func<global::OpenRouter.DecisionsChoiceQuestion, TResult>? choice = null,
             global::System.Func<global::OpenRouter.DecisionsScoreQuestion, TResult>? score = null,
             global::System.Func<global::OpenRouter.DecisionsBoxQuestion, TResult>? box = null,
@@ -1022,7 +1087,7 @@ namespace OpenRouter
             global::System.Func<global::OpenRouter.DecisionsV1MultiExtractTextQuestion, TResult>? multiExtractText = null,
             global::System.Func<global::OpenRouter.DecisionsV1MultiExtractNumberQuestion, TResult>? multiExtractNumber = null,
             global::System.Func<global::OpenRouter.DecisionsV1MultiExtractDateQuestion, TResult>? multiExtractDate = null,
-            global::System.Func<global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion, TResult>? multiExtractEstimate = null,
+            global::System.Func<global::OpenRouter.DecisionsV1ExtractForecastQuestion, TResult>? extractForecast = null,
             bool validate = true)
         {
             if (validate)
@@ -1034,61 +1099,65 @@ namespace OpenRouter
             {
                 return noul(__value0);
             }
-            else if (Choice is { } __value1 && choice != null)
+            else if (Predicate is { } __value1 && predicate != null)
             {
-                return choice(__value1);
+                return predicate(__value1);
             }
-            else if (Score is { } __value2 && score != null)
+            else if (Choice is { } __value2 && choice != null)
             {
-                return score(__value2);
+                return choice(__value2);
             }
-            else if (Box is { } __value3 && box != null)
+            else if (Score is { } __value3 && score != null)
             {
-                return box(__value3);
+                return score(__value3);
             }
-            else if (ExtractText is { } __value4 && extractText != null)
+            else if (Box is { } __value4 && box != null)
             {
-                return extractText(__value4);
+                return box(__value4);
             }
-            else if (ExtractNumber is { } __value5 && extractNumber != null)
+            else if (ExtractText is { } __value5 && extractText != null)
             {
-                return extractNumber(__value5);
+                return extractText(__value5);
             }
-            else if (ExtractDate is { } __value6 && extractDate != null)
+            else if (ExtractNumber is { } __value6 && extractNumber != null)
             {
-                return extractDate(__value6);
+                return extractNumber(__value6);
             }
-            else if (ExtractTime is { } __value7 && extractTime != null)
+            else if (ExtractDate is { } __value7 && extractDate != null)
             {
-                return extractTime(__value7);
+                return extractDate(__value7);
             }
-            else if (ExtractDatetime is { } __value8 && extractDatetime != null)
+            else if (ExtractTime is { } __value8 && extractTime != null)
             {
-                return extractDatetime(__value8);
+                return extractTime(__value8);
             }
-            else if (ExtractDuration is { } __value9 && extractDuration != null)
+            else if (ExtractDatetime is { } __value9 && extractDatetime != null)
             {
-                return extractDuration(__value9);
+                return extractDatetime(__value9);
             }
-            else if (ExtractEstimate is { } __value10 && extractEstimate != null)
+            else if (ExtractDuration is { } __value10 && extractDuration != null)
             {
-                return extractEstimate(__value10);
+                return extractDuration(__value10);
             }
-            else if (MultiExtractText is { } __value11 && multiExtractText != null)
+            else if (ExtractEstimate is { } __value11 && extractEstimate != null)
             {
-                return multiExtractText(__value11);
+                return extractEstimate(__value11);
             }
-            else if (MultiExtractNumber is { } __value12 && multiExtractNumber != null)
+            else if (MultiExtractText is { } __value12 && multiExtractText != null)
             {
-                return multiExtractNumber(__value12);
+                return multiExtractText(__value12);
             }
-            else if (MultiExtractDate is { } __value13 && multiExtractDate != null)
+            else if (MultiExtractNumber is { } __value13 && multiExtractNumber != null)
             {
-                return multiExtractDate(__value13);
+                return multiExtractNumber(__value13);
             }
-            else if (MultiExtractEstimate is { } __value14 && multiExtractEstimate != null)
+            else if (MultiExtractDate is { } __value14 && multiExtractDate != null)
             {
-                return multiExtractEstimate(__value14);
+                return multiExtractDate(__value14);
+            }
+            else if (ExtractForecast is { } __value15 && extractForecast != null)
+            {
+                return extractForecast(__value15);
             }
 
             return default(TResult);
@@ -1100,6 +1169,8 @@ namespace OpenRouter
         public void Match(
             global::System.Action<global::OpenRouter.DecisionsNoulQuestion>? noul = null,
 
+            global::System.Action<global::OpenRouter.DecisionsV1PredicateQuestion>? predicate = null,
+
             global::System.Action<global::OpenRouter.DecisionsChoiceQuestion>? choice = null,
 
             global::System.Action<global::OpenRouter.DecisionsScoreQuestion>? score = null,
@@ -1126,7 +1197,7 @@ namespace OpenRouter
 
             global::System.Action<global::OpenRouter.DecisionsV1MultiExtractDateQuestion>? multiExtractDate = null,
 
-            global::System.Action<global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion>? multiExtractEstimate = null,
+            global::System.Action<global::OpenRouter.DecisionsV1ExtractForecastQuestion>? extractForecast = null,
             bool validate = true)
         {
             if (validate)
@@ -1138,61 +1209,65 @@ namespace OpenRouter
             {
                 noul?.Invoke(__value0);
             }
-            else if (Choice is { } __value1)
+            else if (Predicate is { } __value1)
             {
-                choice?.Invoke(__value1);
+                predicate?.Invoke(__value1);
             }
-            else if (Score is { } __value2)
+            else if (Choice is { } __value2)
             {
-                score?.Invoke(__value2);
+                choice?.Invoke(__value2);
             }
-            else if (Box is { } __value3)
+            else if (Score is { } __value3)
             {
-                box?.Invoke(__value3);
+                score?.Invoke(__value3);
             }
-            else if (ExtractText is { } __value4)
+            else if (Box is { } __value4)
             {
-                extractText?.Invoke(__value4);
+                box?.Invoke(__value4);
             }
-            else if (ExtractNumber is { } __value5)
+            else if (ExtractText is { } __value5)
             {
-                extractNumber?.Invoke(__value5);
+                extractText?.Invoke(__value5);
             }
-            else if (ExtractDate is { } __value6)
+            else if (ExtractNumber is { } __value6)
             {
-                extractDate?.Invoke(__value6);
+                extractNumber?.Invoke(__value6);
             }
-            else if (ExtractTime is { } __value7)
+            else if (ExtractDate is { } __value7)
             {
-                extractTime?.Invoke(__value7);
+                extractDate?.Invoke(__value7);
             }
-            else if (ExtractDatetime is { } __value8)
+            else if (ExtractTime is { } __value8)
             {
-                extractDatetime?.Invoke(__value8);
+                extractTime?.Invoke(__value8);
             }
-            else if (ExtractDuration is { } __value9)
+            else if (ExtractDatetime is { } __value9)
             {
-                extractDuration?.Invoke(__value9);
+                extractDatetime?.Invoke(__value9);
             }
-            else if (ExtractEstimate is { } __value10)
+            else if (ExtractDuration is { } __value10)
             {
-                extractEstimate?.Invoke(__value10);
+                extractDuration?.Invoke(__value10);
             }
-            else if (MultiExtractText is { } __value11)
+            else if (ExtractEstimate is { } __value11)
             {
-                multiExtractText?.Invoke(__value11);
+                extractEstimate?.Invoke(__value11);
             }
-            else if (MultiExtractNumber is { } __value12)
+            else if (MultiExtractText is { } __value12)
             {
-                multiExtractNumber?.Invoke(__value12);
+                multiExtractText?.Invoke(__value12);
             }
-            else if (MultiExtractDate is { } __value13)
+            else if (MultiExtractNumber is { } __value13)
             {
-                multiExtractDate?.Invoke(__value13);
+                multiExtractNumber?.Invoke(__value13);
             }
-            else if (MultiExtractEstimate is { } __value14)
+            else if (MultiExtractDate is { } __value14)
             {
-                multiExtractEstimate?.Invoke(__value14);
+                multiExtractDate?.Invoke(__value14);
+            }
+            else if (ExtractForecast is { } __value15)
+            {
+                extractForecast?.Invoke(__value15);
             }
         }
 
@@ -1201,6 +1276,7 @@ namespace OpenRouter
         /// </summary>
         public void Switch(
             global::System.Action<global::OpenRouter.DecisionsNoulQuestion>? noul = null,
+            global::System.Action<global::OpenRouter.DecisionsV1PredicateQuestion>? predicate = null,
             global::System.Action<global::OpenRouter.DecisionsChoiceQuestion>? choice = null,
             global::System.Action<global::OpenRouter.DecisionsScoreQuestion>? score = null,
             global::System.Action<global::OpenRouter.DecisionsBoxQuestion>? box = null,
@@ -1214,7 +1290,7 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.DecisionsV1MultiExtractTextQuestion>? multiExtractText = null,
             global::System.Action<global::OpenRouter.DecisionsV1MultiExtractNumberQuestion>? multiExtractNumber = null,
             global::System.Action<global::OpenRouter.DecisionsV1MultiExtractDateQuestion>? multiExtractDate = null,
-            global::System.Action<global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion>? multiExtractEstimate = null,
+            global::System.Action<global::OpenRouter.DecisionsV1ExtractForecastQuestion>? extractForecast = null,
             bool validate = true)
         {
             if (validate)
@@ -1226,61 +1302,65 @@ namespace OpenRouter
             {
                 noul?.Invoke(__value0);
             }
-            else if (Choice is { } __value1)
+            else if (Predicate is { } __value1)
             {
-                choice?.Invoke(__value1);
+                predicate?.Invoke(__value1);
             }
-            else if (Score is { } __value2)
+            else if (Choice is { } __value2)
             {
-                score?.Invoke(__value2);
+                choice?.Invoke(__value2);
             }
-            else if (Box is { } __value3)
+            else if (Score is { } __value3)
             {
-                box?.Invoke(__value3);
+                score?.Invoke(__value3);
             }
-            else if (ExtractText is { } __value4)
+            else if (Box is { } __value4)
             {
-                extractText?.Invoke(__value4);
+                box?.Invoke(__value4);
             }
-            else if (ExtractNumber is { } __value5)
+            else if (ExtractText is { } __value5)
             {
-                extractNumber?.Invoke(__value5);
+                extractText?.Invoke(__value5);
             }
-            else if (ExtractDate is { } __value6)
+            else if (ExtractNumber is { } __value6)
             {
-                extractDate?.Invoke(__value6);
+                extractNumber?.Invoke(__value6);
             }
-            else if (ExtractTime is { } __value7)
+            else if (ExtractDate is { } __value7)
             {
-                extractTime?.Invoke(__value7);
+                extractDate?.Invoke(__value7);
             }
-            else if (ExtractDatetime is { } __value8)
+            else if (ExtractTime is { } __value8)
             {
-                extractDatetime?.Invoke(__value8);
+                extractTime?.Invoke(__value8);
             }
-            else if (ExtractDuration is { } __value9)
+            else if (ExtractDatetime is { } __value9)
             {
-                extractDuration?.Invoke(__value9);
+                extractDatetime?.Invoke(__value9);
             }
-            else if (ExtractEstimate is { } __value10)
+            else if (ExtractDuration is { } __value10)
             {
-                extractEstimate?.Invoke(__value10);
+                extractDuration?.Invoke(__value10);
             }
-            else if (MultiExtractText is { } __value11)
+            else if (ExtractEstimate is { } __value11)
             {
-                multiExtractText?.Invoke(__value11);
+                extractEstimate?.Invoke(__value11);
             }
-            else if (MultiExtractNumber is { } __value12)
+            else if (MultiExtractText is { } __value12)
             {
-                multiExtractNumber?.Invoke(__value12);
+                multiExtractText?.Invoke(__value12);
             }
-            else if (MultiExtractDate is { } __value13)
+            else if (MultiExtractNumber is { } __value13)
             {
-                multiExtractDate?.Invoke(__value13);
+                multiExtractNumber?.Invoke(__value13);
             }
-            else if (MultiExtractEstimate is { } __value14)
+            else if (MultiExtractDate is { } __value14)
             {
-                multiExtractEstimate?.Invoke(__value14);
+                multiExtractDate?.Invoke(__value14);
+            }
+            else if (ExtractForecast is { } __value15)
+            {
+                extractForecast?.Invoke(__value15);
             }
         }
 
@@ -1293,6 +1373,8 @@ namespace OpenRouter
             {
                 Noul,
                 typeof(global::OpenRouter.DecisionsNoulQuestion),
+                Predicate,
+                typeof(global::OpenRouter.DecisionsV1PredicateQuestion),
                 Choice,
                 typeof(global::OpenRouter.DecisionsChoiceQuestion),
                 Score,
@@ -1319,8 +1401,8 @@ namespace OpenRouter
                 typeof(global::OpenRouter.DecisionsV1MultiExtractNumberQuestion),
                 MultiExtractDate,
                 typeof(global::OpenRouter.DecisionsV1MultiExtractDateQuestion),
-                MultiExtractEstimate,
-                typeof(global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion),
+                ExtractForecast,
+                typeof(global::OpenRouter.DecisionsV1ExtractForecastQuestion),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -1338,6 +1420,7 @@ namespace OpenRouter
         {
             return
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsNoulQuestion?>.Default.Equals(Noul, other.Noul) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1PredicateQuestion?>.Default.Equals(Predicate, other.Predicate) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsChoiceQuestion?>.Default.Equals(Choice, other.Choice) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsScoreQuestion?>.Default.Equals(Score, other.Score) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsBoxQuestion?>.Default.Equals(Box, other.Box) &&
@@ -1351,7 +1434,7 @@ namespace OpenRouter
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1MultiExtractTextQuestion?>.Default.Equals(MultiExtractText, other.MultiExtractText) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1MultiExtractNumberQuestion?>.Default.Equals(MultiExtractNumber, other.MultiExtractNumber) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1MultiExtractDateQuestion?>.Default.Equals(MultiExtractDate, other.MultiExtractDate) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1MultiExtractEstimateQuestion?>.Default.Equals(MultiExtractEstimate, other.MultiExtractEstimate)
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1ExtractForecastQuestion?>.Default.Equals(ExtractForecast, other.ExtractForecast)
                 ;
         }
 

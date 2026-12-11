@@ -35,6 +35,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ExtractForecast,
+        /// <summary>
+        ///
+        /// </summary>
         ExtractNumber,
         /// <summary>
         ///
@@ -48,10 +52,6 @@ namespace OpenRouter
         ///
         /// </summary>
         MultiExtractDate,
-        /// <summary>
-        ///
-        /// </summary>
-        MultiExtractEstimate,
         /// <summary>
         ///
         /// </summary>
@@ -92,11 +92,11 @@ namespace OpenRouter
                 DecisionsV1ResponseAnswersDiscriminatorType.ExtractDatetime => "extract_datetime",
                 DecisionsV1ResponseAnswersDiscriminatorType.ExtractDuration => "extract_duration",
                 DecisionsV1ResponseAnswersDiscriminatorType.ExtractEstimate => "extract_estimate",
+                DecisionsV1ResponseAnswersDiscriminatorType.ExtractForecast => "extract_forecast",
                 DecisionsV1ResponseAnswersDiscriminatorType.ExtractNumber => "extract_number",
                 DecisionsV1ResponseAnswersDiscriminatorType.ExtractText => "extract_text",
                 DecisionsV1ResponseAnswersDiscriminatorType.ExtractTime => "extract_time",
                 DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractDate => "multi_extract_date",
-                DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractEstimate => "multi_extract_estimate",
                 DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractNumber => "multi_extract_number",
                 DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractText => "multi_extract_text",
                 DecisionsV1ResponseAnswersDiscriminatorType.Noul => "noul",
@@ -118,11 +118,11 @@ namespace OpenRouter
                 "extract_datetime" => DecisionsV1ResponseAnswersDiscriminatorType.ExtractDatetime,
                 "extract_duration" => DecisionsV1ResponseAnswersDiscriminatorType.ExtractDuration,
                 "extract_estimate" => DecisionsV1ResponseAnswersDiscriminatorType.ExtractEstimate,
+                "extract_forecast" => DecisionsV1ResponseAnswersDiscriminatorType.ExtractForecast,
                 "extract_number" => DecisionsV1ResponseAnswersDiscriminatorType.ExtractNumber,
                 "extract_text" => DecisionsV1ResponseAnswersDiscriminatorType.ExtractText,
                 "extract_time" => DecisionsV1ResponseAnswersDiscriminatorType.ExtractTime,
                 "multi_extract_date" => DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractDate,
-                "multi_extract_estimate" => DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractEstimate,
                 "multi_extract_number" => DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractNumber,
                 "multi_extract_text" => DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractText,
                 "noul" => DecisionsV1ResponseAnswersDiscriminatorType.Noul,

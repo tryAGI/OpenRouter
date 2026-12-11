@@ -36,6 +36,12 @@ namespace OpenRouter
         public required object Questions { get; set; }
 
         /// <summary>
+        /// ISO date that anchors dates written without a year in `extract_date`, `extract_datetime` and `multi_extract_date` answers, as on `/api/alpha/extractions`. Other question types do not read it.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("reference_date")]
+        public string? ReferenceDate { get; set; }
+
+        /// <summary>
         /// A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.<br/>
         /// Example: session-1234
         /// </summary>
@@ -79,6 +85,9 @@ namespace OpenRouter
         /// Assets keyed by reference string. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference, as on `/api/alpha/extractions`. Requests with `noul`, `choice`, `score` or `box` questions follow `/api/alpha/decisions`, which takes PNG and JPEG assets only and always requires a reference. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead.
         /// </param>
         /// <param name="provider"></param>
+        /// <param name="referenceDate">
+        /// ISO date that anchors dates written without a year in `extract_date`, `extract_datetime` and `multi_extract_date` answers, as on `/api/alpha/extractions`. Other question types do not read it.
+        /// </param>
         /// <param name="sessionId">
         /// A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.<br/>
         /// Example: session-1234
@@ -99,6 +108,7 @@ namespace OpenRouter
             object questions,
             global::System.Collections.Generic.Dictionary<string, global::OpenRouter.ExtractionAsset>? assets,
             global::OpenRouter.AllOf<global::OpenRouter.ProviderPreferences, object>? provider,
+            string? referenceDate,
             string? sessionId,
             global::OpenRouter.AnyOf<string, object, global::System.Collections.Generic.IList<object>>? state,
             global::OpenRouter.TraceConfig? trace,
@@ -108,6 +118,7 @@ namespace OpenRouter
             this.Model = model ?? throw new global::System.ArgumentNullException(nameof(model));
             this.Provider = provider;
             this.Questions = questions ?? throw new global::System.ArgumentNullException(nameof(questions));
+            this.ReferenceDate = referenceDate;
             this.SessionId = sessionId;
             this.State = state;
             this.Trace = trace;

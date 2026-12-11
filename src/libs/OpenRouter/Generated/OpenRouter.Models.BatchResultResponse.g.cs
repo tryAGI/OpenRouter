@@ -12,9 +12,9 @@ namespace OpenRouter
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("body")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.AnyOfJsonConverter<global::OpenRouter.BatchResultResponseBodyVariant1, global::OpenRouter.OpenResponsesResult?, global::OpenRouter.BatchResultResponseBodyVariant3, global::OpenRouter.BatchResultResponseBodyVariant4, global::OpenRouter.BatchResultResponseBodyVariant5, global::OpenRouter.BatchImageGenerationResponse>))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.AnyOfJsonConverter<global::OpenRouter.BatchResultResponseBodyVariant1, global::OpenRouter.OpenResponsesResult?, global::OpenRouter.BatchResultResponseBodyVariant3, global::OpenRouter.BatchResultResponseBodyVariant4, global::OpenRouter.BatchResultResponseBodyVariant5, global::OpenRouter.STTResponse, global::OpenRouter.BatchImageGenerationResponse>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::OpenRouter.AnyOf<global::OpenRouter.BatchResultResponseBodyVariant1, global::OpenRouter.OpenResponsesResult?, global::OpenRouter.BatchResultResponseBodyVariant3, global::OpenRouter.BatchResultResponseBodyVariant4, global::OpenRouter.BatchResultResponseBodyVariant5, global::OpenRouter.BatchImageGenerationResponse> Body { get; set; }
+        public required global::OpenRouter.AnyOf<global::OpenRouter.BatchResultResponseBodyVariant1, global::OpenRouter.OpenResponsesResult?, global::OpenRouter.BatchResultResponseBodyVariant3, global::OpenRouter.BatchResultResponseBodyVariant4, global::OpenRouter.BatchResultResponseBodyVariant5, global::OpenRouter.STTResponse, global::OpenRouter.BatchImageGenerationResponse> Body { get; set; }
 
         /// <summary>
         ///
@@ -45,7 +45,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BatchResultResponse(
-            global::OpenRouter.AnyOf<global::OpenRouter.BatchResultResponseBodyVariant1, global::OpenRouter.OpenResponsesResult?, global::OpenRouter.BatchResultResponseBodyVariant3, global::OpenRouter.BatchResultResponseBodyVariant4, global::OpenRouter.BatchResultResponseBodyVariant5, global::OpenRouter.BatchImageGenerationResponse> body,
+            global::OpenRouter.AnyOf<global::OpenRouter.BatchResultResponseBodyVariant1, global::OpenRouter.OpenResponsesResult?, global::OpenRouter.BatchResultResponseBodyVariant3, global::OpenRouter.BatchResultResponseBodyVariant4, global::OpenRouter.BatchResultResponseBodyVariant5, global::OpenRouter.STTResponse, global::OpenRouter.BatchImageGenerationResponse> body,
             int statusCode,
             string? requestId)
         {

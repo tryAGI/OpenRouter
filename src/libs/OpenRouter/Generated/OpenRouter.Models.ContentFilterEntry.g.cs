@@ -28,6 +28,14 @@ namespace OpenRouter
         public string? Label { get; set; }
 
         /// <summary>
+        /// Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.<br/>
+        /// Example: API key
+        /// </summary>
+        /// <example>API key</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("name")]
+        public string? Name { get; set; }
+
+        /// <summary>
         /// A regex pattern to match against request content<br/>
         /// Example: \b(sk-[a-zA-Z0-9]{48})\b
         /// </summary>
@@ -57,16 +65,22 @@ namespace OpenRouter
         /// Optional label used in redaction placeholders or error messages<br/>
         /// Example: [API_KEY]
         /// </param>
+        /// <param name="name">
+        /// Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.<br/>
+        /// Example: API key
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ContentFilterEntry(
             global::OpenRouter.ContentFilterAction action,
             string pattern,
-            string? label)
+            string? label,
+            string? name)
         {
             this.Action = action;
             this.Label = label;
+            this.Name = name;
             this.Pattern = pattern ?? throw new global::System.ArgumentNullException(nameof(pattern));
         }
 

@@ -35,6 +35,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ExtractForecast,
+        /// <summary>
+        ///
+        /// </summary>
         ExtractNumber,
         /// <summary>
         ///
@@ -51,10 +55,6 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        MultiExtractEstimate,
-        /// <summary>
-        ///
-        /// </summary>
         MultiExtractNumber,
         /// <summary>
         ///
@@ -64,6 +64,10 @@ namespace OpenRouter
         ///
         /// </summary>
         Noul,
+        /// <summary>
+        ///
+        /// </summary>
+        Predicate,
         /// <summary>
         ///
         /// </summary>
@@ -88,14 +92,15 @@ namespace OpenRouter
                 DecisionsV1RequestQuestionsDiscriminatorType.ExtractDatetime => "extract_datetime",
                 DecisionsV1RequestQuestionsDiscriminatorType.ExtractDuration => "extract_duration",
                 DecisionsV1RequestQuestionsDiscriminatorType.ExtractEstimate => "extract_estimate",
+                DecisionsV1RequestQuestionsDiscriminatorType.ExtractForecast => "extract_forecast",
                 DecisionsV1RequestQuestionsDiscriminatorType.ExtractNumber => "extract_number",
                 DecisionsV1RequestQuestionsDiscriminatorType.ExtractText => "extract_text",
                 DecisionsV1RequestQuestionsDiscriminatorType.ExtractTime => "extract_time",
                 DecisionsV1RequestQuestionsDiscriminatorType.MultiExtractDate => "multi_extract_date",
-                DecisionsV1RequestQuestionsDiscriminatorType.MultiExtractEstimate => "multi_extract_estimate",
                 DecisionsV1RequestQuestionsDiscriminatorType.MultiExtractNumber => "multi_extract_number",
                 DecisionsV1RequestQuestionsDiscriminatorType.MultiExtractText => "multi_extract_text",
                 DecisionsV1RequestQuestionsDiscriminatorType.Noul => "noul",
+                DecisionsV1RequestQuestionsDiscriminatorType.Predicate => "predicate",
                 DecisionsV1RequestQuestionsDiscriminatorType.Score => "score",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -113,14 +118,15 @@ namespace OpenRouter
                 "extract_datetime" => DecisionsV1RequestQuestionsDiscriminatorType.ExtractDatetime,
                 "extract_duration" => DecisionsV1RequestQuestionsDiscriminatorType.ExtractDuration,
                 "extract_estimate" => DecisionsV1RequestQuestionsDiscriminatorType.ExtractEstimate,
+                "extract_forecast" => DecisionsV1RequestQuestionsDiscriminatorType.ExtractForecast,
                 "extract_number" => DecisionsV1RequestQuestionsDiscriminatorType.ExtractNumber,
                 "extract_text" => DecisionsV1RequestQuestionsDiscriminatorType.ExtractText,
                 "extract_time" => DecisionsV1RequestQuestionsDiscriminatorType.ExtractTime,
                 "multi_extract_date" => DecisionsV1RequestQuestionsDiscriminatorType.MultiExtractDate,
-                "multi_extract_estimate" => DecisionsV1RequestQuestionsDiscriminatorType.MultiExtractEstimate,
                 "multi_extract_number" => DecisionsV1RequestQuestionsDiscriminatorType.MultiExtractNumber,
                 "multi_extract_text" => DecisionsV1RequestQuestionsDiscriminatorType.MultiExtractText,
                 "noul" => DecisionsV1RequestQuestionsDiscriminatorType.Noul,
+                "predicate" => DecisionsV1RequestQuestionsDiscriminatorType.Predicate,
                 "score" => DecisionsV1RequestQuestionsDiscriminatorType.Score,
                 _ => null,
             };

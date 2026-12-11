@@ -159,6 +159,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ProviderName ConfidentialAi { get; } = new("Confidential AI");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ProviderName CoreWeave { get; } = new("CoreWeave");
 
         /// <summary>
@@ -716,6 +721,7 @@ namespace OpenRouter
                 "Claude Platform on AWS" => ClaudePlatformOnAws,
                 "Cloudflare" => Cloudflare,
                 "Cohere" => Cohere,
+                "Confidential AI" => ConfidentialAi,
                 "CoreWeave" => CoreWeave,
                 "Cosine" => Cosine,
                 "Crucible" => Crucible,
@@ -857,6 +863,7 @@ namespace OpenRouter
             "Claude Platform on AWS" => true,
             "Cloudflare" => true,
             "Cohere" => true,
+            "Confidential AI" => true,
             "CoreWeave" => true,
             "Cosine" => true,
             "Crucible" => true,

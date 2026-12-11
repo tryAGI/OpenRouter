@@ -170,6 +170,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static BYOKProviderSlug ConfidentialAi { get; } = new("confidential-ai");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static BYOKProviderSlug Coreweave { get; } = new("coreweave");
 
         /// <summary>
@@ -724,6 +729,7 @@ namespace OpenRouter
                 "claude-on-aws" => ClaudeOnAws,
                 "cloudflare" => Cloudflare,
                 "cohere" => Cohere,
+                "confidential-ai" => ConfidentialAi,
                 "coreweave" => Coreweave,
                 "cosine" => Cosine,
                 "crusoe" => Crusoe,
@@ -866,6 +872,7 @@ namespace OpenRouter
             "claude-on-aws" => true,
             "cloudflare" => true,
             "cohere" => true,
+            "confidential-ai" => true,
             "coreweave" => true,
             "cosine" => true,
             "crusoe" => true,
