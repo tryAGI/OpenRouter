@@ -90,7 +90,7 @@ namespace OpenRouter
         public bool? IsRequired { get; set; }
 
         /// <summary>
-        /// A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses.<br/>
+        /// A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an `authMode` field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.<br/>
         /// Example: sk-proj-newkey456...
         /// </summary>
         /// <example>sk-proj-newkey456...</example>
@@ -155,7 +155,7 @@ namespace OpenRouter
         /// Example: false
         /// </param>
         /// <param name="key">
-        /// A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses.<br/>
+        /// A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an `authMode` field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.<br/>
         /// Example: sk-proj-newkey456...
         /// </param>
         /// <param name="name">

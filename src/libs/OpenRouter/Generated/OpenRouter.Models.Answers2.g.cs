@@ -5,1059 +5,611 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// The answer to one question, typed like the question, or a refusal of that question.
+    /// One answer per requested field. `value` is null when the state does not determine it.
     /// </summary>
     public readonly partial struct Answers2 : global::System.IEquatable<Answers2>
     {
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1ResponseAnswersDiscriminatorType? Type { get; }
+        public global::OpenRouter.ExtractionsResponseAnswersDiscriminatorType? Type { get; }
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsNoulAnswer? Noul { get; init; }
+        public global::OpenRouter.ExtractionTextAnswer? Text { get; init; }
 #else
-        public global::OpenRouter.DecisionsNoulAnswer? Noul { get; }
+        public global::OpenRouter.ExtractionTextAnswer? Text { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Noul))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Text))]
 #endif
-        public bool IsNoul => Noul != null;
+        public bool IsText => Text != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickNoul(
+        public bool TryPickText(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::OpenRouter.DecisionsNoulAnswer? value)
+            out global::OpenRouter.ExtractionTextAnswer? value)
         {
-            value = Noul;
-            return IsNoul;
+            value = Text;
+            return IsText;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsNoulAnswer PickNoul() => Noul is { } value
+        public global::OpenRouter.ExtractionTextAnswer PickText() => Text is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'Noul' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Text' but the value was {ToString()}.");
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsChoiceAnswer? Choice { get; init; }
+        public global::OpenRouter.ExtractionNumberAnswer? Number { get; init; }
 #else
-        public global::OpenRouter.DecisionsChoiceAnswer? Choice { get; }
+        public global::OpenRouter.ExtractionNumberAnswer? Number { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Choice))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Number))]
 #endif
-        public bool IsChoice => Choice != null;
+        public bool IsNumber => Number != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickChoice(
+        public bool TryPickNumber(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::OpenRouter.DecisionsChoiceAnswer? value)
+            out global::OpenRouter.ExtractionNumberAnswer? value)
         {
-            value = Choice;
-            return IsChoice;
+            value = Number;
+            return IsNumber;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsChoiceAnswer PickChoice() => Choice is { } value
+        public global::OpenRouter.ExtractionNumberAnswer PickNumber() => Number is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'Choice' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Number' but the value was {ToString()}.");
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsScoreAnswer? Score { get; init; }
+        public global::OpenRouter.ExtractionDateAnswer? Date { get; init; }
 #else
-        public global::OpenRouter.DecisionsScoreAnswer? Score { get; }
+        public global::OpenRouter.ExtractionDateAnswer? Date { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Score))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Date))]
 #endif
-        public bool IsScore => Score != null;
+        public bool IsDate => Date != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickScore(
+        public bool TryPickDate(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::OpenRouter.DecisionsScoreAnswer? value)
+            out global::OpenRouter.ExtractionDateAnswer? value)
         {
-            value = Score;
-            return IsScore;
+            value = Date;
+            return IsDate;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsScoreAnswer PickScore() => Score is { } value
+        public global::OpenRouter.ExtractionDateAnswer PickDate() => Date is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'Score' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Date' but the value was {ToString()}.");
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsBoxAnswer? Box { get; init; }
+        public global::OpenRouter.ExtractionTimeAnswer? Time { get; init; }
 #else
-        public global::OpenRouter.DecisionsBoxAnswer? Box { get; }
+        public global::OpenRouter.ExtractionTimeAnswer? Time { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Box))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Time))]
 #endif
-        public bool IsBox => Box != null;
+        public bool IsTime => Time != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickBox(
+        public bool TryPickTime(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::OpenRouter.DecisionsBoxAnswer? value)
+            out global::OpenRouter.ExtractionTimeAnswer? value)
         {
-            value = Box;
-            return IsBox;
+            value = Time;
+            return IsTime;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsBoxAnswer PickBox() => Box is { } value
+        public global::OpenRouter.ExtractionTimeAnswer PickTime() => Time is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'Box' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Time' but the value was {ToString()}.");
 
         /// <summary>
-        /// The provider declined to answer this question; no value or probabilities are returned. Other questions in the same request can still have answers.
+        ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsRefusalAnswer? Refusal { get; init; }
+        public global::OpenRouter.ExtractionDatetimeAnswer? Datetime { get; init; }
 #else
-        public global::OpenRouter.DecisionsRefusalAnswer? Refusal { get; }
+        public global::OpenRouter.ExtractionDatetimeAnswer? Datetime { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Refusal))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Datetime))]
 #endif
-        public bool IsRefusal => Refusal != null;
+        public bool IsDatetime => Datetime != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickRefusal(
+        public bool TryPickDatetime(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::OpenRouter.DecisionsRefusalAnswer? value)
+            out global::OpenRouter.ExtractionDatetimeAnswer? value)
         {
-            value = Refusal;
-            return IsRefusal;
+            value = Datetime;
+            return IsDatetime;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsRefusalAnswer PickRefusal() => Refusal is { } value
+        public global::OpenRouter.ExtractionDatetimeAnswer PickDatetime() => Datetime is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'Refusal' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Datetime' but the value was {ToString()}.");
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1ExtractTextAnswer? ExtractText { get; init; }
+        public global::OpenRouter.ExtractionDurationAnswer? Duration { get; init; }
 #else
-        public global::OpenRouter.DecisionsV1ExtractTextAnswer? ExtractText { get; }
+        public global::OpenRouter.ExtractionDurationAnswer? Duration { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ExtractText))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Duration))]
 #endif
-        public bool IsExtractText => ExtractText != null;
+        public bool IsDuration => Duration != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickExtractText(
+        public bool TryPickDuration(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::OpenRouter.DecisionsV1ExtractTextAnswer? value)
+            out global::OpenRouter.ExtractionDurationAnswer? value)
         {
-            value = ExtractText;
-            return IsExtractText;
+            value = Duration;
+            return IsDuration;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1ExtractTextAnswer PickExtractText() => ExtractText is { } value
+        public global::OpenRouter.ExtractionDurationAnswer PickDuration() => Duration is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ExtractText' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Duration' but the value was {ToString()}.");
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1ExtractNumberAnswer? ExtractNumber { get; init; }
+        public global::OpenRouter.ExtractionListAnswer? List { get; init; }
 #else
-        public global::OpenRouter.DecisionsV1ExtractNumberAnswer? ExtractNumber { get; }
+        public global::OpenRouter.ExtractionListAnswer? List { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ExtractNumber))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(List))]
 #endif
-        public bool IsExtractNumber => ExtractNumber != null;
+        public bool IsList => List != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickExtractNumber(
+        public bool TryPickList(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::OpenRouter.DecisionsV1ExtractNumberAnswer? value)
+            out global::OpenRouter.ExtractionListAnswer? value)
         {
-            value = ExtractNumber;
-            return IsExtractNumber;
+            value = List;
+            return IsList;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1ExtractNumberAnswer PickExtractNumber() => ExtractNumber is { } value
+        public global::OpenRouter.ExtractionListAnswer PickList() => List is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ExtractNumber' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'List' but the value was {ToString()}.");
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1ExtractDateAnswer? ExtractDate { get; init; }
+        public global::OpenRouter.ExtractionEstimateAnswer? Estimate { get; init; }
 #else
-        public global::OpenRouter.DecisionsV1ExtractDateAnswer? ExtractDate { get; }
+        public global::OpenRouter.ExtractionEstimateAnswer? Estimate { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ExtractDate))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Estimate))]
 #endif
-        public bool IsExtractDate => ExtractDate != null;
+        public bool IsEstimate => Estimate != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickExtractDate(
+        public bool TryPickEstimate(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::OpenRouter.DecisionsV1ExtractDateAnswer? value)
+            out global::OpenRouter.ExtractionEstimateAnswer? value)
         {
-            value = ExtractDate;
-            return IsExtractDate;
+            value = Estimate;
+            return IsEstimate;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1ExtractDateAnswer PickExtractDate() => ExtractDate is { } value
+        public global::OpenRouter.ExtractionEstimateAnswer PickEstimate() => Estimate is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ExtractDate' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Estimate' but the value was {ToString()}.");
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1ExtractTimeAnswer? ExtractTime { get; init; }
+        public global::OpenRouter.ExtractionForecastAnswer? Forecast { get; init; }
 #else
-        public global::OpenRouter.DecisionsV1ExtractTimeAnswer? ExtractTime { get; }
+        public global::OpenRouter.ExtractionForecastAnswer? Forecast { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ExtractTime))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Forecast))]
 #endif
-        public bool IsExtractTime => ExtractTime != null;
+        public bool IsForecast => Forecast != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickExtractTime(
+        public bool TryPickForecast(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::OpenRouter.DecisionsV1ExtractTimeAnswer? value)
+            out global::OpenRouter.ExtractionForecastAnswer? value)
         {
-            value = ExtractTime;
-            return IsExtractTime;
+            value = Forecast;
+            return IsForecast;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1ExtractTimeAnswer PickExtractTime() => ExtractTime is { } value
+        public global::OpenRouter.ExtractionForecastAnswer PickForecast() => Forecast is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ExtractTime' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Forecast' but the value was {ToString()}.");
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator Answers2(global::OpenRouter.ExtractionTextAnswer value) => new Answers2((global::OpenRouter.ExtractionTextAnswer?)value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1ExtractDatetimeAnswer? ExtractDatetime { get; init; }
-#else
-        public global::OpenRouter.DecisionsV1ExtractDatetimeAnswer? ExtractDatetime { get; }
-#endif
+        public static implicit operator global::OpenRouter.ExtractionTextAnswer?(Answers2 @this) => @this.Text;
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ExtractDatetime))]
-#endif
-        public bool IsExtractDatetime => ExtractDatetime != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickExtractDatetime(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::OpenRouter.DecisionsV1ExtractDatetimeAnswer? value)
+        public Answers2(global::OpenRouter.ExtractionTextAnswer? value)
         {
-            value = ExtractDatetime;
-            return IsExtractDatetime;
+            Text = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1ExtractDatetimeAnswer PickExtractDatetime() => ExtractDatetime is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ExtractDatetime' but the value was {ToString()}.");
+        public static Answers2 FromText(global::OpenRouter.ExtractionTextAnswer? value) => new Answers2(value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1ExtractDurationAnswer? ExtractDuration { get; init; }
-#else
-        public global::OpenRouter.DecisionsV1ExtractDurationAnswer? ExtractDuration { get; }
-#endif
+        public static implicit operator Answers2(global::OpenRouter.ExtractionNumberAnswer value) => new Answers2((global::OpenRouter.ExtractionNumberAnswer?)value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ExtractDuration))]
-#endif
-        public bool IsExtractDuration => ExtractDuration != null;
+        public static implicit operator global::OpenRouter.ExtractionNumberAnswer?(Answers2 @this) => @this.Number;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickExtractDuration(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::OpenRouter.DecisionsV1ExtractDurationAnswer? value)
+        public Answers2(global::OpenRouter.ExtractionNumberAnswer? value)
         {
-            value = ExtractDuration;
-            return IsExtractDuration;
+            Number = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1ExtractDurationAnswer PickExtractDuration() => ExtractDuration is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ExtractDuration' but the value was {ToString()}.");
+        public static Answers2 FromNumber(global::OpenRouter.ExtractionNumberAnswer? value) => new Answers2(value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1ExtractEstimateAnswer? ExtractEstimate { get; init; }
-#else
-        public global::OpenRouter.DecisionsV1ExtractEstimateAnswer? ExtractEstimate { get; }
-#endif
+        public static implicit operator Answers2(global::OpenRouter.ExtractionDateAnswer value) => new Answers2((global::OpenRouter.ExtractionDateAnswer?)value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ExtractEstimate))]
-#endif
-        public bool IsExtractEstimate => ExtractEstimate != null;
+        public static implicit operator global::OpenRouter.ExtractionDateAnswer?(Answers2 @this) => @this.Date;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickExtractEstimate(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::OpenRouter.DecisionsV1ExtractEstimateAnswer? value)
+        public Answers2(global::OpenRouter.ExtractionDateAnswer? value)
         {
-            value = ExtractEstimate;
-            return IsExtractEstimate;
+            Date = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1ExtractEstimateAnswer PickExtractEstimate() => ExtractEstimate is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ExtractEstimate' but the value was {ToString()}.");
+        public static Answers2 FromDate(global::OpenRouter.ExtractionDateAnswer? value) => new Answers2(value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1ExtractForecastAnswer? ExtractForecast { get; init; }
-#else
-        public global::OpenRouter.DecisionsV1ExtractForecastAnswer? ExtractForecast { get; }
-#endif
+        public static implicit operator Answers2(global::OpenRouter.ExtractionTimeAnswer value) => new Answers2((global::OpenRouter.ExtractionTimeAnswer?)value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ExtractForecast))]
-#endif
-        public bool IsExtractForecast => ExtractForecast != null;
+        public static implicit operator global::OpenRouter.ExtractionTimeAnswer?(Answers2 @this) => @this.Time;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickExtractForecast(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::OpenRouter.DecisionsV1ExtractForecastAnswer? value)
+        public Answers2(global::OpenRouter.ExtractionTimeAnswer? value)
         {
-            value = ExtractForecast;
-            return IsExtractForecast;
+            Time = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1ExtractForecastAnswer PickExtractForecast() => ExtractForecast is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'ExtractForecast' but the value was {ToString()}.");
+        public static Answers2 FromTime(global::OpenRouter.ExtractionTimeAnswer? value) => new Answers2(value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1MultiExtractTextAnswer? MultiExtractText { get; init; }
-#else
-        public global::OpenRouter.DecisionsV1MultiExtractTextAnswer? MultiExtractText { get; }
-#endif
+        public static implicit operator Answers2(global::OpenRouter.ExtractionDatetimeAnswer value) => new Answers2((global::OpenRouter.ExtractionDatetimeAnswer?)value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(MultiExtractText))]
-#endif
-        public bool IsMultiExtractText => MultiExtractText != null;
+        public static implicit operator global::OpenRouter.ExtractionDatetimeAnswer?(Answers2 @this) => @this.Datetime;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickMultiExtractText(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::OpenRouter.DecisionsV1MultiExtractTextAnswer? value)
+        public Answers2(global::OpenRouter.ExtractionDatetimeAnswer? value)
         {
-            value = MultiExtractText;
-            return IsMultiExtractText;
+            Datetime = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1MultiExtractTextAnswer PickMultiExtractText() => MultiExtractText is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'MultiExtractText' but the value was {ToString()}.");
+        public static Answers2 FromDatetime(global::OpenRouter.ExtractionDatetimeAnswer? value) => new Answers2(value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1MultiExtractNumberAnswer? MultiExtractNumber { get; init; }
-#else
-        public global::OpenRouter.DecisionsV1MultiExtractNumberAnswer? MultiExtractNumber { get; }
-#endif
+        public static implicit operator Answers2(global::OpenRouter.ExtractionDurationAnswer value) => new Answers2((global::OpenRouter.ExtractionDurationAnswer?)value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(MultiExtractNumber))]
-#endif
-        public bool IsMultiExtractNumber => MultiExtractNumber != null;
+        public static implicit operator global::OpenRouter.ExtractionDurationAnswer?(Answers2 @this) => @this.Duration;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickMultiExtractNumber(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::OpenRouter.DecisionsV1MultiExtractNumberAnswer? value)
+        public Answers2(global::OpenRouter.ExtractionDurationAnswer? value)
         {
-            value = MultiExtractNumber;
-            return IsMultiExtractNumber;
+            Duration = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1MultiExtractNumberAnswer PickMultiExtractNumber() => MultiExtractNumber is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'MultiExtractNumber' but the value was {ToString()}.");
+        public static Answers2 FromDuration(global::OpenRouter.ExtractionDurationAnswer? value) => new Answers2(value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        public global::OpenRouter.DecisionsV1MultiExtractDateAnswer? MultiExtractDate { get; init; }
-#else
-        public global::OpenRouter.DecisionsV1MultiExtractDateAnswer? MultiExtractDate { get; }
-#endif
+        public static implicit operator Answers2(global::OpenRouter.ExtractionListAnswer value) => new Answers2((global::OpenRouter.ExtractionListAnswer?)value);
 
         /// <summary>
         ///
         /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(MultiExtractDate))]
-#endif
-        public bool IsMultiExtractDate => MultiExtractDate != null;
+        public static implicit operator global::OpenRouter.ExtractionListAnswer?(Answers2 @this) => @this.List;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickMultiExtractDate(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::OpenRouter.DecisionsV1MultiExtractDateAnswer? value)
+        public Answers2(global::OpenRouter.ExtractionListAnswer? value)
         {
-            value = MultiExtractDate;
-            return IsMultiExtractDate;
+            List = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DecisionsV1MultiExtractDateAnswer PickMultiExtractDate() => MultiExtractDate is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'MultiExtractDate' but the value was {ToString()}.");
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsNoulAnswer value) => new Answers2((global::OpenRouter.DecisionsNoulAnswer?)value);
+        public static Answers2 FromList(global::OpenRouter.ExtractionListAnswer? value) => new Answers2(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsNoulAnswer?(Answers2 @this) => @this.Noul;
+        public static implicit operator Answers2(global::OpenRouter.ExtractionEstimateAnswer value) => new Answers2((global::OpenRouter.ExtractionEstimateAnswer?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public Answers2(global::OpenRouter.DecisionsNoulAnswer? value)
+        public static implicit operator global::OpenRouter.ExtractionEstimateAnswer?(Answers2 @this) => @this.Estimate;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Answers2(global::OpenRouter.ExtractionEstimateAnswer? value)
         {
-            Noul = value;
+            Estimate = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public static Answers2 FromNoul(global::OpenRouter.DecisionsNoulAnswer? value) => new Answers2(value);
+        public static Answers2 FromEstimate(global::OpenRouter.ExtractionEstimateAnswer? value) => new Answers2(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsChoiceAnswer value) => new Answers2((global::OpenRouter.DecisionsChoiceAnswer?)value);
+        public static implicit operator Answers2(global::OpenRouter.ExtractionForecastAnswer value) => new Answers2((global::OpenRouter.ExtractionForecastAnswer?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsChoiceAnswer?(Answers2 @this) => @this.Choice;
+        public static implicit operator global::OpenRouter.ExtractionForecastAnswer?(Answers2 @this) => @this.Forecast;
 
         /// <summary>
         ///
         /// </summary>
-        public Answers2(global::OpenRouter.DecisionsChoiceAnswer? value)
+        public Answers2(global::OpenRouter.ExtractionForecastAnswer? value)
         {
-            Choice = value;
+            Forecast = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public static Answers2 FromChoice(global::OpenRouter.DecisionsChoiceAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsScoreAnswer value) => new Answers2((global::OpenRouter.DecisionsScoreAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsScoreAnswer?(Answers2 @this) => @this.Score;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsScoreAnswer? value)
-        {
-            Score = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromScore(global::OpenRouter.DecisionsScoreAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsBoxAnswer value) => new Answers2((global::OpenRouter.DecisionsBoxAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsBoxAnswer?(Answers2 @this) => @this.Box;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsBoxAnswer? value)
-        {
-            Box = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromBox(global::OpenRouter.DecisionsBoxAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsRefusalAnswer value) => new Answers2((global::OpenRouter.DecisionsRefusalAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsRefusalAnswer?(Answers2 @this) => @this.Refusal;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsRefusalAnswer? value)
-        {
-            Refusal = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromRefusal(global::OpenRouter.DecisionsRefusalAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1ExtractTextAnswer value) => new Answers2((global::OpenRouter.DecisionsV1ExtractTextAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1ExtractTextAnswer?(Answers2 @this) => @this.ExtractText;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1ExtractTextAnswer? value)
-        {
-            ExtractText = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromExtractText(global::OpenRouter.DecisionsV1ExtractTextAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1ExtractNumberAnswer value) => new Answers2((global::OpenRouter.DecisionsV1ExtractNumberAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1ExtractNumberAnswer?(Answers2 @this) => @this.ExtractNumber;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1ExtractNumberAnswer? value)
-        {
-            ExtractNumber = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromExtractNumber(global::OpenRouter.DecisionsV1ExtractNumberAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1ExtractDateAnswer value) => new Answers2((global::OpenRouter.DecisionsV1ExtractDateAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1ExtractDateAnswer?(Answers2 @this) => @this.ExtractDate;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1ExtractDateAnswer? value)
-        {
-            ExtractDate = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromExtractDate(global::OpenRouter.DecisionsV1ExtractDateAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1ExtractTimeAnswer value) => new Answers2((global::OpenRouter.DecisionsV1ExtractTimeAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1ExtractTimeAnswer?(Answers2 @this) => @this.ExtractTime;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1ExtractTimeAnswer? value)
-        {
-            ExtractTime = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromExtractTime(global::OpenRouter.DecisionsV1ExtractTimeAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1ExtractDatetimeAnswer value) => new Answers2((global::OpenRouter.DecisionsV1ExtractDatetimeAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1ExtractDatetimeAnswer?(Answers2 @this) => @this.ExtractDatetime;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1ExtractDatetimeAnswer? value)
-        {
-            ExtractDatetime = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromExtractDatetime(global::OpenRouter.DecisionsV1ExtractDatetimeAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1ExtractDurationAnswer value) => new Answers2((global::OpenRouter.DecisionsV1ExtractDurationAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1ExtractDurationAnswer?(Answers2 @this) => @this.ExtractDuration;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1ExtractDurationAnswer? value)
-        {
-            ExtractDuration = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromExtractDuration(global::OpenRouter.DecisionsV1ExtractDurationAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1ExtractEstimateAnswer value) => new Answers2((global::OpenRouter.DecisionsV1ExtractEstimateAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1ExtractEstimateAnswer?(Answers2 @this) => @this.ExtractEstimate;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1ExtractEstimateAnswer? value)
-        {
-            ExtractEstimate = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromExtractEstimate(global::OpenRouter.DecisionsV1ExtractEstimateAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1ExtractForecastAnswer value) => new Answers2((global::OpenRouter.DecisionsV1ExtractForecastAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1ExtractForecastAnswer?(Answers2 @this) => @this.ExtractForecast;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1ExtractForecastAnswer? value)
-        {
-            ExtractForecast = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromExtractForecast(global::OpenRouter.DecisionsV1ExtractForecastAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1MultiExtractTextAnswer value) => new Answers2((global::OpenRouter.DecisionsV1MultiExtractTextAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1MultiExtractTextAnswer?(Answers2 @this) => @this.MultiExtractText;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1MultiExtractTextAnswer? value)
-        {
-            MultiExtractText = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromMultiExtractText(global::OpenRouter.DecisionsV1MultiExtractTextAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1MultiExtractNumberAnswer value) => new Answers2((global::OpenRouter.DecisionsV1MultiExtractNumberAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1MultiExtractNumberAnswer?(Answers2 @this) => @this.MultiExtractNumber;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1MultiExtractNumberAnswer? value)
-        {
-            MultiExtractNumber = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromMultiExtractNumber(global::OpenRouter.DecisionsV1MultiExtractNumberAnswer? value) => new Answers2(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator Answers2(global::OpenRouter.DecisionsV1MultiExtractDateAnswer value) => new Answers2((global::OpenRouter.DecisionsV1MultiExtractDateAnswer?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::OpenRouter.DecisionsV1MultiExtractDateAnswer?(Answers2 @this) => @this.MultiExtractDate;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public Answers2(global::OpenRouter.DecisionsV1MultiExtractDateAnswer? value)
-        {
-            MultiExtractDate = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static Answers2 FromMultiExtractDate(global::OpenRouter.DecisionsV1MultiExtractDateAnswer? value) => new Answers2(value);
+        public static Answers2 FromForecast(global::OpenRouter.ExtractionForecastAnswer? value) => new Answers2(value);
 
         /// <summary>
         ///
         /// </summary>
         public Answers2(
-            global::OpenRouter.DecisionsV1ResponseAnswersDiscriminatorType? type,
-            global::OpenRouter.DecisionsNoulAnswer? noul,
-            global::OpenRouter.DecisionsChoiceAnswer? choice,
-            global::OpenRouter.DecisionsScoreAnswer? score,
-            global::OpenRouter.DecisionsBoxAnswer? box,
-            global::OpenRouter.DecisionsRefusalAnswer? refusal,
-            global::OpenRouter.DecisionsV1ExtractTextAnswer? extractText,
-            global::OpenRouter.DecisionsV1ExtractNumberAnswer? extractNumber,
-            global::OpenRouter.DecisionsV1ExtractDateAnswer? extractDate,
-            global::OpenRouter.DecisionsV1ExtractTimeAnswer? extractTime,
-            global::OpenRouter.DecisionsV1ExtractDatetimeAnswer? extractDatetime,
-            global::OpenRouter.DecisionsV1ExtractDurationAnswer? extractDuration,
-            global::OpenRouter.DecisionsV1ExtractEstimateAnswer? extractEstimate,
-            global::OpenRouter.DecisionsV1ExtractForecastAnswer? extractForecast,
-            global::OpenRouter.DecisionsV1MultiExtractTextAnswer? multiExtractText,
-            global::OpenRouter.DecisionsV1MultiExtractNumberAnswer? multiExtractNumber,
-            global::OpenRouter.DecisionsV1MultiExtractDateAnswer? multiExtractDate
+            global::OpenRouter.ExtractionsResponseAnswersDiscriminatorType? type,
+            global::OpenRouter.ExtractionTextAnswer? text,
+            global::OpenRouter.ExtractionNumberAnswer? number,
+            global::OpenRouter.ExtractionDateAnswer? date,
+            global::OpenRouter.ExtractionTimeAnswer? time,
+            global::OpenRouter.ExtractionDatetimeAnswer? datetime,
+            global::OpenRouter.ExtractionDurationAnswer? duration,
+            global::OpenRouter.ExtractionListAnswer? list,
+            global::OpenRouter.ExtractionEstimateAnswer? estimate,
+            global::OpenRouter.ExtractionForecastAnswer? forecast
             )
         {
             Type = type;
 
-            Noul = noul;
-            Choice = choice;
-            Score = score;
-            Box = box;
-            Refusal = refusal;
-            ExtractText = extractText;
-            ExtractNumber = extractNumber;
-            ExtractDate = extractDate;
-            ExtractTime = extractTime;
-            ExtractDatetime = extractDatetime;
-            ExtractDuration = extractDuration;
-            ExtractEstimate = extractEstimate;
-            ExtractForecast = extractForecast;
-            MultiExtractText = multiExtractText;
-            MultiExtractNumber = multiExtractNumber;
-            MultiExtractDate = multiExtractDate;
+            Text = text;
+            Number = number;
+            Date = date;
+            Time = time;
+            Datetime = datetime;
+            Duration = duration;
+            List = list;
+            Estimate = estimate;
+            Forecast = forecast;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
-            MultiExtractDate as object ??
-            MultiExtractNumber as object ??
-            MultiExtractText as object ??
-            ExtractForecast as object ??
-            ExtractEstimate as object ??
-            ExtractDuration as object ??
-            ExtractDatetime as object ??
-            ExtractTime as object ??
-            ExtractDate as object ??
-            ExtractNumber as object ??
-            ExtractText as object ??
-            Refusal as object ??
-            Box as object ??
-            Score as object ??
-            Choice as object ??
-            Noul as object
+            Forecast as object ??
+            Estimate as object ??
+            List as object ??
+            Duration as object ??
+            Datetime as object ??
+            Time as object ??
+            Date as object ??
+            Number as object ??
+            Text as object
             ;
 
         /// <summary>
         ///
         /// </summary>
         public override string? ToString() =>
-            Noul?.ToString() ??
-            Choice?.ToString() ??
-            Score?.ToString() ??
-            Box?.ToString() ??
-            Refusal?.ToString() ??
-            ExtractText?.ToString() ??
-            ExtractNumber?.ToString() ??
-            ExtractDate?.ToString() ??
-            ExtractTime?.ToString() ??
-            ExtractDatetime?.ToString() ??
-            ExtractDuration?.ToString() ??
-            ExtractEstimate?.ToString() ??
-            ExtractForecast?.ToString() ??
-            MultiExtractText?.ToString() ??
-            MultiExtractNumber?.ToString() ??
-            MultiExtractDate?.ToString()
+            Text?.ToString() ??
+            Number?.ToString() ??
+            Date?.ToString() ??
+            Time?.ToString() ??
+            Datetime?.ToString() ??
+            Duration?.ToString() ??
+            List?.ToString() ??
+            Estimate?.ToString() ??
+            Forecast?.ToString()
             ;
 
         /// <summary>
@@ -1065,29 +617,22 @@ namespace OpenRouter
         /// </summary>
         public bool Validate()
         {
-            return IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && IsMultiExtractText && !IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && IsMultiExtractNumber && !IsMultiExtractDate || !IsNoul && !IsChoice && !IsScore && !IsBox && !IsRefusal && !IsExtractText && !IsExtractNumber && !IsExtractDate && !IsExtractTime && !IsExtractDatetime && !IsExtractDuration && !IsExtractEstimate && !IsExtractForecast && !IsMultiExtractText && !IsMultiExtractNumber && IsMultiExtractDate;
+            return IsText && !IsNumber && !IsDate && !IsTime && !IsDatetime && !IsDuration && !IsList && !IsEstimate && !IsForecast || !IsText && IsNumber && !IsDate && !IsTime && !IsDatetime && !IsDuration && !IsList && !IsEstimate && !IsForecast || !IsText && !IsNumber && IsDate && !IsTime && !IsDatetime && !IsDuration && !IsList && !IsEstimate && !IsForecast || !IsText && !IsNumber && !IsDate && IsTime && !IsDatetime && !IsDuration && !IsList && !IsEstimate && !IsForecast || !IsText && !IsNumber && !IsDate && !IsTime && IsDatetime && !IsDuration && !IsList && !IsEstimate && !IsForecast || !IsText && !IsNumber && !IsDate && !IsTime && !IsDatetime && IsDuration && !IsList && !IsEstimate && !IsForecast || !IsText && !IsNumber && !IsDate && !IsTime && !IsDatetime && !IsDuration && IsList && !IsEstimate && !IsForecast || !IsText && !IsNumber && !IsDate && !IsTime && !IsDatetime && !IsDuration && !IsList && IsEstimate && !IsForecast || !IsText && !IsNumber && !IsDate && !IsTime && !IsDatetime && !IsDuration && !IsList && !IsEstimate && IsForecast;
         }
 
         /// <summary>
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::OpenRouter.DecisionsNoulAnswer, TResult>? noul = null,
-            global::System.Func<global::OpenRouter.DecisionsChoiceAnswer, TResult>? choice = null,
-            global::System.Func<global::OpenRouter.DecisionsScoreAnswer, TResult>? score = null,
-            global::System.Func<global::OpenRouter.DecisionsBoxAnswer, TResult>? box = null,
-            global::System.Func<global::OpenRouter.DecisionsRefusalAnswer, TResult>? refusal = null,
-            global::System.Func<global::OpenRouter.DecisionsV1ExtractTextAnswer, TResult>? extractText = null,
-            global::System.Func<global::OpenRouter.DecisionsV1ExtractNumberAnswer, TResult>? extractNumber = null,
-            global::System.Func<global::OpenRouter.DecisionsV1ExtractDateAnswer, TResult>? extractDate = null,
-            global::System.Func<global::OpenRouter.DecisionsV1ExtractTimeAnswer, TResult>? extractTime = null,
-            global::System.Func<global::OpenRouter.DecisionsV1ExtractDatetimeAnswer, TResult>? extractDatetime = null,
-            global::System.Func<global::OpenRouter.DecisionsV1ExtractDurationAnswer, TResult>? extractDuration = null,
-            global::System.Func<global::OpenRouter.DecisionsV1ExtractEstimateAnswer, TResult>? extractEstimate = null,
-            global::System.Func<global::OpenRouter.DecisionsV1ExtractForecastAnswer, TResult>? extractForecast = null,
-            global::System.Func<global::OpenRouter.DecisionsV1MultiExtractTextAnswer, TResult>? multiExtractText = null,
-            global::System.Func<global::OpenRouter.DecisionsV1MultiExtractNumberAnswer, TResult>? multiExtractNumber = null,
-            global::System.Func<global::OpenRouter.DecisionsV1MultiExtractDateAnswer, TResult>? multiExtractDate = null,
+            global::System.Func<global::OpenRouter.ExtractionTextAnswer, TResult>? text = null,
+            global::System.Func<global::OpenRouter.ExtractionNumberAnswer, TResult>? number = null,
+            global::System.Func<global::OpenRouter.ExtractionDateAnswer, TResult>? date = null,
+            global::System.Func<global::OpenRouter.ExtractionTimeAnswer, TResult>? time = null,
+            global::System.Func<global::OpenRouter.ExtractionDatetimeAnswer, TResult>? datetime = null,
+            global::System.Func<global::OpenRouter.ExtractionDurationAnswer, TResult>? duration = null,
+            global::System.Func<global::OpenRouter.ExtractionListAnswer, TResult>? list = null,
+            global::System.Func<global::OpenRouter.ExtractionEstimateAnswer, TResult>? estimate = null,
+            global::System.Func<global::OpenRouter.ExtractionForecastAnswer, TResult>? forecast = null,
             bool validate = true)
         {
             if (validate)
@@ -1095,69 +640,41 @@ namespace OpenRouter
                 Validate();
             }
 
-            if (Noul is { } __value0 && noul != null)
+            if (Text is { } __value0 && text != null)
             {
-                return noul(__value0);
+                return text(__value0);
             }
-            else if (Choice is { } __value1 && choice != null)
+            else if (Number is { } __value1 && number != null)
             {
-                return choice(__value1);
+                return number(__value1);
             }
-            else if (Score is { } __value2 && score != null)
+            else if (Date is { } __value2 && date != null)
             {
-                return score(__value2);
+                return date(__value2);
             }
-            else if (Box is { } __value3 && box != null)
+            else if (Time is { } __value3 && time != null)
             {
-                return box(__value3);
+                return time(__value3);
             }
-            else if (Refusal is { } __value4 && refusal != null)
+            else if (Datetime is { } __value4 && datetime != null)
             {
-                return refusal(__value4);
+                return datetime(__value4);
             }
-            else if (ExtractText is { } __value5 && extractText != null)
+            else if (Duration is { } __value5 && duration != null)
             {
-                return extractText(__value5);
+                return duration(__value5);
             }
-            else if (ExtractNumber is { } __value6 && extractNumber != null)
+            else if (List is { } __value6 && list != null)
             {
-                return extractNumber(__value6);
+                return list(__value6);
             }
-            else if (ExtractDate is { } __value7 && extractDate != null)
+            else if (Estimate is { } __value7 && estimate != null)
             {
-                return extractDate(__value7);
+                return estimate(__value7);
             }
-            else if (ExtractTime is { } __value8 && extractTime != null)
+            else if (Forecast is { } __value8 && forecast != null)
             {
-                return extractTime(__value8);
-            }
-            else if (ExtractDatetime is { } __value9 && extractDatetime != null)
-            {
-                return extractDatetime(__value9);
-            }
-            else if (ExtractDuration is { } __value10 && extractDuration != null)
-            {
-                return extractDuration(__value10);
-            }
-            else if (ExtractEstimate is { } __value11 && extractEstimate != null)
-            {
-                return extractEstimate(__value11);
-            }
-            else if (ExtractForecast is { } __value12 && extractForecast != null)
-            {
-                return extractForecast(__value12);
-            }
-            else if (MultiExtractText is { } __value13 && multiExtractText != null)
-            {
-                return multiExtractText(__value13);
-            }
-            else if (MultiExtractNumber is { } __value14 && multiExtractNumber != null)
-            {
-                return multiExtractNumber(__value14);
-            }
-            else if (MultiExtractDate is { } __value15 && multiExtractDate != null)
-            {
-                return multiExtractDate(__value15);
+                return forecast(__value8);
             }
 
             return default(TResult);
@@ -1167,37 +684,23 @@ namespace OpenRouter
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::OpenRouter.DecisionsNoulAnswer>? noul = null,
+            global::System.Action<global::OpenRouter.ExtractionTextAnswer>? text = null,
 
-            global::System.Action<global::OpenRouter.DecisionsChoiceAnswer>? choice = null,
+            global::System.Action<global::OpenRouter.ExtractionNumberAnswer>? number = null,
 
-            global::System.Action<global::OpenRouter.DecisionsScoreAnswer>? score = null,
+            global::System.Action<global::OpenRouter.ExtractionDateAnswer>? date = null,
 
-            global::System.Action<global::OpenRouter.DecisionsBoxAnswer>? box = null,
+            global::System.Action<global::OpenRouter.ExtractionTimeAnswer>? time = null,
 
-            global::System.Action<global::OpenRouter.DecisionsRefusalAnswer>? refusal = null,
+            global::System.Action<global::OpenRouter.ExtractionDatetimeAnswer>? datetime = null,
 
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractTextAnswer>? extractText = null,
+            global::System.Action<global::OpenRouter.ExtractionDurationAnswer>? duration = null,
 
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractNumberAnswer>? extractNumber = null,
+            global::System.Action<global::OpenRouter.ExtractionListAnswer>? list = null,
 
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractDateAnswer>? extractDate = null,
+            global::System.Action<global::OpenRouter.ExtractionEstimateAnswer>? estimate = null,
 
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractTimeAnswer>? extractTime = null,
-
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractDatetimeAnswer>? extractDatetime = null,
-
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractDurationAnswer>? extractDuration = null,
-
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractEstimateAnswer>? extractEstimate = null,
-
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractForecastAnswer>? extractForecast = null,
-
-            global::System.Action<global::OpenRouter.DecisionsV1MultiExtractTextAnswer>? multiExtractText = null,
-
-            global::System.Action<global::OpenRouter.DecisionsV1MultiExtractNumberAnswer>? multiExtractNumber = null,
-
-            global::System.Action<global::OpenRouter.DecisionsV1MultiExtractDateAnswer>? multiExtractDate = null,
+            global::System.Action<global::OpenRouter.ExtractionForecastAnswer>? forecast = null,
             bool validate = true)
         {
             if (validate)
@@ -1205,69 +708,41 @@ namespace OpenRouter
                 Validate();
             }
 
-            if (Noul is { } __value0)
+            if (Text is { } __value0)
             {
-                noul?.Invoke(__value0);
+                text?.Invoke(__value0);
             }
-            else if (Choice is { } __value1)
+            else if (Number is { } __value1)
             {
-                choice?.Invoke(__value1);
+                number?.Invoke(__value1);
             }
-            else if (Score is { } __value2)
+            else if (Date is { } __value2)
             {
-                score?.Invoke(__value2);
+                date?.Invoke(__value2);
             }
-            else if (Box is { } __value3)
+            else if (Time is { } __value3)
             {
-                box?.Invoke(__value3);
+                time?.Invoke(__value3);
             }
-            else if (Refusal is { } __value4)
+            else if (Datetime is { } __value4)
             {
-                refusal?.Invoke(__value4);
+                datetime?.Invoke(__value4);
             }
-            else if (ExtractText is { } __value5)
+            else if (Duration is { } __value5)
             {
-                extractText?.Invoke(__value5);
+                duration?.Invoke(__value5);
             }
-            else if (ExtractNumber is { } __value6)
+            else if (List is { } __value6)
             {
-                extractNumber?.Invoke(__value6);
+                list?.Invoke(__value6);
             }
-            else if (ExtractDate is { } __value7)
+            else if (Estimate is { } __value7)
             {
-                extractDate?.Invoke(__value7);
+                estimate?.Invoke(__value7);
             }
-            else if (ExtractTime is { } __value8)
+            else if (Forecast is { } __value8)
             {
-                extractTime?.Invoke(__value8);
-            }
-            else if (ExtractDatetime is { } __value9)
-            {
-                extractDatetime?.Invoke(__value9);
-            }
-            else if (ExtractDuration is { } __value10)
-            {
-                extractDuration?.Invoke(__value10);
-            }
-            else if (ExtractEstimate is { } __value11)
-            {
-                extractEstimate?.Invoke(__value11);
-            }
-            else if (ExtractForecast is { } __value12)
-            {
-                extractForecast?.Invoke(__value12);
-            }
-            else if (MultiExtractText is { } __value13)
-            {
-                multiExtractText?.Invoke(__value13);
-            }
-            else if (MultiExtractNumber is { } __value14)
-            {
-                multiExtractNumber?.Invoke(__value14);
-            }
-            else if (MultiExtractDate is { } __value15)
-            {
-                multiExtractDate?.Invoke(__value15);
+                forecast?.Invoke(__value8);
             }
         }
 
@@ -1275,22 +750,15 @@ namespace OpenRouter
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::OpenRouter.DecisionsNoulAnswer>? noul = null,
-            global::System.Action<global::OpenRouter.DecisionsChoiceAnswer>? choice = null,
-            global::System.Action<global::OpenRouter.DecisionsScoreAnswer>? score = null,
-            global::System.Action<global::OpenRouter.DecisionsBoxAnswer>? box = null,
-            global::System.Action<global::OpenRouter.DecisionsRefusalAnswer>? refusal = null,
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractTextAnswer>? extractText = null,
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractNumberAnswer>? extractNumber = null,
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractDateAnswer>? extractDate = null,
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractTimeAnswer>? extractTime = null,
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractDatetimeAnswer>? extractDatetime = null,
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractDurationAnswer>? extractDuration = null,
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractEstimateAnswer>? extractEstimate = null,
-            global::System.Action<global::OpenRouter.DecisionsV1ExtractForecastAnswer>? extractForecast = null,
-            global::System.Action<global::OpenRouter.DecisionsV1MultiExtractTextAnswer>? multiExtractText = null,
-            global::System.Action<global::OpenRouter.DecisionsV1MultiExtractNumberAnswer>? multiExtractNumber = null,
-            global::System.Action<global::OpenRouter.DecisionsV1MultiExtractDateAnswer>? multiExtractDate = null,
+            global::System.Action<global::OpenRouter.ExtractionTextAnswer>? text = null,
+            global::System.Action<global::OpenRouter.ExtractionNumberAnswer>? number = null,
+            global::System.Action<global::OpenRouter.ExtractionDateAnswer>? date = null,
+            global::System.Action<global::OpenRouter.ExtractionTimeAnswer>? time = null,
+            global::System.Action<global::OpenRouter.ExtractionDatetimeAnswer>? datetime = null,
+            global::System.Action<global::OpenRouter.ExtractionDurationAnswer>? duration = null,
+            global::System.Action<global::OpenRouter.ExtractionListAnswer>? list = null,
+            global::System.Action<global::OpenRouter.ExtractionEstimateAnswer>? estimate = null,
+            global::System.Action<global::OpenRouter.ExtractionForecastAnswer>? forecast = null,
             bool validate = true)
         {
             if (validate)
@@ -1298,69 +766,41 @@ namespace OpenRouter
                 Validate();
             }
 
-            if (Noul is { } __value0)
+            if (Text is { } __value0)
             {
-                noul?.Invoke(__value0);
+                text?.Invoke(__value0);
             }
-            else if (Choice is { } __value1)
+            else if (Number is { } __value1)
             {
-                choice?.Invoke(__value1);
+                number?.Invoke(__value1);
             }
-            else if (Score is { } __value2)
+            else if (Date is { } __value2)
             {
-                score?.Invoke(__value2);
+                date?.Invoke(__value2);
             }
-            else if (Box is { } __value3)
+            else if (Time is { } __value3)
             {
-                box?.Invoke(__value3);
+                time?.Invoke(__value3);
             }
-            else if (Refusal is { } __value4)
+            else if (Datetime is { } __value4)
             {
-                refusal?.Invoke(__value4);
+                datetime?.Invoke(__value4);
             }
-            else if (ExtractText is { } __value5)
+            else if (Duration is { } __value5)
             {
-                extractText?.Invoke(__value5);
+                duration?.Invoke(__value5);
             }
-            else if (ExtractNumber is { } __value6)
+            else if (List is { } __value6)
             {
-                extractNumber?.Invoke(__value6);
+                list?.Invoke(__value6);
             }
-            else if (ExtractDate is { } __value7)
+            else if (Estimate is { } __value7)
             {
-                extractDate?.Invoke(__value7);
+                estimate?.Invoke(__value7);
             }
-            else if (ExtractTime is { } __value8)
+            else if (Forecast is { } __value8)
             {
-                extractTime?.Invoke(__value8);
-            }
-            else if (ExtractDatetime is { } __value9)
-            {
-                extractDatetime?.Invoke(__value9);
-            }
-            else if (ExtractDuration is { } __value10)
-            {
-                extractDuration?.Invoke(__value10);
-            }
-            else if (ExtractEstimate is { } __value11)
-            {
-                extractEstimate?.Invoke(__value11);
-            }
-            else if (ExtractForecast is { } __value12)
-            {
-                extractForecast?.Invoke(__value12);
-            }
-            else if (MultiExtractText is { } __value13)
-            {
-                multiExtractText?.Invoke(__value13);
-            }
-            else if (MultiExtractNumber is { } __value14)
-            {
-                multiExtractNumber?.Invoke(__value14);
-            }
-            else if (MultiExtractDate is { } __value15)
-            {
-                multiExtractDate?.Invoke(__value15);
+                forecast?.Invoke(__value8);
             }
         }
 
@@ -1371,38 +811,24 @@ namespace OpenRouter
         {
             var fields = new object?[]
             {
-                Noul,
-                typeof(global::OpenRouter.DecisionsNoulAnswer),
-                Choice,
-                typeof(global::OpenRouter.DecisionsChoiceAnswer),
-                Score,
-                typeof(global::OpenRouter.DecisionsScoreAnswer),
-                Box,
-                typeof(global::OpenRouter.DecisionsBoxAnswer),
-                Refusal,
-                typeof(global::OpenRouter.DecisionsRefusalAnswer),
-                ExtractText,
-                typeof(global::OpenRouter.DecisionsV1ExtractTextAnswer),
-                ExtractNumber,
-                typeof(global::OpenRouter.DecisionsV1ExtractNumberAnswer),
-                ExtractDate,
-                typeof(global::OpenRouter.DecisionsV1ExtractDateAnswer),
-                ExtractTime,
-                typeof(global::OpenRouter.DecisionsV1ExtractTimeAnswer),
-                ExtractDatetime,
-                typeof(global::OpenRouter.DecisionsV1ExtractDatetimeAnswer),
-                ExtractDuration,
-                typeof(global::OpenRouter.DecisionsV1ExtractDurationAnswer),
-                ExtractEstimate,
-                typeof(global::OpenRouter.DecisionsV1ExtractEstimateAnswer),
-                ExtractForecast,
-                typeof(global::OpenRouter.DecisionsV1ExtractForecastAnswer),
-                MultiExtractText,
-                typeof(global::OpenRouter.DecisionsV1MultiExtractTextAnswer),
-                MultiExtractNumber,
-                typeof(global::OpenRouter.DecisionsV1MultiExtractNumberAnswer),
-                MultiExtractDate,
-                typeof(global::OpenRouter.DecisionsV1MultiExtractDateAnswer),
+                Text,
+                typeof(global::OpenRouter.ExtractionTextAnswer),
+                Number,
+                typeof(global::OpenRouter.ExtractionNumberAnswer),
+                Date,
+                typeof(global::OpenRouter.ExtractionDateAnswer),
+                Time,
+                typeof(global::OpenRouter.ExtractionTimeAnswer),
+                Datetime,
+                typeof(global::OpenRouter.ExtractionDatetimeAnswer),
+                Duration,
+                typeof(global::OpenRouter.ExtractionDurationAnswer),
+                List,
+                typeof(global::OpenRouter.ExtractionListAnswer),
+                Estimate,
+                typeof(global::OpenRouter.ExtractionEstimateAnswer),
+                Forecast,
+                typeof(global::OpenRouter.ExtractionForecastAnswer),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -1419,22 +845,15 @@ namespace OpenRouter
         public bool Equals(Answers2 other)
         {
             return
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsNoulAnswer?>.Default.Equals(Noul, other.Noul) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsChoiceAnswer?>.Default.Equals(Choice, other.Choice) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsScoreAnswer?>.Default.Equals(Score, other.Score) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsBoxAnswer?>.Default.Equals(Box, other.Box) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsRefusalAnswer?>.Default.Equals(Refusal, other.Refusal) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1ExtractTextAnswer?>.Default.Equals(ExtractText, other.ExtractText) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1ExtractNumberAnswer?>.Default.Equals(ExtractNumber, other.ExtractNumber) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1ExtractDateAnswer?>.Default.Equals(ExtractDate, other.ExtractDate) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1ExtractTimeAnswer?>.Default.Equals(ExtractTime, other.ExtractTime) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1ExtractDatetimeAnswer?>.Default.Equals(ExtractDatetime, other.ExtractDatetime) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1ExtractDurationAnswer?>.Default.Equals(ExtractDuration, other.ExtractDuration) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1ExtractEstimateAnswer?>.Default.Equals(ExtractEstimate, other.ExtractEstimate) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1ExtractForecastAnswer?>.Default.Equals(ExtractForecast, other.ExtractForecast) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1MultiExtractTextAnswer?>.Default.Equals(MultiExtractText, other.MultiExtractText) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1MultiExtractNumberAnswer?>.Default.Equals(MultiExtractNumber, other.MultiExtractNumber) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsV1MultiExtractDateAnswer?>.Default.Equals(MultiExtractDate, other.MultiExtractDate)
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ExtractionTextAnswer?>.Default.Equals(Text, other.Text) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ExtractionNumberAnswer?>.Default.Equals(Number, other.Number) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ExtractionDateAnswer?>.Default.Equals(Date, other.Date) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ExtractionTimeAnswer?>.Default.Equals(Time, other.Time) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ExtractionDatetimeAnswer?>.Default.Equals(Datetime, other.Datetime) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ExtractionDurationAnswer?>.Default.Equals(Duration, other.Duration) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ExtractionListAnswer?>.Default.Equals(List, other.List) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ExtractionEstimateAnswer?>.Default.Equals(Estimate, other.Estimate) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ExtractionForecastAnswer?>.Default.Equals(Forecast, other.Forecast)
                 ;
         }
 

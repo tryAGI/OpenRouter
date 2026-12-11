@@ -626,7 +626,7 @@ namespace OpenRouter
         /// Example: false
         /// </param>
         /// <param name="key">
-        /// The raw provider API key or credential. This value is encrypted at rest and never returned in API responses.<br/>
+        /// The raw provider API key or credential. This value is encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an `authMode` field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.<br/>
         /// Example: sk-proj-abc123...
         /// </param>
         /// <param name="name">

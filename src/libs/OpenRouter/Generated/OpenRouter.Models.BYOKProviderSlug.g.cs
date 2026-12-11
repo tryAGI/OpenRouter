@@ -335,6 +335,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static BYOKProviderSlug Kling { get; } = new("kling");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static BYOKProviderSlug Krea { get; } = new("krea");
 
         /// <summary>
@@ -531,6 +536,11 @@ namespace OpenRouter
         ///
         /// </summary>
         public static BYOKProviderSlug Recursive { get; } = new("recursive");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static BYOKProviderSlug Reflection { get; } = new("reflection");
 
         /// <summary>
         ///
@@ -762,6 +772,7 @@ namespace OpenRouter
                 "inflection" => Inflection,
                 "io-net" => IoNet,
                 "ionstream" => Ionstream,
+                "kling" => Kling,
                 "krea" => Krea,
                 "kt" => Kt,
                 "langchain" => Langchain,
@@ -802,6 +813,7 @@ namespace OpenRouter
                 "quiver" => Quiver,
                 "recraft" => Recraft,
                 "recursive" => Recursive,
+                "reflection" => Reflection,
                 "reka" => Reka,
                 "relace" => Relace,
                 "respan" => Respan,
@@ -905,6 +917,7 @@ namespace OpenRouter
             "inflection" => true,
             "io-net" => true,
             "ionstream" => true,
+            "kling" => true,
             "krea" => true,
             "kt" => true,
             "langchain" => true,
@@ -945,6 +958,7 @@ namespace OpenRouter
             "quiver" => true,
             "recraft" => true,
             "recursive" => true,
+            "reflection" => true,
             "reka" => true,
             "relace" => true,
             "respan" => true,

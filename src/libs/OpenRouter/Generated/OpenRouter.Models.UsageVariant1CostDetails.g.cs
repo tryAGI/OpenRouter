@@ -35,6 +35,12 @@ namespace OpenRouter
         public required double UpstreamInferenceOutputCost { get; set; }
 
         /// <summary>
+        /// Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("upstream_inference_request_cost")]
+        public double? UpstreamInferenceRequestCost { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -49,6 +55,9 @@ namespace OpenRouter
         /// Metered server-tool execution cost (for example, shell sandbox time) billed for this request, in USD. Matches the billed checkpoint and settlement amounts exactly. 0 when a metered server tool ran but settled at zero dollars; absent when no metered server tool ran.
         /// </param>
         /// <param name="upstreamInferenceCost"></param>
+        /// <param name="upstreamInferenceRequestCost">
+        /// Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -56,12 +65,14 @@ namespace OpenRouter
             double upstreamInferenceInputCost,
             double upstreamInferenceOutputCost,
             double? serverToolCost,
-            double? upstreamInferenceCost)
+            double? upstreamInferenceCost,
+            double? upstreamInferenceRequestCost)
         {
             this.ServerToolCost = serverToolCost;
             this.UpstreamInferenceCost = upstreamInferenceCost;
             this.UpstreamInferenceInputCost = upstreamInferenceInputCost;
             this.UpstreamInferenceOutputCost = upstreamInferenceOutputCost;
+            this.UpstreamInferenceRequestCost = upstreamInferenceRequestCost;
         }
 
         /// <summary>

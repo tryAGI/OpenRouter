@@ -384,6 +384,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static MessagesStartEventMessageProvider Kling { get; } = new("Kling");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static MessagesStartEventMessageProvider Kluster { get; } = new("Kluster");
 
         /// <summary>
@@ -896,6 +901,7 @@ namespace OpenRouter
                 "Io Net" => IoNet,
                 "Ionstream" => Ionstream,
                 "KT" => Kt,
+                "Kling" => Kling,
                 "Kluster" => Kluster,
                 "Krea" => Krea,
                 "Lambda" => Lambda,
@@ -1064,6 +1070,7 @@ namespace OpenRouter
             "Io Net" => true,
             "Ionstream" => true,
             "KT" => true,
+            "Kling" => true,
             "Kluster" => true,
             "Krea" => true,
             "Lambda" => true,

@@ -49,7 +49,7 @@ namespace OpenRouter
         public bool? BroadcastGenerationRequestContext { get; set; }
 
         /// <summary>
-        /// Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value.<br/>
+        /// Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value; `null` clears a field so its default applies.<br/>
         /// Example: {"baseUrl":"https://us.cloud.langfuse.com","publicKey":"pk-l...EfGh","secretKey":"sk-l...AbCd"}
         /// </summary>
         /// <example>{"baseUrl":"https://us.cloud.langfuse.com","publicKey":"pk-l...EfGh","secretKey":"sk-l...AbCd"}</example>
@@ -133,7 +133,7 @@ namespace OpenRouter
         /// Example: false
         /// </param>
         /// <param name="config">
-        /// Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value.<br/>
+        /// Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value; `null` clears a field so its default applies.<br/>
         /// Example: {"baseUrl":"https://us.cloud.langfuse.com","publicKey":"pk-l...EfGh","secretKey":"sk-l...AbCd"}
         /// </param>
         /// <param name="enabled">
