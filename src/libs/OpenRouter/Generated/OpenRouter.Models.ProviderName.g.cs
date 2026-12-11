@@ -339,6 +339,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ProviderName Kling { get; } = new("Kling");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ProviderName Krea { get; } = new("Krea");
 
         /// <summary>
@@ -530,6 +535,11 @@ namespace OpenRouter
         ///
         /// </summary>
         public static ProviderName Recursive { get; } = new("Recursive");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ProviderName Reflection { get; } = new("Reflection");
 
         /// <summary>
         ///
@@ -757,6 +767,7 @@ namespace OpenRouter
                 "Io Net" => IoNet,
                 "Ionstream" => Ionstream,
                 "KT" => Kt,
+                "Kling" => Kling,
                 "Krea" => Krea,
                 "LangChain" => LangChain,
                 "Liquid" => Liquid,
@@ -796,6 +807,7 @@ namespace OpenRouter
                 "Quiver" => Quiver,
                 "Recraft" => Recraft,
                 "Recursive" => Recursive,
+                "Reflection" => Reflection,
                 "Reka" => Reka,
                 "Relace" => Relace,
                 "Respan" => Respan,
@@ -899,6 +911,7 @@ namespace OpenRouter
             "Io Net" => true,
             "Ionstream" => true,
             "KT" => true,
+            "Kling" => true,
             "Krea" => true,
             "LangChain" => true,
             "Liquid" => true,
@@ -938,6 +951,7 @@ namespace OpenRouter
             "Quiver" => true,
             "Recraft" => true,
             "Recursive" => true,
+            "Reflection" => true,
             "Reka" => true,
             "Relace" => true,
             "Respan" => true,

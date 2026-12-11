@@ -35,9 +35,9 @@ namespace OpenRouter
 
         /// <summary>
         /// Breakdown of upstream inference costs<br/>
-        /// Example: {"upstream_inference_completions_cost":0.0004,"upstream_inference_cost":null,"upstream_inference_prompt_cost":0.0008}
+        /// Example: {"upstream_inference_completions_cost":0.0004,"upstream_inference_cost":null,"upstream_inference_prompt_cost":0.0008,"upstream_inference_request_cost":0.0005}
         /// </summary>
-        /// <example>{"upstream_inference_completions_cost":0.0004,"upstream_inference_cost":null,"upstream_inference_prompt_cost":0.0008}</example>
+        /// <example>{"upstream_inference_completions_cost":0.0004,"upstream_inference_cost":null,"upstream_inference_prompt_cost":0.0008,"upstream_inference_request_cost":0.0005}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("cost_details")]
         public global::OpenRouter.CostDetails? CostDetails { get; set; }
 
@@ -126,7 +126,7 @@ namespace OpenRouter
         /// <param name="cost"></param>
         /// <param name="costDetails">
         /// Breakdown of upstream inference costs<br/>
-        /// Example: {"upstream_inference_completions_cost":0.0004,"upstream_inference_cost":null,"upstream_inference_prompt_cost":0.0008}
+        /// Example: {"upstream_inference_completions_cost":0.0004,"upstream_inference_cost":null,"upstream_inference_prompt_cost":0.0008,"upstream_inference_request_cost":0.0005}
         /// </param>
         /// <param name="deferredToolsDetails"></param>
         /// <param name="inferenceGeo"></param>

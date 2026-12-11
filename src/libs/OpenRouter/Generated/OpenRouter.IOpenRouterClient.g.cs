@@ -131,11 +131,6 @@ namespace OpenRouter
         public DatasetsClient Datasets { get; }
 
         /// <summary>
-        /// Decisions endpoints.
-        /// </summary>
-        public DecisionsClient Decisions { get; }
-
-        /// <summary>
         /// Text embedding endpoints.
         /// </summary>
         public EmbeddingsClient Embeddings { get; }
