@@ -11192,7 +11192,7 @@
           "inflection",
           "io-net",
           "ionstream",
-          "kling",
+          "juice",
           "krea",
           "kt",
           "langchain",
@@ -17995,7 +17995,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -19340,7 +19340,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -20852,7 +20852,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -23341,6 +23341,7 @@
                   "decisions",
                   "extractions",
                   "video",
+                  "music",
                   "tts",
                   "stt",
                   "image",
@@ -23663,9 +23664,36 @@
                   "null"
                 ]
               },
+              "upstream_inference_completions_cost": {
+                "description": "Billed cost of the completion tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost",
+                "example": 0.0009,
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
               "upstream_inference_cost": {
-                "description": "Cost charged by the upstream provider",
+                "description": "Cost the upstream provider charged on your own provider key (BYOK only; null or 0 otherwise). Not the sum of the upstream_inference_*_cost lines",
                 "example": 0.0012,
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upstream_inference_prompt_cost": {
+                "description": "Billed cost of the prompt tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost",
+                "example": 0.0001,
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upstream_inference_request_cost": {
+                "description": "Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost",
+                "example": 0.0005,
                 "format": "double",
                 "type": [
                   "number",
@@ -25619,7 +25647,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -27323,7 +27351,7 @@
         "type": "object"
       },
       "InputAudio": {
-        "description": "Audio input content item",
+        "description": "Audio input content item. Send either `input_audio` or `audio_url`.",
         "example": {
           "input_audio": {
             "data": "SGVsbG8gV29ybGQ=",
@@ -27332,6 +27360,10 @@
           "type": "input_audio"
         },
         "properties": {
+          "audio_url": {
+            "description": "Base64 audio as a `data:audio/wav` or `data:audio/mpeg` data URL",
+            "type": "string"
+          },
           "input_audio": {
             "properties": {
               "data": {
@@ -27360,8 +27392,7 @@
           }
         },
         "required": [
-          "type",
-          "input_audio"
+          "type"
         ],
         "type": "object"
       },
@@ -32780,6 +32811,7 @@
                   "Io Net",
                   "Inferact vLLM",
                   "Inflection",
+                  "Juice",
                   "KT",
                   "LangChain",
                   "Liquid",
@@ -32847,7 +32879,6 @@
                   "WandB",
                   "Quiver",
                   "Krea",
-                  "Kling",
                   "Runway",
                   "Xiaomi",
                   "xAI",
@@ -36009,6 +36040,43 @@
         },
         "required": [
           "data"
+        ],
+        "type": "object"
+      },
+      "MusicGeneration": {
+        "properties": {
+          "latency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PercentileStats"
+              },
+              {
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+              }
+            ]
+          },
+          "request_count": {
+            "description": "Total rows that qualify for the endpoint performance rollup in the window, not all accepted jobs.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "throughput": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PercentileStats"
+              },
+              {
+                "description": "Throughput percentiles in tokens per second; pN is the speed that N% of requests reached or exceeded, so p90 is lower than p50. Only meaningful for text generation; null for workloads without token throughput."
+              }
+            ]
+          }
+        },
+        "required": [
+          "latency",
+          "throughput",
+          "request_count"
         ],
         "type": "object"
       },
@@ -45464,7 +45532,7 @@
       },
       "PerfLast30mByWorkload": {
         "additionalProperties": false,
-        "description": "Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.",
+        "description": "Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D and Music measure time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.",
         "properties": {
           "3d_generation": {
             "$ref": "#/components/schemas/ThreeDGeneration"
@@ -45480,6 +45548,9 @@
           },
           "image_generation": {
             "$ref": "#/components/schemas/ImageGeneration"
+          },
+          "music_generation": {
+            "$ref": "#/components/schemas/MusicGeneration"
           },
           "rerank": {
             "$ref": "#/components/schemas/Rerank"
@@ -47172,6 +47243,7 @@
           "Io Net",
           "Inferact vLLM",
           "Inflection",
+          "Juice",
           "KT",
           "LangChain",
           "Liquid",
@@ -47239,7 +47311,6 @@
           "WandB",
           "Quiver",
           "Krea",
-          "Kling",
           "Runway",
           "Xiaomi",
           "xAI",
@@ -47550,7 +47621,7 @@
             "additionalProperties": {},
             "type": "object"
           },
-          "kling": {
+          "juice": {
             "additionalProperties": {},
             "type": "object"
           },
@@ -48291,6 +48362,7 @@
               "Io Net",
               "Inferact vLLM",
               "Inflection",
+              "Juice",
               "KT",
               "LangChain",
               "Liquid",
@@ -48358,7 +48430,6 @@
               "WandB",
               "Quiver",
               "Krea",
-              "Kling",
               "Runway",
               "Xiaomi",
               "xAI",
@@ -50194,7 +50265,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -55005,7 +55076,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -56247,7 +56318,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -56284,7 +56355,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -57134,7 +57205,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -57962,7 +58033,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -60789,7 +60860,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -60871,7 +60942,7 @@
             "type": "array"
           },
           "generate_audio": {
-            "description": "Whether to generate audio alongside the video. Defaults to the endpoint's generate_audio capability flag, false if not set. When neither is set, some providers (such as xAI) apply their own default and generate audio, so send false to request a silent video. Some models always include audio and ignore false. POST /videos returns 400 for true if every otherwise eligible endpoint explicitly disables audio generation.",
+            "description": "Whether to generate audio alongside the video. For endpoints where audio is optional, omitting this field uses the endpoint's declared default. If none is declared, audio defaults to off unless the provider applies its own default, as xAI does. Set false to request a silent video; this excludes endpoints that always generate audio. Set true to request audio; this excludes endpoints that explicitly disable audio generation. POST /videos returns 400 if no otherwise eligible endpoint accepts the requested value.",
             "example": true,
             "type": "boolean"
           },
@@ -68012,7 +68083,7 @@
                 "inflection",
                 "io-net",
                 "ionstream",
-                "kling",
+                "juice",
                 "krea",
                 "kt",
                 "langchain",

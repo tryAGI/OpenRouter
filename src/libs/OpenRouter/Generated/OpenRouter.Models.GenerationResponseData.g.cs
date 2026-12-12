@@ -336,12 +336,36 @@ namespace OpenRouter
         public string? UpstreamId { get; set; }
 
         /// <summary>
-        /// Cost charged by the upstream provider<br/>
+        /// Billed cost of the completion tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost<br/>
+        /// Example: 0.0009F
+        /// </summary>
+        /// <example>0.0009F</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("upstream_inference_completions_cost")]
+        public double? UpstreamInferenceCompletionsCost { get; set; }
+
+        /// <summary>
+        /// Cost the upstream provider charged on your own provider key (BYOK only; null or 0 otherwise). Not the sum of the upstream_inference_*_cost lines<br/>
         /// Example: 0.0012F
         /// </summary>
         /// <example>0.0012F</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("upstream_inference_cost")]
         public double? UpstreamInferenceCost { get; set; }
+
+        /// <summary>
+        /// Billed cost of the prompt tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost<br/>
+        /// Example: 0.0001F
+        /// </summary>
+        /// <example>0.0001F</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("upstream_inference_prompt_cost")]
+        public double? UpstreamInferencePromptCost { get; set; }
+
+        /// <summary>
+        /// Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost<br/>
+        /// Example: 0.0005F
+        /// </summary>
+        /// <example>0.0005F</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("upstream_inference_request_cost")]
+        public double? UpstreamInferenceRequestCost { get; set; }
 
         /// <summary>
         /// Usage amount in USD<br/>
@@ -546,9 +570,21 @@ namespace OpenRouter
         /// Upstream provider's identifier for this generation<br/>
         /// Example: chatcmpl-791bcf62-080e-4568-87d0-94c72e3b4946
         /// </param>
+        /// <param name="upstreamInferenceCompletionsCost">
+        /// Billed cost of the completion tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost<br/>
+        /// Example: 0.0009F
+        /// </param>
         /// <param name="upstreamInferenceCost">
-        /// Cost charged by the upstream provider<br/>
+        /// Cost the upstream provider charged on your own provider key (BYOK only; null or 0 otherwise). Not the sum of the upstream_inference_*_cost lines<br/>
         /// Example: 0.0012F
+        /// </param>
+        /// <param name="upstreamInferencePromptCost">
+        /// Billed cost of the prompt tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost<br/>
+        /// Example: 0.0001F
+        /// </param>
+        /// <param name="upstreamInferenceRequestCost">
+        /// Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost<br/>
+        /// Example: 0.0005F
         /// </param>
         /// <param name="userAgent">
         /// User-Agent header from the request
@@ -607,7 +643,10 @@ namespace OpenRouter
             int? tokensCompletion,
             int? tokensPrompt,
             string? upstreamId,
+            double? upstreamInferenceCompletionsCost,
             double? upstreamInferenceCost,
+            double? upstreamInferencePromptCost,
+            double? upstreamInferenceRequestCost,
             string? userAgent,
             string? webSearchEngine,
             string? workspaceId)
@@ -653,7 +692,10 @@ namespace OpenRouter
             this.TokensPrompt = tokensPrompt;
             this.TotalCost = totalCost;
             this.UpstreamId = upstreamId;
+            this.UpstreamInferenceCompletionsCost = upstreamInferenceCompletionsCost;
             this.UpstreamInferenceCost = upstreamInferenceCost;
+            this.UpstreamInferencePromptCost = upstreamInferencePromptCost;
+            this.UpstreamInferenceRequestCost = upstreamInferenceRequestCost;
             this.Usage = usage;
             this.UserAgent = userAgent;
             this.WebSearchEngine = webSearchEngine;

@@ -379,12 +379,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static MessagesStartEventMessageProvider Kt { get; } = new("KT");
+        public static MessagesStartEventMessageProvider Juice { get; } = new("Juice");
 
         /// <summary>
         ///
         /// </summary>
-        public static MessagesStartEventMessageProvider Kling { get; } = new("Kling");
+        public static MessagesStartEventMessageProvider Kt { get; } = new("KT");
 
         /// <summary>
         ///
@@ -900,8 +900,8 @@ namespace OpenRouter
                 "InoCloud" => InoCloud,
                 "Io Net" => IoNet,
                 "Ionstream" => Ionstream,
+                "Juice" => Juice,
                 "KT" => Kt,
-                "Kling" => Kling,
                 "Kluster" => Kluster,
                 "Krea" => Krea,
                 "Lambda" => Lambda,
@@ -1069,8 +1069,8 @@ namespace OpenRouter
             "InoCloud" => true,
             "Io Net" => true,
             "Ionstream" => true,
+            "Juice" => true,
             "KT" => true,
-            "Kling" => true,
             "Kluster" => true,
             "Krea" => true,
             "Lambda" => true,

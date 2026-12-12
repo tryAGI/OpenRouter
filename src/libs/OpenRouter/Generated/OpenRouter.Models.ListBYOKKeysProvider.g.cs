@@ -335,7 +335,7 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static ListBYOKKeysProvider Kling { get; } = new("kling");
+        public static ListBYOKKeysProvider Juice { get; } = new("juice");
 
         /// <summary>
         ///
@@ -772,7 +772,7 @@ namespace OpenRouter
                 "inflection" => Inflection,
                 "io-net" => IoNet,
                 "ionstream" => Ionstream,
-                "kling" => Kling,
+                "juice" => Juice,
                 "krea" => Krea,
                 "kt" => Kt,
                 "langchain" => Langchain,
@@ -917,7 +917,7 @@ namespace OpenRouter
             "inflection" => true,
             "io-net" => true,
             "ionstream" => true,
-            "kling" => true,
+            "juice" => true,
             "krea" => true,
             "kt" => true,
             "langchain" => true,
