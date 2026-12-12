@@ -6,7 +6,7 @@ namespace OpenRouter
     /// <summary>
     ///
     /// </summary>
-    public sealed partial class ProviderOptionsKling
+    public sealed partial class ProviderOptionsJuice2
     {
 
         /// <summary>

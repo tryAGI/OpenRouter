@@ -334,12 +334,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static ProviderName Kt { get; } = new("KT");
+        public static ProviderName Juice { get; } = new("Juice");
 
         /// <summary>
         ///
         /// </summary>
-        public static ProviderName Kling { get; } = new("Kling");
+        public static ProviderName Kt { get; } = new("KT");
 
         /// <summary>
         ///
@@ -766,8 +766,8 @@ namespace OpenRouter
                 "Inflection" => Inflection,
                 "Io Net" => IoNet,
                 "Ionstream" => Ionstream,
+                "Juice" => Juice,
                 "KT" => Kt,
-                "Kling" => Kling,
                 "Krea" => Krea,
                 "LangChain" => LangChain,
                 "Liquid" => Liquid,
@@ -910,8 +910,8 @@ namespace OpenRouter
             "Inflection" => true,
             "Io Net" => true,
             "Ionstream" => true,
+            "Juice" => true,
             "KT" => true,
-            "Kling" => true,
             "Krea" => true,
             "LangChain" => true,
             "Liquid" => true,

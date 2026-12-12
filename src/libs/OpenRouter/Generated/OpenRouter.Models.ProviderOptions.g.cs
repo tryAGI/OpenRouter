@@ -450,8 +450,8 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("kling")]
-        public object? Kling { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("juice")]
+        public object? Juice { get; set; }
 
         /// <summary>
         ///
@@ -1075,7 +1075,7 @@ namespace OpenRouter
         /// <param name="inocloud"></param>
         /// <param name="ioNet"></param>
         /// <param name="ionstream"></param>
-        /// <param name="kling"></param>
+        /// <param name="juice"></param>
         /// <param name="klusterai"></param>
         /// <param name="krea"></param>
         /// <param name="kt"></param>
@@ -1243,7 +1243,7 @@ namespace OpenRouter
             object? inocloud,
             object? ioNet,
             object? ionstream,
-            object? kling,
+            object? juice,
             object? klusterai,
             object? krea,
             object? kt,
@@ -1408,7 +1408,7 @@ namespace OpenRouter
             this.Inocloud = inocloud;
             this.IoNet = ioNet;
             this.Ionstream = ionstream;
-            this.Kling = kling;
+            this.Juice = juice;
             this.Klusterai = klusterai;
             this.Krea = krea;
             this.Kt = kt;

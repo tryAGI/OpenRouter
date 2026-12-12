@@ -4,9 +4,9 @@
 namespace OpenRouter
 {
     /// <summary>
-    ///
+    /// Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.
     /// </summary>
-    public sealed partial class ProviderOptionsKling2
+    public sealed partial class MusicGenerationLatency
     {
 
         /// <summary>

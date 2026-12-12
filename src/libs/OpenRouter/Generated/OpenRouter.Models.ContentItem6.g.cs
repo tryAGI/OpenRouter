@@ -129,7 +129,7 @@ namespace OpenRouter
             : throw new global::System.InvalidOperationException($"Expected union variant 'InputFile' but the value was {ToString()}.");
 
         /// <summary>
-        /// Audio input content item<br/>
+        /// Audio input content item. Send either `input_audio` or `audio_url`.<br/>
         /// Example: {"input_audio":{"data":"SGVsbG8gV29ybGQ=","format":"mp3"},"type":"input_audio"}
         /// </summary>
 #if NET6_0_OR_GREATER
