@@ -24,6 +24,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static GenerationResponseDataApiType x3d { get; } = new("3d");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static GenerationResponseDataApiType Completions { get; } = new("completions");
 
         /// <summary>
@@ -84,6 +89,7 @@ namespace OpenRouter
 
             return value switch
             {
+                "3d" => x3d,
                 "completions" => Completions,
                 "decisions" => Decisions,
                 "embeddings" => Embeddings,
@@ -104,6 +110,7 @@ namespace OpenRouter
         /// </summary>
         public bool IsKnown => Value switch
         {
+            "3d" => true,
             "completions" => true,
             "decisions" => true,
             "embeddings" => true,
