@@ -15,11 +15,23 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ClockCall,
+        /// <summary>
+        ///
+        /// </summary>
+        ClockCallOutput,
+        /// <summary>
+        ///
+        /// </summary>
         CodeInterpreterCall,
         /// <summary>
         ///
         /// </summary>
         Compaction,
+        /// <summary>
+        ///
+        /// </summary>
+        CurrentTimeReminder,
         /// <summary>
         ///
         /// </summary>
@@ -59,6 +71,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ReasoningDeadline,
+        /// <summary>
+        ///
+        /// </summary>
         ToolSearchCall,
         /// <summary>
         ///
@@ -79,8 +95,11 @@ namespace OpenRouter
             return value switch
             {
                 BaseResponsesResultOutputItemDiscriminatorType.ApplyPatchCall => "apply_patch_call",
+                BaseResponsesResultOutputItemDiscriminatorType.ClockCall => "clock_call",
+                BaseResponsesResultOutputItemDiscriminatorType.ClockCallOutput => "clock_call_output",
                 BaseResponsesResultOutputItemDiscriminatorType.CodeInterpreterCall => "code_interpreter_call",
                 BaseResponsesResultOutputItemDiscriminatorType.Compaction => "compaction",
+                BaseResponsesResultOutputItemDiscriminatorType.CurrentTimeReminder => "current_time_reminder",
                 BaseResponsesResultOutputItemDiscriminatorType.CustomToolCall => "custom_tool_call",
                 BaseResponsesResultOutputItemDiscriminatorType.FileSearchCall => "file_search_call",
                 BaseResponsesResultOutputItemDiscriminatorType.FunctionCall => "function_call",
@@ -90,6 +109,7 @@ namespace OpenRouter
                 BaseResponsesResultOutputItemDiscriminatorType.McpListTools => "mcp_list_tools",
                 BaseResponsesResultOutputItemDiscriminatorType.Message => "message",
                 BaseResponsesResultOutputItemDiscriminatorType.Reasoning => "reasoning",
+                BaseResponsesResultOutputItemDiscriminatorType.ReasoningDeadline => "reasoning_deadline",
                 BaseResponsesResultOutputItemDiscriminatorType.ToolSearchCall => "tool_search_call",
                 BaseResponsesResultOutputItemDiscriminatorType.WebSearchCall => "web_search_call",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -103,8 +123,11 @@ namespace OpenRouter
             return value switch
             {
                 "apply_patch_call" => BaseResponsesResultOutputItemDiscriminatorType.ApplyPatchCall,
+                "clock_call" => BaseResponsesResultOutputItemDiscriminatorType.ClockCall,
+                "clock_call_output" => BaseResponsesResultOutputItemDiscriminatorType.ClockCallOutput,
                 "code_interpreter_call" => BaseResponsesResultOutputItemDiscriminatorType.CodeInterpreterCall,
                 "compaction" => BaseResponsesResultOutputItemDiscriminatorType.Compaction,
+                "current_time_reminder" => BaseResponsesResultOutputItemDiscriminatorType.CurrentTimeReminder,
                 "custom_tool_call" => BaseResponsesResultOutputItemDiscriminatorType.CustomToolCall,
                 "file_search_call" => BaseResponsesResultOutputItemDiscriminatorType.FileSearchCall,
                 "function_call" => BaseResponsesResultOutputItemDiscriminatorType.FunctionCall,
@@ -114,6 +137,7 @@ namespace OpenRouter
                 "mcp_list_tools" => BaseResponsesResultOutputItemDiscriminatorType.McpListTools,
                 "message" => BaseResponsesResultOutputItemDiscriminatorType.Message,
                 "reasoning" => BaseResponsesResultOutputItemDiscriminatorType.Reasoning,
+                "reasoning_deadline" => BaseResponsesResultOutputItemDiscriminatorType.ReasoningDeadline,
                 "tool_search_call" => BaseResponsesResultOutputItemDiscriminatorType.ToolSearchCall,
                 "web_search_call" => BaseResponsesResultOutputItemDiscriminatorType.WebSearchCall,
                 _ => null,

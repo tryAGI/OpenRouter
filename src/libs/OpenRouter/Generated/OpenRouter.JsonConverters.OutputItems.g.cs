@@ -154,6 +154,34 @@ namespace OpenRouter.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.OutputCompactionItem)}");
                 compaction = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::OpenRouter.ReasoningDeadlineItem? reasoningDeadline = default;
+            if (discriminator?.Type == global::OpenRouter.OutputItemsDiscriminatorType.ReasoningDeadline)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ReasoningDeadlineItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ReasoningDeadlineItem> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.ReasoningDeadlineItem)}");
+                reasoningDeadline = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::OpenRouter.CurrentTimeReminderItem? currentTimeReminder = default;
+            if (discriminator?.Type == global::OpenRouter.OutputItemsDiscriminatorType.CurrentTimeReminder)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.CurrentTimeReminderItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.CurrentTimeReminderItem> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.CurrentTimeReminderItem)}");
+                currentTimeReminder = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::OpenRouter.ClockCallItem? clockCall = default;
+            if (discriminator?.Type == global::OpenRouter.OutputItemsDiscriminatorType.ClockCall)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ClockCallItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ClockCallItem> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.ClockCallItem)}");
+                clockCall = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::OpenRouter.ClockCallOutputItem? clockCallOutput = default;
+            if (discriminator?.Type == global::OpenRouter.OutputItemsDiscriminatorType.ClockCallOutput)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ClockCallOutputItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ClockCallOutputItem> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.ClockCallOutputItem)}");
+                clockCallOutput = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::OpenRouter.OutputShellCallItem? shellCall = default;
             if (discriminator?.Type == global::OpenRouter.OutputItemsDiscriminatorType.ShellCall)
             {
@@ -313,6 +341,14 @@ namespace OpenRouter.JsonConverters
                 applyPatchCall,
 
                 compaction,
+
+                reasoningDeadline,
+
+                currentTimeReminder,
+
+                clockCall,
+
+                clockCallOutput,
 
                 shellCall,
 
@@ -474,6 +510,30 @@ namespace OpenRouter.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.OutputCompactionItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.OutputCompactionItem?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.OutputCompactionItem).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCompaction(), typeInfo);
+            }
+            else if (value.IsReasoningDeadline)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ReasoningDeadlineItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ReasoningDeadlineItem?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ReasoningDeadlineItem).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickReasoningDeadline(), typeInfo);
+            }
+            else if (value.IsCurrentTimeReminder)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.CurrentTimeReminderItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.CurrentTimeReminderItem?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.CurrentTimeReminderItem).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCurrentTimeReminder(), typeInfo);
+            }
+            else if (value.IsClockCall)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ClockCallItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ClockCallItem?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ClockCallItem).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickClockCall(), typeInfo);
+            }
+            else if (value.IsClockCallOutput)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ClockCallOutputItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ClockCallOutputItem?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ClockCallOutputItem).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickClockCallOutput(), typeInfo);
             }
             else if (value.IsShellCall)
             {

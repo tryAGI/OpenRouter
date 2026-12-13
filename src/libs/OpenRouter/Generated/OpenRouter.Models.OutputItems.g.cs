@@ -733,6 +733,158 @@ namespace OpenRouter
             : throw new global::System.InvalidOperationException($"Expected union variant 'Compaction' but the value was {ToString()}.");
 
         /// <summary>
+        /// The absolute deadline assigned to this turn.<br/>
+        /// Example: {"deadline":"2026-12-13T12:00:00Z","id":"rd_123","reason":"activated","type":"reasoning_deadline"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.ReasoningDeadlineItem? ReasoningDeadline { get; init; }
+#else
+        public global::OpenRouter.ReasoningDeadlineItem? ReasoningDeadline { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ReasoningDeadline))]
+#endif
+        public bool IsReasoningDeadline => ReasoningDeadline != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickReasoningDeadline(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.ReasoningDeadlineItem? value)
+        {
+            value = ReasoningDeadline;
+            return IsReasoningDeadline;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.ReasoningDeadlineItem PickReasoningDeadline() => ReasoningDeadline is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ReasoningDeadline' but the value was {ToString()}.");
+
+        /// <summary>
+        /// A timestamp supplied to the model while reasoning.<br/>
+        /// Example: {"current_time":"2026-12-13T12:00:00Z","id":"ctr_123","type":"current_time_reminder"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.CurrentTimeReminderItem? CurrentTimeReminder { get; init; }
+#else
+        public global::OpenRouter.CurrentTimeReminderItem? CurrentTimeReminder { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(CurrentTimeReminder))]
+#endif
+        public bool IsCurrentTimeReminder => CurrentTimeReminder != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickCurrentTimeReminder(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.CurrentTimeReminderItem? value)
+        {
+            value = CurrentTimeReminder;
+            return IsCurrentTimeReminder;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.CurrentTimeReminderItem PickCurrentTimeReminder() => CurrentTimeReminder is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'CurrentTimeReminder' but the value was {ToString()}.");
+
+        /// <summary>
+        /// A call to the provider-hosted clock.<br/>
+        /// Example: {"call_id":"call_123","id":"cc_123","type":"clock_call"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.ClockCallItem? ClockCall { get; init; }
+#else
+        public global::OpenRouter.ClockCallItem? ClockCall { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ClockCall))]
+#endif
+        public bool IsClockCall => ClockCall != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickClockCall(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.ClockCallItem? value)
+        {
+            value = ClockCall;
+            return IsClockCall;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.ClockCallItem PickClockCall() => ClockCall is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ClockCall' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The timestamp returned by the provider-hosted clock.<br/>
+        /// Example: {"call_id":"call_123","id":"cco_123","output":"2026-12-13T12:00:00Z","type":"clock_call_output"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.ClockCallOutputItem? ClockCallOutput { get; init; }
+#else
+        public global::OpenRouter.ClockCallOutputItem? ClockCallOutput { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ClockCallOutput))]
+#endif
+        public bool IsClockCallOutput => ClockCallOutput != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickClockCallOutput(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.ClockCallOutputItem? value)
+        {
+            value = ClockCallOutput;
+            return IsClockCallOutput;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.ClockCallOutputItem PickClockCallOutput() => ClockCallOutput is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ClockCallOutput' but the value was {ToString()}.");
+
+        /// <summary>
         /// A native `shell_call` output item matching OpenAI's Responses API shape. Emitted for the sandbox-backed `shell` tool.<br/>
         /// Example: {"action":{"commands":["echo hello"],"max_output_length":null,"timeout_ms":null},"call_id":"call_abc123","id":"shc_abc123","status":"completed","type":"shell_call"}
         /// </summary>
@@ -1817,6 +1969,98 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator OutputItems(global::OpenRouter.ReasoningDeadlineItem value) => new OutputItems((global::OpenRouter.ReasoningDeadlineItem?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.ReasoningDeadlineItem?(OutputItems @this) => @this.ReasoningDeadline;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public OutputItems(global::OpenRouter.ReasoningDeadlineItem? value)
+        {
+            ReasoningDeadline = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static OutputItems FromReasoningDeadline(global::OpenRouter.ReasoningDeadlineItem? value) => new OutputItems(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator OutputItems(global::OpenRouter.CurrentTimeReminderItem value) => new OutputItems((global::OpenRouter.CurrentTimeReminderItem?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.CurrentTimeReminderItem?(OutputItems @this) => @this.CurrentTimeReminder;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public OutputItems(global::OpenRouter.CurrentTimeReminderItem? value)
+        {
+            CurrentTimeReminder = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static OutputItems FromCurrentTimeReminder(global::OpenRouter.CurrentTimeReminderItem? value) => new OutputItems(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator OutputItems(global::OpenRouter.ClockCallItem value) => new OutputItems((global::OpenRouter.ClockCallItem?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.ClockCallItem?(OutputItems @this) => @this.ClockCall;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public OutputItems(global::OpenRouter.ClockCallItem? value)
+        {
+            ClockCall = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static OutputItems FromClockCall(global::OpenRouter.ClockCallItem? value) => new OutputItems(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator OutputItems(global::OpenRouter.ClockCallOutputItem value) => new OutputItems((global::OpenRouter.ClockCallOutputItem?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.ClockCallOutputItem?(OutputItems @this) => @this.ClockCallOutput;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public OutputItems(global::OpenRouter.ClockCallOutputItem? value)
+        {
+            ClockCallOutput = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static OutputItems FromClockCallOutput(global::OpenRouter.ClockCallOutputItem? value) => new OutputItems(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator OutputItems(global::OpenRouter.OutputShellCallItem value) => new OutputItems((global::OpenRouter.OutputShellCallItem?)value);
 
         /// <summary>
@@ -2229,6 +2473,10 @@ namespace OpenRouter
             global::OpenRouter.OutputApplyPatchServerToolItem? openrouterApplyPatch,
             global::OpenRouter.OutputApplyPatchCallItem? applyPatchCall,
             global::OpenRouter.OutputCompactionItem? compaction,
+            global::OpenRouter.ReasoningDeadlineItem? reasoningDeadline,
+            global::OpenRouter.CurrentTimeReminderItem? currentTimeReminder,
+            global::OpenRouter.ClockCallItem? clockCall,
+            global::OpenRouter.ClockCallOutputItem? clockCallOutput,
             global::OpenRouter.OutputShellCallItem? shellCall,
             global::OpenRouter.OutputShellCallOutputItem? shellCallOutput,
             global::OpenRouter.OutputShellServerToolItem? openrouterShell,
@@ -2269,6 +2517,10 @@ namespace OpenRouter
             OpenrouterApplyPatch = openrouterApplyPatch;
             ApplyPatchCall = applyPatchCall;
             Compaction = compaction;
+            ReasoningDeadline = reasoningDeadline;
+            CurrentTimeReminder = currentTimeReminder;
+            ClockCall = clockCall;
+            ClockCallOutput = clockCallOutput;
             ShellCall = shellCall;
             ShellCallOutput = shellCallOutput;
             OpenrouterShell = openrouterShell;
@@ -2309,6 +2561,10 @@ namespace OpenRouter
             OpenrouterShell as object ??
             ShellCallOutput as object ??
             ShellCall as object ??
+            ClockCallOutput as object ??
+            ClockCall as object ??
+            CurrentTimeReminder as object ??
+            ReasoningDeadline as object ??
             Compaction as object ??
             ApplyPatchCall as object ??
             OpenrouterApplyPatch as object ??
@@ -2353,6 +2609,10 @@ namespace OpenRouter
             OpenrouterApplyPatch?.ToString() ??
             ApplyPatchCall?.ToString() ??
             Compaction?.ToString() ??
+            ReasoningDeadline?.ToString() ??
+            CurrentTimeReminder?.ToString() ??
+            ClockCall?.ToString() ??
+            ClockCallOutput?.ToString() ??
             ShellCall?.ToString() ??
             ShellCallOutput?.ToString() ??
             OpenrouterShell?.ToString() ??
@@ -2377,7 +2637,7 @@ namespace OpenRouter
         /// </summary>
         public bool Validate()
         {
-            return IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && IsOpenrouterArmorBlocked;
+            return IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && IsCustomToolCall && !IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && IsToolSearchCall && !IsOpenrouterArmorBlocked || !IsMessage && !IsReasoning && !IsFunctionCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsCodeInterpreterCall && !IsComputerCall && !IsOpenrouterDatetime && !IsOpenrouterWebSearch && !IsOpenrouterCodeInterpreter && !IsOpenrouterFileSearch && !IsOpenrouterImageGeneration && !IsOpenrouterBrowserUse && !IsOpenrouterBash && !IsOpenrouterTextEditor && !IsOpenrouterApplyPatch && !IsApplyPatchCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsShellCall && !IsShellCallOutput && !IsOpenrouterShell && !IsOpenrouterWebFetch && !IsOpenrouterToolSearch && !IsOpenrouterMemory && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsOpenrouterExperimentalSearchModels && !IsOpenrouterFusion && !IsOpenrouterAdvisor && !IsOpenrouterSubagent && !IsOpenrouterFiles && !IsCustomToolCall && !IsToolSearchCall && IsOpenrouterArmorBlocked;
         }
 
         /// <summary>
@@ -2403,6 +2663,10 @@ namespace OpenRouter
             global::System.Func<global::OpenRouter.OutputApplyPatchServerToolItem, TResult>? openrouterApplyPatch = null,
             global::System.Func<global::OpenRouter.OutputApplyPatchCallItem, TResult>? applyPatchCall = null,
             global::System.Func<global::OpenRouter.OutputCompactionItem, TResult>? compaction = null,
+            global::System.Func<global::OpenRouter.ReasoningDeadlineItem, TResult>? reasoningDeadline = null,
+            global::System.Func<global::OpenRouter.CurrentTimeReminderItem, TResult>? currentTimeReminder = null,
+            global::System.Func<global::OpenRouter.ClockCallItem, TResult>? clockCall = null,
+            global::System.Func<global::OpenRouter.ClockCallOutputItem, TResult>? clockCallOutput = null,
             global::System.Func<global::OpenRouter.OutputShellCallItem, TResult>? shellCall = null,
             global::System.Func<global::OpenRouter.OutputShellCallOutputItem, TResult>? shellCallOutput = null,
             global::System.Func<global::OpenRouter.OutputShellServerToolItem, TResult>? openrouterShell = null,
@@ -2503,73 +2767,89 @@ namespace OpenRouter
             {
                 return compaction(__value18);
             }
-            else if (ShellCall is { } __value19 && shellCall != null)
+            else if (ReasoningDeadline is { } __value19 && reasoningDeadline != null)
             {
-                return shellCall(__value19);
+                return reasoningDeadline(__value19);
             }
-            else if (ShellCallOutput is { } __value20 && shellCallOutput != null)
+            else if (CurrentTimeReminder is { } __value20 && currentTimeReminder != null)
             {
-                return shellCallOutput(__value20);
+                return currentTimeReminder(__value20);
             }
-            else if (OpenrouterShell is { } __value21 && openrouterShell != null)
+            else if (ClockCall is { } __value21 && clockCall != null)
             {
-                return openrouterShell(__value21);
+                return clockCall(__value21);
             }
-            else if (OpenrouterWebFetch is { } __value22 && openrouterWebFetch != null)
+            else if (ClockCallOutput is { } __value22 && clockCallOutput != null)
             {
-                return openrouterWebFetch(__value22);
+                return clockCallOutput(__value22);
             }
-            else if (OpenrouterToolSearch is { } __value23 && openrouterToolSearch != null)
+            else if (ShellCall is { } __value23 && shellCall != null)
             {
-                return openrouterToolSearch(__value23);
+                return shellCall(__value23);
             }
-            else if (OpenrouterMemory is { } __value24 && openrouterMemory != null)
+            else if (ShellCallOutput is { } __value24 && shellCallOutput != null)
             {
-                return openrouterMemory(__value24);
+                return shellCallOutput(__value24);
             }
-            else if (McpListTools is { } __value25 && mcpListTools != null)
+            else if (OpenrouterShell is { } __value25 && openrouterShell != null)
             {
-                return mcpListTools(__value25);
+                return openrouterShell(__value25);
             }
-            else if (McpCall is { } __value26 && mcpCall != null)
+            else if (OpenrouterWebFetch is { } __value26 && openrouterWebFetch != null)
             {
-                return mcpCall(__value26);
+                return openrouterWebFetch(__value26);
             }
-            else if (McpApprovalRequest is { } __value27 && mcpApprovalRequest != null)
+            else if (OpenrouterToolSearch is { } __value27 && openrouterToolSearch != null)
             {
-                return mcpApprovalRequest(__value27);
+                return openrouterToolSearch(__value27);
             }
-            else if (OpenrouterExperimentalSearchModels is { } __value28 && openrouterExperimentalSearchModels != null)
+            else if (OpenrouterMemory is { } __value28 && openrouterMemory != null)
             {
-                return openrouterExperimentalSearchModels(__value28);
+                return openrouterMemory(__value28);
             }
-            else if (OpenrouterFusion is { } __value29 && openrouterFusion != null)
+            else if (McpListTools is { } __value29 && mcpListTools != null)
             {
-                return openrouterFusion(__value29);
+                return mcpListTools(__value29);
             }
-            else if (OpenrouterAdvisor is { } __value30 && openrouterAdvisor != null)
+            else if (McpCall is { } __value30 && mcpCall != null)
             {
-                return openrouterAdvisor(__value30);
+                return mcpCall(__value30);
             }
-            else if (OpenrouterSubagent is { } __value31 && openrouterSubagent != null)
+            else if (McpApprovalRequest is { } __value31 && mcpApprovalRequest != null)
             {
-                return openrouterSubagent(__value31);
+                return mcpApprovalRequest(__value31);
             }
-            else if (OpenrouterFiles is { } __value32 && openrouterFiles != null)
+            else if (OpenrouterExperimentalSearchModels is { } __value32 && openrouterExperimentalSearchModels != null)
             {
-                return openrouterFiles(__value32);
+                return openrouterExperimentalSearchModels(__value32);
             }
-            else if (CustomToolCall is { } __value33 && customToolCall != null)
+            else if (OpenrouterFusion is { } __value33 && openrouterFusion != null)
             {
-                return customToolCall(__value33);
+                return openrouterFusion(__value33);
             }
-            else if (ToolSearchCall is { } __value34 && toolSearchCall != null)
+            else if (OpenrouterAdvisor is { } __value34 && openrouterAdvisor != null)
             {
-                return toolSearchCall(__value34);
+                return openrouterAdvisor(__value34);
             }
-            else if (OpenrouterArmorBlocked is { } __value35 && openrouterArmorBlocked != null)
+            else if (OpenrouterSubagent is { } __value35 && openrouterSubagent != null)
             {
-                return openrouterArmorBlocked(__value35);
+                return openrouterSubagent(__value35);
+            }
+            else if (OpenrouterFiles is { } __value36 && openrouterFiles != null)
+            {
+                return openrouterFiles(__value36);
+            }
+            else if (CustomToolCall is { } __value37 && customToolCall != null)
+            {
+                return customToolCall(__value37);
+            }
+            else if (ToolSearchCall is { } __value38 && toolSearchCall != null)
+            {
+                return toolSearchCall(__value38);
+            }
+            else if (OpenrouterArmorBlocked is { } __value39 && openrouterArmorBlocked != null)
+            {
+                return openrouterArmorBlocked(__value39);
             }
 
             return default(TResult);
@@ -2617,6 +2897,14 @@ namespace OpenRouter
 
             global::System.Action<global::OpenRouter.OutputCompactionItem>? compaction = null,
 
+            global::System.Action<global::OpenRouter.ReasoningDeadlineItem>? reasoningDeadline = null,
+
+            global::System.Action<global::OpenRouter.CurrentTimeReminderItem>? currentTimeReminder = null,
+
+            global::System.Action<global::OpenRouter.ClockCallItem>? clockCall = null,
+
+            global::System.Action<global::OpenRouter.ClockCallOutputItem>? clockCallOutput = null,
+
             global::System.Action<global::OpenRouter.OutputShellCallItem>? shellCall = null,
 
             global::System.Action<global::OpenRouter.OutputShellCallOutputItem>? shellCallOutput = null,
@@ -2733,73 +3021,89 @@ namespace OpenRouter
             {
                 compaction?.Invoke(__value18);
             }
-            else if (ShellCall is { } __value19)
+            else if (ReasoningDeadline is { } __value19)
             {
-                shellCall?.Invoke(__value19);
+                reasoningDeadline?.Invoke(__value19);
             }
-            else if (ShellCallOutput is { } __value20)
+            else if (CurrentTimeReminder is { } __value20)
             {
-                shellCallOutput?.Invoke(__value20);
+                currentTimeReminder?.Invoke(__value20);
             }
-            else if (OpenrouterShell is { } __value21)
+            else if (ClockCall is { } __value21)
             {
-                openrouterShell?.Invoke(__value21);
+                clockCall?.Invoke(__value21);
             }
-            else if (OpenrouterWebFetch is { } __value22)
+            else if (ClockCallOutput is { } __value22)
             {
-                openrouterWebFetch?.Invoke(__value22);
+                clockCallOutput?.Invoke(__value22);
             }
-            else if (OpenrouterToolSearch is { } __value23)
+            else if (ShellCall is { } __value23)
             {
-                openrouterToolSearch?.Invoke(__value23);
+                shellCall?.Invoke(__value23);
             }
-            else if (OpenrouterMemory is { } __value24)
+            else if (ShellCallOutput is { } __value24)
             {
-                openrouterMemory?.Invoke(__value24);
+                shellCallOutput?.Invoke(__value24);
             }
-            else if (McpListTools is { } __value25)
+            else if (OpenrouterShell is { } __value25)
             {
-                mcpListTools?.Invoke(__value25);
+                openrouterShell?.Invoke(__value25);
             }
-            else if (McpCall is { } __value26)
+            else if (OpenrouterWebFetch is { } __value26)
             {
-                mcpCall?.Invoke(__value26);
+                openrouterWebFetch?.Invoke(__value26);
             }
-            else if (McpApprovalRequest is { } __value27)
+            else if (OpenrouterToolSearch is { } __value27)
             {
-                mcpApprovalRequest?.Invoke(__value27);
+                openrouterToolSearch?.Invoke(__value27);
             }
-            else if (OpenrouterExperimentalSearchModels is { } __value28)
+            else if (OpenrouterMemory is { } __value28)
             {
-                openrouterExperimentalSearchModels?.Invoke(__value28);
+                openrouterMemory?.Invoke(__value28);
             }
-            else if (OpenrouterFusion is { } __value29)
+            else if (McpListTools is { } __value29)
             {
-                openrouterFusion?.Invoke(__value29);
+                mcpListTools?.Invoke(__value29);
             }
-            else if (OpenrouterAdvisor is { } __value30)
+            else if (McpCall is { } __value30)
             {
-                openrouterAdvisor?.Invoke(__value30);
+                mcpCall?.Invoke(__value30);
             }
-            else if (OpenrouterSubagent is { } __value31)
+            else if (McpApprovalRequest is { } __value31)
             {
-                openrouterSubagent?.Invoke(__value31);
+                mcpApprovalRequest?.Invoke(__value31);
             }
-            else if (OpenrouterFiles is { } __value32)
+            else if (OpenrouterExperimentalSearchModels is { } __value32)
             {
-                openrouterFiles?.Invoke(__value32);
+                openrouterExperimentalSearchModels?.Invoke(__value32);
             }
-            else if (CustomToolCall is { } __value33)
+            else if (OpenrouterFusion is { } __value33)
             {
-                customToolCall?.Invoke(__value33);
+                openrouterFusion?.Invoke(__value33);
             }
-            else if (ToolSearchCall is { } __value34)
+            else if (OpenrouterAdvisor is { } __value34)
             {
-                toolSearchCall?.Invoke(__value34);
+                openrouterAdvisor?.Invoke(__value34);
             }
-            else if (OpenrouterArmorBlocked is { } __value35)
+            else if (OpenrouterSubagent is { } __value35)
             {
-                openrouterArmorBlocked?.Invoke(__value35);
+                openrouterSubagent?.Invoke(__value35);
+            }
+            else if (OpenrouterFiles is { } __value36)
+            {
+                openrouterFiles?.Invoke(__value36);
+            }
+            else if (CustomToolCall is { } __value37)
+            {
+                customToolCall?.Invoke(__value37);
+            }
+            else if (ToolSearchCall is { } __value38)
+            {
+                toolSearchCall?.Invoke(__value38);
+            }
+            else if (OpenrouterArmorBlocked is { } __value39)
+            {
+                openrouterArmorBlocked?.Invoke(__value39);
             }
         }
 
@@ -2826,6 +3130,10 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.OutputApplyPatchServerToolItem>? openrouterApplyPatch = null,
             global::System.Action<global::OpenRouter.OutputApplyPatchCallItem>? applyPatchCall = null,
             global::System.Action<global::OpenRouter.OutputCompactionItem>? compaction = null,
+            global::System.Action<global::OpenRouter.ReasoningDeadlineItem>? reasoningDeadline = null,
+            global::System.Action<global::OpenRouter.CurrentTimeReminderItem>? currentTimeReminder = null,
+            global::System.Action<global::OpenRouter.ClockCallItem>? clockCall = null,
+            global::System.Action<global::OpenRouter.ClockCallOutputItem>? clockCallOutput = null,
             global::System.Action<global::OpenRouter.OutputShellCallItem>? shellCall = null,
             global::System.Action<global::OpenRouter.OutputShellCallOutputItem>? shellCallOutput = null,
             global::System.Action<global::OpenRouter.OutputShellServerToolItem>? openrouterShell = null,
@@ -2926,73 +3234,89 @@ namespace OpenRouter
             {
                 compaction?.Invoke(__value18);
             }
-            else if (ShellCall is { } __value19)
+            else if (ReasoningDeadline is { } __value19)
             {
-                shellCall?.Invoke(__value19);
+                reasoningDeadline?.Invoke(__value19);
             }
-            else if (ShellCallOutput is { } __value20)
+            else if (CurrentTimeReminder is { } __value20)
             {
-                shellCallOutput?.Invoke(__value20);
+                currentTimeReminder?.Invoke(__value20);
             }
-            else if (OpenrouterShell is { } __value21)
+            else if (ClockCall is { } __value21)
             {
-                openrouterShell?.Invoke(__value21);
+                clockCall?.Invoke(__value21);
             }
-            else if (OpenrouterWebFetch is { } __value22)
+            else if (ClockCallOutput is { } __value22)
             {
-                openrouterWebFetch?.Invoke(__value22);
+                clockCallOutput?.Invoke(__value22);
             }
-            else if (OpenrouterToolSearch is { } __value23)
+            else if (ShellCall is { } __value23)
             {
-                openrouterToolSearch?.Invoke(__value23);
+                shellCall?.Invoke(__value23);
             }
-            else if (OpenrouterMemory is { } __value24)
+            else if (ShellCallOutput is { } __value24)
             {
-                openrouterMemory?.Invoke(__value24);
+                shellCallOutput?.Invoke(__value24);
             }
-            else if (McpListTools is { } __value25)
+            else if (OpenrouterShell is { } __value25)
             {
-                mcpListTools?.Invoke(__value25);
+                openrouterShell?.Invoke(__value25);
             }
-            else if (McpCall is { } __value26)
+            else if (OpenrouterWebFetch is { } __value26)
             {
-                mcpCall?.Invoke(__value26);
+                openrouterWebFetch?.Invoke(__value26);
             }
-            else if (McpApprovalRequest is { } __value27)
+            else if (OpenrouterToolSearch is { } __value27)
             {
-                mcpApprovalRequest?.Invoke(__value27);
+                openrouterToolSearch?.Invoke(__value27);
             }
-            else if (OpenrouterExperimentalSearchModels is { } __value28)
+            else if (OpenrouterMemory is { } __value28)
             {
-                openrouterExperimentalSearchModels?.Invoke(__value28);
+                openrouterMemory?.Invoke(__value28);
             }
-            else if (OpenrouterFusion is { } __value29)
+            else if (McpListTools is { } __value29)
             {
-                openrouterFusion?.Invoke(__value29);
+                mcpListTools?.Invoke(__value29);
             }
-            else if (OpenrouterAdvisor is { } __value30)
+            else if (McpCall is { } __value30)
             {
-                openrouterAdvisor?.Invoke(__value30);
+                mcpCall?.Invoke(__value30);
             }
-            else if (OpenrouterSubagent is { } __value31)
+            else if (McpApprovalRequest is { } __value31)
             {
-                openrouterSubagent?.Invoke(__value31);
+                mcpApprovalRequest?.Invoke(__value31);
             }
-            else if (OpenrouterFiles is { } __value32)
+            else if (OpenrouterExperimentalSearchModels is { } __value32)
             {
-                openrouterFiles?.Invoke(__value32);
+                openrouterExperimentalSearchModels?.Invoke(__value32);
             }
-            else if (CustomToolCall is { } __value33)
+            else if (OpenrouterFusion is { } __value33)
             {
-                customToolCall?.Invoke(__value33);
+                openrouterFusion?.Invoke(__value33);
             }
-            else if (ToolSearchCall is { } __value34)
+            else if (OpenrouterAdvisor is { } __value34)
             {
-                toolSearchCall?.Invoke(__value34);
+                openrouterAdvisor?.Invoke(__value34);
             }
-            else if (OpenrouterArmorBlocked is { } __value35)
+            else if (OpenrouterSubagent is { } __value35)
             {
-                openrouterArmorBlocked?.Invoke(__value35);
+                openrouterSubagent?.Invoke(__value35);
+            }
+            else if (OpenrouterFiles is { } __value36)
+            {
+                openrouterFiles?.Invoke(__value36);
+            }
+            else if (CustomToolCall is { } __value37)
+            {
+                customToolCall?.Invoke(__value37);
+            }
+            else if (ToolSearchCall is { } __value38)
+            {
+                toolSearchCall?.Invoke(__value38);
+            }
+            else if (OpenrouterArmorBlocked is { } __value39)
+            {
+                openrouterArmorBlocked?.Invoke(__value39);
             }
         }
 
@@ -3041,6 +3365,14 @@ namespace OpenRouter
                 typeof(global::OpenRouter.OutputApplyPatchCallItem),
                 Compaction,
                 typeof(global::OpenRouter.OutputCompactionItem),
+                ReasoningDeadline,
+                typeof(global::OpenRouter.ReasoningDeadlineItem),
+                CurrentTimeReminder,
+                typeof(global::OpenRouter.CurrentTimeReminderItem),
+                ClockCall,
+                typeof(global::OpenRouter.ClockCallItem),
+                ClockCallOutput,
+                typeof(global::OpenRouter.ClockCallOutputItem),
                 ShellCall,
                 typeof(global::OpenRouter.OutputShellCallItem),
                 ShellCallOutput,
@@ -3110,6 +3442,10 @@ namespace OpenRouter
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputApplyPatchServerToolItem?>.Default.Equals(OpenrouterApplyPatch, other.OpenrouterApplyPatch) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputApplyPatchCallItem?>.Default.Equals(ApplyPatchCall, other.ApplyPatchCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputCompactionItem?>.Default.Equals(Compaction, other.Compaction) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ReasoningDeadlineItem?>.Default.Equals(ReasoningDeadline, other.ReasoningDeadline) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.CurrentTimeReminderItem?>.Default.Equals(CurrentTimeReminder, other.CurrentTimeReminder) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ClockCallItem?>.Default.Equals(ClockCall, other.ClockCall) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ClockCallOutputItem?>.Default.Equals(ClockCallOutput, other.ClockCallOutput) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputShellCallItem?>.Default.Equals(ShellCall, other.ShellCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputShellCallOutputItem?>.Default.Equals(ShellCallOutput, other.ShellCallOutput) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputShellServerToolItem?>.Default.Equals(OpenrouterShell, other.OpenrouterShell) &&

@@ -15,11 +15,23 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ClockCall,
+        /// <summary>
+        ///
+        /// </summary>
+        ClockCallOutput,
+        /// <summary>
+        ///
+        /// </summary>
         CodeInterpreterCall,
         /// <summary>
         ///
         /// </summary>
         Compaction,
+        /// <summary>
+        ///
+        /// </summary>
+        CurrentTimeReminder,
         /// <summary>
         ///
         /// </summary>
@@ -59,6 +71,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ReasoningDeadline,
+        /// <summary>
+        ///
+        /// </summary>
         ToolSearchCall,
         /// <summary>
         ///
@@ -79,8 +95,11 @@ namespace OpenRouter
             return value switch
             {
                 AlignmentResponsesRejectedItemDiscriminatorType.ApplyPatchCall => "apply_patch_call",
+                AlignmentResponsesRejectedItemDiscriminatorType.ClockCall => "clock_call",
+                AlignmentResponsesRejectedItemDiscriminatorType.ClockCallOutput => "clock_call_output",
                 AlignmentResponsesRejectedItemDiscriminatorType.CodeInterpreterCall => "code_interpreter_call",
                 AlignmentResponsesRejectedItemDiscriminatorType.Compaction => "compaction",
+                AlignmentResponsesRejectedItemDiscriminatorType.CurrentTimeReminder => "current_time_reminder",
                 AlignmentResponsesRejectedItemDiscriminatorType.CustomToolCall => "custom_tool_call",
                 AlignmentResponsesRejectedItemDiscriminatorType.FileSearchCall => "file_search_call",
                 AlignmentResponsesRejectedItemDiscriminatorType.FunctionCall => "function_call",
@@ -90,6 +109,7 @@ namespace OpenRouter
                 AlignmentResponsesRejectedItemDiscriminatorType.McpListTools => "mcp_list_tools",
                 AlignmentResponsesRejectedItemDiscriminatorType.Message => "message",
                 AlignmentResponsesRejectedItemDiscriminatorType.Reasoning => "reasoning",
+                AlignmentResponsesRejectedItemDiscriminatorType.ReasoningDeadline => "reasoning_deadline",
                 AlignmentResponsesRejectedItemDiscriminatorType.ToolSearchCall => "tool_search_call",
                 AlignmentResponsesRejectedItemDiscriminatorType.WebSearchCall => "web_search_call",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -103,8 +123,11 @@ namespace OpenRouter
             return value switch
             {
                 "apply_patch_call" => AlignmentResponsesRejectedItemDiscriminatorType.ApplyPatchCall,
+                "clock_call" => AlignmentResponsesRejectedItemDiscriminatorType.ClockCall,
+                "clock_call_output" => AlignmentResponsesRejectedItemDiscriminatorType.ClockCallOutput,
                 "code_interpreter_call" => AlignmentResponsesRejectedItemDiscriminatorType.CodeInterpreterCall,
                 "compaction" => AlignmentResponsesRejectedItemDiscriminatorType.Compaction,
+                "current_time_reminder" => AlignmentResponsesRejectedItemDiscriminatorType.CurrentTimeReminder,
                 "custom_tool_call" => AlignmentResponsesRejectedItemDiscriminatorType.CustomToolCall,
                 "file_search_call" => AlignmentResponsesRejectedItemDiscriminatorType.FileSearchCall,
                 "function_call" => AlignmentResponsesRejectedItemDiscriminatorType.FunctionCall,
@@ -114,6 +137,7 @@ namespace OpenRouter
                 "mcp_list_tools" => AlignmentResponsesRejectedItemDiscriminatorType.McpListTools,
                 "message" => AlignmentResponsesRejectedItemDiscriminatorType.Message,
                 "reasoning" => AlignmentResponsesRejectedItemDiscriminatorType.Reasoning,
+                "reasoning_deadline" => AlignmentResponsesRejectedItemDiscriminatorType.ReasoningDeadline,
                 "tool_search_call" => AlignmentResponsesRejectedItemDiscriminatorType.ToolSearchCall,
                 "web_search_call" => AlignmentResponsesRejectedItemDiscriminatorType.WebSearchCall,
                 _ => null,
