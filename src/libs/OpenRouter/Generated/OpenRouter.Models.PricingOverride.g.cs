@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per price key; price keys absent from an entry inherit the base price.<br/>
+    /// A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price.<br/>
     /// Example: {"completion":"0.00002","min_prompt_tokens":200000,"prompt":"0.000005"}
     /// </summary>
     public sealed partial class PricingOverride
@@ -20,12 +20,6 @@ namespace OpenRouter
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("completion")]
         public string? Completion { get; set; }
-
-        /// <summary>
-        /// Overridden price in USD per input image
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("image")]
-        public string? Image { get; set; }
 
         /// <summary>
         /// Overridden price in USD per cached audio input token
@@ -96,9 +90,6 @@ namespace OpenRouter
         /// <param name="completion">
         /// Overridden price in USD per token for completion (output) generation
         /// </param>
-        /// <param name="image">
-        /// Overridden price in USD per input image
-        /// </param>
         /// <param name="inputAudioCache">
         /// Overridden price in USD per cached audio input token
         /// </param>
@@ -132,7 +123,6 @@ namespace OpenRouter
         public PricingOverride(
             string? audio,
             string? completion,
-            string? image,
             string? inputAudioCache,
             string? inputCacheRead,
             string? inputCacheWrite,
@@ -145,7 +135,6 @@ namespace OpenRouter
         {
             this.Audio = audio;
             this.Completion = completion;
-            this.Image = image;
             this.InputAudioCache = inputAudioCache;
             this.InputCacheRead = inputCacheRead;
             this.InputCacheWrite = inputCacheWrite;

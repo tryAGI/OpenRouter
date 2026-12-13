@@ -8,7 +8,7 @@ namespace OpenRouter
         /// Get request &amp; usage metadata for a generation
         /// </summary>
         /// <param name="id">
-        /// The generation ID<br/>
+        /// The generation ID, including a 3D generation job ID<br/>
         /// Example: gen-1234567890
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -22,7 +22,7 @@ namespace OpenRouter
         /// Get request &amp; usage metadata for a generation
         /// </summary>
         /// <param name="id">
-        /// The generation ID<br/>
+        /// The generation ID, including a 3D generation job ID<br/>
         /// Example: gen-1234567890
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
