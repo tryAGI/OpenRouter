@@ -15,6 +15,14 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ClockCall,
+        /// <summary>
+        ///
+        /// </summary>
+        ClockCallOutput,
+        /// <summary>
+        ///
+        /// </summary>
         CodeInterpreterCall,
         /// <summary>
         ///
@@ -24,6 +32,10 @@ namespace OpenRouter
         ///
         /// </summary>
         ComputerCall,
+        /// <summary>
+        ///
+        /// </summary>
+        CurrentTimeReminder,
         /// <summary>
         ///
         /// </summary>
@@ -139,6 +151,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ReasoningDeadline,
+        /// <summary>
+        ///
+        /// </summary>
         ShellCall,
         /// <summary>
         ///
@@ -167,9 +183,12 @@ namespace OpenRouter
             return value switch
             {
                 OutputItemsDiscriminatorType.ApplyPatchCall => "apply_patch_call",
+                OutputItemsDiscriminatorType.ClockCall => "clock_call",
+                OutputItemsDiscriminatorType.ClockCallOutput => "clock_call_output",
                 OutputItemsDiscriminatorType.CodeInterpreterCall => "code_interpreter_call",
                 OutputItemsDiscriminatorType.Compaction => "compaction",
                 OutputItemsDiscriminatorType.ComputerCall => "computer_call",
+                OutputItemsDiscriminatorType.CurrentTimeReminder => "current_time_reminder",
                 OutputItemsDiscriminatorType.CustomToolCall => "custom_tool_call",
                 OutputItemsDiscriminatorType.FileSearchCall => "file_search_call",
                 OutputItemsDiscriminatorType.FunctionCall => "function_call",
@@ -198,6 +217,7 @@ namespace OpenRouter
                 OutputItemsDiscriminatorType.Openrouter_webFetch => "openrouter:web_fetch",
                 OutputItemsDiscriminatorType.Openrouter_webSearch => "openrouter:web_search",
                 OutputItemsDiscriminatorType.Reasoning => "reasoning",
+                OutputItemsDiscriminatorType.ReasoningDeadline => "reasoning_deadline",
                 OutputItemsDiscriminatorType.ShellCall => "shell_call",
                 OutputItemsDiscriminatorType.ShellCallOutput => "shell_call_output",
                 OutputItemsDiscriminatorType.ToolSearchCall => "tool_search_call",
@@ -213,9 +233,12 @@ namespace OpenRouter
             return value switch
             {
                 "apply_patch_call" => OutputItemsDiscriminatorType.ApplyPatchCall,
+                "clock_call" => OutputItemsDiscriminatorType.ClockCall,
+                "clock_call_output" => OutputItemsDiscriminatorType.ClockCallOutput,
                 "code_interpreter_call" => OutputItemsDiscriminatorType.CodeInterpreterCall,
                 "compaction" => OutputItemsDiscriminatorType.Compaction,
                 "computer_call" => OutputItemsDiscriminatorType.ComputerCall,
+                "current_time_reminder" => OutputItemsDiscriminatorType.CurrentTimeReminder,
                 "custom_tool_call" => OutputItemsDiscriminatorType.CustomToolCall,
                 "file_search_call" => OutputItemsDiscriminatorType.FileSearchCall,
                 "function_call" => OutputItemsDiscriminatorType.FunctionCall,
@@ -244,6 +267,7 @@ namespace OpenRouter
                 "openrouter:web_fetch" => OutputItemsDiscriminatorType.Openrouter_webFetch,
                 "openrouter:web_search" => OutputItemsDiscriminatorType.Openrouter_webSearch,
                 "reasoning" => OutputItemsDiscriminatorType.Reasoning,
+                "reasoning_deadline" => OutputItemsDiscriminatorType.ReasoningDeadline,
                 "shell_call" => OutputItemsDiscriminatorType.ShellCall,
                 "shell_call_output" => OutputItemsDiscriminatorType.ShellCallOutput,
                 "tool_search_call" => OutputItemsDiscriminatorType.ToolSearchCall,

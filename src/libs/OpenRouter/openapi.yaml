@@ -610,6 +610,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/McpServerTool_OpenRouter"
+                },
+                {
+                  "$ref": "#/components/schemas/ClockTool"
                 }
               ]
             },
@@ -1192,8 +1195,11 @@
           "discriminator": {
             "mapping": {
               "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
+              "clock_call": "#/components/schemas/ClockCallItem",
+              "clock_call_output": "#/components/schemas/ClockCallOutputItem",
               "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
               "compaction": "#/components/schemas/OutputItemCompaction",
+              "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
               "custom_tool_call": "#/components/schemas/OutputItemCustomToolCall",
               "file_search_call": "#/components/schemas/OutputItemFileSearchCall",
               "function_call": "#/components/schemas/OutputItemFunctionCall",
@@ -1203,6 +1209,7 @@
               "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
               "message": "#/components/schemas/OutputMessage",
               "reasoning": "#/components/schemas/OutputItemReasoning",
+              "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
               "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
               "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
             },
@@ -1238,6 +1245,18 @@
             },
             {
               "$ref": "#/components/schemas/OutputItemCompaction"
+            },
+            {
+              "$ref": "#/components/schemas/ReasoningDeadlineItem"
+            },
+            {
+              "$ref": "#/components/schemas/CurrentTimeReminderItem"
+            },
+            {
+              "$ref": "#/components/schemas/ClockCallItem"
+            },
+            {
+              "$ref": "#/components/schemas/ClockCallOutputItem"
             },
             {
               "$ref": "#/components/schemas/OutputItemMcpListTools"
@@ -6804,6 +6823,9 @@
           "effort": {
             "$ref": "#/components/schemas/ReasoningEffort"
           },
+          "experimental": {
+            "$ref": "#/components/schemas/ExperimentalReasoning"
+          },
           "mode": {
             "$ref": "#/components/schemas/ReasoningMode"
           },
@@ -7257,8 +7279,11 @@
               "discriminator": {
                 "mapping": {
                   "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
+                  "clock_call": "#/components/schemas/ClockCallItem",
+                  "clock_call_output": "#/components/schemas/ClockCallOutputItem",
                   "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
                   "compaction": "#/components/schemas/OutputItemCompaction",
+                  "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
                   "custom_tool_call": "#/components/schemas/OutputItemCustomToolCall",
                   "file_search_call": "#/components/schemas/OutputItemFileSearchCall",
                   "function_call": "#/components/schemas/OutputItemFunctionCall",
@@ -7268,6 +7293,7 @@
                   "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
                   "message": "#/components/schemas/OutputMessage",
                   "reasoning": "#/components/schemas/OutputItemReasoning",
+                  "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
                   "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
                   "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
                 },
@@ -7303,6 +7329,18 @@
                 },
                 {
                   "$ref": "#/components/schemas/OutputItemCompaction"
+                },
+                {
+                  "$ref": "#/components/schemas/ReasoningDeadlineItem"
+                },
+                {
+                  "$ref": "#/components/schemas/CurrentTimeReminderItem"
+                },
+                {
+                  "$ref": "#/components/schemas/ClockCallItem"
+                },
+                {
+                  "$ref": "#/components/schemas/ClockCallOutputItem"
                 },
                 {
                   "$ref": "#/components/schemas/OutputItemMcpListTools"
@@ -7497,6 +7535,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/NamespaceTool"
+                },
+                {
+                  "$ref": "#/components/schemas/ClockTool"
                 }
               ]
             },
@@ -14502,6 +14543,98 @@
         ],
         "type": "object"
       },
+      "ClockCallItem": {
+        "additionalProperties": false,
+        "description": "A call to the provider-hosted clock.",
+        "example": {
+          "call_id": "call_123",
+          "id": "cc_123",
+          "type": "clock_call"
+        },
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "clock_call"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "call_id"
+        ],
+        "type": "object"
+      },
+      "ClockCallOutputItem": {
+        "additionalProperties": false,
+        "description": "The timestamp returned by the provider-hosted clock.",
+        "example": {
+          "call_id": "call_123",
+          "id": "cco_123",
+          "output": "2026-12-13T12:00:00Z",
+          "type": "clock_call_output"
+        },
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "output": {
+            "description": "Replay the original ISO 8601 timestamp with all fractional digits.",
+            "example": "2026-12-13T19:44:08.574992824Z",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "clock_call_output"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "call_id",
+          "output"
+        ],
+        "type": "object"
+      },
+      "ClockTool": {
+        "additionalProperties": false,
+        "description": "Hosted clock required for persistent reasoning on GPT-6.3 Astra.",
+        "example": {
+          "type": "clock"
+        },
+        "properties": {
+          "type": {
+            "enum": [
+              "clock"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
       "CodeInterpreterCallCodeDeltaEvent": {
         "allOf": [
           {
@@ -17599,6 +17732,39 @@
         ],
         "type": "object"
       },
+      "CurrentTimeReminderItem": {
+        "additionalProperties": false,
+        "description": "A timestamp supplied to the model while reasoning.",
+        "example": {
+          "current_time": "2026-12-13T12:00:00Z",
+          "id": "ctr_123",
+          "type": "current_time_reminder"
+        },
+        "properties": {
+          "current_time": {
+            "description": "Replay the original ISO 8601 timestamp with all fractional digits.",
+            "example": "2026-12-13T19:44:08.574992824Z",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "current_time_reminder"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "current_time"
+        ],
+        "type": "object"
+      },
       "CustomTool": {
         "description": "Custom tool configuration",
         "example": {
@@ -17995,7 +18161,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -19340,7 +19506,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -19675,6 +19841,27 @@
           "sequence_number": 2,
           "type": "error"
         }
+      },
+      "ExperimentalReasoning": {
+        "additionalProperties": false,
+        "description": "Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.",
+        "example": {
+          "persistent": {
+            "deadline": "24h"
+          }
+        },
+        "properties": {
+          "persistent": {
+            "$ref": "#/components/schemas/PersistentReasoning"
+          }
+        },
+        "required": [
+          "persistent"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
       },
       "ExternalUser": {
         "additionalProperties": false,
@@ -20852,7 +21039,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -23341,7 +23528,6 @@
                   "decisions",
                   "extractions",
                   "video",
-                  "music",
                   "tts",
                   "stt",
                   "image",
@@ -25647,7 +25833,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -27243,6 +27429,7 @@
           "reason": {
             "enum": [
               "max_output_tokens",
+              "reasoning_deadline_exceeded",
               "content_filter"
             ],
             "type": "string",
@@ -27857,6 +28044,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/ConfigurationUpdateItem"
+                },
+                {
+                  "$ref": "#/components/schemas/PersistentConfigurationUpdateItem"
+                },
+                {
+                  "$ref": "#/components/schemas/ReasoningDeadlineItem"
+                },
+                {
+                  "$ref": "#/components/schemas/CurrentTimeReminderItem"
+                },
+                {
+                  "$ref": "#/components/schemas/ClockCallItem"
+                },
+                {
+                  "$ref": "#/components/schemas/ClockCallOutputItem"
                 },
                 {
                   "$ref": "#/components/schemas/ToolSearchCallItem"
@@ -36043,43 +36245,6 @@
         ],
         "type": "object"
       },
-      "MusicGeneration": {
-        "properties": {
-          "latency": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PercentileStats"
-              },
-              {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
-              }
-            ]
-          },
-          "request_count": {
-            "description": "Total rows that qualify for the endpoint performance rollup in the window, not all accepted jobs.",
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
-          "throughput": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PercentileStats"
-              },
-              {
-                "description": "Throughput percentiles in tokens per second; pN is the speed that N% of requests reached or exceeded, so p90 is lower than p50. Only meaningful for text generation; null for workloads without token throughput."
-              }
-            ]
-          }
-        },
-        "required": [
-          "latency",
-          "throughput",
-          "request_count"
-        ],
-        "type": "object"
-      },
       "NamespaceFunctionTool": {
         "description": "A function tool grouped inside a namespace tool",
         "example": {
@@ -42928,8 +43093,11 @@
             "discriminator": {
               "mapping": {
                 "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
+                "clock_call": "#/components/schemas/ClockCallItem",
+                "clock_call_output": "#/components/schemas/ClockCallOutputItem",
                 "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
                 "compaction": "#/components/schemas/OutputItemCompaction",
+                "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
                 "custom_tool_call": "#/components/schemas/OutputItemCustomToolCall",
                 "file_search_call": "#/components/schemas/OutputItemFileSearchCall",
                 "function_call": "#/components/schemas/OutputItemFunctionCall",
@@ -42939,6 +43107,7 @@
                 "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
                 "message": "#/components/schemas/OutputMessage",
                 "reasoning": "#/components/schemas/OutputItemReasoning",
+                "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
                 "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
                 "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
               },
@@ -42974,6 +43143,18 @@
               },
               {
                 "$ref": "#/components/schemas/OutputItemCompaction"
+              },
+              {
+                "$ref": "#/components/schemas/ReasoningDeadlineItem"
+              },
+              {
+                "$ref": "#/components/schemas/CurrentTimeReminderItem"
+              },
+              {
+                "$ref": "#/components/schemas/ClockCallItem"
+              },
+              {
+                "$ref": "#/components/schemas/ClockCallOutputItem"
               },
               {
                 "$ref": "#/components/schemas/OutputItemMcpListTools"
@@ -43266,8 +43447,11 @@
             "discriminator": {
               "mapping": {
                 "apply_patch_call": "#/components/schemas/OutputItemApplyPatchCall",
+                "clock_call": "#/components/schemas/ClockCallItem",
+                "clock_call_output": "#/components/schemas/ClockCallOutputItem",
                 "code_interpreter_call": "#/components/schemas/OutputItemCodeInterpreterCall",
                 "compaction": "#/components/schemas/OutputItemCompaction",
+                "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
                 "custom_tool_call": "#/components/schemas/OutputItemCustomToolCall",
                 "file_search_call": "#/components/schemas/OutputItemFileSearchCall",
                 "function_call": "#/components/schemas/OutputItemFunctionCall",
@@ -43277,6 +43461,7 @@
                 "mcp_list_tools": "#/components/schemas/OutputItemMcpListTools",
                 "message": "#/components/schemas/OutputMessage",
                 "reasoning": "#/components/schemas/OutputItemReasoning",
+                "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
                 "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
                 "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
               },
@@ -43312,6 +43497,18 @@
               },
               {
                 "$ref": "#/components/schemas/OutputItemCompaction"
+              },
+              {
+                "$ref": "#/components/schemas/ReasoningDeadlineItem"
+              },
+              {
+                "$ref": "#/components/schemas/CurrentTimeReminderItem"
+              },
+              {
+                "$ref": "#/components/schemas/ClockCallItem"
+              },
+              {
+                "$ref": "#/components/schemas/ClockCallOutputItem"
               },
               {
                 "$ref": "#/components/schemas/OutputItemMcpListTools"
@@ -43769,9 +43966,12 @@
         "discriminator": {
           "mapping": {
             "apply_patch_call": "#/components/schemas/OutputApplyPatchCallItem",
+            "clock_call": "#/components/schemas/ClockCallItem",
+            "clock_call_output": "#/components/schemas/ClockCallOutputItem",
             "code_interpreter_call": "#/components/schemas/OutputCodeInterpreterCallItem",
             "compaction": "#/components/schemas/OutputCompactionItem",
             "computer_call": "#/components/schemas/OutputComputerCallItem",
+            "current_time_reminder": "#/components/schemas/CurrentTimeReminderItem",
             "custom_tool_call": "#/components/schemas/OutputCustomToolCallItem",
             "file_search_call": "#/components/schemas/OutputFileSearchCallItem",
             "function_call": "#/components/schemas/OutputFunctionCallItem",
@@ -43800,6 +44000,7 @@
             "openrouter:web_fetch": "#/components/schemas/OutputWebFetchServerToolItem",
             "openrouter:web_search": "#/components/schemas/OutputWebSearchServerToolItem",
             "reasoning": "#/components/schemas/OutputReasoningItem",
+            "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
             "shell_call": "#/components/schemas/OutputShellCallItem",
             "shell_call_output": "#/components/schemas/OutputShellCallOutputItem",
             "tool_search_call": "#/components/schemas/OutputToolSearchCallItem",
@@ -43876,6 +44077,18 @@
           },
           {
             "$ref": "#/components/schemas/OutputCompactionItem"
+          },
+          {
+            "$ref": "#/components/schemas/ReasoningDeadlineItem"
+          },
+          {
+            "$ref": "#/components/schemas/CurrentTimeReminderItem"
+          },
+          {
+            "$ref": "#/components/schemas/ClockCallItem"
+          },
+          {
+            "$ref": "#/components/schemas/ClockCallOutputItem"
           },
           {
             "$ref": "#/components/schemas/OutputShellCallItem"
@@ -45532,7 +45745,7 @@
       },
       "PerfLast30mByWorkload": {
         "additionalProperties": false,
-        "description": "Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D and Music measure time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.",
+        "description": "Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.",
         "properties": {
           "3d_generation": {
             "$ref": "#/components/schemas/ThreeDGeneration"
@@ -45548,9 +45761,6 @@
           },
           "image_generation": {
             "$ref": "#/components/schemas/ImageGeneration"
-          },
-          "music_generation": {
-            "$ref": "#/components/schemas/MusicGeneration"
           },
           "rerank": {
             "$ref": "#/components/schemas/Rerank"
@@ -45599,6 +45809,81 @@
           "object",
           "null"
         ]
+      },
+      "PersistentConfigurationUpdateItem": {
+        "additionalProperties": false,
+        "description": "Append after a tool result to renew the active turn for another 24 hours.",
+        "example": {
+          "reasoning": {
+            "experimental": {
+              "persistent": {
+                "deadline": "24h"
+              }
+            }
+          },
+          "type": "configuration_update"
+        },
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reasoning": {
+            "$ref": "#/components/schemas/PersistentReasoningUpdate"
+          },
+          "type": {
+            "enum": [
+              "configuration_update"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "reasoning"
+        ],
+        "type": "object"
+      },
+      "PersistentReasoning": {
+        "additionalProperties": false,
+        "description": "Let GPT-6.3 Astra manage its time until the deadline. Requires the hosted clock instead of reasoning effort.",
+        "example": {
+          "deadline": "24h"
+        },
+        "properties": {
+          "deadline": {
+            "enum": [
+              "24h"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "PersistentReasoningUpdate": {
+        "additionalProperties": false,
+        "description": "Renew the deadline without changing the preceding conversation.",
+        "example": {
+          "experimental": {
+            "persistent": {
+              "deadline": "24h"
+            }
+          }
+        },
+        "properties": {
+          "experimental": {
+            "$ref": "#/components/schemas/ExperimentalReasoning"
+          }
+        },
+        "required": [
+          "experimental"
+        ],
+        "type": "object"
       },
       "PipelineStage": {
         "example": {
@@ -46143,7 +46428,7 @@
             "type": "string"
           },
           "overrides": {
-            "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
+            "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
             "items": {
               "$ref": "#/components/schemas/PricingOverride"
             },
@@ -46182,6 +46467,10 @@
           },
           "completion": {
             "description": "Overridden price in USD per token for completion (output) generation",
+            "type": "string"
+          },
+          "image": {
+            "description": "Overridden price in USD per input image",
             "type": "string"
           },
           "input_audio_cache": {
@@ -49352,7 +49641,7 @@
             "type": "string"
           },
           "overrides": {
-            "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
+            "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
             "items": {
               "$ref": "#/components/schemas/PricingOverride"
             },
@@ -49670,6 +49959,50 @@
           "null"
         ],
         "x-speakeasy-unknown-values": "allow"
+      },
+      "ReasoningDeadlineItem": {
+        "additionalProperties": false,
+        "description": "The absolute deadline assigned to this turn.",
+        "example": {
+          "deadline": "2026-12-13T12:00:00Z",
+          "id": "rd_123",
+          "reason": "activated",
+          "type": "reasoning_deadline"
+        },
+        "properties": {
+          "deadline": {
+            "description": "Replay the original ISO 8601 timestamp with all fractional digits.",
+            "example": "2026-12-13T19:44:08.574992824Z",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "activated",
+              "turn_start",
+              "updated"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          },
+          "type": {
+            "enum": [
+              "reasoning_deadline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "deadline",
+          "reason"
+        ],
+        "type": "object"
       },
       "ReasoningDeltaEvent": {
         "allOf": [
@@ -50265,7 +50598,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -51276,6 +51609,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/McpServerTool_OpenRouter"
+                },
+                {
+                  "$ref": "#/components/schemas/ClockTool"
                 }
               ]
             },
@@ -55076,7 +55412,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -56318,7 +56654,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -56355,7 +56691,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -56899,6 +57235,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/McpServerTool_OpenRouter"
+                },
+                {
+                  "$ref": "#/components/schemas/ClockTool"
                 }
               ]
             },
@@ -57205,7 +57544,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -58033,7 +58372,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },
@@ -60860,7 +61199,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. Async artifact workloads measure time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
               }
             ]
           },

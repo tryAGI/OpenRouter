@@ -22,6 +22,12 @@ namespace OpenRouter
         public string? Completion { get; set; }
 
         /// <summary>
+        /// Overridden price in USD per input image
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("image")]
+        public string? Image { get; set; }
+
+        /// <summary>
         /// Overridden price in USD per cached audio input token
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("input_audio_cache")]
@@ -90,6 +96,9 @@ namespace OpenRouter
         /// <param name="completion">
         /// Overridden price in USD per token for completion (output) generation
         /// </param>
+        /// <param name="image">
+        /// Overridden price in USD per input image
+        /// </param>
         /// <param name="inputAudioCache">
         /// Overridden price in USD per cached audio input token
         /// </param>
@@ -123,6 +132,7 @@ namespace OpenRouter
         public PricingOverride(
             string? audio,
             string? completion,
+            string? image,
             string? inputAudioCache,
             string? inputCacheRead,
             string? inputCacheWrite,
@@ -135,6 +145,7 @@ namespace OpenRouter
         {
             this.Audio = audio;
             this.Completion = completion;
+            this.Image = image;
             this.InputAudioCache = inputAudioCache;
             this.InputCacheRead = inputCacheRead;
             this.InputCacheWrite = inputCacheWrite;

@@ -15,11 +15,23 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ClockCall,
+        /// <summary>
+        ///
+        /// </summary>
+        ClockCallOutput,
+        /// <summary>
+        ///
+        /// </summary>
         CodeInterpreterCall,
         /// <summary>
         ///
         /// </summary>
         Compaction,
+        /// <summary>
+        ///
+        /// </summary>
+        CurrentTimeReminder,
         /// <summary>
         ///
         /// </summary>
@@ -59,6 +71,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        ReasoningDeadline,
+        /// <summary>
+        ///
+        /// </summary>
         ToolSearchCall,
         /// <summary>
         ///
@@ -79,8 +95,11 @@ namespace OpenRouter
             return value switch
             {
                 OutputItemAddedEventItemDiscriminatorType.ApplyPatchCall => "apply_patch_call",
+                OutputItemAddedEventItemDiscriminatorType.ClockCall => "clock_call",
+                OutputItemAddedEventItemDiscriminatorType.ClockCallOutput => "clock_call_output",
                 OutputItemAddedEventItemDiscriminatorType.CodeInterpreterCall => "code_interpreter_call",
                 OutputItemAddedEventItemDiscriminatorType.Compaction => "compaction",
+                OutputItemAddedEventItemDiscriminatorType.CurrentTimeReminder => "current_time_reminder",
                 OutputItemAddedEventItemDiscriminatorType.CustomToolCall => "custom_tool_call",
                 OutputItemAddedEventItemDiscriminatorType.FileSearchCall => "file_search_call",
                 OutputItemAddedEventItemDiscriminatorType.FunctionCall => "function_call",
@@ -90,6 +109,7 @@ namespace OpenRouter
                 OutputItemAddedEventItemDiscriminatorType.McpListTools => "mcp_list_tools",
                 OutputItemAddedEventItemDiscriminatorType.Message => "message",
                 OutputItemAddedEventItemDiscriminatorType.Reasoning => "reasoning",
+                OutputItemAddedEventItemDiscriminatorType.ReasoningDeadline => "reasoning_deadline",
                 OutputItemAddedEventItemDiscriminatorType.ToolSearchCall => "tool_search_call",
                 OutputItemAddedEventItemDiscriminatorType.WebSearchCall => "web_search_call",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -103,8 +123,11 @@ namespace OpenRouter
             return value switch
             {
                 "apply_patch_call" => OutputItemAddedEventItemDiscriminatorType.ApplyPatchCall,
+                "clock_call" => OutputItemAddedEventItemDiscriminatorType.ClockCall,
+                "clock_call_output" => OutputItemAddedEventItemDiscriminatorType.ClockCallOutput,
                 "code_interpreter_call" => OutputItemAddedEventItemDiscriminatorType.CodeInterpreterCall,
                 "compaction" => OutputItemAddedEventItemDiscriminatorType.Compaction,
+                "current_time_reminder" => OutputItemAddedEventItemDiscriminatorType.CurrentTimeReminder,
                 "custom_tool_call" => OutputItemAddedEventItemDiscriminatorType.CustomToolCall,
                 "file_search_call" => OutputItemAddedEventItemDiscriminatorType.FileSearchCall,
                 "function_call" => OutputItemAddedEventItemDiscriminatorType.FunctionCall,
@@ -114,6 +137,7 @@ namespace OpenRouter
                 "mcp_list_tools" => OutputItemAddedEventItemDiscriminatorType.McpListTools,
                 "message" => OutputItemAddedEventItemDiscriminatorType.Message,
                 "reasoning" => OutputItemAddedEventItemDiscriminatorType.Reasoning,
+                "reasoning_deadline" => OutputItemAddedEventItemDiscriminatorType.ReasoningDeadline,
                 "tool_search_call" => OutputItemAddedEventItemDiscriminatorType.ToolSearchCall,
                 "web_search_call" => OutputItemAddedEventItemDiscriminatorType.WebSearchCall,
                 _ => null,

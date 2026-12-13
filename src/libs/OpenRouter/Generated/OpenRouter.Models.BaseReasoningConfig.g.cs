@@ -26,6 +26,14 @@ namespace OpenRouter
         public global::OpenRouter.ReasoningEffort? Effort { get; set; }
 
         /// <summary>
+        /// Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.<br/>
+        /// Example: {"persistent":{"deadline":"24h"}}
+        /// </summary>
+        /// <example>{"persistent":{"deadline":"24h"}}</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("experimental")]
+        public global::OpenRouter.ExperimentalReasoning? Experimental { get; set; }
+
+        /// <summary>
         /// Selects the reasoning mode. `standard` is the default; `pro` engages deeper reasoning on models that support it, billed at standard token rates. Only supported by OpenAI GPT-5.6 and newer.<br/>
         /// Example: standard
         /// </summary>
@@ -58,6 +66,10 @@ namespace OpenRouter
         /// <param name="effort">
         /// Example: medium
         /// </param>
+        /// <param name="experimental">
+        /// Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.<br/>
+        /// Example: {"persistent":{"deadline":"24h"}}
+        /// </param>
         /// <param name="mode">
         /// Selects the reasoning mode. `standard` is the default; `pro` engages deeper reasoning on models that support it, billed at standard token rates. Only supported by OpenAI GPT-5.6 and newer.<br/>
         /// Example: standard
@@ -71,11 +83,13 @@ namespace OpenRouter
         public BaseReasoningConfig(
             global::OpenRouter.ReasoningContext? context,
             global::OpenRouter.ReasoningEffort? effort,
+            global::OpenRouter.ExperimentalReasoning? experimental,
             global::OpenRouter.ReasoningMode? mode,
             global::OpenRouter.ReasoningSummaryVerbosity? summary)
         {
             this.Context = context;
             this.Effort = effort;
+            this.Experimental = experimental;
             this.Mode = mode;
             this.Summary = summary;
         }

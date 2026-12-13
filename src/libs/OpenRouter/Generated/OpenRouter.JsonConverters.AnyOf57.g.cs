@@ -3,10 +3,10 @@
 namespace OpenRouter.JsonConverters
 {
     /// <inheritdoc />
-    public class AnyOfJsonConverter<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50, T51, T52> : global::System.Text.Json.Serialization.JsonConverter<global::OpenRouter.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50, T51, T52>>
+    public class AnyOfJsonConverter<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50, T51, T52, T53, T54, T55, T56, T57> : global::System.Text.Json.Serialization.JsonConverter<global::OpenRouter.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50, T51, T52, T53, T54, T55, T56, T57>>
     {
         /// <inheritdoc />
-        public override global::OpenRouter.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50, T51, T52> Read(
+        public override global::OpenRouter.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50, T51, T52, T53, T54, T55, T56, T57> Read(
             ref global::System.Text.Json.Utf8JsonReader reader,
             global::System.Type typeToConvert,
             global::System.Text.Json.JsonSerializerOptions options)
@@ -598,6 +598,61 @@ namespace OpenRouter.JsonConverters
                     }
                 }
             }
+            var __score52 = 0;
+            {
+                var __ti = typeInfoResolver.GetTypeInfo(typeof(T53), options);
+                if (__ti != null && __ti.Kind == global::System.Text.Json.Serialization.Metadata.JsonTypeInfoKind.Object)
+                {
+                    foreach (var __prop in __ti.Properties)
+                    {
+                        if (__jsonProps.Contains(__prop.Name)) __score52++;
+                    }
+                }
+            }
+            var __score53 = 0;
+            {
+                var __ti = typeInfoResolver.GetTypeInfo(typeof(T54), options);
+                if (__ti != null && __ti.Kind == global::System.Text.Json.Serialization.Metadata.JsonTypeInfoKind.Object)
+                {
+                    foreach (var __prop in __ti.Properties)
+                    {
+                        if (__jsonProps.Contains(__prop.Name)) __score53++;
+                    }
+                }
+            }
+            var __score54 = 0;
+            {
+                var __ti = typeInfoResolver.GetTypeInfo(typeof(T55), options);
+                if (__ti != null && __ti.Kind == global::System.Text.Json.Serialization.Metadata.JsonTypeInfoKind.Object)
+                {
+                    foreach (var __prop in __ti.Properties)
+                    {
+                        if (__jsonProps.Contains(__prop.Name)) __score54++;
+                    }
+                }
+            }
+            var __score55 = 0;
+            {
+                var __ti = typeInfoResolver.GetTypeInfo(typeof(T56), options);
+                if (__ti != null && __ti.Kind == global::System.Text.Json.Serialization.Metadata.JsonTypeInfoKind.Object)
+                {
+                    foreach (var __prop in __ti.Properties)
+                    {
+                        if (__jsonProps.Contains(__prop.Name)) __score55++;
+                    }
+                }
+            }
+            var __score56 = 0;
+            {
+                var __ti = typeInfoResolver.GetTypeInfo(typeof(T57), options);
+                if (__ti != null && __ti.Kind == global::System.Text.Json.Serialization.Metadata.JsonTypeInfoKind.Object)
+                {
+                    foreach (var __prop in __ti.Properties)
+                    {
+                        if (__jsonProps.Contains(__prop.Name)) __score56++;
+                    }
+                }
+            }
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -652,6 +707,11 @@ namespace OpenRouter.JsonConverters
             if (__score49 > __bestScore) { __bestScore = __score49; __bestIndex = 49; }
             if (__score50 > __bestScore) { __bestScore = __score50; __bestIndex = 50; }
             if (__score51 > __bestScore) { __bestScore = __score51; __bestIndex = 51; }
+            if (__score52 > __bestScore) { __bestScore = __score52; __bestIndex = 52; }
+            if (__score53 > __bestScore) { __bestScore = __score53; __bestIndex = 53; }
+            if (__score54 > __bestScore) { __bestScore = __score54; __bestIndex = 54; }
+            if (__score55 > __bestScore) { __bestScore = __score55; __bestIndex = 55; }
+            if (__score56 > __bestScore) { __bestScore = __score56; __bestIndex = 56; }
 
             T1? value1 = default;
             T2? value2 = default;
@@ -705,6 +765,11 @@ namespace OpenRouter.JsonConverters
             T50? value50 = default;
             T51? value51 = default;
             T52? value52 = default;
+            T53? value53 = default;
+            T54? value54 = default;
+            T55? value55 = default;
+            T56? value56 = default;
+            T57? value57 = default;
             if (__bestIndex >= 0)
             {
                 if (__bestIndex == 0)
@@ -1798,9 +1863,114 @@ namespace OpenRouter.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
+
+                else if (__bestIndex == 52)
+                {
+                    try
+                    {
+
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T53), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T53> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T53).Name}");
+                        value53 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+
+                else if (__bestIndex == 53)
+                {
+                    try
+                    {
+
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T54), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T54> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T54).Name}");
+                        value54 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+
+                else if (__bestIndex == 54)
+                {
+                    try
+                    {
+
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T55), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T55> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T55).Name}");
+                        value55 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+
+                else if (__bestIndex == 55)
+                {
+                    try
+                    {
+
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T56), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T56> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T56).Name}");
+                        value56 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+
+                else if (__bestIndex == 56)
+                {
+                    try
+                    {
+
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T57), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T57> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T57).Name}");
+                        value57 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -1821,7 +1991,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -1842,7 +2012,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -1863,7 +2033,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -1884,7 +2054,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -1905,7 +2075,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -1926,7 +2096,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -1947,7 +2117,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -1968,7 +2138,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -1989,7 +2159,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2010,7 +2180,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2031,7 +2201,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2052,7 +2222,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2073,7 +2243,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2094,7 +2264,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2115,7 +2285,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2136,7 +2306,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2157,7 +2327,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2178,7 +2348,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2199,7 +2369,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2220,7 +2390,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2241,7 +2411,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2262,7 +2432,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2283,7 +2453,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2304,7 +2474,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2325,7 +2495,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2346,7 +2516,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2367,7 +2537,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2388,7 +2558,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2409,7 +2579,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2430,7 +2600,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2451,7 +2621,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2472,7 +2642,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2493,7 +2663,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2514,7 +2684,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2535,7 +2705,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2556,7 +2726,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2577,7 +2747,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2598,7 +2768,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2619,7 +2789,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2640,7 +2810,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2661,7 +2831,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2682,7 +2852,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2703,7 +2873,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2724,7 +2894,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2745,7 +2915,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2766,7 +2936,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2787,7 +2957,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2808,7 +2978,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2829,7 +2999,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2850,7 +3020,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2871,7 +3041,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
             {
                 try
                 {
@@ -2892,7 +3062,112 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            var __value = new global::OpenRouter.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50, T51, T52>(
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T53), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T53> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T53).Name}");
+                    value53 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T54), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T54> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T54).Name}");
+                    value54 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T55), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T55> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T55).Name}");
+                    value55 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T56), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T56> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T56).Name}");
+                    value56 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null && value13 == null && value14 == null && value15 == null && value16 == null && value17 == null && value18 == null && value19 == null && value20 == null && value21 == null && value22 == null && value23 == null && value24 == null && value25 == null && value26 == null && value27 == null && value28 == null && value29 == null && value30 == null && value31 == null && value32 == null && value33 == null && value34 == null && value35 == null && value36 == null && value37 == null && value38 == null && value39 == null && value40 == null && value41 == null && value42 == null && value43 == null && value44 == null && value45 == null && value46 == null && value47 == null && value48 == null && value49 == null && value50 == null && value51 == null && value52 == null && value53 == null && value54 == null && value55 == null && value56 == null && value57 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T57), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T57> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T57).Name}");
+                    value57 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            var __value = new global::OpenRouter.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50, T51, T52, T53, T54, T55, T56, T57>(
                 value1,
 
                 value2,
@@ -2995,7 +3270,17 @@ namespace OpenRouter.JsonConverters
 
                 value51,
 
-                value52
+                value52,
+
+                value53,
+
+                value54,
+
+                value55,
+
+                value56,
+
+                value57
                 );
 
             return __value;
@@ -3004,7 +3289,7 @@ namespace OpenRouter.JsonConverters
         /// <inheritdoc />
         public override void Write(
             global::System.Text.Json.Utf8JsonWriter writer,
-            global::OpenRouter.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50, T51, T52> value,
+            global::OpenRouter.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50, T51, T52, T53, T54, T55, T56, T57> value,
             global::System.Text.Json.JsonSerializerOptions options)
         {
             options = options ?? throw new global::System.ArgumentNullException(nameof(options));
@@ -3321,6 +3606,36 @@ namespace OpenRouter.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T52), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T52?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T52).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickValue52(), typeInfo);
+            }
+            else if (value.IsValue53)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T53), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T53?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T53).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickValue53(), typeInfo);
+            }
+            else if (value.IsValue54)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T54), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T54?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T54).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickValue54(), typeInfo);
+            }
+            else if (value.IsValue55)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T55), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T55?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T55).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickValue55(), typeInfo);
+            }
+            else if (value.IsValue56)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T56), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T56?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T56).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickValue56(), typeInfo);
+            }
+            else if (value.IsValue57)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T57), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T57?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T57).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickValue57(), typeInfo);
             }
         }
     }

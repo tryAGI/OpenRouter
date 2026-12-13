@@ -2,7 +2,7 @@
 
 namespace OpenRouter
 {
-    public sealed partial class MusicGenerationLatency
+    public sealed partial class ClockCallOutputItem
     {
         /// <summary>
         /// Serializes the current instance to a JSON string using the provided JsonSerializerContext.
@@ -47,20 +47,20 @@ namespace OpenRouter
         /// <summary>
         /// Deserializes a JSON string using the provided JsonSerializerContext.
         /// </summary>
-        public static global::OpenRouter.MusicGenerationLatency? FromJson(
+        public static global::OpenRouter.ClockCallOutputItem? FromJson(
             string json,
             global::System.Text.Json.Serialization.JsonSerializerContext jsonSerializerContext)
         {
             return global::System.Text.Json.JsonSerializer.Deserialize(
                 json,
-                typeof(global::OpenRouter.MusicGenerationLatency),
-                jsonSerializerContext) as global::OpenRouter.MusicGenerationLatency;
+                typeof(global::OpenRouter.ClockCallOutputItem),
+                jsonSerializerContext) as global::OpenRouter.ClockCallOutputItem;
         }
 
         /// <summary>
         /// Deserializes a JSON string using the generated default JsonSerializerContext.
         /// </summary>
-        public static global::OpenRouter.MusicGenerationLatency? FromJson(
+        public static global::OpenRouter.ClockCallOutputItem? FromJson(
             string json)
         {
             return FromJson(
@@ -75,7 +75,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("JSON serialization and deserialization might require types that cannot be statically analyzed. Use the overload that takes a JsonTypeInfo or JsonSerializerContext, or make sure all of the required types are preserved.")]
         [global::System.Diagnostics.CodeAnalysis.RequiresDynamicCode("JSON serialization and deserialization might require types that cannot be statically analyzed and might need runtime code generation. Use System.Text.Json source generation for native AOT applications.")]
 #endif
-        public static global::OpenRouter.MusicGenerationLatency? FromJson(
+        public static global::OpenRouter.ClockCallOutputItem? FromJson(
             string json,
             global::System.Text.Json.JsonSerializerOptions? jsonSerializerOptions = null)
         {
@@ -86,7 +86,7 @@ namespace OpenRouter
                     global::OpenRouter.SourceGenerationContext.Default);
             }
 
-            return global::System.Text.Json.JsonSerializer.Deserialize<global::OpenRouter.MusicGenerationLatency>(
+            return global::System.Text.Json.JsonSerializer.Deserialize<global::OpenRouter.ClockCallOutputItem>(
                 json,
                 jsonSerializerOptions);
         }
@@ -94,20 +94,20 @@ namespace OpenRouter
         /// <summary>
         /// Deserializes a JSON stream using the provided JsonSerializerContext.
         /// </summary>
-        public static async global::System.Threading.Tasks.ValueTask<global::OpenRouter.MusicGenerationLatency?> FromJsonStreamAsync(
+        public static async global::System.Threading.Tasks.ValueTask<global::OpenRouter.ClockCallOutputItem?> FromJsonStreamAsync(
             global::System.IO.Stream jsonStream,
             global::System.Text.Json.Serialization.JsonSerializerContext jsonSerializerContext)
         {
             return (await global::System.Text.Json.JsonSerializer.DeserializeAsync(
                 jsonStream,
-                typeof(global::OpenRouter.MusicGenerationLatency),
-                jsonSerializerContext).ConfigureAwait(false)) as global::OpenRouter.MusicGenerationLatency;
+                typeof(global::OpenRouter.ClockCallOutputItem),
+                jsonSerializerContext).ConfigureAwait(false)) as global::OpenRouter.ClockCallOutputItem;
         }
 
         /// <summary>
         /// Deserializes a JSON stream using the generated default JsonSerializerContext.
         /// </summary>
-        public static global::System.Threading.Tasks.ValueTask<global::OpenRouter.MusicGenerationLatency?> FromJsonStreamAsync(
+        public static global::System.Threading.Tasks.ValueTask<global::OpenRouter.ClockCallOutputItem?> FromJsonStreamAsync(
             global::System.IO.Stream jsonStream)
         {
             return FromJsonStreamAsync(
@@ -122,7 +122,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("JSON serialization and deserialization might require types that cannot be statically analyzed. Use the overload that takes a JsonTypeInfo or JsonSerializerContext, or make sure all of the required types are preserved.")]
         [global::System.Diagnostics.CodeAnalysis.RequiresDynamicCode("JSON serialization and deserialization might require types that cannot be statically analyzed and might need runtime code generation. Use System.Text.Json source generation for native AOT applications.")]
 #endif
-        public static global::System.Threading.Tasks.ValueTask<global::OpenRouter.MusicGenerationLatency?> FromJsonStreamAsync(
+        public static global::System.Threading.Tasks.ValueTask<global::OpenRouter.ClockCallOutputItem?> FromJsonStreamAsync(
             global::System.IO.Stream jsonStream,
             global::System.Text.Json.JsonSerializerOptions? jsonSerializerOptions = null)
         {
@@ -133,7 +133,7 @@ namespace OpenRouter
                     global::OpenRouter.SourceGenerationContext.Default);
             }
 
-            return global::System.Text.Json.JsonSerializer.DeserializeAsync<global::OpenRouter.MusicGenerationLatency?>(
+            return global::System.Text.Json.JsonSerializer.DeserializeAsync<global::OpenRouter.ClockCallOutputItem?>(
                 jsonStream,
                 jsonSerializerOptions);
         }

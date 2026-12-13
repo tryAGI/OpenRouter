@@ -30,6 +30,11 @@ namespace OpenRouter
         ///
         /// </summary>
         public static IncompleteDetailsReason MaxOutputTokens { get; } = new("max_output_tokens");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static IncompleteDetailsReason ReasoningDeadlineExceeded { get; } = new("reasoning_deadline_exceeded");
         /// <summary>
         ///
         /// </summary>
@@ -41,6 +46,7 @@ namespace OpenRouter
             {
                 "content_filter" => ContentFilter,
                 "max_output_tokens" => MaxOutputTokens,
+                "reasoning_deadline_exceeded" => ReasoningDeadlineExceeded,
                 _ => new IncompleteDetailsReason(value),
             };
         }
@@ -52,6 +58,7 @@ namespace OpenRouter
         {
             "content_filter" => true,
             "max_output_tokens" => true,
+            "reasoning_deadline_exceeded" => true,
             _ => false,
         };
 

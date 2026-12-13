@@ -385,6 +385,158 @@ namespace OpenRouter
             : throw new global::System.InvalidOperationException($"Expected union variant 'Compaction' but the value was {ToString()}.");
 
         /// <summary>
+        /// The absolute deadline assigned to this turn.<br/>
+        /// Example: {"deadline":"2026-12-13T12:00:00Z","id":"rd_123","reason":"activated","type":"reasoning_deadline"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.ReasoningDeadlineItem? ReasoningDeadline { get; init; }
+#else
+        public global::OpenRouter.ReasoningDeadlineItem? ReasoningDeadline { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ReasoningDeadline))]
+#endif
+        public bool IsReasoningDeadline => ReasoningDeadline != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickReasoningDeadline(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.ReasoningDeadlineItem? value)
+        {
+            value = ReasoningDeadline;
+            return IsReasoningDeadline;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.ReasoningDeadlineItem PickReasoningDeadline() => ReasoningDeadline is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ReasoningDeadline' but the value was {ToString()}.");
+
+        /// <summary>
+        /// A timestamp supplied to the model while reasoning.<br/>
+        /// Example: {"current_time":"2026-12-13T12:00:00Z","id":"ctr_123","type":"current_time_reminder"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.CurrentTimeReminderItem? CurrentTimeReminder { get; init; }
+#else
+        public global::OpenRouter.CurrentTimeReminderItem? CurrentTimeReminder { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(CurrentTimeReminder))]
+#endif
+        public bool IsCurrentTimeReminder => CurrentTimeReminder != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickCurrentTimeReminder(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.CurrentTimeReminderItem? value)
+        {
+            value = CurrentTimeReminder;
+            return IsCurrentTimeReminder;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.CurrentTimeReminderItem PickCurrentTimeReminder() => CurrentTimeReminder is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'CurrentTimeReminder' but the value was {ToString()}.");
+
+        /// <summary>
+        /// A call to the provider-hosted clock.<br/>
+        /// Example: {"call_id":"call_123","id":"cc_123","type":"clock_call"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.ClockCallItem? ClockCall { get; init; }
+#else
+        public global::OpenRouter.ClockCallItem? ClockCall { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ClockCall))]
+#endif
+        public bool IsClockCall => ClockCall != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickClockCall(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.ClockCallItem? value)
+        {
+            value = ClockCall;
+            return IsClockCall;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.ClockCallItem PickClockCall() => ClockCall is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ClockCall' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The timestamp returned by the provider-hosted clock.<br/>
+        /// Example: {"call_id":"call_123","id":"cco_123","output":"2026-12-13T12:00:00Z","type":"clock_call_output"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.ClockCallOutputItem? ClockCallOutput { get; init; }
+#else
+        public global::OpenRouter.ClockCallOutputItem? ClockCallOutput { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ClockCallOutput))]
+#endif
+        public bool IsClockCallOutput => ClockCallOutput != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickClockCallOutput(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.ClockCallOutputItem? value)
+        {
+            value = ClockCallOutput;
+            return IsClockCallOutput;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.ClockCallOutputItem PickClockCallOutput() => ClockCallOutput is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ClockCallOutput' but the value was {ToString()}.");
+
+        /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -765,6 +917,98 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Item2(global::OpenRouter.ReasoningDeadlineItem value) => new Item2((global::OpenRouter.ReasoningDeadlineItem?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.ReasoningDeadlineItem?(Item2 @this) => @this.ReasoningDeadline;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Item2(global::OpenRouter.ReasoningDeadlineItem? value)
+        {
+            ReasoningDeadline = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Item2 FromReasoningDeadline(global::OpenRouter.ReasoningDeadlineItem? value) => new Item2(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator Item2(global::OpenRouter.CurrentTimeReminderItem value) => new Item2((global::OpenRouter.CurrentTimeReminderItem?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.CurrentTimeReminderItem?(Item2 @this) => @this.CurrentTimeReminder;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Item2(global::OpenRouter.CurrentTimeReminderItem? value)
+        {
+            CurrentTimeReminder = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Item2 FromCurrentTimeReminder(global::OpenRouter.CurrentTimeReminderItem? value) => new Item2(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator Item2(global::OpenRouter.ClockCallItem value) => new Item2((global::OpenRouter.ClockCallItem?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.ClockCallItem?(Item2 @this) => @this.ClockCall;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Item2(global::OpenRouter.ClockCallItem? value)
+        {
+            ClockCall = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Item2 FromClockCall(global::OpenRouter.ClockCallItem? value) => new Item2(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator Item2(global::OpenRouter.ClockCallOutputItem value) => new Item2((global::OpenRouter.ClockCallOutputItem?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.ClockCallOutputItem?(Item2 @this) => @this.ClockCallOutput;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Item2(global::OpenRouter.ClockCallOutputItem? value)
+        {
+            ClockCallOutput = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Item2 FromClockCallOutput(global::OpenRouter.ClockCallOutputItem? value) => new Item2(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator Item2(global::OpenRouter.OutputItemMcpListTools value) => new Item2((global::OpenRouter.OutputItemMcpListTools?)value);
 
         /// <summary>
@@ -869,6 +1113,10 @@ namespace OpenRouter
             global::OpenRouter.OutputItemApplyPatchCall? applyPatchCall,
             global::OpenRouter.OutputItemCodeInterpreterCall? codeInterpreterCall,
             global::OpenRouter.OutputItemCompaction? compaction,
+            global::OpenRouter.ReasoningDeadlineItem? reasoningDeadline,
+            global::OpenRouter.CurrentTimeReminderItem? currentTimeReminder,
+            global::OpenRouter.ClockCallItem? clockCall,
+            global::OpenRouter.ClockCallOutputItem? clockCallOutput,
             global::OpenRouter.OutputItemMcpListTools? mcpListTools,
             global::OpenRouter.OutputItemMcpCall? mcpCall,
             global::OpenRouter.OutputItemMcpApprovalRequest? mcpApprovalRequest,
@@ -887,6 +1135,10 @@ namespace OpenRouter
             ApplyPatchCall = applyPatchCall;
             CodeInterpreterCall = codeInterpreterCall;
             Compaction = compaction;
+            ReasoningDeadline = reasoningDeadline;
+            CurrentTimeReminder = currentTimeReminder;
+            ClockCall = clockCall;
+            ClockCallOutput = clockCallOutput;
             McpListTools = mcpListTools;
             McpCall = mcpCall;
             McpApprovalRequest = mcpApprovalRequest;
@@ -901,6 +1153,10 @@ namespace OpenRouter
             McpApprovalRequest as object ??
             McpCall as object ??
             McpListTools as object ??
+            ClockCallOutput as object ??
+            ClockCall as object ??
+            CurrentTimeReminder as object ??
+            ReasoningDeadline as object ??
             Compaction as object ??
             CodeInterpreterCall as object ??
             ApplyPatchCall as object ??
@@ -927,6 +1183,10 @@ namespace OpenRouter
             ApplyPatchCall?.ToString() ??
             CodeInterpreterCall?.ToString() ??
             Compaction?.ToString() ??
+            ReasoningDeadline?.ToString() ??
+            CurrentTimeReminder?.ToString() ??
+            ClockCall?.ToString() ??
+            ClockCallOutput?.ToString() ??
             McpListTools?.ToString() ??
             McpCall?.ToString() ??
             McpApprovalRequest?.ToString() ??
@@ -938,7 +1198,7 @@ namespace OpenRouter
         /// </summary>
         public bool Validate()
         {
-            return IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && IsToolSearchCall;
+            return IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && IsToolSearchCall;
         }
 
         /// <summary>
@@ -955,6 +1215,10 @@ namespace OpenRouter
             global::System.Func<global::OpenRouter.OutputItemApplyPatchCall, TResult>? applyPatchCall = null,
             global::System.Func<global::OpenRouter.OutputItemCodeInterpreterCall, TResult>? codeInterpreterCall = null,
             global::System.Func<global::OpenRouter.OutputItemCompaction, TResult>? compaction = null,
+            global::System.Func<global::OpenRouter.ReasoningDeadlineItem, TResult>? reasoningDeadline = null,
+            global::System.Func<global::OpenRouter.CurrentTimeReminderItem, TResult>? currentTimeReminder = null,
+            global::System.Func<global::OpenRouter.ClockCallItem, TResult>? clockCall = null,
+            global::System.Func<global::OpenRouter.ClockCallOutputItem, TResult>? clockCallOutput = null,
             global::System.Func<global::OpenRouter.OutputItemMcpListTools, TResult>? mcpListTools = null,
             global::System.Func<global::OpenRouter.OutputItemMcpCall, TResult>? mcpCall = null,
             global::System.Func<global::OpenRouter.OutputItemMcpApprovalRequest, TResult>? mcpApprovalRequest = null,
@@ -1006,21 +1270,37 @@ namespace OpenRouter
             {
                 return compaction(__value9);
             }
-            else if (McpListTools is { } __value10 && mcpListTools != null)
+            else if (ReasoningDeadline is { } __value10 && reasoningDeadline != null)
             {
-                return mcpListTools(__value10);
+                return reasoningDeadline(__value10);
             }
-            else if (McpCall is { } __value11 && mcpCall != null)
+            else if (CurrentTimeReminder is { } __value11 && currentTimeReminder != null)
             {
-                return mcpCall(__value11);
+                return currentTimeReminder(__value11);
             }
-            else if (McpApprovalRequest is { } __value12 && mcpApprovalRequest != null)
+            else if (ClockCall is { } __value12 && clockCall != null)
             {
-                return mcpApprovalRequest(__value12);
+                return clockCall(__value12);
             }
-            else if (ToolSearchCall is { } __value13 && toolSearchCall != null)
+            else if (ClockCallOutput is { } __value13 && clockCallOutput != null)
             {
-                return toolSearchCall(__value13);
+                return clockCallOutput(__value13);
+            }
+            else if (McpListTools is { } __value14 && mcpListTools != null)
+            {
+                return mcpListTools(__value14);
+            }
+            else if (McpCall is { } __value15 && mcpCall != null)
+            {
+                return mcpCall(__value15);
+            }
+            else if (McpApprovalRequest is { } __value16 && mcpApprovalRequest != null)
+            {
+                return mcpApprovalRequest(__value16);
+            }
+            else if (ToolSearchCall is { } __value17 && toolSearchCall != null)
+            {
+                return toolSearchCall(__value17);
             }
 
             return default(TResult);
@@ -1050,6 +1330,14 @@ namespace OpenRouter
 
             global::System.Action<global::OpenRouter.OutputItemCompaction>? compaction = null,
 
+            global::System.Action<global::OpenRouter.ReasoningDeadlineItem>? reasoningDeadline = null,
+
+            global::System.Action<global::OpenRouter.CurrentTimeReminderItem>? currentTimeReminder = null,
+
+            global::System.Action<global::OpenRouter.ClockCallItem>? clockCall = null,
+
+            global::System.Action<global::OpenRouter.ClockCallOutputItem>? clockCallOutput = null,
+
             global::System.Action<global::OpenRouter.OutputItemMcpListTools>? mcpListTools = null,
 
             global::System.Action<global::OpenRouter.OutputItemMcpCall>? mcpCall = null,
@@ -1104,21 +1392,37 @@ namespace OpenRouter
             {
                 compaction?.Invoke(__value9);
             }
-            else if (McpListTools is { } __value10)
+            else if (ReasoningDeadline is { } __value10)
             {
-                mcpListTools?.Invoke(__value10);
+                reasoningDeadline?.Invoke(__value10);
             }
-            else if (McpCall is { } __value11)
+            else if (CurrentTimeReminder is { } __value11)
             {
-                mcpCall?.Invoke(__value11);
+                currentTimeReminder?.Invoke(__value11);
             }
-            else if (McpApprovalRequest is { } __value12)
+            else if (ClockCall is { } __value12)
             {
-                mcpApprovalRequest?.Invoke(__value12);
+                clockCall?.Invoke(__value12);
             }
-            else if (ToolSearchCall is { } __value13)
+            else if (ClockCallOutput is { } __value13)
             {
-                toolSearchCall?.Invoke(__value13);
+                clockCallOutput?.Invoke(__value13);
+            }
+            else if (McpListTools is { } __value14)
+            {
+                mcpListTools?.Invoke(__value14);
+            }
+            else if (McpCall is { } __value15)
+            {
+                mcpCall?.Invoke(__value15);
+            }
+            else if (McpApprovalRequest is { } __value16)
+            {
+                mcpApprovalRequest?.Invoke(__value16);
+            }
+            else if (ToolSearchCall is { } __value17)
+            {
+                toolSearchCall?.Invoke(__value17);
             }
         }
 
@@ -1136,6 +1440,10 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.OutputItemApplyPatchCall>? applyPatchCall = null,
             global::System.Action<global::OpenRouter.OutputItemCodeInterpreterCall>? codeInterpreterCall = null,
             global::System.Action<global::OpenRouter.OutputItemCompaction>? compaction = null,
+            global::System.Action<global::OpenRouter.ReasoningDeadlineItem>? reasoningDeadline = null,
+            global::System.Action<global::OpenRouter.CurrentTimeReminderItem>? currentTimeReminder = null,
+            global::System.Action<global::OpenRouter.ClockCallItem>? clockCall = null,
+            global::System.Action<global::OpenRouter.ClockCallOutputItem>? clockCallOutput = null,
             global::System.Action<global::OpenRouter.OutputItemMcpListTools>? mcpListTools = null,
             global::System.Action<global::OpenRouter.OutputItemMcpCall>? mcpCall = null,
             global::System.Action<global::OpenRouter.OutputItemMcpApprovalRequest>? mcpApprovalRequest = null,
@@ -1187,21 +1495,37 @@ namespace OpenRouter
             {
                 compaction?.Invoke(__value9);
             }
-            else if (McpListTools is { } __value10)
+            else if (ReasoningDeadline is { } __value10)
             {
-                mcpListTools?.Invoke(__value10);
+                reasoningDeadline?.Invoke(__value10);
             }
-            else if (McpCall is { } __value11)
+            else if (CurrentTimeReminder is { } __value11)
             {
-                mcpCall?.Invoke(__value11);
+                currentTimeReminder?.Invoke(__value11);
             }
-            else if (McpApprovalRequest is { } __value12)
+            else if (ClockCall is { } __value12)
             {
-                mcpApprovalRequest?.Invoke(__value12);
+                clockCall?.Invoke(__value12);
             }
-            else if (ToolSearchCall is { } __value13)
+            else if (ClockCallOutput is { } __value13)
             {
-                toolSearchCall?.Invoke(__value13);
+                clockCallOutput?.Invoke(__value13);
+            }
+            else if (McpListTools is { } __value14)
+            {
+                mcpListTools?.Invoke(__value14);
+            }
+            else if (McpCall is { } __value15)
+            {
+                mcpCall?.Invoke(__value15);
+            }
+            else if (McpApprovalRequest is { } __value16)
+            {
+                mcpApprovalRequest?.Invoke(__value16);
+            }
+            else if (ToolSearchCall is { } __value17)
+            {
+                toolSearchCall?.Invoke(__value17);
             }
         }
 
@@ -1232,6 +1556,14 @@ namespace OpenRouter
                 typeof(global::OpenRouter.OutputItemCodeInterpreterCall),
                 Compaction,
                 typeof(global::OpenRouter.OutputItemCompaction),
+                ReasoningDeadline,
+                typeof(global::OpenRouter.ReasoningDeadlineItem),
+                CurrentTimeReminder,
+                typeof(global::OpenRouter.CurrentTimeReminderItem),
+                ClockCall,
+                typeof(global::OpenRouter.ClockCallItem),
+                ClockCallOutput,
+                typeof(global::OpenRouter.ClockCallOutputItem),
                 McpListTools,
                 typeof(global::OpenRouter.OutputItemMcpListTools),
                 McpCall,
@@ -1266,6 +1598,10 @@ namespace OpenRouter
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemApplyPatchCall?>.Default.Equals(ApplyPatchCall, other.ApplyPatchCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemCodeInterpreterCall?>.Default.Equals(CodeInterpreterCall, other.CodeInterpreterCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemCompaction?>.Default.Equals(Compaction, other.Compaction) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ReasoningDeadlineItem?>.Default.Equals(ReasoningDeadline, other.ReasoningDeadline) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.CurrentTimeReminderItem?>.Default.Equals(CurrentTimeReminder, other.CurrentTimeReminder) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ClockCallItem?>.Default.Equals(ClockCall, other.ClockCall) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ClockCallOutputItem?>.Default.Equals(ClockCallOutput, other.ClockCallOutput) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemMcpListTools?>.Default.Equals(McpListTools, other.McpListTools) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemMcpCall?>.Default.Equals(McpCall, other.McpCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemMcpApprovalRequest?>.Default.Equals(McpApprovalRequest, other.McpApprovalRequest) &&

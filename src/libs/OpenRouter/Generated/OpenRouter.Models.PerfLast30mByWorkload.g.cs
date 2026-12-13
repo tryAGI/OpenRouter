@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D and Music measure time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.
+    /// Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.
     /// </summary>
     public sealed partial class PerfLast30mByWorkload
     {
@@ -37,12 +37,6 @@ namespace OpenRouter
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("image_generation")]
         public global::OpenRouter.ImageGeneration? ImageGeneration { get; set; }
-
-        /// <summary>
-        ///
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("music_generation")]
-        public global::OpenRouter.MusicGeneration? MusicGeneration { get; set; }
 
         /// <summary>
         ///
@@ -94,7 +88,6 @@ namespace OpenRouter
         /// <param name="embeddings"></param>
         /// <param name="extractions"></param>
         /// <param name="imageGeneration"></param>
-        /// <param name="musicGeneration"></param>
         /// <param name="rerank"></param>
         /// <param name="stt"></param>
         /// <param name="textGeneration"></param>
@@ -110,7 +103,6 @@ namespace OpenRouter
             global::OpenRouter.Embeddings? embeddings,
             global::OpenRouter.Extractions? extractions,
             global::OpenRouter.ImageGeneration? imageGeneration,
-            global::OpenRouter.MusicGeneration? musicGeneration,
             global::OpenRouter.Rerank? rerank,
             global::OpenRouter.Stt? stt,
             global::OpenRouter.TextGeneration? textGeneration,
@@ -123,7 +115,6 @@ namespace OpenRouter
             this.Embeddings = embeddings;
             this.Extractions = extractions;
             this.ImageGeneration = imageGeneration;
-            this.MusicGeneration = musicGeneration;
             this.Rerank = rerank;
             this.Stt = stt;
             this.TextGeneration = textGeneration;
