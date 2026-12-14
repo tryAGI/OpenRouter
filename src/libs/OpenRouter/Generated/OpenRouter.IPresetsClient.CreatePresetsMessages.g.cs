@@ -69,6 +69,7 @@ namespace OpenRouter
         /// Example: {"type":"ephemeral"}
         /// </param>
         /// <param name="contextManagement"></param>
+        /// <param name="debug"></param>
         /// <param name="deferredTools">
         /// Opt-in versioned router-level deferred-tool protocol. Replay assistant reasoning unchanged on continuation. The portable profile needs the catalog unchanged across a continuation; the universal profile accepts a changed catalog and, with `announce_catalog_changes`, tells the model about it.<br/>
         /// Example: {"profile":"portable","protocol":"v1","search":{"max_results":5,"type":"bm25"},"validation":"runtime"}
@@ -131,6 +132,7 @@ namespace OpenRouter
             global::System.Guid? workspaceId = default,
             global::OpenRouter.AnthropicCacheControlDirective? cacheControl = default,
             global::OpenRouter.MessagesRequestContextManagement? contextManagement = default,
+            global::OpenRouter.AllOf<global::OpenRouter.ChatDebugOptions, object>? debug = default,
             global::OpenRouter.DeferredToolsControl? deferredTools = default,
             global::System.Collections.Generic.IList<global::OpenRouter.MessagesFallbackParam>? fallbacks = default,
             int? maxTokens = default,

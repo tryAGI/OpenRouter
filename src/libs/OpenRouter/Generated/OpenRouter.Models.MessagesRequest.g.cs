@@ -26,6 +26,13 @@ namespace OpenRouter
         public global::OpenRouter.MessagesRequestContextManagement? ContextManagement { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("debug")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.AllOfJsonConverter<global::OpenRouter.ChatDebugOptions, object>))]
+        public global::OpenRouter.AllOf<global::OpenRouter.ChatDebugOptions, object>? Debug { get; set; }
+
+        /// <summary>
         /// Opt-in versioned router-level deferred-tool protocol. Replay assistant reasoning unchanged on continuation. The portable profile needs the catalog unchanged across a continuation; the universal profile accepts a changed catalog and, with `announce_catalog_changes`, tells the model about it.<br/>
         /// Example: {"profile":"portable","protocol":"v1","search":{"max_results":5,"type":"bm25"},"validation":"runtime"}
         /// </summary>
@@ -229,6 +236,7 @@ namespace OpenRouter
         /// Example: {"type":"ephemeral"}
         /// </param>
         /// <param name="contextManagement"></param>
+        /// <param name="debug"></param>
         /// <param name="deferredTools">
         /// Opt-in versioned router-level deferred-tool protocol. Replay assistant reasoning unchanged on continuation. The portable profile needs the catalog unchanged across a continuation; the universal profile accepts a changed catalog and, with `announce_catalog_changes`, tells the model about it.<br/>
         /// Example: {"profile":"portable","protocol":"v1","search":{"max_results":5,"type":"bm25"},"validation":"runtime"}
@@ -288,6 +296,7 @@ namespace OpenRouter
             string model,
             global::OpenRouter.AnthropicCacheControlDirective? cacheControl,
             global::OpenRouter.MessagesRequestContextManagement? contextManagement,
+            global::OpenRouter.AllOf<global::OpenRouter.ChatDebugOptions, object>? debug,
             global::OpenRouter.DeferredToolsControl? deferredTools,
             global::System.Collections.Generic.IList<global::OpenRouter.MessagesFallbackParam>? fallbacks,
             int? maxTokens,
@@ -317,6 +326,7 @@ namespace OpenRouter
         {
             this.CacheControl = cacheControl;
             this.ContextManagement = contextManagement;
+            this.Debug = debug;
             this.DeferredTools = deferredTools;
             this.Fallbacks = fallbacks;
             this.MaxTokens = maxTokens;
