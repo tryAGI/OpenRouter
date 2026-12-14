@@ -7514,5583 +7514,5587 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesFallbackParam>? Type1869 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.ChatDebugOptions, object>? Type1869 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesMcpServer>? Type1870 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesFallbackParam>? Type1870 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesMessageParam>? Type1871 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesMcpServer>? Type1871 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestMetadata? Type1872 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesMessageParam>? Type1872 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PluginsItem2>? Type1873 { get; set; }
+        public global::OpenRouter.MessagesRequestMetadata? Type1873 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PluginsItem2? Type1874 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PluginsItem2>? Type1874 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestPluginDiscriminator? Type1875 { get; set; }
+        public global::OpenRouter.PluginsItem2? Type1875 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestPluginDiscriminatorId? Type1876 { get; set; }
+        public global::OpenRouter.MessagesRequestPluginDiscriminator? Type1876 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.AnthropicSafeguard>? Type1877 { get; set; }
+        public global::OpenRouter.MessagesRequestPluginDiscriminatorId? Type1877 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.AnthropicSpeed?, object>? Type1878 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.AnthropicSafeguard>? Type1878 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestThinkingVariant1? Type1879 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.AnthropicSpeed?, object>? Type1879 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestThinkingVariant1Type? Type1880 { get; set; }
+        public global::OpenRouter.MessagesRequestThinkingVariant1? Type1880 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestThinkingVariant2? Type1881 { get; set; }
+        public global::OpenRouter.MessagesRequestThinkingVariant1Type? Type1881 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestThinkingVariant2Type? Type1882 { get; set; }
+        public global::OpenRouter.MessagesRequestThinkingVariant2? Type1882 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestThinkingVariant3? Type1883 { get; set; }
+        public global::OpenRouter.MessagesRequestThinkingVariant2Type? Type1883 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestThinkingVariant3Type? Type1884 { get; set; }
+        public global::OpenRouter.MessagesRequestThinkingVariant3? Type1884 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestThinkingVariant4? Type1885 { get; set; }
+        public global::OpenRouter.MessagesRequestThinkingVariant3Type? Type1885 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestThinkingVariant4Type? Type1886 { get; set; }
+        public global::OpenRouter.MessagesRequestThinkingVariant4? Type1886 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolChoiceVariant1? Type1887 { get; set; }
+        public global::OpenRouter.MessagesRequestThinkingVariant4Type? Type1887 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolChoiceVariant1Type? Type1888 { get; set; }
+        public global::OpenRouter.MessagesRequestToolChoiceVariant1? Type1888 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolChoiceVariant2? Type1889 { get; set; }
+        public global::OpenRouter.MessagesRequestToolChoiceVariant1Type? Type1889 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolChoiceVariant2Type? Type1890 { get; set; }
+        public global::OpenRouter.MessagesRequestToolChoiceVariant2? Type1890 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolChoiceVariant3? Type1891 { get; set; }
+        public global::OpenRouter.MessagesRequestToolChoiceVariant2Type? Type1891 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolChoiceVariant3Type? Type1892 { get; set; }
+        public global::OpenRouter.MessagesRequestToolChoiceVariant3? Type1892 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolChoiceVariant4? Type1893 { get; set; }
+        public global::OpenRouter.MessagesRequestToolChoiceVariant3Type? Type1893 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolChoiceVariant4Type? Type1894 { get; set; }
+        public global::OpenRouter.MessagesRequestToolChoiceVariant4? Type1894 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant1? Type1895 { get; set; }
+        public global::OpenRouter.MessagesRequestToolChoiceVariant4Type? Type1895 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant1InputSchema? Type1896 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant1? Type1896 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant1Type? Type1897 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant1InputSchema? Type1897 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant2? Type1898 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant1Type? Type1898 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant2Name? Type1899 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant2? Type1899 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant2Type? Type1900 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant2Name? Type1900 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant3? Type1901 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant2Type? Type1901 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant3Name? Type1902 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant3? Type1902 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant3Type? Type1903 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant3Name? Type1903 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant4? Type1904 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant3Type? Type1904 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant4Name? Type1905 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant4? Type1905 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant4Type? Type1906 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant4Name? Type1906 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant5? Type1907 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant4Type? Type1907 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant5Name? Type1908 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant5? Type1908 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant5Type? Type1909 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant5Name? Type1909 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant6? Type1910 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant5Type? Type1910 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant6Name? Type1911 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant6? Type1911 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant6Type? Type1912 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant6Name? Type1912 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesSearchModelsServerTool? Type1913 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant6Type? Type1913 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesRequestToolVariant13? Type1914 { get; set; }
+        public global::OpenRouter.MessagesSearchModelsServerTool? Type1914 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesResult? Type1915 { get; set; }
+        public global::OpenRouter.MessagesRequestToolVariant13? Type1915 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesResultVariant2? Type1916 { get; set; }
+        public global::OpenRouter.MessagesResult? Type1916 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesResultVariant2ContextManagement? Type1917 { get; set; }
+        public global::OpenRouter.MessagesResultVariant2? Type1917 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesResultVariant2ContextManagementAppliedEdit>? Type1918 { get; set; }
+        public global::OpenRouter.MessagesResultVariant2ContextManagement? Type1918 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesResultVariant2ContextManagementAppliedEdit? Type1919 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesResultVariant2ContextManagementAppliedEdit>? Type1919 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.AnthropicUsage, global::OpenRouter.MessagesResultVariant2Usage>? Type1920 { get; set; }
+        public global::OpenRouter.MessagesResultVariant2ContextManagementAppliedEdit? Type1920 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesResultVariant2Usage? Type1921 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.AnthropicUsage, global::OpenRouter.MessagesResultVariant2Usage>? Type1921 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesResultVariant2UsageDeferredToolsDetails? Type1922 { get; set; }
+        public global::OpenRouter.MessagesResultVariant2Usage? Type1922 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesSearchModelsServerToolType? Type1923 { get; set; }
+        public global::OpenRouter.MessagesResultVariant2UsageDeferredToolsDetails? Type1923 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesShellToolResultBlockFile>? Type1924 { get; set; }
+        public global::OpenRouter.MessagesSearchModelsServerToolType? Type1924 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesShellToolResultBlockFile? Type1925 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesShellToolResultBlockFile>? Type1925 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesShellToolResultBlockFileType? Type1926 { get; set; }
+        public global::OpenRouter.MessagesShellToolResultBlockFile? Type1926 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesShellToolResultBlockType? Type1927 { get; set; }
+        public global::OpenRouter.MessagesShellToolResultBlockFileType? Type1927 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStartEvent? Type1928 { get; set; }
+        public global::OpenRouter.MessagesShellToolResultBlockType? Type1928 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStartEventMessage? Type1929 { get; set; }
+        public global::OpenRouter.MessagesStartEvent? Type1929 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStartEventMessageProvider? Type1930 { get; set; }
+        public global::OpenRouter.MessagesStartEventMessage? Type1930 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStartEventMessageRole? Type1931 { get; set; }
+        public global::OpenRouter.MessagesStartEventMessageProvider? Type1931 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStartEventMessageType? Type1932 { get; set; }
+        public global::OpenRouter.MessagesStartEventMessageRole? Type1932 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.AnthropicUsage, global::OpenRouter.MessagesStartEventMessageUsage>? Type1933 { get; set; }
+        public global::OpenRouter.MessagesStartEventMessageType? Type1933 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStartEventMessageUsage? Type1934 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.AnthropicUsage, global::OpenRouter.MessagesStartEventMessageUsage>? Type1934 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStartEventType? Type1935 { get; set; }
+        public global::OpenRouter.MessagesStartEventMessageUsage? Type1935 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStopEvent? Type1936 { get; set; }
+        public global::OpenRouter.MessagesStartEventType? Type1936 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStopEventType? Type1937 { get; set; }
+        public global::OpenRouter.MessagesStopEvent? Type1937 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStreamEvents? Type1938 { get; set; }
+        public global::OpenRouter.MessagesStopEventType? Type1938 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStreamEventsDiscriminator? Type1939 { get; set; }
+        public global::OpenRouter.MessagesStreamEvents? Type1939 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStreamEventsDiscriminatorType? Type1940 { get; set; }
+        public global::OpenRouter.MessagesStreamEventsDiscriminator? Type1940 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesStreamingResponse? Type1941 { get; set; }
+        public global::OpenRouter.MessagesStreamEventsDiscriminatorType? Type1941 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolAdditionBlockToolVariant1? Type1942 { get; set; }
+        public global::OpenRouter.MessagesStreamingResponse? Type1942 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolAdditionBlockToolVariant1Type? Type1943 { get; set; }
+        public global::OpenRouter.MessagesToolAdditionBlockToolVariant1? Type1943 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolAdditionBlockToolVariant2? Type1944 { get; set; }
+        public global::OpenRouter.MessagesToolAdditionBlockToolVariant1Type? Type1944 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolAdditionBlockToolVariant2Type? Type1945 { get; set; }
+        public global::OpenRouter.MessagesToolAdditionBlockToolVariant2? Type1945 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolAdditionBlockToolVariant3? Type1946 { get; set; }
+        public global::OpenRouter.MessagesToolAdditionBlockToolVariant2Type? Type1946 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolAdditionBlockToolVariant3Type? Type1947 { get; set; }
+        public global::OpenRouter.MessagesToolAdditionBlockToolVariant3? Type1947 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolAdditionBlockToolVariant4? Type1948 { get; set; }
+        public global::OpenRouter.MessagesToolAdditionBlockToolVariant3Type? Type1948 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolAdditionBlockToolVariant4Type? Type1949 { get; set; }
+        public global::OpenRouter.MessagesToolAdditionBlockToolVariant4? Type1949 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolAdditionBlockType? Type1950 { get; set; }
+        public global::OpenRouter.MessagesToolAdditionBlockToolVariant4Type? Type1950 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolRemovalBlockToolVariant1? Type1951 { get; set; }
+        public global::OpenRouter.MessagesToolAdditionBlockType? Type1951 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolRemovalBlockToolVariant1Type? Type1952 { get; set; }
+        public global::OpenRouter.MessagesToolRemovalBlockToolVariant1? Type1952 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolRemovalBlockToolVariant2? Type1953 { get; set; }
+        public global::OpenRouter.MessagesToolRemovalBlockToolVariant1Type? Type1953 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolRemovalBlockToolVariant2Type? Type1954 { get; set; }
+        public global::OpenRouter.MessagesToolRemovalBlockToolVariant2? Type1954 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolRemovalBlockToolVariant3? Type1955 { get; set; }
+        public global::OpenRouter.MessagesToolRemovalBlockToolVariant2Type? Type1955 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolRemovalBlockToolVariant3Type? Type1956 { get; set; }
+        public global::OpenRouter.MessagesToolRemovalBlockToolVariant3? Type1956 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolRemovalBlockType? Type1957 { get; set; }
+        public global::OpenRouter.MessagesToolRemovalBlockToolVariant3Type? Type1957 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolReference? Type1958 { get; set; }
+        public global::OpenRouter.MessagesToolRemovalBlockType? Type1958 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolReferenceType? Type1959 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolReference? Type1959 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolResultContent? Type1960 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolReferenceType? Type1960 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolResultBlockType? Type1961 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolResultContent? Type1961 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolResultError? Type1962 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolResultBlockType? Type1962 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolSearchResult? Type1963 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolResultError? Type1963 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolResultContentDiscriminator? Type1964 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolSearchResult? Type1964 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolResultContentDiscriminatorType? Type1965 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolResultContentDiscriminator? Type1965 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolResultErrorCode? Type1966 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolResultContentDiscriminatorType? Type1966 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolResultErrorType? Type1967 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolResultErrorCode? Type1967 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesToolSearchToolReference>? Type1968 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolResultErrorType? Type1968 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MessagesToolSearchToolSearchResultType? Type1969 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.MessagesToolSearchToolReference>? Type1969 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.MetadataLevel? Type1970 { get; set; }
+        public global::OpenRouter.MessagesToolSearchToolSearchResultType? Type1970 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAliasTarget? Type1971 { get; set; }
+        public global::OpenRouter.MetadataLevel? Type1971 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelBenchmarks? Type1972 { get; set; }
+        public global::OpenRouter.ModelAliasTarget? Type1972 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelLinks? Type1973 { get; set; }
+        public global::OpenRouter.ModelBenchmarks? Type1973 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PerRequestLimits? Type1974 { get; set; }
+        public global::OpenRouter.ModelLinks? Type1974 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PublicPricing? Type1975 { get; set; }
+        public global::OpenRouter.PerRequestLimits? Type1975 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelReasoning? Type1976 { get; set; }
+        public global::OpenRouter.PublicPricing? Type1976 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.Parameter>? Type1977 { get; set; }
+        public global::OpenRouter.ModelReasoning? Type1977 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Parameter? Type1978 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.Parameter>? Type1978 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TopProviderInfo? Type1979 { get; set; }
+        public global::OpenRouter.Parameter? Type1979 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityAccountGuardrailPolicyPolicyType? Type1980 { get; set; }
+        public global::OpenRouter.TopProviderInfo? Type1980 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequestFloorReassignment? Type1981 { get; set; }
+        public global::OpenRouter.ModelAvailabilityAccountGuardrailPolicyPolicyType? Type1981 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequestPolicyType? Type1982 { get; set; }
+        public global::OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequestFloorReassignment? Type1982 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityGuardrailPolicy? Type1983 { get; set; }
+        public global::OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequestPolicyType? Type1983 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityGuardrailPolicyPolicyType? Type1984 { get; set; }
+        public global::OpenRouter.ModelAvailabilityGuardrailPolicy? Type1984 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityGuardrailPolicyDetail? Type1985 { get; set; }
+        public global::OpenRouter.ModelAvailabilityGuardrailPolicyPolicyType? Type1985 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityGuardrailPolicyDetailPolicyType? Type1986 { get; set; }
+        public global::OpenRouter.ModelAvailabilityGuardrailPolicyDetail? Type1986 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityGuardrailPolicyDetailReference? Type1987 { get; set; }
+        public global::OpenRouter.ModelAvailabilityGuardrailPolicyDetailPolicyType? Type1987 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityGuardrailPolicyDetailResponse? Type1988 { get; set; }
+        public global::OpenRouter.ModelAvailabilityGuardrailPolicyDetailReference? Type1988 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityGuardrailPolicyResponse? Type1989 { get; set; }
+        public global::OpenRouter.ModelAvailabilityGuardrailPolicyDetailResponse? Type1989 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelAvailabilityGuardrailPolicySummaryPolicyType? Type1990 { get; set; }
+        public global::OpenRouter.ModelAvailabilityGuardrailPolicyResponse? Type1990 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.DABenchmarkEntry>? Type1991 { get; set; }
+        public global::OpenRouter.ModelAvailabilityGuardrailPolicySummaryPolicyType? Type1991 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant1? Type1992 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.DABenchmarkEntry>? Type1992 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::OpenRouter.ParameterDescriptor>? Type1993 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant1? Type1993 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ParameterDescriptor? Type1994 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::OpenRouter.ParameterDescriptor>? Type1994 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant1SupportedInputs? Type1995 { get; set; }
+        public global::OpenRouter.ParameterDescriptor? Type1995 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant1SupportedInputsMaxContextLength? Type1996 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant1SupportedInputs? Type1996 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant1SupportedInputsMaxContextLengthUnit? Type1997 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant1SupportedInputsMaxContextLength? Type1997 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant1SupportedInputsMaxPromptLength? Type1998 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant1SupportedInputsMaxContextLengthUnit? Type1998 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant1SupportedInputsMaxPromptLengthUnit? Type1999 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant1SupportedInputsMaxPromptLength? Type1999 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant1Type? Type2000 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant1SupportedInputsMaxPromptLengthUnit? Type2000 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2? Type2001 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant1Type? Type2001 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputs? Type2002 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2? Type2002 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevels? Type2003 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputs? Type2003 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevelsType? Type2004 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevels? Type2004 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevelsValue>? Type2005 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevelsType? Type2005 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevelsValue? Type2006 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevelsValue>? Type2006 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormats? Type2007 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevelsValue? Type2007 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormatsType? Type2008 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormats? Type2008 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormatsValue>? Type2009 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormatsType? Type2009 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormatsValue? Type2010 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormatsValue>? Type2010 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxContentSizeBytes? Type2011 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormatsValue? Type2011 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxContentSizeBytesUnit? Type2012 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxContentSizeBytes? Type2012 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsReferences? Type2013 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxContentSizeBytesUnit? Type2013 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsReferencesType? Type2014 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsReferences? Type2014 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsReferencesUnit? Type2015 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsReferencesType? Type2015 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRole? Type2016 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsReferencesUnit? Type2016 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRoleType? Type2017 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRole? Type2017 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRoleValue>? Type2018 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRoleType? Type2018 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRoleValue? Type2019 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRoleValue>? Type2019 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSources? Type2020 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRoleValue? Type2020 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSourcesType? Type2021 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSources? Type2021 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSourcesValue>? Type2022 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSourcesType? Type2022 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSourcesValue? Type2023 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSourcesValue>? Type2023 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant2Type? Type2024 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSourcesValue? Type2024 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3? Type2025 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant2Type? Type2025 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputs? Type2026 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3? Type2026 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsFormats? Type2027 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputs? Type2027 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsFormatsType? Type2028 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsFormats? Type2028 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsFormatsValue>? Type2029 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsFormatsType? Type2029 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsFormatsValue? Type2030 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsFormatsValue>? Type2030 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsMaxContentSizeBytes? Type2031 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsFormatsValue? Type2031 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsMaxContentSizeBytesUnit? Type2032 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsMaxContentSizeBytes? Type2032 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsMaxDurationSeconds? Type2033 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsMaxContentSizeBytesUnit? Type2033 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsMaxDurationSecondsUnit? Type2034 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsMaxDurationSeconds? Type2034 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsSources? Type2035 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsMaxDurationSecondsUnit? Type2035 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsSourcesType? Type2036 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsSources? Type2036 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsSourcesValue>? Type2037 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsSourcesType? Type2037 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsSourcesValue? Type2038 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsSourcesValue>? Type2038 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant3Type? Type2039 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3SupportedInputsSourcesValue? Type2039 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4? Type2040 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant3Type? Type2040 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputs? Type2041 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4? Type2041 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsFormats? Type2042 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputs? Type2042 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsFormatsType? Type2043 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsFormats? Type2043 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsFormatsValue>? Type2044 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsFormatsType? Type2044 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsFormatsValue? Type2045 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsFormatsValue>? Type2045 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsMaxContentSizeBytes? Type2046 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsFormatsValue? Type2046 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsMaxContentSizeBytesUnit? Type2047 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsMaxContentSizeBytes? Type2047 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsMaxDurationSeconds? Type2048 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsMaxContentSizeBytesUnit? Type2048 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsMaxDurationSecondsUnit? Type2049 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsMaxDurationSeconds? Type2049 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsSources? Type2050 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsMaxDurationSecondsUnit? Type2050 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsSourcesType? Type2051 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsSources? Type2051 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsSourcesValue>? Type2052 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsSourcesType? Type2052 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsSourcesValue? Type2053 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsSourcesValue>? Type2053 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant4Type? Type2054 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4SupportedInputsSourcesValue? Type2054 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5? Type2055 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant4Type? Type2055 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputs? Type2056 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5? Type2056 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsFormats? Type2057 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputs? Type2057 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsFormatsType? Type2058 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsFormats? Type2058 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsFormatsValue>? Type2059 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsFormatsType? Type2059 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsFormatsValue? Type2060 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsFormatsValue>? Type2060 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsMaxContentSizeBytes? Type2061 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsFormatsValue? Type2061 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsMaxContentSizeBytesUnit? Type2062 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsMaxContentSizeBytes? Type2062 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsReferences? Type2063 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsMaxContentSizeBytesUnit? Type2063 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsReferencesType? Type2064 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsReferences? Type2064 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsReferencesUnit? Type2065 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsReferencesType? Type2065 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsSources? Type2066 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsReferencesUnit? Type2066 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsSourcesType? Type2067 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsSources? Type2067 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsSourcesValue>? Type2068 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsSourcesType? Type2068 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsSourcesValue? Type2069 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsSourcesValue>? Type2069 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelInputModalityV2Variant5Type? Type2070 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5SupportedInputsSourcesValue? Type2070 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant1? Type2071 { get; set; }
+        public global::OpenRouter.ModelInputModalityV2Variant5Type? Type2071 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant1MaxLength? Type2072 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant1? Type2072 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant1MaxLengthUnit? Type2073 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant1MaxLength? Type2073 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant1Type? Type2074 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant1MaxLengthUnit? Type2074 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant2? Type2075 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant1Type? Type2075 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant2Type? Type2076 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant2? Type2076 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant3? Type2077 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant2Type? Type2077 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant3Type? Type2078 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant3? Type2078 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant4? Type2079 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant3Type? Type2079 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant4Type? Type2080 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant4? Type2080 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant5? Type2081 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant4Type? Type2081 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant5Type? Type2082 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant5? Type2082 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant6? Type2083 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant5Type? Type2083 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant6Type? Type2084 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant6? Type2084 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant7? Type2085 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant6Type? Type2085 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant7Type? Type2086 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant7? Type2086 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant8? Type2087 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant7Type? Type2087 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant8Type? Type2088 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant8? Type2088 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant9? Type2089 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant8Type? Type2089 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelOutputModalityV2Variant9Type? Type2090 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant9? Type2090 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.ReasoningEffort?, object>? Type2091 { get; set; }
+        public global::OpenRouter.ModelOutputModalityV2Variant9Type? Type2091 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ReasoningEffort?>? Type2092 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.ReasoningEffort?, object>? Type2092 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelResponse? Type2093 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ReasoningEffort?>? Type2093 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelsCountResponse? Type2094 { get; set; }
+        public global::OpenRouter.ModelResponse? Type2094 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelsCountResponseData? Type2095 { get; set; }
+        public global::OpenRouter.ModelsCountResponse? Type2095 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.Model>? Type2096 { get; set; }
+        public global::OpenRouter.ModelsCountResponseData? Type2096 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModelsListResponseLinks? Type2097 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.Model>? Type2097 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationAccountGuardrailPolicyPolicyType? Type2098 { get; set; }
+        public global::OpenRouter.ModelsListResponseLinks? Type2098 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationAccountGuardrailPolicyRequestFloorReassignment? Type2099 { get; set; }
+        public global::OpenRouter.ModerationAccountGuardrailPolicyPolicyType? Type2099 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationAccountGuardrailPolicyRequestPolicyType? Type2100 { get; set; }
+        public global::OpenRouter.ModerationAccountGuardrailPolicyRequestFloorReassignment? Type2100 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationGuardrailPolicy? Type2101 { get; set; }
+        public global::OpenRouter.ModerationAccountGuardrailPolicyRequestPolicyType? Type2101 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationGuardrailPolicyPolicyType? Type2102 { get; set; }
+        public global::OpenRouter.ModerationGuardrailPolicy? Type2102 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationGuardrailPolicyDetail? Type2103 { get; set; }
+        public global::OpenRouter.ModerationGuardrailPolicyPolicyType? Type2103 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationGuardrailPolicyDetailPolicyType? Type2104 { get; set; }
+        public global::OpenRouter.ModerationGuardrailPolicyDetail? Type2104 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationGuardrailPolicyDetailReference? Type2105 { get; set; }
+        public global::OpenRouter.ModerationGuardrailPolicyDetailPolicyType? Type2105 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationGuardrailPolicyDetailResponse? Type2106 { get; set; }
+        public global::OpenRouter.ModerationGuardrailPolicyDetailReference? Type2106 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationGuardrailPolicyResponse? Type2107 { get; set; }
+        public global::OpenRouter.ModerationGuardrailPolicyDetailResponse? Type2107 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationGuardrailPolicySummaryPolicyType? Type2108 { get; set; }
+        public global::OpenRouter.ModerationGuardrailPolicyResponse? Type2108 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ModerationPluginId? Type2109 { get; set; }
+        public global::OpenRouter.ModerationGuardrailPolicySummaryPolicyType? Type2109 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.NamespaceFunctionTool? Type2110 { get; set; }
+        public global::OpenRouter.ModerationPluginId? Type2110 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.NamespaceFunctionToolAllowedCaller>? Type2111 { get; set; }
+        public global::OpenRouter.NamespaceFunctionTool? Type2111 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.NamespaceFunctionToolAllowedCaller? Type2112 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.NamespaceFunctionToolAllowedCaller>? Type2112 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.NamespaceFunctionToolType? Type2113 { get; set; }
+        public global::OpenRouter.NamespaceFunctionToolAllowedCaller? Type2113 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.NamespaceFunctionTool, global::OpenRouter.CustomTool>>? Type2114 { get; set; }
+        public global::OpenRouter.NamespaceFunctionToolType? Type2114 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.NamespaceFunctionTool, global::OpenRouter.CustomTool>? Type2115 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.NamespaceFunctionTool, global::OpenRouter.CustomTool>>? Type2115 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.NamespaceToolType? Type2116 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.NamespaceFunctionTool, global::OpenRouter.CustomTool>? Type2116 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.NativeTools? Type2117 { get; set; }
+        public global::OpenRouter.NamespaceToolType? Type2117 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.NotFoundResponse? Type2118 { get; set; }
+        public global::OpenRouter.NativeTools? Type2118 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.NotFoundResponseErrorData? Type2119 { get; set; }
+        public global::OpenRouter.NotFoundResponse? Type2119 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OAuthErrorResponse? Type2120 { get; set; }
+        public global::OpenRouter.NotFoundResponseErrorData? Type2120 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OAuthErrorResponseError? Type2121 { get; set; }
+        public global::OpenRouter.OAuthErrorResponse? Type2121 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OAuthJwks? Type2122 { get; set; }
+        public global::OpenRouter.OAuthErrorResponseError? Type2122 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OAuthJwksKey>? Type2123 { get; set; }
+        public global::OpenRouter.OAuthJwks? Type2123 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OAuthJwksKey? Type2124 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OAuthJwksKey>? Type2124 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OAuthJwksKeyAlg? Type2125 { get; set; }
+        public global::OpenRouter.OAuthJwksKey? Type2125 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OAuthJwksKeyCrv? Type2126 { get; set; }
+        public global::OpenRouter.OAuthJwksKeyAlg? Type2126 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OAuthJwksKeyKty? Type2127 { get; set; }
+        public global::OpenRouter.OAuthJwksKeyCrv? Type2127 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OAuthJwksKeyUse? Type2128 { get; set; }
+        public global::OpenRouter.OAuthJwksKeyKty? Type2128 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityArizeDestination? Type2129 { get; set; }
+        public global::OpenRouter.OAuthJwksKeyUse? Type2129 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityArizeDestinationConfig? Type2130 { get; set; }
+        public global::OpenRouter.ObservabilityArizeDestination? Type2130 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityFilterRulesConfig? Type2131 { get; set; }
+        public global::OpenRouter.ObservabilityArizeDestinationConfig? Type2131 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ObservabilityDataRegion>? Type2132 { get; set; }
+        public global::OpenRouter.ObservabilityFilterRulesConfig? Type2132 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityDataRegion? Type2133 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ObservabilityDataRegion>? Type2133 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityArizeDestinationType? Type2134 { get; set; }
+        public global::OpenRouter.ObservabilityDataRegion? Type2134 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityBraintrustDestination? Type2135 { get; set; }
+        public global::OpenRouter.ObservabilityArizeDestinationType? Type2135 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityBraintrustDestinationConfig? Type2136 { get; set; }
+        public global::OpenRouter.ObservabilityBraintrustDestination? Type2136 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityBraintrustDestinationType? Type2137 { get; set; }
+        public global::OpenRouter.ObservabilityBraintrustDestinationConfig? Type2137 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityClickhouseDestination? Type2138 { get; set; }
+        public global::OpenRouter.ObservabilityBraintrustDestinationType? Type2138 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityClickhouseDestinationConfig? Type2139 { get; set; }
+        public global::OpenRouter.ObservabilityClickhouseDestination? Type2139 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityClickhouseDestinationType? Type2140 { get; set; }
+        public global::OpenRouter.ObservabilityClickhouseDestinationConfig? Type2140 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityDatadogDestination? Type2141 { get; set; }
+        public global::OpenRouter.ObservabilityClickhouseDestinationType? Type2141 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityDatadogDestinationConfig? Type2142 { get; set; }
+        public global::OpenRouter.ObservabilityDatadogDestination? Type2142 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityDatadogDestinationType? Type2143 { get; set; }
+        public global::OpenRouter.ObservabilityDatadogDestinationConfig? Type2143 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityGrafanaDestination? Type2144 { get; set; }
+        public global::OpenRouter.ObservabilityDatadogDestinationType? Type2144 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityLangfuseDestination? Type2145 { get; set; }
+        public global::OpenRouter.ObservabilityGrafanaDestination? Type2145 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityLangsmithDestination? Type2146 { get; set; }
+        public global::OpenRouter.ObservabilityLangfuseDestination? Type2146 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityNewrelicDestination? Type2147 { get; set; }
+        public global::OpenRouter.ObservabilityLangsmithDestination? Type2147 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityOpikDestination? Type2148 { get; set; }
+        public global::OpenRouter.ObservabilityNewrelicDestination? Type2148 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityOtelCollectorDestination? Type2149 { get; set; }
+        public global::OpenRouter.ObservabilityOpikDestination? Type2149 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityPosthogDestination? Type2150 { get; set; }
+        public global::OpenRouter.ObservabilityOtelCollectorDestination? Type2150 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityRampDestination? Type2151 { get; set; }
+        public global::OpenRouter.ObservabilityPosthogDestination? Type2151 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityS3Destination? Type2152 { get; set; }
+        public global::OpenRouter.ObservabilityRampDestination? Type2152 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilitySentryDestination? Type2153 { get; set; }
+        public global::OpenRouter.ObservabilityS3Destination? Type2153 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilitySnowflakeDestination? Type2154 { get; set; }
+        public global::OpenRouter.ObservabilitySentryDestination? Type2154 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityWeaveDestination? Type2155 { get; set; }
+        public global::OpenRouter.ObservabilitySnowflakeDestination? Type2155 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityWebhookDestination? Type2156 { get; set; }
+        public global::OpenRouter.ObservabilityWeaveDestination? Type2156 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityDestinationDiscriminator? Type2157 { get; set; }
+        public global::OpenRouter.ObservabilityWebhookDestination? Type2157 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityDestinationDiscriminatorType? Type2158 { get; set; }
+        public global::OpenRouter.ObservabilityDestinationDiscriminator? Type2158 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityFilterRuleGroup? Type2159 { get; set; }
+        public global::OpenRouter.ObservabilityDestinationDiscriminatorType? Type2159 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityFilterRuleGroupLogic? Type2160 { get; set; }
+        public global::OpenRouter.ObservabilityFilterRuleGroup? Type2160 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ObservabilityFilterRuleGroupRule>? Type2161 { get; set; }
+        public global::OpenRouter.ObservabilityFilterRuleGroupLogic? Type2161 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityFilterRuleGroupRule? Type2162 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ObservabilityFilterRuleGroupRule>? Type2162 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityFilterRuleGroupRuleField? Type2163 { get; set; }
+        public global::OpenRouter.ObservabilityFilterRuleGroupRule? Type2163 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityFilterRuleGroupRuleOperator? Type2164 { get; set; }
+        public global::OpenRouter.ObservabilityFilterRuleGroupRuleField? Type2164 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ObservabilityFilterRuleGroup>? Type2165 { get; set; }
+        public global::OpenRouter.ObservabilityFilterRuleGroupRuleOperator? Type2165 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityGrafanaDestinationConfig? Type2166 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ObservabilityFilterRuleGroup>? Type2166 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityGrafanaDestinationType? Type2167 { get; set; }
+        public global::OpenRouter.ObservabilityGrafanaDestinationConfig? Type2167 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityLangfuseDestinationConfig? Type2168 { get; set; }
+        public global::OpenRouter.ObservabilityGrafanaDestinationType? Type2168 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityLangfuseDestinationType? Type2169 { get; set; }
+        public global::OpenRouter.ObservabilityLangfuseDestinationConfig? Type2169 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityLangsmithDestinationConfig? Type2170 { get; set; }
+        public global::OpenRouter.ObservabilityLangfuseDestinationType? Type2170 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityLangsmithDestinationType? Type2171 { get; set; }
+        public global::OpenRouter.ObservabilityLangsmithDestinationConfig? Type2171 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityNewrelicDestinationConfig? Type2172 { get; set; }
+        public global::OpenRouter.ObservabilityLangsmithDestinationType? Type2172 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityNewrelicDestinationConfigRegion? Type2173 { get; set; }
+        public global::OpenRouter.ObservabilityNewrelicDestinationConfig? Type2173 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityNewrelicDestinationType? Type2174 { get; set; }
+        public global::OpenRouter.ObservabilityNewrelicDestinationConfigRegion? Type2174 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityOpikDestinationConfig? Type2175 { get; set; }
+        public global::OpenRouter.ObservabilityNewrelicDestinationType? Type2175 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityOpikDestinationType? Type2176 { get; set; }
+        public global::OpenRouter.ObservabilityOpikDestinationConfig? Type2176 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityOtelCollectorDestinationConfig? Type2177 { get; set; }
+        public global::OpenRouter.ObservabilityOpikDestinationType? Type2177 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityOtelCollectorDestinationType? Type2178 { get; set; }
+        public global::OpenRouter.ObservabilityOtelCollectorDestinationConfig? Type2178 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityPosthogDestinationConfig? Type2179 { get; set; }
+        public global::OpenRouter.ObservabilityOtelCollectorDestinationType? Type2179 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityPosthogDestinationType? Type2180 { get; set; }
+        public global::OpenRouter.ObservabilityPosthogDestinationConfig? Type2180 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityRampDestinationConfig? Type2181 { get; set; }
+        public global::OpenRouter.ObservabilityPosthogDestinationType? Type2181 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityRampDestinationType? Type2182 { get; set; }
+        public global::OpenRouter.ObservabilityRampDestinationConfig? Type2182 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityS3DestinationConfig? Type2183 { get; set; }
+        public global::OpenRouter.ObservabilityRampDestinationType? Type2183 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityS3DestinationConfigAuthMode? Type2184 { get; set; }
+        public global::OpenRouter.ObservabilityS3DestinationConfig? Type2184 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityS3DestinationConfigProvider? Type2185 { get; set; }
+        public global::OpenRouter.ObservabilityS3DestinationConfigAuthMode? Type2185 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityS3DestinationType? Type2186 { get; set; }
+        public global::OpenRouter.ObservabilityS3DestinationConfigProvider? Type2186 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilitySentryDestinationConfig? Type2187 { get; set; }
+        public global::OpenRouter.ObservabilityS3DestinationType? Type2187 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilitySentryDestinationType? Type2188 { get; set; }
+        public global::OpenRouter.ObservabilitySentryDestinationConfig? Type2188 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilitySnowflakeDestinationConfig? Type2189 { get; set; }
+        public global::OpenRouter.ObservabilitySentryDestinationType? Type2189 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilitySnowflakeDestinationType? Type2190 { get; set; }
+        public global::OpenRouter.ObservabilitySnowflakeDestinationConfig? Type2190 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityWeaveDestinationConfig? Type2191 { get; set; }
+        public global::OpenRouter.ObservabilitySnowflakeDestinationType? Type2191 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityWeaveDestinationType? Type2192 { get; set; }
+        public global::OpenRouter.ObservabilityWeaveDestinationConfig? Type2192 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityWebhookDestinationConfig? Type2193 { get; set; }
+        public global::OpenRouter.ObservabilityWeaveDestinationType? Type2193 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityWebhookDestinationConfigMethod? Type2194 { get; set; }
+        public global::OpenRouter.ObservabilityWebhookDestinationConfig? Type2194 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ObservabilityWebhookDestinationType? Type2195 { get; set; }
+        public global::OpenRouter.ObservabilityWebhookDestinationConfigMethod? Type2195 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIFileShape? Type2196 { get; set; }
+        public global::OpenRouter.ObservabilityWebhookDestinationType? Type2196 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIFileObject? Type2197 { get; set; }
+        public global::OpenRouter.OpenAIFileShape? Type2197 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIFilePurpose? Type2198 { get; set; }
+        public global::OpenRouter.OpenAIFileObject? Type2198 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIFileStatus? Type2199 { get; set; }
+        public global::OpenRouter.OpenAIFilePurpose? Type2199 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIFileDeletedShape? Type2200 { get; set; }
+        public global::OpenRouter.OpenAIFileStatus? Type2200 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIFileDeletedObject? Type2201 { get; set; }
+        public global::OpenRouter.OpenAIFileDeletedShape? Type2201 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIFileListShape? Type2202 { get; set; }
+        public global::OpenRouter.OpenAIFileDeletedObject? Type2202 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OpenAIFile>? Type2203 { get; set; }
+        public global::OpenRouter.OpenAIFileListShape? Type2203 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIFileListObject? Type2204 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OpenAIFile>? Type2204 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseCustomToolCallType? Type2205 { get; set; }
+        public global::OpenRouter.OpenAIFileListObject? Type2205 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<string, global::System.Collections.Generic.IList<global::OpenRouter.OutputVariant2Item3>>? Type2206 { get; set; }
+        public global::OpenRouter.OpenAIResponseCustomToolCallType? Type2206 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputVariant2Item3>? Type2207 { get; set; }
+        public global::OpenRouter.AnyOf<string, global::System.Collections.Generic.IList<global::OpenRouter.OutputVariant2Item3>>? Type2207 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputVariant2Item3? Type2208 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputVariant2Item3>? Type2208 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseCustomToolCallOutputOutputVariant2ItemDiscriminator? Type2209 { get; set; }
+        public global::OpenRouter.OutputVariant2Item3? Type2209 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseCustomToolCallOutputOutputVariant2ItemDiscriminatorType? Type2210 { get; set; }
+        public global::OpenRouter.OpenAIResponseCustomToolCallOutputOutputVariant2ItemDiscriminator? Type2210 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseCustomToolCallOutputType? Type2211 { get; set; }
+        public global::OpenRouter.OpenAIResponseCustomToolCallOutputOutputVariant2ItemDiscriminatorType? Type2211 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OpenAIResponseFunctionToolCallSubagentItem>? Type2212 { get; set; }
+        public global::OpenRouter.OpenAIResponseCustomToolCallOutputType? Type2212 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseFunctionToolCallSubagentItem? Type2213 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OpenAIResponseFunctionToolCallSubagentItem>? Type2213 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseFunctionToolCallType? Type2214 { get; set; }
+        public global::OpenRouter.OpenAIResponseFunctionToolCallSubagentItem? Type2214 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<string, global::System.Collections.Generic.IList<global::OpenRouter.OutputVariant2Item4>>? Type2215 { get; set; }
+        public global::OpenRouter.OpenAIResponseFunctionToolCallType? Type2215 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputVariant2Item4>? Type2216 { get; set; }
+        public global::OpenRouter.AnyOf<string, global::System.Collections.Generic.IList<global::OpenRouter.OutputVariant2Item4>>? Type2216 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputVariant2Item4? Type2217 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputVariant2Item4>? Type2217 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseFunctionToolCallOutputOutputVariant2ItemDiscriminator? Type2218 { get; set; }
+        public global::OpenRouter.OutputVariant2Item4? Type2218 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseFunctionToolCallOutputOutputVariant2ItemDiscriminatorType? Type2219 { get; set; }
+        public global::OpenRouter.OpenAIResponseFunctionToolCallOutputOutputVariant2ItemDiscriminator? Type2219 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseFunctionToolCallOutputType? Type2220 { get; set; }
+        public global::OpenRouter.OpenAIResponseFunctionToolCallOutputOutputVariant2ItemDiscriminatorType? Type2220 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ContentItem6>? Type2221 { get; set; }
+        public global::OpenRouter.OpenAIResponseFunctionToolCallOutputType? Type2221 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ContentItem6? Type2222 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ContentItem6>? Type2222 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseInputMessageItemContentItemDiscriminator? Type2223 { get; set; }
+        public global::OpenRouter.ContentItem6? Type2223 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseInputMessageItemContentItemDiscriminatorType? Type2224 { get; set; }
+        public global::OpenRouter.OpenAIResponseInputMessageItemContentItemDiscriminator? Type2224 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseInputMessageItemRoleVariant1? Type2225 { get; set; }
+        public global::OpenRouter.OpenAIResponseInputMessageItemContentItemDiscriminatorType? Type2225 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseInputMessageItemRoleVariant2? Type2226 { get; set; }
+        public global::OpenRouter.OpenAIResponseInputMessageItemRoleVariant1? Type2226 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseInputMessageItemRoleVariant3? Type2227 { get; set; }
+        public global::OpenRouter.OpenAIResponseInputMessageItemRoleVariant2? Type2227 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponseInputMessageItemType? Type2228 { get; set; }
+        public global::OpenRouter.OpenAIResponseInputMessageItemRoleVariant3? Type2228 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.URLCitation? Type2229 { get; set; }
+        public global::OpenRouter.OpenAIResponseInputMessageItemType? Type2229 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesCodeInterpreterCallCodeDeltaType? Type2230 { get; set; }
+        public global::OpenRouter.URLCitation? Type2230 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesCodeInterpreterCallCodeDoneType? Type2231 { get; set; }
+        public global::OpenRouter.OpenAIResponsesCodeInterpreterCallCodeDeltaType? Type2231 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesCodeInterpreterCallCompletedType? Type2232 { get; set; }
+        public global::OpenRouter.OpenAIResponsesCodeInterpreterCallCodeDoneType? Type2232 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesCodeInterpreterCallInProgressType? Type2233 { get; set; }
+        public global::OpenRouter.OpenAIResponsesCodeInterpreterCallCompletedType? Type2233 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesCodeInterpreterCallInterpretingType? Type2234 { get; set; }
+        public global::OpenRouter.OpenAIResponsesCodeInterpreterCallInProgressType? Type2234 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesImageGenCallCompletedType? Type2235 { get; set; }
+        public global::OpenRouter.OpenAIResponsesCodeInterpreterCallInterpretingType? Type2235 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesImageGenCallGeneratingType? Type2236 { get; set; }
+        public global::OpenRouter.OpenAIResponsesImageGenCallCompletedType? Type2236 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesImageGenCallInProgressType? Type2237 { get; set; }
+        public global::OpenRouter.OpenAIResponsesImageGenCallGeneratingType? Type2237 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesImageGenCallPartialImageType? Type2238 { get; set; }
+        public global::OpenRouter.OpenAIResponsesImageGenCallInProgressType? Type2238 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesRefusalContentType? Type2239 { get; set; }
+        public global::OpenRouter.OpenAIResponsesImageGenCallPartialImageType? Type2239 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesSearchCompleted? Type2240 { get; set; }
+        public global::OpenRouter.OpenAIResponsesRefusalContentType? Type2240 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesSearchCompletedType? Type2241 { get; set; }
+        public global::OpenRouter.OpenAIResponsesSearchCompleted? Type2241 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant1? Type2242 { get; set; }
+        public global::OpenRouter.OpenAIResponsesSearchCompletedType? Type2242 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant2? Type2243 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant1? Type2243 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant3? Type2244 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant2? Type2244 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant4? Type2245 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant3? Type2245 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant4Type? Type2246 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant4? Type2246 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant5? Type2247 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant4Type? Type2247 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.OpenAIResponsesToolChoiceVariant5TypeVariant1?, global::OpenRouter.OpenAIResponsesToolChoiceVariant5TypeVariant2?>? Type2248 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant5? Type2248 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant5TypeVariant1? Type2249 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.OpenAIResponsesToolChoiceVariant5TypeVariant1?, global::OpenRouter.OpenAIResponsesToolChoiceVariant5TypeVariant2?>? Type2249 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant5TypeVariant2? Type2250 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant5TypeVariant1? Type2250 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolChoiceAllowed? Type2251 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant5TypeVariant2? Type2251 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant7? Type2252 { get; set; }
+        public global::OpenRouter.ToolChoiceAllowed? Type2252 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant7Type? Type2253 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant7? Type2253 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant8? Type2254 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant7Type? Type2254 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesToolChoiceVariant8Type? Type2255 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant8? Type2255 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolChoiceMcp? Type2256 { get; set; }
+        public global::OpenRouter.OpenAIResponsesToolChoiceVariant8Type? Type2256 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesTruncation? Type2257 { get; set; }
+        public global::OpenRouter.ToolChoiceMcp? Type2257 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesUsageInputTokensDetails? Type2258 { get; set; }
+        public global::OpenRouter.OpenAIResponsesTruncation? Type2258 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesUsageOutputTokensDetails? Type2259 { get; set; }
+        public global::OpenRouter.OpenAIResponsesUsageInputTokensDetails? Type2259 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesWebSearchCallInProgress? Type2260 { get; set; }
+        public global::OpenRouter.OpenAIResponsesUsageOutputTokensDetails? Type2260 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesWebSearchCallInProgressType? Type2261 { get; set; }
+        public global::OpenRouter.OpenAIResponsesWebSearchCallInProgress? Type2261 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesWebSearchCallSearching? Type2262 { get; set; }
+        public global::OpenRouter.OpenAIResponsesWebSearchCallInProgressType? Type2262 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenAIResponsesWebSearchCallSearchingType? Type2263 { get; set; }
+        public global::OpenRouter.OpenAIResponsesWebSearchCallSearching? Type2263 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesCreatedEvent? Type2264 { get; set; }
+        public global::OpenRouter.OpenAIResponsesWebSearchCallSearchingType? Type2264 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesCreatedEventVariant2? Type2265 { get; set; }
+        public global::OpenRouter.OpenResponsesCreatedEvent? Type2265 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesErrorField? Type2266 { get; set; }
+        public global::OpenRouter.OpenResponsesCreatedEventVariant2? Type2266 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesErrorFieldCode? Type2267 { get; set; }
+        public global::OpenRouter.OpenResponsesErrorField? Type2267 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesErrorMetadata? Type2268 { get; set; }
+        public global::OpenRouter.OpenResponsesErrorFieldCode? Type2268 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.Alignment, global::OpenRouter.OpenResponsesErrorMetadataAlignment>? Type2269 { get; set; }
+        public global::OpenRouter.OpenResponsesErrorMetadata? Type2269 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesErrorMetadataAlignment? Type2270 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.Alignment, global::OpenRouter.OpenResponsesErrorMetadataAlignment>? Type2270 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesInProgressEvent? Type2271 { get; set; }
+        public global::OpenRouter.OpenResponsesErrorMetadataAlignment? Type2271 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesInProgressEventVariant2? Type2272 { get; set; }
+        public global::OpenRouter.OpenResponsesInProgressEvent? Type2272 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OpenResponsesTopLogprobs>? Type2273 { get; set; }
+        public global::OpenRouter.OpenResponsesInProgressEventVariant2? Type2273 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesTopLogprobs? Type2274 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OpenResponsesTopLogprobs>? Type2274 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesResultVariant2? Type2275 { get; set; }
+        public global::OpenRouter.OpenResponsesTopLogprobs? Type2275 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesResultVariant2AccessPrograms? Type2276 { get; set; }
+        public global::OpenRouter.OpenResponsesResultVariant2? Type2276 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenResponsesResultVariant2AccessProgramsCyber? Type2277 { get; set; }
+        public global::OpenRouter.OpenResponsesResultVariant2AccessPrograms? Type2277 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ResponsesInputTransformation>? Type2278 { get; set; }
+        public global::OpenRouter.OpenResponsesResultVariant2AccessProgramsCyber? Type2278 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesInputTransformation? Type2279 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ResponsesInputTransformation>? Type2279 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputItems>? Type2280 { get; set; }
+        public global::OpenRouter.ResponsesInputTransformation? Type2280 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItems? Type2281 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputItems>? Type2281 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TextExtendedConfig? Type2282 { get; set; }
+        public global::OpenRouter.OutputItems? Type2282 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.OpenAIResponsesUsage, global::OpenRouter.UsageVariant12>? Type2283 { get; set; }
+        public global::OpenRouter.TextExtendedConfig? Type2283 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenRouterFileShape? Type2284 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.OpenAIResponsesUsage, global::OpenRouter.UsageVariant12>? Type2284 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenRouterFileType? Type2285 { get; set; }
+        public global::OpenRouter.OpenRouterFileShape? Type2285 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenRouterFileDeletedShape? Type2286 { get; set; }
+        public global::OpenRouter.OpenRouterFileType? Type2286 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenRouterFileDeletedType? Type2287 { get; set; }
+        public global::OpenRouter.OpenRouterFileDeletedShape? Type2287 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenRouterFileListShape? Type2288 { get; set; }
+        public global::OpenRouter.OpenRouterFileDeletedType? Type2288 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OpenRouterFile>? Type2289 { get; set; }
+        public global::OpenRouter.OpenRouterFileListShape? Type2289 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.RouterAttempt>? Type2290 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OpenRouterFile>? Type2290 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RouterAttempt? Type2291 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.RouterAttempt>? Type2291 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RouterParams? Type2292 { get; set; }
+        public global::OpenRouter.RouterAttempt? Type2292 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PipelineStage>? Type2293 { get; set; }
+        public global::OpenRouter.RouterParams? Type2293 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PipelineStage? Type2294 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PipelineStage>? Type2294 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RoutingStrategy? Type2295 { get; set; }
+        public global::OpenRouter.PipelineStage? Type2295 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OpenRouterWebSearchServerToolType? Type2296 { get; set; }
+        public global::OpenRouter.RoutingStrategy? Type2296 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Operator? Type2297 { get; set; }
+        public global::OpenRouter.OpenRouterWebSearchServerToolType? Type2297 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OperatorName? Type2298 { get; set; }
+        public global::OpenRouter.Operator? Type2298 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OperatorValueType? Type2299 { get; set; }
+        public global::OpenRouter.OperatorName? Type2299 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ORAnthropicBashToolResultFile>? Type2300 { get; set; }
+        public global::OpenRouter.OperatorValueType? Type2300 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicBashToolResultFile? Type2301 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ORAnthropicBashToolResultFile>? Type2301 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicBashToolResultFileType? Type2302 { get; set; }
+        public global::OpenRouter.ORAnthropicBashToolResultFile? Type2302 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicBashToolResultType? Type2303 { get; set; }
+        public global::OpenRouter.ORAnthropicBashToolResultFileType? Type2303 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicContentBlockDiscriminator? Type2304 { get; set; }
+        public global::OpenRouter.ORAnthropicBashToolResultType? Type2304 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicContentBlockDiscriminatorType? Type2305 { get; set; }
+        public global::OpenRouter.ORAnthropicContentBlockDiscriminator? Type2305 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicNullableCaller? Type2306 { get; set; }
+        public global::OpenRouter.ORAnthropicContentBlockDiscriminatorType? Type2306 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicNullableCallerDiscriminator? Type2307 { get; set; }
+        public global::OpenRouter.ORAnthropicNullableCaller? Type2307 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicNullableCallerDiscriminatorType? Type2308 { get; set; }
+        public global::OpenRouter.ORAnthropicNullableCallerDiscriminator? Type2308 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicServerToolUseBlockType? Type2309 { get; set; }
+        public global::OpenRouter.ORAnthropicNullableCallerDiscriminatorType? Type2309 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ORAnthropicShellToolResultFile>? Type2310 { get; set; }
+        public global::OpenRouter.ORAnthropicServerToolUseBlockType? Type2310 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicShellToolResultFile? Type2311 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ORAnthropicShellToolResultFile>? Type2311 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicShellToolResultFileType? Type2312 { get; set; }
+        public global::OpenRouter.ORAnthropicShellToolResultFile? Type2312 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicShellToolResultType? Type2313 { get; set; }
+        public global::OpenRouter.ORAnthropicShellToolResultFileType? Type2313 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicToolSearchResultType? Type2314 { get; set; }
+        public global::OpenRouter.ORAnthropicShellToolResultType? Type2314 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ORAnthropicToolSearchResultParamType? Type2315 { get; set; }
+        public global::OpenRouter.ORAnthropicToolSearchResultType? Type2315 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OrganizationSettings? Type2316 { get; set; }
+        public global::OpenRouter.ORAnthropicToolSearchResultParamType? Type2316 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputAdvisorServerToolItemType? Type2317 { get; set; }
+        public global::OpenRouter.OrganizationSettings? Type2317 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputApplyPatchCallItem? Type2318 { get; set; }
+        public global::OpenRouter.OutputAdvisorServerToolItemType? Type2318 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputApplyPatchCallItemType? Type2319 { get; set; }
+        public global::OpenRouter.OutputApplyPatchCallItem? Type2319 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputApplyPatchServerToolItemType? Type2320 { get; set; }
+        public global::OpenRouter.OutputApplyPatchCallItemType? Type2320 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputArmorBlockedItemStatus? Type2321 { get; set; }
+        public global::OpenRouter.OutputApplyPatchServerToolItemType? Type2321 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputArmorBlockedItemType? Type2322 { get; set; }
+        public global::OpenRouter.OutputArmorBlockedItemStatus? Type2322 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputBashServerToolItemFile>? Type2323 { get; set; }
+        public global::OpenRouter.OutputArmorBlockedItemType? Type2323 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputBashServerToolItemFile? Type2324 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputBashServerToolItemFile>? Type2324 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputBashServerToolItemFileType? Type2325 { get; set; }
+        public global::OpenRouter.OutputBashServerToolItemFile? Type2325 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputBashServerToolItemType? Type2326 { get; set; }
+        public global::OpenRouter.OutputBashServerToolItemFileType? Type2326 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputBrowserUseServerToolItemType? Type2327 { get; set; }
+        public global::OpenRouter.OutputBashServerToolItemType? Type2327 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputCodeInterpreterServerToolItemType? Type2328 { get; set; }
+        public global::OpenRouter.OutputBrowserUseServerToolItemType? Type2328 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputCompactionItem? Type2329 { get; set; }
+        public global::OpenRouter.OutputCodeInterpreterServerToolItemType? Type2329 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputCompactionItemType? Type2330 { get; set; }
+        public global::OpenRouter.OutputCompactionItem? Type2330 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputComputerCallItemPendingSafetyCheck>? Type2331 { get; set; }
+        public global::OpenRouter.OutputCompactionItemType? Type2331 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputComputerCallItemPendingSafetyCheck? Type2332 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputComputerCallItemPendingSafetyCheck>? Type2332 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputComputerCallItemStatus? Type2333 { get; set; }
+        public global::OpenRouter.OutputComputerCallItemPendingSafetyCheck? Type2333 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputComputerCallItemType? Type2334 { get; set; }
+        public global::OpenRouter.OutputComputerCallItemStatus? Type2334 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputCustomToolCallItem? Type2335 { get; set; }
+        public global::OpenRouter.OutputComputerCallItemType? Type2335 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputCustomToolCallItemStatus? Type2336 { get; set; }
+        public global::OpenRouter.OutputCustomToolCallItem? Type2336 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputCustomToolCallItemType? Type2337 { get; set; }
+        public global::OpenRouter.OutputCustomToolCallItemStatus? Type2337 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputDatetimeItemType? Type2338 { get; set; }
+        public global::OpenRouter.OutputCustomToolCallItemType? Type2338 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputFileSearchServerToolItemType? Type2339 { get; set; }
+        public global::OpenRouter.OutputDatetimeItemType? Type2339 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputFilesServerToolItemType? Type2340 { get; set; }
+        public global::OpenRouter.OutputFileSearchServerToolItemType? Type2340 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputFunctionCallItem? Type2341 { get; set; }
+        public global::OpenRouter.OutputFilesServerToolItemType? Type2341 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputFunctionCallItemVariant2? Type2342 { get; set; }
+        public global::OpenRouter.OutputFunctionCallItem? Type2342 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputFunctionCallItemVariant2SubagentItem>? Type2343 { get; set; }
+        public global::OpenRouter.OutputFunctionCallItemVariant2? Type2343 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputFunctionCallItemVariant2SubagentItem? Type2344 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputFunctionCallItemVariant2SubagentItem>? Type2344 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputFusionServerToolItemFailedModel>? Type2345 { get; set; }
+        public global::OpenRouter.OutputFunctionCallItemVariant2SubagentItem? Type2345 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputFusionServerToolItemFailedModel? Type2346 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputFusionServerToolItemFailedModel>? Type2346 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputFusionServerToolItemResponse>? Type2347 { get; set; }
+        public global::OpenRouter.OutputFusionServerToolItemFailedModel? Type2347 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputFusionServerToolItemResponse? Type2348 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputFusionServerToolItemResponse>? Type2348 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.FusionSource>? Type2349 { get; set; }
+        public global::OpenRouter.OutputFusionServerToolItemResponse? Type2349 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputFusionServerToolItemType? Type2350 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.FusionSource>? Type2350 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputImageGenerationCallItemVariant2? Type2351 { get; set; }
+        public global::OpenRouter.OutputFusionServerToolItemType? Type2351 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputImageGenerationServerToolItemType? Type2352 { get; set; }
+        public global::OpenRouter.OutputImageGenerationCallItemVariant2? Type2352 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemAddedEvent? Type2353 { get; set; }
+        public global::OpenRouter.OutputImageGenerationServerToolItemType? Type2353 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Item2? Type2354 { get; set; }
+        public global::OpenRouter.OutputItemAddedEvent? Type2354 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemAddedEventItemDiscriminator? Type2355 { get; set; }
+        public global::OpenRouter.Item2? Type2355 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemAddedEventItemDiscriminatorType? Type2356 { get; set; }
+        public global::OpenRouter.OutputItemAddedEventItemDiscriminator? Type2356 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemAddedEventType? Type2357 { get; set; }
+        public global::OpenRouter.OutputItemAddedEventItemDiscriminatorType? Type2357 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Operation? Type2358 { get; set; }
+        public global::OpenRouter.OutputItemAddedEventType? Type2358 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemApplyPatchCallOperationDiscriminator? Type2359 { get; set; }
+        public global::OpenRouter.Operation? Type2359 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemApplyPatchCallOperationDiscriminatorType? Type2360 { get; set; }
+        public global::OpenRouter.OutputItemApplyPatchCallOperationDiscriminator? Type2360 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemApplyPatchCallStatus? Type2361 { get; set; }
+        public global::OpenRouter.OutputItemApplyPatchCallOperationDiscriminatorType? Type2361 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemApplyPatchCallType? Type2362 { get; set; }
+        public global::OpenRouter.OutputItemApplyPatchCallStatus? Type2362 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputsItem>? Type2363 { get; set; }
+        public global::OpenRouter.OutputItemApplyPatchCallType? Type2363 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputsItem? Type2364 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputsItem>? Type2364 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemCodeInterpreterCallOutputDiscriminator? Type2365 { get; set; }
+        public global::OpenRouter.OutputsItem? Type2365 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemCodeInterpreterCallOutputDiscriminatorType? Type2366 { get; set; }
+        public global::OpenRouter.OutputItemCodeInterpreterCallOutputDiscriminator? Type2366 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemCodeInterpreterCallStatus? Type2367 { get; set; }
+        public global::OpenRouter.OutputItemCodeInterpreterCallOutputDiscriminatorType? Type2367 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemCodeInterpreterCallType? Type2368 { get; set; }
+        public global::OpenRouter.OutputItemCodeInterpreterCallStatus? Type2368 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemCompactionType? Type2369 { get; set; }
+        public global::OpenRouter.OutputItemCodeInterpreterCallType? Type2369 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemCustomToolCallStatus? Type2370 { get; set; }
+        public global::OpenRouter.OutputItemCompactionType? Type2370 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemCustomToolCallType? Type2371 { get; set; }
+        public global::OpenRouter.OutputItemCustomToolCallStatus? Type2371 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemDoneEvent? Type2372 { get; set; }
+        public global::OpenRouter.OutputItemCustomToolCallType? Type2372 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Item? Type2373 { get; set; }
+        public global::OpenRouter.OutputItemDoneEvent? Type2373 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemDoneEventItemDiscriminator? Type2374 { get; set; }
+        public global::OpenRouter.Item? Type2374 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemDoneEventItemDiscriminatorType? Type2375 { get; set; }
+        public global::OpenRouter.OutputItemDoneEventItemDiscriminator? Type2375 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemDoneEventType? Type2376 { get; set; }
+        public global::OpenRouter.OutputItemDoneEventItemDiscriminatorType? Type2376 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchStatus? Type2377 { get; set; }
+        public global::OpenRouter.OutputItemDoneEventType? Type2377 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemFileSearchCallType? Type2378 { get; set; }
+        public global::OpenRouter.WebSearchStatus? Type2378 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemFunctionCallStatusVariant1? Type2379 { get; set; }
+        public global::OpenRouter.OutputItemFileSearchCallType? Type2379 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemFunctionCallStatusVariant2? Type2380 { get; set; }
+        public global::OpenRouter.OutputItemFunctionCallStatusVariant1? Type2380 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemFunctionCallStatusVariant3? Type2381 { get; set; }
+        public global::OpenRouter.OutputItemFunctionCallStatusVariant2? Type2381 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemFunctionCallType? Type2382 { get; set; }
+        public global::OpenRouter.OutputItemFunctionCallStatusVariant3? Type2382 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemImageGenerationCallType? Type2383 { get; set; }
+        public global::OpenRouter.OutputItemFunctionCallType? Type2383 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpApprovalRequestType? Type2384 { get; set; }
+        public global::OpenRouter.OutputItemImageGenerationCallType? Type2384 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<string, global::OpenRouter.OutputItemMcpCallErrorVariant2, global::OpenRouter.OutputItemMcpCallErrorVariant3, global::OpenRouter.OutputItemMcpCallErrorVariant4>? Type2385 { get; set; }
+        public global::OpenRouter.OutputItemMcpApprovalRequestType? Type2385 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpCallErrorVariant2? Type2386 { get; set; }
+        public global::OpenRouter.AnyOf<string, global::OpenRouter.OutputItemMcpCallErrorVariant2, global::OpenRouter.OutputItemMcpCallErrorVariant3, global::OpenRouter.OutputItemMcpCallErrorVariant4>? Type2386 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpCallErrorVariant2Type? Type2387 { get; set; }
+        public global::OpenRouter.OutputItemMcpCallErrorVariant2? Type2387 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpCallErrorVariant3? Type2388 { get; set; }
+        public global::OpenRouter.OutputItemMcpCallErrorVariant2Type? Type2388 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpCallErrorVariant3Type? Type2389 { get; set; }
+        public global::OpenRouter.OutputItemMcpCallErrorVariant3? Type2389 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpCallErrorVariant4? Type2390 { get; set; }
+        public global::OpenRouter.OutputItemMcpCallErrorVariant3Type? Type2390 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpCallErrorVariant4Type? Type2391 { get; set; }
+        public global::OpenRouter.OutputItemMcpCallErrorVariant4? Type2391 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpCallStatus? Type2392 { get; set; }
+        public global::OpenRouter.OutputItemMcpCallErrorVariant4Type? Type2392 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpCallType? Type2393 { get; set; }
+        public global::OpenRouter.OutputItemMcpCallStatus? Type2393 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputItemMcpListToolsTool>? Type2394 { get; set; }
+        public global::OpenRouter.OutputItemMcpCallType? Type2394 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpListToolsTool? Type2395 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputItemMcpListToolsTool>? Type2395 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemMcpListToolsType? Type2396 { get; set; }
+        public global::OpenRouter.OutputItemMcpListToolsTool? Type2396 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ReasoningTextContent>? Type2397 { get; set; }
+        public global::OpenRouter.OutputItemMcpListToolsType? Type2397 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.OutputItemReasoningStatusVariant1?, global::OpenRouter.OutputItemReasoningStatusVariant2?, global::OpenRouter.OutputItemReasoningStatusVariant3?>? Type2398 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ReasoningTextContent>? Type2398 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemReasoningStatusVariant1? Type2399 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.OutputItemReasoningStatusVariant1?, global::OpenRouter.OutputItemReasoningStatusVariant2?, global::OpenRouter.OutputItemReasoningStatusVariant3?>? Type2399 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemReasoningStatusVariant2? Type2400 { get; set; }
+        public global::OpenRouter.OutputItemReasoningStatusVariant1? Type2400 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemReasoningStatusVariant3? Type2401 { get; set; }
+        public global::OpenRouter.OutputItemReasoningStatusVariant2? Type2401 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemReasoningType? Type2402 { get; set; }
+        public global::OpenRouter.OutputItemReasoningStatusVariant3? Type2402 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellCallItem? Type2403 { get; set; }
+        public global::OpenRouter.OutputItemReasoningType? Type2403 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellCallOutputItem? Type2404 { get; set; }
+        public global::OpenRouter.OutputShellCallItem? Type2404 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputToolSearchCallItem? Type2405 { get; set; }
+        public global::OpenRouter.OutputShellCallOutputItem? Type2405 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemsDiscriminator? Type2406 { get; set; }
+        public global::OpenRouter.OutputToolSearchCallItem? Type2406 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemsDiscriminatorType? Type2407 { get; set; }
+        public global::OpenRouter.OutputItemsDiscriminator? Type2407 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemToolSearchCallExecution? Type2408 { get; set; }
+        public global::OpenRouter.OutputItemsDiscriminatorType? Type2408 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemToolSearchCallStatus? Type2409 { get; set; }
+        public global::OpenRouter.OutputItemToolSearchCallExecution? Type2409 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemToolSearchCallType? Type2410 { get; set; }
+        public global::OpenRouter.OutputItemToolSearchCallStatus? Type2410 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemWebSearchCallActionVariant1? Type2411 { get; set; }
+        public global::OpenRouter.OutputItemToolSearchCallType? Type2411 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.WebSearchSource>? Type2412 { get; set; }
+        public global::OpenRouter.OutputItemWebSearchCallActionVariant1? Type2412 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchSource? Type2413 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.WebSearchSource>? Type2413 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemWebSearchCallActionVariant1Type? Type2414 { get; set; }
+        public global::OpenRouter.WebSearchSource? Type2414 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemWebSearchCallActionVariant2? Type2415 { get; set; }
+        public global::OpenRouter.OutputItemWebSearchCallActionVariant1Type? Type2415 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemWebSearchCallActionVariant2Type? Type2416 { get; set; }
+        public global::OpenRouter.OutputItemWebSearchCallActionVariant2? Type2416 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemWebSearchCallActionVariant3? Type2417 { get; set; }
+        public global::OpenRouter.OutputItemWebSearchCallActionVariant2Type? Type2417 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemWebSearchCallActionVariant3Type? Type2418 { get; set; }
+        public global::OpenRouter.OutputItemWebSearchCallActionVariant3? Type2418 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputItemWebSearchCallType? Type2419 { get; set; }
+        public global::OpenRouter.OutputItemWebSearchCallActionVariant3Type? Type2419 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputMemoryServerToolItemAction? Type2420 { get; set; }
+        public global::OpenRouter.OutputItemWebSearchCallType? Type2420 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputMemoryServerToolItemType? Type2421 { get; set; }
+        public global::OpenRouter.OutputMemoryServerToolItemAction? Type2421 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.OutputMessagePhaseVariant1?, global::OpenRouter.OutputMessagePhaseVariant2?>? Type2422 { get; set; }
+        public global::OpenRouter.OutputMemoryServerToolItemType? Type2422 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputMessagePhaseVariant1? Type2423 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.OutputMessagePhaseVariant1?, global::OpenRouter.OutputMessagePhaseVariant2?>? Type2423 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputMessagePhaseVariant2? Type2424 { get; set; }
+        public global::OpenRouter.OutputMessagePhaseVariant1? Type2424 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputMessageRole? Type2425 { get; set; }
+        public global::OpenRouter.OutputMessagePhaseVariant2? Type2425 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.OutputMessageStatusVariant1?, global::OpenRouter.OutputMessageStatusVariant2?, global::OpenRouter.OutputMessageStatusVariant3?>? Type2426 { get; set; }
+        public global::OpenRouter.OutputMessageRole? Type2426 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputMessageStatusVariant1? Type2427 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.OutputMessageStatusVariant1?, global::OpenRouter.OutputMessageStatusVariant2?, global::OpenRouter.OutputMessageStatusVariant3?>? Type2427 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputMessageStatusVariant2? Type2428 { get; set; }
+        public global::OpenRouter.OutputMessageStatusVariant1? Type2428 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputMessageStatusVariant3? Type2429 { get; set; }
+        public global::OpenRouter.OutputMessageStatusVariant2? Type2429 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputMessageType? Type2430 { get; set; }
+        public global::OpenRouter.OutputMessageStatusVariant3? Type2430 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputModalityEnum? Type2431 { get; set; }
+        public global::OpenRouter.OutputMessageType? Type2431 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputReasoningItemVariant2? Type2432 { get; set; }
+        public global::OpenRouter.OutputModalityEnum? Type2432 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputSearchModelsServerToolItemType? Type2433 { get; set; }
+        public global::OpenRouter.OutputReasoningItemVariant2? Type2433 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellCallItemAction? Type2434 { get; set; }
+        public global::OpenRouter.OutputSearchModelsServerToolItemType? Type2434 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallStatus? Type2435 { get; set; }
+        public global::OpenRouter.OutputShellCallItemAction? Type2435 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellCallItemType? Type2436 { get; set; }
+        public global::OpenRouter.ShellCallStatus? Type2436 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputShellCallOutputItemFile>? Type2437 { get; set; }
+        public global::OpenRouter.OutputShellCallItemType? Type2437 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellCallOutputItemFile? Type2438 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputShellCallOutputItemFile>? Type2438 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellCallOutputItemFileType? Type2439 { get; set; }
+        public global::OpenRouter.OutputShellCallOutputItemFile? Type2439 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ShellCallOutputContent>? Type2440 { get; set; }
+        public global::OpenRouter.OutputShellCallOutputItemFileType? Type2440 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallOutputContent? Type2441 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ShellCallOutputContent>? Type2441 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellCallOutputItemType? Type2442 { get; set; }
+        public global::OpenRouter.ShellCallOutputContent? Type2442 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellServerToolItemAction? Type2443 { get; set; }
+        public global::OpenRouter.OutputShellCallOutputItemType? Type2443 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputShellServerToolItemFile>? Type2444 { get; set; }
+        public global::OpenRouter.OutputShellServerToolItemAction? Type2444 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellServerToolItemFile? Type2445 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputShellServerToolItemFile>? Type2445 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellServerToolItemFileType? Type2446 { get; set; }
+        public global::OpenRouter.OutputShellServerToolItemFile? Type2446 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputShellServerToolItemType? Type2447 { get; set; }
+        public global::OpenRouter.OutputShellServerToolItemFileType? Type2447 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputSubagentServerToolItemType? Type2448 { get; set; }
+        public global::OpenRouter.OutputShellServerToolItemType? Type2448 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputTextEditorServerToolItemCommand? Type2449 { get; set; }
+        public global::OpenRouter.OutputSubagentServerToolItemType? Type2449 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputTextEditorServerToolItemType? Type2450 { get; set; }
+        public global::OpenRouter.OutputTextEditorServerToolItemCommand? Type2450 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputToolSearchCallItemExecution? Type2451 { get; set; }
+        public global::OpenRouter.OutputTextEditorServerToolItemType? Type2451 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputToolSearchCallItemType? Type2452 { get; set; }
+        public global::OpenRouter.OutputToolSearchCallItemExecution? Type2452 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputToolSearchServerToolItemFormat? Type2453 { get; set; }
+        public global::OpenRouter.OutputToolSearchCallItemType? Type2453 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputToolSearchServerToolItemMatche>? Type2454 { get; set; }
+        public global::OpenRouter.OutputToolSearchServerToolItemFormat? Type2454 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputToolSearchServerToolItemMatche? Type2455 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputToolSearchServerToolItemMatche>? Type2455 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<string>>? Type2456 { get; set; }
+        public global::OpenRouter.OutputToolSearchServerToolItemMatche? Type2456 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputToolSearchServerToolItemType? Type2457 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<string>>? Type2457 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputWebFetchServerToolItemType? Type2458 { get; set; }
+        public global::OpenRouter.OutputToolSearchServerToolItemType? Type2458 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputWebSearchServerToolItemAction? Type2459 { get; set; }
+        public global::OpenRouter.OutputWebFetchServerToolItemType? Type2459 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputWebSearchServerToolItemActionSource>? Type2460 { get; set; }
+        public global::OpenRouter.OutputWebSearchServerToolItemAction? Type2460 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputWebSearchServerToolItemActionSource? Type2461 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputWebSearchServerToolItemActionSource>? Type2461 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputWebSearchServerToolItemActionSourceType? Type2462 { get; set; }
+        public global::OpenRouter.OutputWebSearchServerToolItemActionSource? Type2462 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputWebSearchServerToolItemActionType? Type2463 { get; set; }
+        public global::OpenRouter.OutputWebSearchServerToolItemActionSourceType? Type2463 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OutputWebSearchServerToolItemType? Type2464 { get; set; }
+        public global::OpenRouter.OutputWebSearchServerToolItemActionType? Type2464 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OneOf<string, double?, bool?>? Type2465 { get; set; }
+        public global::OpenRouter.OutputWebSearchServerToolItemType? Type2465 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ParameterDescriptorType? Type2466 { get; set; }
+        public global::OpenRouter.OneOf<string, double?, bool?>? Type2466 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ParameterDescriptorUnit? Type2467 { get; set; }
+        public global::OpenRouter.ParameterDescriptorType? Type2467 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OneOf<string, double?>>? Type2468 { get; set; }
+        public global::OpenRouter.ParameterDescriptorUnit? Type2468 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OneOf<string, double?>? Type2469 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OneOf<string, double?>>? Type2469 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ParetoRouterPluginId? Type2470 { get; set; }
+        public global::OpenRouter.OneOf<string, double?>? Type2470 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ParetoRouterPluginPriceSource? Type2471 { get; set; }
+        public global::OpenRouter.ParetoRouterPluginId? Type2471 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PayloadTooLargeResponse? Type2472 { get; set; }
+        public global::OpenRouter.ParetoRouterPluginPriceSource? Type2472 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PayloadTooLargeResponseErrorData? Type2473 { get; set; }
+        public global::OpenRouter.PayloadTooLargeResponse? Type2473 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PaymentRequiredResponse? Type2474 { get; set; }
+        public global::OpenRouter.PayloadTooLargeResponseErrorData? Type2474 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PaymentRequiredResponseErrorData? Type2475 { get; set; }
+        public global::OpenRouter.PaymentRequiredResponse? Type2475 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PDFParserEngine? Type2476 { get; set; }
+        public global::OpenRouter.PaymentRequiredResponseErrorData? Type2476 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PDFParserEngineVariant1? Type2477 { get; set; }
+        public global::OpenRouter.PDFParserEngine? Type2477 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PDFParserEngineVariant2? Type2478 { get; set; }
+        public global::OpenRouter.PDFParserEngineVariant1? Type2478 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PercentileLatencyCutoffs? Type2479 { get; set; }
+        public global::OpenRouter.PDFParserEngineVariant2? Type2479 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PercentileThroughputCutoffs? Type2480 { get; set; }
+        public global::OpenRouter.PercentileLatencyCutoffs? Type2480 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PerfLast30mByWorkload? Type2481 { get; set; }
+        public global::OpenRouter.PercentileThroughputCutoffs? Type2481 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ThreeDGeneration? Type2482 { get; set; }
+        public global::OpenRouter.PerfLast30mByWorkload? Type2482 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Rerank? Type2483 { get; set; }
+        public global::OpenRouter.ThreeDGeneration? Type2483 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Stt? Type2484 { get; set; }
+        public global::OpenRouter.Rerank? Type2484 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TextGeneration? Type2485 { get; set; }
+        public global::OpenRouter.Stt? Type2485 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Tts? Type2486 { get; set; }
+        public global::OpenRouter.TextGeneration? Type2486 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Unknown? Type2487 { get; set; }
+        public global::OpenRouter.Tts? Type2487 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGeneration? Type2488 { get; set; }
+        public global::OpenRouter.Unknown? Type2488 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PersistentReasoningUpdate? Type2489 { get; set; }
+        public global::OpenRouter.VideoGeneration? Type2489 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PersistentConfigurationUpdateItemType? Type2490 { get; set; }
+        public global::OpenRouter.PersistentReasoningUpdate? Type2490 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PersistentReasoningDeadline? Type2491 { get; set; }
+        public global::OpenRouter.PersistentConfigurationUpdateItemType? Type2491 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PipelineStageType? Type2492 { get; set; }
+        public global::OpenRouter.PersistentReasoningDeadline? Type2492 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<string, global::System.Collections.Generic.IList<global::OpenRouter.PredictionContentText>>? Type2493 { get; set; }
+        public global::OpenRouter.PipelineStageType? Type2493 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PredictionContentText>? Type2494 { get; set; }
+        public global::OpenRouter.AnyOf<string, global::System.Collections.Generic.IList<global::OpenRouter.PredictionContentText>>? Type2494 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PredictionContentText? Type2495 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PredictionContentText>? Type2495 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PredictionType? Type2496 { get; set; }
+        public global::OpenRouter.PredictionContentText? Type2496 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PredictionContentTextType? Type2497 { get; set; }
+        public global::OpenRouter.PredictionType? Type2497 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PreferredMaxLatency? Type2498 { get; set; }
+        public global::OpenRouter.PredictionContentTextType? Type2498 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PreferredMinThroughput? Type2499 { get; set; }
+        public global::OpenRouter.PreferredMaxLatency? Type2499 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PresetStatus? Type2500 { get; set; }
+        public global::OpenRouter.PreferredMinThroughput? Type2500 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PresetWithDesignatedVersionVariant2? Type2501 { get; set; }
+        public global::OpenRouter.PresetStatus? Type2501 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Preview20250311WebSearchServerToolType? Type2502 { get; set; }
+        public global::OpenRouter.PresetWithDesignatedVersionVariant2? Type2502 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PreviewWebSearchUserLocation? Type2503 { get; set; }
+        public global::OpenRouter.Preview20250311WebSearchServerToolType? Type2503 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PreviewWebSearchServerToolType? Type2504 { get; set; }
+        public global::OpenRouter.PreviewWebSearchUserLocation? Type2504 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PreviewWebSearchUserLocationType? Type2505 { get; set; }
+        public global::OpenRouter.PreviewWebSearchServerToolType? Type2505 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Pricing? Type2506 { get; set; }
+        public global::OpenRouter.PreviewWebSearchUserLocationType? Type2506 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PricingOverride>? Type2507 { get; set; }
+        public global::OpenRouter.Pricing? Type2507 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PricingOverride? Type2508 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PricingOverride>? Type2508 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PricingOverrideUtcDay>? Type2509 { get; set; }
+        public global::OpenRouter.PricingOverride? Type2509 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PricingOverrideUtcDay? Type2510 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PricingOverrideUtcDay>? Type2510 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpoint? Type2511 { get; set; }
+        public global::OpenRouter.PricingOverrideUtcDay? Type2511 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointSettings? Type2512 { get; set; }
+        public global::OpenRouter.PrivateEndpoint? Type2512 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointStatus? Type2513 { get; set; }
+        public global::OpenRouter.PrivateEndpointSettings? Type2513 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointCheck? Type2514 { get; set; }
+        public global::OpenRouter.PrivateEndpointStatus? Type2514 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointCheckReason? Type2515 { get; set; }
+        public global::OpenRouter.PrivateEndpointCheck? Type2515 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointParameterCheck? Type2516 { get; set; }
+        public global::OpenRouter.PrivateEndpointCheckReason? Type2516 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointPromptCaching? Type2517 { get; set; }
+        public global::OpenRouter.PrivateEndpointParameterCheck? Type2517 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointQuantization? Type2518 { get; set; }
+        public global::OpenRouter.PrivateEndpointPromptCaching? Type2518 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointReasoningReturnMechanism? Type2519 { get; set; }
+        public global::OpenRouter.PrivateEndpointQuantization? Type2519 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointResponse? Type2520 { get; set; }
+        public global::OpenRouter.PrivateEndpointReasoningReturnMechanism? Type2520 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointSettingsCompletions? Type2521 { get; set; }
+        public global::OpenRouter.PrivateEndpointResponse? Type2521 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PrivateEndpointSettingsExcludedParameter>? Type2522 { get; set; }
+        public global::OpenRouter.PrivateEndpointSettingsCompletions? Type2522 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointSettingsExcludedParameter? Type2523 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PrivateEndpointSettingsExcludedParameter>? Type2523 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointSettingsInputs? Type2524 { get; set; }
+        public global::OpenRouter.PrivateEndpointSettingsExcludedParameter? Type2524 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointSettingsReasoning? Type2525 { get; set; }
+        public global::OpenRouter.PrivateEndpointSettingsInputs? Type2525 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointSettingsToolChoice? Type2526 { get; set; }
+        public global::OpenRouter.PrivateEndpointSettingsReasoning? Type2526 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointValidation? Type2527 { get; set; }
+        public global::OpenRouter.PrivateEndpointSettingsToolChoice? Type2527 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PrivateEndpointCheck>? Type2528 { get; set; }
+        public global::OpenRouter.PrivateEndpointValidation? Type2528 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PrivateEndpointParameterCheck>? Type2529 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PrivateEndpointCheck>? Type2529 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateEndpointValidationResponse? Type2530 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PrivateEndpointParameterCheck>? Type2530 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PrivateProvider? Type2531 { get; set; }
+        public global::OpenRouter.PrivateEndpointValidationResponse? Type2531 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PromptCacheBreakpointMode? Type2532 { get; set; }
+        public global::OpenRouter.PrivateProvider? Type2532 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PromptCacheOptionsMode? Type2533 { get; set; }
+        public global::OpenRouter.PromptCacheBreakpointMode? Type2533 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderOverloadedResponse? Type2534 { get; set; }
+        public global::OpenRouter.PromptCacheOptionsMode? Type2534 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderOverloadedResponseErrorData? Type2535 { get; set; }
+        public global::OpenRouter.ProviderOverloadedResponse? Type2535 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderPreferencesDataCollection? Type2536 { get; set; }
+        public global::OpenRouter.ProviderOverloadedResponseErrorData? Type2536 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderPreferencesMaxPrice? Type2537 { get; set; }
+        public global::OpenRouter.ProviderPreferencesDataCollection? Type2537 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.Quantization>? Type2538 { get; set; }
+        public global::OpenRouter.ProviderPreferencesMaxPrice? Type2538 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.Quantization? Type2539 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.Quantization>? Type2539 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderResponseProviderName? Type2540 { get; set; }
+        public global::OpenRouter.Quantization? Type2540 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderResponseRoutedServiceTier? Type2541 { get; set; }
+        public global::OpenRouter.ProviderResponseProviderName? Type2541 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfig? Type2542 { get; set; }
+        public global::OpenRouter.ProviderResponseRoutedServiceTier? Type2542 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigVariant2? Type2543 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfig? Type2543 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ProviderRoutingProblem>? Type2544 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigVariant2? Type2544 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblem? Type2545 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ProviderRoutingProblem>? Type2545 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigResponse? Type2546 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblem? Type2546 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant1, global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2>>? Type2547 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigResponse? Type2547 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant1, global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2>? Type2548 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant1, global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2>>? Type2548 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant1? Type2549 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant1, global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2>? Type2549 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant1Type? Type2550 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant1? Type2550 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2? Type2551 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant1Type? Type2551 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2SplitItem>? Type2552 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2? Type2552 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2SplitItem? Type2553 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2SplitItem>? Type2553 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2SplitItemType? Type2554 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2SplitItem? Type2554 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.ProviderRoutingConfigSummaryModelVariant1, global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2>>>? Type2555 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryDefaultItemVariant2SplitItemType? Type2555 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.ProviderRoutingConfigSummaryModelVariant1, global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2>>? Type2556 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.ProviderRoutingConfigSummaryModelVariant1, global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2>>>? Type2556 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.ProviderRoutingConfigSummaryModelVariant1, global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2>? Type2557 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.ProviderRoutingConfigSummaryModelVariant1, global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2>>? Type2557 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryModelVariant1? Type2558 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.ProviderRoutingConfigSummaryModelVariant1, global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2>? Type2558 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryModelVariant1Type? Type2559 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryModelVariant1? Type2559 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2? Type2560 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryModelVariant1Type? Type2560 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2SplitItem>? Type2561 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2? Type2561 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2SplitItem? Type2562 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2SplitItem>? Type2562 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2SplitItemType? Type2563 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2SplitItem? Type2563 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverrides? Type2564 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryModelVariant2SplitItemType? Type2564 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesDefaultAction? Type2565 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverrides? Type2565 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFields? Type2566 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesDefaultAction? Type2566 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFieldsProviderAllowFallbacks? Type2567 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFields? Type2567 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFieldsProviderIgnore? Type2568 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFieldsProviderAllowFallbacks? Type2568 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFieldsProviderOnly? Type2569 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFieldsProviderIgnore? Type2569 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFieldsProviderOrder? Type2570 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFieldsProviderOnly? Type2570 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFieldsProviderSort? Type2571 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFieldsProviderOrder? Type2571 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingListRef? Type2572 { get; set; }
+        public global::OpenRouter.ProviderRoutingConfigSummaryRequestOverridesFieldsProviderSort? Type2572 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingListRefVariant1? Type2573 { get; set; }
+        public global::OpenRouter.ProviderRoutingListRef? Type2573 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingListRefVariant1Level? Type2574 { get; set; }
+        public global::OpenRouter.ProviderRoutingListRefVariant1? Type2574 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingListRefVariant2? Type2575 { get; set; }
+        public global::OpenRouter.ProviderRoutingListRefVariant1Level? Type2575 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingListRefVariant2Level? Type2576 { get; set; }
+        public global::OpenRouter.ProviderRoutingListRefVariant2? Type2576 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant1? Type2577 { get; set; }
+        public global::OpenRouter.ProviderRoutingListRefVariant2Level? Type2577 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant1Code? Type2578 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant1? Type2578 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant1Entry? Type2579 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant1Code? Type2579 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant1EntryType? Type2580 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant1Entry? Type2580 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant2? Type2581 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant1EntryType? Type2581 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant2Code? Type2582 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant2? Type2582 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant2Entry? Type2583 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant2Code? Type2583 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant2EntryType? Type2584 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant2Entry? Type2584 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant3? Type2585 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant2EntryType? Type2585 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant3Code? Type2586 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant3? Type2586 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant3Entry? Type2587 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant3Code? Type2587 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant3EntryType? Type2588 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant3Entry? Type2588 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant4? Type2589 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant3EntryType? Type2589 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant4Code? Type2590 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant4? Type2590 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant5? Type2591 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant4Code? Type2591 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant5Code? Type2592 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant5? Type2592 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant5List? Type2593 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant5Code? Type2593 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderRoutingProblemVariant5ListLevel? Type2594 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant5List? Type2594 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderSortConfigBy? Type2595 { get; set; }
+        public global::OpenRouter.ProviderRoutingProblemVariant5ListLevel? Type2595 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ProviderSortConfigPartition? Type2596 { get; set; }
+        public global::OpenRouter.ProviderSortConfigBy? Type2596 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::OpenRouter.NativeTools>? Type2597 { get; set; }
+        public global::OpenRouter.ProviderSortConfigPartition? Type2597 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PublicServiceTier? Type2598 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::OpenRouter.NativeTools>? Type2598 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolChoiceSupport? Type2599 { get; set; }
+        public global::OpenRouter.PublicServiceTier? Type2599 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PublicZdrEndpoint? Type2600 { get; set; }
+        public global::OpenRouter.ToolChoiceSupport? Type2600 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PublicZdrEndpointVariant2? Type2601 { get; set; }
+        public global::OpenRouter.PublicZdrEndpoint? Type2601 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RangeCapabilityType? Type2602 { get; set; }
+        public global::OpenRouter.PublicZdrEndpointVariant2? Type2602 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RankingsDailyItem? Type2603 { get; set; }
+        public global::OpenRouter.RangeCapabilityType? Type2603 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RankingsDailyMetaVersion? Type2604 { get; set; }
+        public global::OpenRouter.RankingsDailyItem? Type2604 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RankingsDailyResponse? Type2605 { get; set; }
+        public global::OpenRouter.RankingsDailyMetaVersion? Type2605 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.RankingsDailyItem>? Type2606 { get; set; }
+        public global::OpenRouter.RankingsDailyResponse? Type2606 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.BaseReasoningConfig, global::OpenRouter.ReasoningConfigVariant12>? Type2607 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.RankingsDailyItem>? Type2607 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningConfigVariant12? Type2608 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.BaseReasoningConfig, global::OpenRouter.ReasoningConfigVariant12>? Type2608 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningDeadlineItemReason? Type2609 { get; set; }
+        public global::OpenRouter.ReasoningConfigVariant12? Type2609 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningDeadlineItemType? Type2610 { get; set; }
+        public global::OpenRouter.ReasoningDeadlineItemReason? Type2610 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningDeltaEvent? Type2611 { get; set; }
+        public global::OpenRouter.ReasoningDeadlineItemType? Type2611 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningDetailEncryptedType? Type2612 { get; set; }
+        public global::OpenRouter.ReasoningDeltaEvent? Type2612 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningDetailServerToolCallType? Type2613 { get; set; }
+        public global::OpenRouter.ReasoningDetailEncryptedType? Type2613 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningDetailSummaryType? Type2614 { get; set; }
+        public global::OpenRouter.ReasoningDetailServerToolCallType? Type2614 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningDetailTextType? Type2615 { get; set; }
+        public global::OpenRouter.ReasoningDetailSummaryType? Type2615 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningDetailUnionDiscriminator? Type2616 { get; set; }
+        public global::OpenRouter.ReasoningDetailTextType? Type2616 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningDetailUnionDiscriminatorType? Type2617 { get; set; }
+        public global::OpenRouter.ReasoningDetailUnionDiscriminator? Type2617 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningDoneEvent? Type2618 { get; set; }
+        public global::OpenRouter.ReasoningDetailUnionDiscriminatorType? Type2618 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningItemVariant2? Type2619 { get; set; }
+        public global::OpenRouter.ReasoningDoneEvent? Type2619 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningSummaryPartAddedEvent? Type2620 { get; set; }
+        public global::OpenRouter.ReasoningItemVariant2? Type2620 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningSummaryPartDoneEvent? Type2621 { get; set; }
+        public global::OpenRouter.ReasoningSummaryPartAddedEvent? Type2621 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningSummaryTextType? Type2622 { get; set; }
+        public global::OpenRouter.ReasoningSummaryPartDoneEvent? Type2622 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningSummaryTextDeltaEvent? Type2623 { get; set; }
+        public global::OpenRouter.ReasoningSummaryTextType? Type2623 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningSummaryTextDoneEvent? Type2624 { get; set; }
+        public global::OpenRouter.ReasoningSummaryTextDeltaEvent? Type2624 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ReasoningTextContentType? Type2625 { get; set; }
+        public global::OpenRouter.ReasoningSummaryTextDoneEvent? Type2625 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RefusalDeltaEvent? Type2626 { get; set; }
+        public global::OpenRouter.ReasoningTextContentType? Type2626 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RefusalDoneEvent? Type2627 { get; set; }
+        public global::OpenRouter.RefusalDeltaEvent? Type2627 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RequestTimeoutResponse? Type2628 { get; set; }
+        public global::OpenRouter.RefusalDoneEvent? Type2628 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RequestTimeoutResponseErrorData? Type2629 { get; set; }
+        public global::OpenRouter.RequestTimeoutResponse? Type2629 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RerankModel? Type2630 { get; set; }
+        public global::OpenRouter.RequestTimeoutResponseErrorData? Type2630 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RerankModelVariant2? Type2631 { get; set; }
+        public global::OpenRouter.RerankModel? Type2631 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RerankModelsListResponse? Type2632 { get; set; }
+        public global::OpenRouter.RerankModelVariant2? Type2632 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.RerankModelsListResponseVariant2? Type2633 { get; set; }
+        public global::OpenRouter.RerankModelsListResponse? Type2633 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.RerankModel>? Type2634 { get; set; }
+        public global::OpenRouter.RerankModelsListResponseVariant2? Type2634 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponseHealingPluginId? Type2635 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.RerankModel>? Type2635 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponseIncludesEnum? Type2636 { get; set; }
+        public global::OpenRouter.ResponseHealingPluginId? Type2636 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OpenAIResponsesAnnotation>? Type2637 { get; set; }
+        public global::OpenRouter.ResponseIncludesEnum? Type2637 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ResponseOutputTextLogprob>? Type2638 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OpenAIResponsesAnnotation>? Type2638 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponseOutputTextLogprob? Type2639 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ResponseOutputTextLogprob>? Type2639 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ResponseOutputTextLogprobTopLogprob>? Type2640 { get; set; }
+        public global::OpenRouter.ResponseOutputTextLogprob? Type2640 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponseOutputTextLogprobTopLogprob? Type2641 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ResponseOutputTextLogprobTopLogprob>? Type2641 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponseOutputTextType? Type2642 { get; set; }
+        public global::OpenRouter.ResponseOutputTextLogprobTopLogprob? Type2642 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesBadRequestResponse? Type2643 { get; set; }
+        public global::OpenRouter.ResponseOutputTextType? Type2643 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesBadRequestResponseErrorData? Type2644 { get; set; }
+        public global::OpenRouter.ResponsesBadRequestResponse? Type2644 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<int?, string>? Type2645 { get; set; }
+        public global::OpenRouter.ResponsesBadRequestResponseErrorData? Type2645 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesContextManagement? Type2646 { get; set; }
+        public global::OpenRouter.AnyOf<int?, string>? Type2646 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesErrorFieldCode? Type2647 { get; set; }
+        public global::OpenRouter.ResponsesContextManagement? Type2647 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesRequest? Type2648 { get; set; }
+        public global::OpenRouter.ResponsesErrorFieldCode? Type2648 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesRequestAccessPrograms? Type2649 { get; set; }
+        public global::OpenRouter.ResponsesRequest? Type2649 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesRequestAccessProgramsCyber? Type2650 { get; set; }
+        public global::OpenRouter.ResponsesRequestAccessPrograms? Type2650 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ResponsesContextManagement>? Type2651 { get; set; }
+        public global::OpenRouter.ResponsesRequestAccessProgramsCyber? Type2651 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ResponseIncludesEnum>? Type2652 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ResponsesContextManagement>? Type2652 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OutputModalityEnum>? Type2653 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ResponseIncludesEnum>? Type2653 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PluginsItem3>? Type2654 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OutputModalityEnum>? Type2654 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.PluginsItem3? Type2655 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PluginsItem3>? Type2655 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesRequestPluginDiscriminator? Type2656 { get; set; }
+        public global::OpenRouter.PluginsItem3? Type2656 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesRequestPluginDiscriminatorId? Type2657 { get; set; }
+        public global::OpenRouter.ResponsesRequestPluginDiscriminator? Type2657 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesRequestServiceTier? Type2658 { get; set; }
+        public global::OpenRouter.ResponsesRequestPluginDiscriminatorId? Type2658 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.FunctionTool, global::OpenRouter.ResponsesRequestToolVariant1>? Type2659 { get; set; }
+        public global::OpenRouter.ResponsesRequestServiceTier? Type2659 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesRequestToolVariant1? Type2660 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.FunctionTool, global::OpenRouter.ResponsesRequestToolVariant1>? Type2660 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ResponsesRequestToolVariant1AllowedCaller>? Type2661 { get; set; }
+        public global::OpenRouter.ResponsesRequestToolVariant1? Type2661 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesRequestToolVariant1AllowedCaller? Type2662 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ResponsesRequestToolVariant1AllowedCaller>? Type2662 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ResponsesStreamingResponse? Type2663 { get; set; }
+        public global::OpenRouter.ResponsesRequestToolVariant1AllowedCaller? Type2663 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEvents? Type2664 { get; set; }
+        public global::OpenRouter.ResponsesStreamingResponse? Type2664 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ScalarFilterOperator? Type2665 { get; set; }
+        public global::OpenRouter.StreamEvents? Type2665 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ScimGroupMappingRole? Type2666 { get; set; }
+        public global::OpenRouter.ScalarFilterOperator? Type2666 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ScimGroupOptOutPolicyType? Type2667 { get; set; }
+        public global::OpenRouter.ScimGroupMappingRole? Type2667 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ScimGroupPolicyAssignmentResponse? Type2668 { get; set; }
+        public global::OpenRouter.ScimGroupOptOutPolicyType? Type2668 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ScimOrganizationRoleMappingRole? Type2669 { get; set; }
+        public global::OpenRouter.ScimGroupPolicyAssignmentResponse? Type2669 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ScimSyncJobStatus? Type2670 { get; set; }
+        public global::OpenRouter.ScimOrganizationRoleMappingRole? Type2670 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SearchModelsServerToolOpenRouterType? Type2671 { get; set; }
+        public global::OpenRouter.ScimSyncJobStatus? Type2671 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolInputName>? Type2672 { get; set; }
+        public global::OpenRouter.SearchModelsServerToolOpenRouterType? Type2672 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolInputName? Type2673 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolInputName>? Type2673 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolEngine>? Type2674 { get; set; }
+        public global::OpenRouter.ServerToolInputName? Type2674 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolEngine? Type2675 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolEngine>? Type2675 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolNativeSupport? Type2676 { get; set; }
+        public global::OpenRouter.ServerToolEngine? Type2676 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolStatus? Type2677 { get; set; }
+        public global::OpenRouter.ServerToolNativeSupport? Type2677 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolSupportedApiFormat>? Type2678 { get; set; }
+        public global::OpenRouter.ServerToolStatus? Type2678 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolSupportedApiFormat? Type2679 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolSupportedApiFormat>? Type2679 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolDetailsVariant2? Type2680 { get; set; }
+        public global::OpenRouter.ServerToolSupportedApiFormat? Type2680 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.ServerToolNativeSupport, global::OpenRouter.ServerToolDetailsVariant2NativeSupport>? Type2681 { get; set; }
+        public global::OpenRouter.ServerToolDetailsVariant2? Type2681 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolDetailsVariant2NativeSupport? Type2682 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.ServerToolNativeSupport, global::OpenRouter.ServerToolDetailsVariant2NativeSupport>? Type2682 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolNativeModel>? Type2683 { get; set; }
+        public global::OpenRouter.ServerToolDetailsVariant2NativeSupport? Type2683 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolNativeModel? Type2684 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolNativeModel>? Type2684 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolEngineByok? Type2685 { get; set; }
+        public global::OpenRouter.ServerToolNativeModel? Type2685 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolEngineDataRegion>? Type2686 { get; set; }
+        public global::OpenRouter.ServerToolEngineByok? Type2686 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolEngineDataRegion? Type2687 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolEngineDataRegion>? Type2687 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolExecutedBy? Type2688 { get; set; }
+        public global::OpenRouter.ServerToolEngineDataRegion? Type2688 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolPrice>? Type2689 { get; set; }
+        public global::OpenRouter.ServerToolExecutedBy? Type2689 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolPrice? Type2690 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolPrice>? Type2690 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolEnginePricingSource? Type2691 { get; set; }
+        public global::OpenRouter.ServerToolPrice? Type2691 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolInputNameApiFormat>? Type2692 { get; set; }
+        public global::OpenRouter.ServerToolEnginePricingSource? Type2692 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolInputNameApiFormat? Type2693 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolInputNameApiFormat>? Type2693 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolOutputName>? Type2694 { get; set; }
+        public global::OpenRouter.ServerToolInputNameApiFormat? Type2694 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolOutputName? Type2695 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ServerToolOutputName>? Type2695 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServerToolOutputNameApiFormat? Type2696 { get; set; }
+        public global::OpenRouter.ServerToolOutputName? Type2696 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServiceUnavailableResponse? Type2697 { get; set; }
+        public global::OpenRouter.ServerToolOutputNameApiFormat? Type2697 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ServiceUnavailableResponseErrorData? Type2698 { get; set; }
+        public global::OpenRouter.ServiceUnavailableResponse? Type2698 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SessionCostItem? Type2699 { get; set; }
+        public global::OpenRouter.ServiceUnavailableResponseErrorData? Type2699 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SessionCostItemTurnRange? Type2700 { get; set; }
+        public global::OpenRouter.SessionCostItem? Type2700 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SessionCostMeta? Type2701 { get; set; }
+        public global::OpenRouter.SessionCostItemTurnRange? Type2701 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SessionCostMetaVersion? Type2702 { get; set; }
+        public global::OpenRouter.SessionCostMeta? Type2702 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SessionCostResponse? Type2703 { get; set; }
+        public global::OpenRouter.SessionCostMetaVersion? Type2703 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.SessionCostItem>? Type2704 { get; set; }
+        public global::OpenRouter.SessionCostResponse? Type2704 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SetFilterOperator? Type2705 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.SessionCostItem>? Type2705 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallItemAction? Type2706 { get; set; }
+        public global::OpenRouter.SetFilterOperator? Type2706 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallItemType? Type2707 { get; set; }
+        public global::OpenRouter.ShellCallItemAction? Type2707 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OneOf<global::OpenRouter.ShellCallOutputContentOutcomeVariant1, global::OpenRouter.ShellCallOutputContentOutcomeVariant2>? Type2708 { get; set; }
+        public global::OpenRouter.ShellCallItemType? Type2708 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallOutputContentOutcomeVariant1? Type2709 { get; set; }
+        public global::OpenRouter.OneOf<global::OpenRouter.ShellCallOutputContentOutcomeVariant1, global::OpenRouter.ShellCallOutputContentOutcomeVariant2>? Type2709 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallOutputContentOutcomeVariant1Type? Type2710 { get; set; }
+        public global::OpenRouter.ShellCallOutputContentOutcomeVariant1? Type2710 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallOutputContentOutcomeVariant2? Type2711 { get; set; }
+        public global::OpenRouter.ShellCallOutputContentOutcomeVariant1Type? Type2711 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallOutputContentOutcomeVariant2Type? Type2712 { get; set; }
+        public global::OpenRouter.ShellCallOutputContentOutcomeVariant2? Type2712 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ShellCallOutputItemFile>? Type2713 { get; set; }
+        public global::OpenRouter.ShellCallOutputContentOutcomeVariant2Type? Type2713 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallOutputItemFile? Type2714 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ShellCallOutputItemFile>? Type2714 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallOutputItemFileType? Type2715 { get; set; }
+        public global::OpenRouter.ShellCallOutputItemFile? Type2715 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellCallOutputItemType? Type2716 { get; set; }
+        public global::OpenRouter.ShellCallOutputItemFileType? Type2716 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellServerToolType? Type2717 { get; set; }
+        public global::OpenRouter.ShellCallOutputItemType? Type2717 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellServerToolConfig? Type2718 { get; set; }
+        public global::OpenRouter.ShellServerToolType? Type2718 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellServerToolOpenRouterType? Type2719 { get; set; }
+        public global::OpenRouter.ShellServerToolConfig? Type2719 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellServerToolEngine? Type2720 { get; set; }
+        public global::OpenRouter.ShellServerToolOpenRouterType? Type2720 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellServerToolEnvironment? Type2721 { get; set; }
+        public global::OpenRouter.ShellServerToolEngine? Type2721 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellServerToolEnvironmentDiscriminator? Type2722 { get; set; }
+        public global::OpenRouter.ShellServerToolEnvironment? Type2722 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ShellServerToolEnvironmentDiscriminatorType? Type2723 { get; set; }
+        public global::OpenRouter.ShellServerToolEnvironmentDiscriminator? Type2723 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechAudioTrack? Type2724 { get; set; }
+        public global::OpenRouter.ShellServerToolEnvironmentDiscriminatorType? Type2724 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechAudioTrackType? Type2725 { get; set; }
+        public global::OpenRouter.SpeechAudioTrack? Type2725 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechAudioTrackUrl? Type2726 { get; set; }
+        public global::OpenRouter.SpeechAudioTrackType? Type2726 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechAudioTrackUrlType? Type2727 { get; set; }
+        public global::OpenRouter.SpeechAudioTrackUrl? Type2727 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechEnumParameter? Type2728 { get; set; }
+        public global::OpenRouter.SpeechAudioTrackUrlType? Type2728 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechEnumParameterType? Type2729 { get; set; }
+        public global::OpenRouter.SpeechEnumParameter? Type2729 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechGenerationJobResponse? Type2730 { get; set; }
+        public global::OpenRouter.SpeechEnumParameterType? Type2730 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechGenerationJobResponseStatus? Type2731 { get; set; }
+        public global::OpenRouter.SpeechGenerationJobResponse? Type2731 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechGenerationUsage? Type2732 { get; set; }
+        public global::OpenRouter.SpeechGenerationJobResponseStatus? Type2732 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInput? Type2733 { get; set; }
+        public global::OpenRouter.SpeechGenerationUsage? Type2733 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechTurn>? Type2734 { get; set; }
+        public global::OpenRouter.SpeechInput? Type2734 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechTurn? Type2735 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechTurn>? Type2735 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModality? Type2736 { get; set; }
+        public global::OpenRouter.SpeechTurn? Type2736 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant1? Type2737 { get; set; }
+        public global::OpenRouter.SpeechInputModality? Type2737 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant1Turns? Type2738 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant1? Type2738 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant1Type? Type2739 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant1Turns? Type2739 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant2? Type2740 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant1Type? Type2740 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant2SupportedInputs? Type2741 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant2? Type2741 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechReferenceCount? Type2742 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant2SupportedInputs? Type2742 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant2Type? Type2743 { get; set; }
+        public global::OpenRouter.SpeechReferenceCount? Type2743 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant3? Type2744 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant2Type? Type2744 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant3SupportedInputs? Type2745 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant3? Type2745 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant3SupportedInputsAudio? Type2746 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant3SupportedInputs? Type2746 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant3Type? Type2747 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant3SupportedInputsAudio? Type2747 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant4? Type2748 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant3Type? Type2748 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant4SupportedInputs? Type2749 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant4? Type2749 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputModalityVariant4Type? Type2750 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant4SupportedInputs? Type2750 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReference? Type2751 { get; set; }
+        public global::OpenRouter.SpeechInputModalityVariant4Type? Type2751 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceAudio? Type2752 { get; set; }
+        public global::OpenRouter.SpeechInputReference? Type2752 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceText? Type2753 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceAudio? Type2753 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceImage? Type2754 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceText? Type2754 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceVideo? Type2755 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceImage? Type2755 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceDiscriminator? Type2756 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceVideo? Type2756 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceDiscriminatorType? Type2757 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceDiscriminator? Type2757 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceAudioInput? Type2758 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceDiscriminatorType? Type2758 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceAudioType? Type2759 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceAudioInput? Type2759 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceImageInput? Type2760 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceAudioType? Type2760 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceImageType? Type2761 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceImageInput? Type2761 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceTextType? Type2762 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceImageType? Type2762 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceVideoType? Type2763 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceTextType? Type2763 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechInputReferenceVideoInput? Type2764 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceVideoType? Type2764 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechModelEndpoint? Type2765 { get; set; }
+        public global::OpenRouter.SpeechInputReferenceVideoInput? Type2765 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechInputModality>? Type2766 { get; set; }
+        public global::OpenRouter.SpeechModelEndpoint? Type2766 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechOutputModality>? Type2767 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechInputModality>? Type2767 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechOutputModality? Type2768 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechOutputModality>? Type2768 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechModelResponse? Type2769 { get; set; }
+        public global::OpenRouter.SpeechOutputModality? Type2769 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechModelEndpoint>? Type2770 { get; set; }
+        public global::OpenRouter.SpeechModelResponse? Type2770 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechModelsListResponse? Type2771 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechModelEndpoint>? Type2771 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechModelResponse>? Type2772 { get; set; }
+        public global::OpenRouter.SpeechModelsListResponse? Type2772 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechSupportedParameters? Type2773 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechModelResponse>? Type2773 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechOutputModalityType? Type2774 { get; set; }
+        public global::OpenRouter.SpeechSupportedParameters? Type2774 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechRangeParameter? Type2775 { get; set; }
+        public global::OpenRouter.SpeechOutputModalityType? Type2775 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechRangeParameterType? Type2776 { get; set; }
+        public global::OpenRouter.SpeechRangeParameter? Type2776 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechReferenceCountType? Type2777 { get; set; }
+        public global::OpenRouter.SpeechRangeParameterType? Type2777 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechRequest? Type2778 { get; set; }
+        public global::OpenRouter.SpeechReferenceCountType? Type2778 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechInputReference>? Type2779 { get; set; }
+        public global::OpenRouter.SpeechRequest? Type2779 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechRequestOutputDelivery? Type2780 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechInputReference>? Type2780 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechRequestProvider? Type2781 { get; set; }
+        public global::OpenRouter.SpeechRequestOutputDelivery? Type2781 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechRequestProviderDataCollection? Type2782 { get; set; }
+        public global::OpenRouter.SpeechRequestProvider? Type2782 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechRequestResponseFormat? Type2783 { get; set; }
+        public global::OpenRouter.SpeechRequestProviderDataCollection? Type2783 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechRequestStreamFormat? Type2784 { get; set; }
+        public global::OpenRouter.SpeechRequestResponseFormat? Type2784 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechRequestTimestampGranularitie>? Type2785 { get; set; }
+        public global::OpenRouter.SpeechRequestStreamFormat? Type2785 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechRequestTimestampGranularitie? Type2786 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechRequestTimestampGranularitie>? Type2786 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechSeparatedTracksResponse? Type2787 { get; set; }
+        public global::OpenRouter.SpeechRequestTimestampGranularitie? Type2787 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.SpeechAudioTrack, global::OpenRouter.SpeechAudioTrackUrl>>? Type2788 { get; set; }
+        public global::OpenRouter.SpeechSeparatedTracksResponse? Type2788 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.SpeechAudioTrack, global::OpenRouter.SpeechAudioTrackUrl>? Type2789 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.SpeechAudioTrack, global::OpenRouter.SpeechAudioTrackUrl>>? Type2789 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechSignedUrlResponse? Type2790 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.SpeechAudioTrack, global::OpenRouter.SpeechAudioTrackUrl>? Type2790 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechUnknownParameter? Type2791 { get; set; }
+        public global::OpenRouter.SpeechSignedUrlResponse? Type2791 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.SpeechUnknownParameter, object>? Type2792 { get; set; }
+        public global::OpenRouter.SpeechUnknownParameter? Type2792 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.SpeechEnumParameter, object>? Type2793 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.SpeechUnknownParameter, object>? Type2793 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechVoiceParameter? Type2794 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.SpeechEnumParameter, object>? Type2794 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechTimedAudioResponse? Type2795 { get; set; }
+        public global::OpenRouter.SpeechVoiceParameter? Type2795 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechTimestamp>? Type2796 { get; set; }
+        public global::OpenRouter.SpeechTimedAudioResponse? Type2796 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechTimestamp? Type2797 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.SpeechTimestamp>? Type2797 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechTimedUrlResponse? Type2798 { get; set; }
+        public global::OpenRouter.SpeechTimestamp? Type2798 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechTimedUrlResponseVariant2? Type2799 { get; set; }
+        public global::OpenRouter.SpeechTimedUrlResponse? Type2799 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechUnknownParameterType? Type2800 { get; set; }
+        public global::OpenRouter.SpeechTimedUrlResponseVariant2? Type2800 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechVoiceParameterReferences? Type2801 { get; set; }
+        public global::OpenRouter.SpeechUnknownParameterType? Type2801 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SpeechVoiceParameterType? Type2802 { get; set; }
+        public global::OpenRouter.SpeechVoiceParameterReferences? Type2802 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenCondition? Type2803 { get; set; }
+        public global::OpenRouter.SpeechVoiceParameterType? Type2803 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenStepCountIs? Type2804 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenCondition? Type2804 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenHasToolCall? Type2805 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenStepCountIs? Type2805 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenMaxTokensUsed? Type2806 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenHasToolCall? Type2806 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenMaxCost? Type2807 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenMaxTokensUsed? Type2807 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenFinishReasonIs? Type2808 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenMaxCost? Type2808 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenConditionDiscriminator? Type2809 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenFinishReasonIs? Type2809 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenConditionDiscriminatorType? Type2810 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenConditionDiscriminator? Type2810 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenFinishReasonIsType? Type2811 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenConditionDiscriminatorType? Type2811 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenHasToolCallType? Type2812 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenFinishReasonIsType? Type2812 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenMaxCostType? Type2813 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenHasToolCallType? Type2813 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenMaxTokensUsedType? Type2814 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenMaxCostType? Type2814 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StopServerToolsWhenStepCountIsType? Type2815 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenMaxTokensUsedType? Type2815 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<string, global::OpenRouter.InputText, global::OpenRouter.InputImage, global::OpenRouter.InputFile>? Type2816 { get; set; }
+        public global::OpenRouter.StopServerToolsWhenStepCountIsType? Type2816 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsResponseCompleted? Type2817 { get; set; }
+        public global::OpenRouter.AnyOf<string, global::OpenRouter.InputText, global::OpenRouter.InputImage, global::OpenRouter.InputFile>? Type2817 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsResponseIncomplete? Type2818 { get; set; }
+        public global::OpenRouter.StreamEventsResponseCompleted? Type2818 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsResponseFailed? Type2819 { get; set; }
+        public global::OpenRouter.StreamEventsResponseIncomplete? Type2819 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsResponseOutputItemAdded? Type2820 { get; set; }
+        public global::OpenRouter.StreamEventsResponseFailed? Type2820 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsResponseOutputItemDone? Type2821 { get; set; }
+        public global::OpenRouter.StreamEventsResponseOutputItemAdded? Type2821 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TextDeltaEvent? Type2822 { get; set; }
+        public global::OpenRouter.StreamEventsResponseOutputItemDone? Type2822 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TextDoneEvent? Type2823 { get; set; }
+        public global::OpenRouter.TextDeltaEvent? Type2823 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchCallInProgressEvent? Type2824 { get; set; }
+        public global::OpenRouter.TextDoneEvent? Type2824 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchCallSearchingEvent? Type2825 { get; set; }
+        public global::OpenRouter.WebSearchCallInProgressEvent? Type2825 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchCallCompletedEvent? Type2826 { get; set; }
+        public global::OpenRouter.WebSearchCallSearchingEvent? Type2826 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsDiscriminator? Type2827 { get; set; }
+        public global::OpenRouter.WebSearchCallCompletedEvent? Type2827 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsDiscriminatorType? Type2828 { get; set; }
+        public global::OpenRouter.StreamEventsDiscriminator? Type2828 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsResponseCompletedVariant2? Type2829 { get; set; }
+        public global::OpenRouter.StreamEventsDiscriminatorType? Type2829 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsResponseFailedVariant2? Type2830 { get; set; }
+        public global::OpenRouter.StreamEventsResponseCompletedVariant2? Type2830 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsResponseIncompleteVariant2? Type2831 { get; set; }
+        public global::OpenRouter.StreamEventsResponseFailedVariant2? Type2831 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsResponseOutputItemAddedVariant2? Type2832 { get; set; }
+        public global::OpenRouter.StreamEventsResponseIncompleteVariant2? Type2832 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamEventsResponseOutputItemDoneVariant2? Type2833 { get; set; }
+        public global::OpenRouter.StreamEventsResponseOutputItemAddedVariant2? Type2833 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamLogprob? Type2834 { get; set; }
+        public global::OpenRouter.StreamEventsResponseOutputItemDoneVariant2? Type2834 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamLogprobVariant2? Type2835 { get; set; }
+        public global::OpenRouter.StreamLogprob? Type2835 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.StreamLogprobTopLogprob>? Type2836 { get; set; }
+        public global::OpenRouter.StreamLogprobVariant2? Type2836 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.StreamLogprobTopLogprob? Type2837 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.StreamLogprobTopLogprob>? Type2837 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTEntity? Type2838 { get; set; }
+        public global::OpenRouter.StreamLogprobTopLogprob? Type2838 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTInlineInputAudio? Type2839 { get; set; }
+        public global::OpenRouter.STTEntity? Type2839 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTInputAudio? Type2840 { get; set; }
+        public global::OpenRouter.STTInlineInputAudio? Type2840 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTUrlInputAudio? Type2841 { get; set; }
+        public global::OpenRouter.STTInputAudio? Type2841 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTRequest? Type2842 { get; set; }
+        public global::OpenRouter.STTUrlInputAudio? Type2842 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTRequestProvider? Type2843 { get; set; }
+        public global::OpenRouter.STTRequest? Type2843 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTRequestProviderDataCollection? Type2844 { get; set; }
+        public global::OpenRouter.STTRequestProvider? Type2844 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTRequestResponseFormat? Type2845 { get; set; }
+        public global::OpenRouter.STTRequestProviderDataCollection? Type2845 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.STTTimestampGranularity>? Type2846 { get; set; }
+        public global::OpenRouter.STTRequestResponseFormat? Type2846 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTTimestampGranularity? Type2847 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.STTTimestampGranularity>? Type2847 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.STTEntity>? Type2848 { get; set; }
+        public global::OpenRouter.STTTimestampGranularity? Type2848 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.STTSegment>? Type2849 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.STTEntity>? Type2849 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTSegment? Type2850 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.STTSegment>? Type2850 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTUsage? Type2851 { get; set; }
+        public global::OpenRouter.STTSegment? Type2851 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.STTWord>? Type2852 { get; set; }
+        public global::OpenRouter.STTUsage? Type2852 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTWord? Type2853 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.STTWord>? Type2853 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.STTWordType? Type2854 { get; set; }
+        public global::OpenRouter.STTWord? Type2854 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SubagentNestedTool? Type2855 { get; set; }
+        public global::OpenRouter.STTWordType? Type2855 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SubagentReasoning? Type2856 { get; set; }
+        public global::OpenRouter.SubagentNestedTool? Type2856 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SubagentReasoningEffort? Type2857 { get; set; }
+        public global::OpenRouter.SubagentReasoning? Type2857 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SubagentServerToolConfig? Type2858 { get; set; }
+        public global::OpenRouter.SubagentReasoningEffort? Type2858 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SubagentServerToolOpenRouterType? Type2859 { get; set; }
+        public global::OpenRouter.SubagentServerToolConfig? Type2859 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.SubagentNestedTool>? Type2860 { get; set; }
+        public global::OpenRouter.SubagentServerToolOpenRouterType? Type2860 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SubmitGenerationFeedbackRequest? Type2861 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.SubagentNestedTool>? Type2861 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SubmitGenerationFeedbackRequestCategory? Type2862 { get; set; }
+        public global::OpenRouter.SubmitGenerationFeedbackRequest? Type2862 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SubmitGenerationFeedbackResponse? Type2863 { get; set; }
+        public global::OpenRouter.SubmitGenerationFeedbackRequestCategory? Type2863 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SubmitGenerationFeedbackResponseData? Type2864 { get; set; }
+        public global::OpenRouter.SubmitGenerationFeedbackResponse? Type2864 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SwitchyardRouterPluginAlgorithm? Type2865 { get; set; }
+        public global::OpenRouter.SubmitGenerationFeedbackResponseData? Type2865 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.SwitchyardRouterPluginId? Type2866 { get; set; }
+        public global::OpenRouter.SwitchyardRouterPluginAlgorithm? Type2866 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TaskClassificationItem? Type2867 { get; set; }
+        public global::OpenRouter.SwitchyardRouterPluginId? Type2867 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.TaskClassificationModel>? Type2868 { get; set; }
+        public global::OpenRouter.TaskClassificationItem? Type2868 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TaskClassificationModel? Type2869 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.TaskClassificationModel>? Type2869 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TaskClassificationMacroCategory? Type2870 { get; set; }
+        public global::OpenRouter.TaskClassificationModel? Type2870 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TaskClassificationResponse? Type2871 { get; set; }
+        public global::OpenRouter.TaskClassificationMacroCategory? Type2871 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TaskClassificationResponseData? Type2872 { get; set; }
+        public global::OpenRouter.TaskClassificationResponse? Type2872 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.TaskClassificationItem>? Type2873 { get; set; }
+        public global::OpenRouter.TaskClassificationResponseData? Type2873 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.TaskClassificationMacroCategory>? Type2874 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.TaskClassificationItem>? Type2874 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TextConfigVerbosity? Type2875 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.TaskClassificationMacroCategory>? Type2875 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TextDeltaEventVariant2? Type2876 { get; set; }
+        public global::OpenRouter.TextConfigVerbosity? Type2876 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.StreamLogprob>? Type2877 { get; set; }
+        public global::OpenRouter.TextDeltaEventVariant2? Type2877 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TextDoneEventVariant2? Type2878 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.StreamLogprob>? Type2878 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TextExtendedConfigVariant2? Type2879 { get; set; }
+        public global::OpenRouter.TextDoneEventVariant2? Type2879 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TextExtendedConfigVariant2Verbosity? Type2880 { get; set; }
+        public global::OpenRouter.TextExtendedConfigVariant2? Type2880 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TokenExchangeRequest? Type2881 { get; set; }
+        public global::OpenRouter.TextExtendedConfigVariant2Verbosity? Type2881 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TokenExchangeRequestGrantType? Type2882 { get; set; }
+        public global::OpenRouter.TokenExchangeRequest? Type2882 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TokenExchangeRequestRequestedTokenType? Type2883 { get; set; }
+        public global::OpenRouter.TokenExchangeRequestGrantType? Type2883 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TokenExchangeRequestScope? Type2884 { get; set; }
+        public global::OpenRouter.TokenExchangeRequestRequestedTokenType? Type2884 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TokenExchangeRequestSubjectTokenType? Type2885 { get; set; }
+        public global::OpenRouter.TokenExchangeRequestScope? Type2885 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TokenExchangeResponse? Type2886 { get; set; }
+        public global::OpenRouter.TokenExchangeRequestSubjectTokenType? Type2886 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TokenExchangeResponseIssuedTokenType? Type2887 { get; set; }
+        public global::OpenRouter.TokenExchangeResponse? Type2887 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TokenExchangeResponseTokenType? Type2888 { get; set; }
+        public global::OpenRouter.TokenExchangeResponseIssuedTokenType? Type2888 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.ToolChoiceAllowedModeVariant1?, global::OpenRouter.ToolChoiceAllowedModeVariant2?>? Type2889 { get; set; }
+        public global::OpenRouter.TokenExchangeResponseTokenType? Type2889 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolChoiceAllowedModeVariant1? Type2890 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.ToolChoiceAllowedModeVariant1?, global::OpenRouter.ToolChoiceAllowedModeVariant2?>? Type2890 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolChoiceAllowedModeVariant2? Type2891 { get; set; }
+        public global::OpenRouter.ToolChoiceAllowedModeVariant1? Type2891 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolChoiceAllowedType? Type2892 { get; set; }
+        public global::OpenRouter.ToolChoiceAllowedModeVariant2? Type2892 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolChoiceMcpType? Type2893 { get; set; }
+        public global::OpenRouter.ToolChoiceAllowedType? Type2893 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchCallItemExecution? Type2894 { get; set; }
+        public global::OpenRouter.ToolChoiceMcpType? Type2894 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchCallItemStatus? Type2895 { get; set; }
+        public global::OpenRouter.ToolSearchCallItemExecution? Type2895 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchCallItemType? Type2896 { get; set; }
+        public global::OpenRouter.ToolSearchCallItemStatus? Type2896 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchOutputItemExecution? Type2897 { get; set; }
+        public global::OpenRouter.ToolSearchCallItemType? Type2897 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchOutputItemStatus? Type2898 { get; set; }
+        public global::OpenRouter.ToolSearchOutputItemExecution? Type2898 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.FunctionTool, global::OpenRouter.ToolSearchOutputItemTool>? Type2899 { get; set; }
+        public global::OpenRouter.ToolSearchOutputItemStatus? Type2899 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchOutputItemTool? Type2900 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.FunctionTool, global::OpenRouter.ToolSearchOutputItemTool>? Type2900 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ToolSearchOutputItemToolAllowedCaller>? Type2901 { get; set; }
+        public global::OpenRouter.ToolSearchOutputItemTool? Type2901 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchOutputItemToolAllowedCaller? Type2902 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ToolSearchOutputItemToolAllowedCaller>? Type2902 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchOutputItemTool2? Type2903 { get; set; }
+        public global::OpenRouter.ToolSearchOutputItemToolAllowedCaller? Type2903 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchOutputItemType? Type2904 { get; set; }
+        public global::OpenRouter.ToolSearchOutputItemTool2? Type2904 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchServerToolConfig? Type2905 { get; set; }
+        public global::OpenRouter.ToolSearchOutputItemType? Type2905 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ToolSearchServerToolType? Type2906 { get; set; }
+        public global::OpenRouter.ToolSearchServerToolConfig? Type2906 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TooManyRequestsResponse? Type2907 { get; set; }
+        public global::OpenRouter.ToolSearchServerToolType? Type2907 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TooManyRequestsResponseErrorData? Type2908 { get; set; }
+        public global::OpenRouter.TooManyRequestsResponse? Type2908 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TranscriptionModel? Type2909 { get; set; }
+        public global::OpenRouter.TooManyRequestsResponseErrorData? Type2909 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.TranscriptionModelEndpoint>? Type2910 { get; set; }
+        public global::OpenRouter.TranscriptionModel? Type2910 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TranscriptionModelEndpoint? Type2911 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.TranscriptionModelEndpoint>? Type2911 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.TranscriptionModelsListResponse? Type2912 { get; set; }
+        public global::OpenRouter.TranscriptionModelEndpoint? Type2912 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.TranscriptionModel>? Type2913 { get; set; }
+        public global::OpenRouter.TranscriptionModelsListResponse? Type2913 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnauthorizedResponse? Type2914 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.TranscriptionModel>? Type2914 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnauthorizedResponseErrorData? Type2915 { get; set; }
+        public global::OpenRouter.UnauthorizedResponse? Type2915 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarkPricing? Type2916 { get; set; }
+        public global::OpenRouter.UnauthorizedResponseErrorData? Type2916 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksAAItem? Type2917 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarkPricing? Type2917 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksAAItemSource? Type2918 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksAAItem? Type2918 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksDAItem? Type2919 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksAAItemSource? Type2919 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksDAItemSource? Type2920 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksDAItem? Type2920 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksDAItemTournamentStats? Type2921 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksDAItemSource? Type2921 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksMeta? Type2922 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksDAItemTournamentStats? Type2922 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksMetaSource? Type2923 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksMeta? Type2923 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksMetaVersion? Type2924 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksMetaSource? Type2924 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksORItem? Type2925 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksMetaVersion? Type2925 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksORItemBenchmarkType? Type2926 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksORItem? Type2926 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksORItemSource? Type2927 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksORItemBenchmarkType? Type2927 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksResponse? Type2928 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksORItemSource? Type2928 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.OneOf<global::OpenRouter.UnifiedBenchmarksAAItem, global::OpenRouter.UnifiedBenchmarksDAItem, global::OpenRouter.UnifiedBenchmarksORItem, global::OpenRouter.UnifiedBenchmarksSearchItem>>? Type2929 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksResponse? Type2929 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.OneOf<global::OpenRouter.UnifiedBenchmarksAAItem, global::OpenRouter.UnifiedBenchmarksDAItem, global::OpenRouter.UnifiedBenchmarksORItem, global::OpenRouter.UnifiedBenchmarksSearchItem>? Type2930 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.OneOf<global::OpenRouter.UnifiedBenchmarksAAItem, global::OpenRouter.UnifiedBenchmarksDAItem, global::OpenRouter.UnifiedBenchmarksORItem, global::OpenRouter.UnifiedBenchmarksSearchItem>>? Type2930 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksSearchItem? Type2931 { get; set; }
+        public global::OpenRouter.OneOf<global::OpenRouter.UnifiedBenchmarksAAItem, global::OpenRouter.UnifiedBenchmarksDAItem, global::OpenRouter.UnifiedBenchmarksORItem, global::OpenRouter.UnifiedBenchmarksSearchItem>? Type2931 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksSearchItemBenchmarkType? Type2932 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksSearchItem? Type2932 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksSearchItemPrimaryMetric? Type2933 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksSearchItemBenchmarkType? Type2933 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksSearchRunConfig? Type2934 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksSearchItemPrimaryMetric? Type2934 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksSearchItemSearchSurface? Type2935 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksSearchRunConfig? Type2935 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnifiedBenchmarksSearchItemSource? Type2936 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksSearchItemSearchSurface? Type2936 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnprocessableEntityResponse? Type2937 { get; set; }
+        public global::OpenRouter.UnifiedBenchmarksSearchItemSource? Type2937 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UnprocessableEntityResponseErrorData? Type2938 { get; set; }
+        public global::OpenRouter.UnprocessableEntityResponse? Type2938 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateBudgetGuardrailPolicyRequest? Type2939 { get; set; }
+        public global::OpenRouter.UnprocessableEntityResponseErrorData? Type2939 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateBYOKKeyRequest? Type2940 { get; set; }
+        public global::OpenRouter.UpdateBudgetGuardrailPolicyRequest? Type2940 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateBYOKKeyRequestDeclaredRegion? Type2941 { get; set; }
+        public global::OpenRouter.UpdateBYOKKeyRequest? Type2941 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateBYOKKeyResponse? Type2942 { get; set; }
+        public global::OpenRouter.UpdateBYOKKeyRequestDeclaredRegion? Type2942 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateCapacityGuardrailPolicyRequest? Type2943 { get; set; }
+        public global::OpenRouter.UpdateBYOKKeyResponse? Type2943 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateExternalUserRequest? Type2944 { get; set; }
+        public global::OpenRouter.UpdateCapacityGuardrailPolicyRequest? Type2944 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateGuardrailRequest? Type2945 { get; set; }
+        public global::OpenRouter.UpdateExternalUserRequest? Type2945 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateGuardrailResponse? Type2946 { get; set; }
+        public global::OpenRouter.UpdateGuardrailRequest? Type2946 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateModelAvailabilityGuardrailPolicyRequest? Type2947 { get; set; }
+        public global::OpenRouter.UpdateGuardrailResponse? Type2947 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateModerationGuardrailPolicyRequest? Type2948 { get; set; }
+        public global::OpenRouter.UpdateModelAvailabilityGuardrailPolicyRequest? Type2948 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateObservabilityDestinationRequest? Type2949 { get; set; }
+        public global::OpenRouter.UpdateModerationGuardrailPolicyRequest? Type2949 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.ObservabilityFilterRulesConfigNullable, object>? Type2950 { get; set; }
+        public global::OpenRouter.UpdateObservabilityDestinationRequest? Type2950 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateObservabilityDestinationResponse? Type2951 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.ObservabilityFilterRulesConfigNullable, object>? Type2951 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateOrganizationSettingsRequest? Type2952 { get; set; }
+        public global::OpenRouter.UpdateObservabilityDestinationResponse? Type2952 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdatePrivateEndpointPromptCaching? Type2953 { get; set; }
+        public global::OpenRouter.UpdateOrganizationSettingsRequest? Type2953 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdatePrivateEndpointRequest? Type2954 { get; set; }
+        public global::OpenRouter.UpdatePrivateEndpointPromptCaching? Type2954 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdatePrivateEndpointRequestDeclaredRegion? Type2955 { get; set; }
+        public global::OpenRouter.UpdatePrivateEndpointRequest? Type2955 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.PrivateEndpointPricing, object>? Type2956 { get; set; }
+        public global::OpenRouter.UpdatePrivateEndpointRequestDeclaredRegion? Type2956 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.UpdatePrivateEndpointSettingsRequest, object>? Type2957 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.PrivateEndpointPricing, object>? Type2957 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdatePrivateEndpointSettingsRequestCompletions? Type2958 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.UpdatePrivateEndpointSettingsRequest, object>? Type2958 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.UpdatePrivateEndpointSettingsRequestExcludedParameter>? Type2959 { get; set; }
+        public global::OpenRouter.UpdatePrivateEndpointSettingsRequestCompletions? Type2959 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdatePrivateEndpointSettingsRequestExcludedParameter? Type2960 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.UpdatePrivateEndpointSettingsRequestExcludedParameter>? Type2960 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdatePrivateEndpointSettingsRequestInputs? Type2961 { get; set; }
+        public global::OpenRouter.UpdatePrivateEndpointSettingsRequestExcludedParameter? Type2961 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdatePrivateEndpointSettingsRequestReasoning? Type2962 { get; set; }
+        public global::OpenRouter.UpdatePrivateEndpointSettingsRequestInputs? Type2962 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdatePrivateEndpointSettingsRequestToolChoice? Type2963 { get; set; }
+        public global::OpenRouter.UpdatePrivateEndpointSettingsRequestReasoning? Type2963 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdatePrivateProviderRequest? Type2964 { get; set; }
+        public global::OpenRouter.UpdatePrivateEndpointSettingsRequestToolChoice? Type2964 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequest? Type2965 { get; set; }
+        public global::OpenRouter.UpdatePrivateProviderRequest? Type2965 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant1, global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant2>? Type2966 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequest? Type2966 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant1? Type2967 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant1, global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant2>? Type2967 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant1Type? Type2968 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant1? Type2968 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant2? Type2969 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant1Type? Type2969 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant2SplitItem>? Type2970 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant2? Type2970 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant2SplitItem? Type2971 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant2SplitItem>? Type2971 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant2SplitItemType? Type2972 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant2SplitItem? Type2972 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant1, global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2>>? Type2973 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestDefaultItemVariant2SplitItemType? Type2973 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant1, global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2>? Type2974 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant1, global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2>>? Type2974 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant1? Type2975 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant1, global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2>? Type2975 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant1Type? Type2976 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant1? Type2976 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2? Type2977 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant1Type? Type2977 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2SplitItem>? Type2978 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2? Type2978 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2SplitItem? Type2979 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2SplitItem>? Type2979 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2SplitItemType? Type2980 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2SplitItem? Type2980 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverrides? Type2981 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestModelVariant2SplitItemType? Type2981 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesDefaultAction? Type2982 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverrides? Type2982 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFields? Type2983 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesDefaultAction? Type2983 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFieldsProviderAllowFallbacks? Type2984 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFields? Type2984 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFieldsProviderIgnore? Type2985 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFieldsProviderAllowFallbacks? Type2985 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFieldsProviderOnly? Type2986 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFieldsProviderIgnore? Type2986 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFieldsProviderOrder? Type2987 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFieldsProviderOnly? Type2987 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFieldsProviderSort? Type2988 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFieldsProviderOrder? Type2988 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateScimGroupMappingRequest? Type2989 { get; set; }
+        public global::OpenRouter.UpdateProviderRoutingConfigRequestRequestOverridesFieldsProviderSort? Type2989 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateScimGroupMappingRequestRole? Type2990 { get; set; }
+        public global::OpenRouter.UpdateScimGroupMappingRequest? Type2990 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateScimGroupMappingResponse? Type2991 { get; set; }
+        public global::OpenRouter.UpdateScimGroupMappingRequestRole? Type2991 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateScimGroupPolicyAssignmentRequest? Type2992 { get; set; }
+        public global::OpenRouter.UpdateScimGroupMappingResponse? Type2992 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateWorkspaceRequest? Type2993 { get; set; }
+        public global::OpenRouter.UpdateScimGroupPolicyAssignmentRequest? Type2993 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateWorkspaceRequestDisabledServerTool>? Type2994 { get; set; }
+        public global::OpenRouter.UpdateWorkspaceRequest? Type2994 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateWorkspaceRequestDisabledServerTool? Type2995 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateWorkspaceRequestDisabledServerTool>? Type2995 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateWorkspaceResponse? Type2996 { get; set; }
+        public global::OpenRouter.UpdateWorkspaceRequestDisabledServerTool? Type2996 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpsertWorkspaceBudgetRequest? Type2997 { get; set; }
+        public global::OpenRouter.UpdateWorkspaceResponse? Type2997 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpsertWorkspaceBudgetResponse? Type2998 { get; set; }
+        public global::OpenRouter.UpsertWorkspaceBudgetRequest? Type2998 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.URLCitationType? Type2999 { get; set; }
+        public global::OpenRouter.UpsertWorkspaceBudgetResponse? Type2999 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UsageVariant12? Type3000 { get; set; }
+        public global::OpenRouter.URLCitationType? Type3000 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UsageVariant1CostDetails? Type3001 { get; set; }
+        public global::OpenRouter.UsageVariant12? Type3001 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ValidatePrivateEndpointRequest? Type3002 { get; set; }
+        public global::OpenRouter.UsageVariant1CostDetails? Type3002 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultEffectiveSecret? Type3003 { get; set; }
+        public global::OpenRouter.ValidatePrivateEndpointRequest? Type3003 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultEffectiveSecretScope? Type3004 { get; set; }
+        public global::OpenRouter.VaultEffectiveSecret? Type3004 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultEffectiveSecretListResponse? Type3005 { get; set; }
+        public global::OpenRouter.VaultEffectiveSecretScope? Type3005 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultEffectiveSecret>? Type3006 { get; set; }
+        public global::OpenRouter.VaultEffectiveSecretListResponse? Type3006 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTable? Type3007 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultEffectiveSecret>? Type3007 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableCustomOrigin>? Type3008 { get; set; }
+        public global::OpenRouter.VaultRoutingTable? Type3008 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableCustomOrigin? Type3009 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableCustomOrigin>? Type3009 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableCustomOriginStatus? Type3010 { get; set; }
+        public global::OpenRouter.VaultRoutingTableCustomOrigin? Type3010 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableCustomOriginStatusState? Type3011 { get; set; }
+        public global::OpenRouter.VaultRoutingTableCustomOriginStatus? Type3011 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithub? Type3012 { get; set; }
+        public global::OpenRouter.VaultRoutingTableCustomOriginStatusState? Type3012 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableGithubApp>? Type3013 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithub? Type3013 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubApp? Type3014 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableGithubApp>? Type3014 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableGithubAppInstallation>? Type3015 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubApp? Type3015 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubAppInstallation? Type3016 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableGithubAppInstallation>? Type3016 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubAppInstallationAccountType? Type3017 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubAppInstallation? Type3017 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubAppInstallationCoverage? Type3018 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubAppInstallationAccountType? Type3018 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubAppInstallationCoverageSelection? Type3019 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubAppInstallationCoverage? Type3019 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubAppInstallationShadowedBy? Type3020 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubAppInstallationCoverageSelection? Type3020 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableGithubAppMemberLink>? Type3021 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubAppInstallationShadowedBy? Type3021 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubAppMemberLink? Type3022 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableGithubAppMemberLink>? Type3022 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubAppMemberLinkVia? Type3023 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubAppMemberLink? Type3023 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubAppScope? Type3024 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubAppMemberLinkVia? Type3024 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableGithubToken>? Type3025 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubAppScope? Type3025 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubToken? Type3026 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableGithubToken>? Type3026 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGithubTokenScope? Type3027 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubToken? Type3027 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGoogle? Type3028 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGithubTokenScope? Type3028 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableGoogleAccount>? Type3029 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGoogle? Type3029 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGoogleAccount? Type3030 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableGoogleAccount>? Type3030 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableGoogleAccountScope? Type3031 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGoogleAccount? Type3031 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableHostRule>? Type3032 { get; set; }
+        public global::OpenRouter.VaultRoutingTableGoogleAccountScope? Type3032 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableHostRule? Type3033 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableHostRule>? Type3033 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableMcpOrigin>? Type3034 { get; set; }
+        public global::OpenRouter.VaultRoutingTableHostRule? Type3034 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableMcpOrigin? Type3035 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableMcpOrigin>? Type3035 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableMcpOriginRoute>? Type3036 { get; set; }
+        public global::OpenRouter.VaultRoutingTableMcpOrigin? Type3036 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableMcpOriginRoute? Type3037 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableMcpOriginRoute>? Type3037 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableMcpOriginStatus? Type3038 { get; set; }
+        public global::OpenRouter.VaultRoutingTableMcpOriginRoute? Type3038 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableMcpOriginStatusState? Type3039 { get; set; }
+        public global::OpenRouter.VaultRoutingTableMcpOriginStatus? Type3039 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableSecret>? Type3040 { get; set; }
+        public global::OpenRouter.VaultRoutingTableMcpOriginStatusState? Type3040 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableSecret? Type3041 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableSecret>? Type3041 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableSecretScope? Type3042 { get; set; }
+        public global::OpenRouter.VaultRoutingTableSecret? Type3042 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableSlack? Type3043 { get; set; }
+        public global::OpenRouter.VaultRoutingTableSecretScope? Type3043 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableSlackMemberLink>? Type3044 { get; set; }
+        public global::OpenRouter.VaultRoutingTableSlack? Type3044 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultRoutingTableSlackMemberLink? Type3045 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultRoutingTableSlackMemberLink>? Type3045 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultSecret? Type3046 { get; set; }
+        public global::OpenRouter.VaultRoutingTableSlackMemberLink? Type3046 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultSecretCopyRequest? Type3047 { get; set; }
+        public global::OpenRouter.VaultSecret? Type3047 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultSecretCopyResponse? Type3048 { get; set; }
+        public global::OpenRouter.VaultSecretCopyRequest? Type3048 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VaultSecret>? Type3049 { get; set; }
+        public global::OpenRouter.VaultSecretCopyResponse? Type3049 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultSecretListResponse? Type3050 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VaultSecret>? Type3050 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultSecretResponse? Type3051 { get; set; }
+        public global::OpenRouter.VaultSecretListResponse? Type3051 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VaultSecretWriteRequest? Type3052 { get; set; }
+        public global::OpenRouter.VaultSecretResponse? Type3052 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationRequest? Type3053 { get; set; }
+        public global::OpenRouter.VaultSecretWriteRequest? Type3053 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationRequestAspectRatio? Type3054 { get; set; }
+        public global::OpenRouter.VideoGenerationRequest? Type3054 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.FrameImage>? Type3055 { get; set; }
+        public global::OpenRouter.VideoGenerationRequestAspectRatio? Type3055 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.InputReference>? Type3056 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.FrameImage>? Type3056 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationRequestProvider? Type3057 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.InputReference>? Type3057 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationRequestProviderDataCollection? Type3058 { get; set; }
+        public global::OpenRouter.VideoGenerationRequestProvider? Type3058 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationRequestQuality? Type3059 { get; set; }
+        public global::OpenRouter.VideoGenerationRequestProviderDataCollection? Type3059 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationRequestResolution? Type3060 { get; set; }
+        public global::OpenRouter.VideoGenerationRequestQuality? Type3060 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationRequestTask? Type3061 { get; set; }
+        public global::OpenRouter.VideoGenerationRequestResolution? Type3061 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationResponse? Type3062 { get; set; }
+        public global::OpenRouter.VideoGenerationRequestTask? Type3062 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationResponseStatus? Type3063 { get; set; }
+        public global::OpenRouter.VideoGenerationResponse? Type3063 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationResponseStatusDetail? Type3064 { get; set; }
+        public global::OpenRouter.VideoGenerationResponseStatus? Type3064 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoGenerationUsage? Type3065 { get; set; }
+        public global::OpenRouter.VideoGenerationResponseStatusDetail? Type3065 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModel? Type3066 { get; set; }
+        public global::OpenRouter.VideoGenerationUsage? Type3066 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModelDefaultResolution? Type3067 { get; set; }
+        public global::OpenRouter.VideoModel? Type3067 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelRequiredInputModalitie>? Type3068 { get; set; }
+        public global::OpenRouter.VideoModelDefaultResolution? Type3068 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModelRequiredInputModalitie? Type3069 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelRequiredInputModalitie>? Type3069 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedAspectRatio>? Type3070 { get; set; }
+        public global::OpenRouter.VideoModelRequiredInputModalitie? Type3070 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModelSupportedAspectRatio? Type3071 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedAspectRatio>? Type3071 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedFrameImage>? Type3072 { get; set; }
+        public global::OpenRouter.VideoModelSupportedAspectRatio? Type3072 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModelSupportedFrameImage? Type3073 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedFrameImage>? Type3073 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedQualitie>? Type3074 { get; set; }
+        public global::OpenRouter.VideoModelSupportedFrameImage? Type3074 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModelSupportedQualitie? Type3075 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedQualitie>? Type3075 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedResolution>? Type3076 { get; set; }
+        public global::OpenRouter.VideoModelSupportedQualitie? Type3076 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModelSupportedResolution? Type3077 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedResolution>? Type3077 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedSize>? Type3078 { get; set; }
+        public global::OpenRouter.VideoModelSupportedResolution? Type3078 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModelSupportedSize? Type3079 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedSize>? Type3079 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedTask>? Type3080 { get; set; }
+        public global::OpenRouter.VideoModelSupportedSize? Type3080 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModelSupportedTask? Type3081 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedTask>? Type3081 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModelUpscaleFactor? Type3082 { get; set; }
+        public global::OpenRouter.VideoModelSupportedTask? Type3082 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.VideoModelsListResponse? Type3083 { get; set; }
+        public global::OpenRouter.VideoModelUpscaleFactor? Type3083 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModel>? Type3084 { get; set; }
+        public global::OpenRouter.VideoModelsListResponse? Type3084 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebFetchEngineEnum? Type3085 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.VideoModel>? Type3085 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebFetchPluginId? Type3086 { get; set; }
+        public global::OpenRouter.WebFetchEngineEnum? Type3086 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebFetchServerToolConfig? Type3087 { get; set; }
+        public global::OpenRouter.WebFetchPluginId? Type3087 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebFetchServerToolType? Type3088 { get; set; }
+        public global::OpenRouter.WebFetchServerToolConfig? Type3088 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchEngine? Type3089 { get; set; }
+        public global::OpenRouter.WebFetchServerToolType? Type3089 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchPluginId? Type3090 { get; set; }
+        public global::OpenRouter.WebSearchEngine? Type3090 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.WebSearchUserLocation, object>? Type3091 { get; set; }
+        public global::OpenRouter.WebSearchPluginId? Type3091 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchServerToolType? Type3092 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.WebSearchUserLocation, object>? Type3092 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchServerToolConfig? Type3093 { get; set; }
+        public global::OpenRouter.WebSearchServerToolType? Type3093 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchServerToolOpenRouterType? Type3094 { get; set; }
+        public global::OpenRouter.WebSearchServerToolConfig? Type3094 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchSourceType? Type3095 { get; set; }
+        public global::OpenRouter.WebSearchServerToolOpenRouterType? Type3095 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchUserLocationType? Type3096 { get; set; }
+        public global::OpenRouter.WebSearchSourceType? Type3096 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WebSearchUserLocationServerToolType? Type3097 { get; set; }
+        public global::OpenRouter.WebSearchUserLocationType? Type3097 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WorkspaceBudgetResetInterval? Type3098 { get; set; }
+        public global::OpenRouter.WebSearchUserLocationServerToolType? Type3098 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WorkspaceBudgetInterval? Type3099 { get; set; }
+        public global::OpenRouter.WorkspaceBudgetResetInterval? Type3099 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.WorkspaceMemberRole? Type3100 { get; set; }
+        public global::OpenRouter.WorkspaceBudgetInterval? Type3100 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.QueryAnalyticsRequest? Type3101 { get; set; }
+        public global::OpenRouter.WorkspaceMemberRole? Type3101 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.QueryAnalyticsRequestClassifierDimensions? Type3102 { get; set; }
+        public global::OpenRouter.QueryAnalyticsRequest? Type3102 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.QueryAnalyticsRequestClassifierFilters? Type3103 { get; set; }
+        public global::OpenRouter.QueryAnalyticsRequestClassifierDimensions? Type3103 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ClassifierFiltersFilter>? Type3104 { get; set; }
+        public global::OpenRouter.QueryAnalyticsRequestClassifierFilters? Type3104 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.Filter>? Type3105 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ClassifierFiltersFilter>? Type3105 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.QueryAnalyticsRequestOrderBy? Type3106 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.Filter>? Type3106 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.QueryAnalyticsRequestOrderByDirection? Type3107 { get; set; }
+        public global::OpenRouter.QueryAnalyticsRequestOrderBy? Type3107 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.QueryAnalyticsRequestTimeRange? Type3108 { get; set; }
+        public global::OpenRouter.QueryAnalyticsRequestOrderByDirection? Type3108 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateAudioTranscriptionsRequest? Type3109 { get; set; }
+        public global::OpenRouter.QueryAnalyticsRequestTimeRange? Type3109 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public byte[]? Type3110 { get; set; }
+        public global::OpenRouter.CreateAudioTranscriptionsRequest? Type3110 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateAudioTranscriptionsRequestResponseFormat? Type3111 { get; set; }
+        public byte[]? Type3111 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.CreateAudioTranscriptionsRequestTimestampGranularitie>? Type3112 { get; set; }
+        public global::OpenRouter.CreateAudioTranscriptionsRequestResponseFormat? Type3112 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateAudioTranscriptionsRequestTimestampGranularitie? Type3113 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.CreateAudioTranscriptionsRequestTimestampGranularitie>? Type3113 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ExchangeAuthCodeForAPIKeyRequest? Type3114 { get; set; }
+        public global::OpenRouter.CreateAudioTranscriptionsRequestTimestampGranularitie? Type3114 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ExchangeAuthCodeForAPIKeyRequestCodeChallengeMethod? Type3115 { get; set; }
+        public global::OpenRouter.ExchangeAuthCodeForAPIKeyRequest? Type3115 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateAuthKeysCodeRequest? Type3116 { get; set; }
+        public global::OpenRouter.ExchangeAuthCodeForAPIKeyRequestCodeChallengeMethod? Type3116 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateAuthKeysCodeRequestCodeChallengeMethod? Type3117 { get; set; }
+        public global::OpenRouter.CreateAuthKeysCodeRequest? Type3117 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateAuthKeysCodeRequestUsageLimitType? Type3118 { get; set; }
+        public global::OpenRouter.CreateAuthKeysCodeRequestCodeChallengeMethod? Type3118 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsRequest? Type3119 { get; set; }
+        public global::OpenRouter.CreateAuthKeysCodeRequestUsageLimitType? Type3119 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsRequestEncodingFormat? Type3120 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsRequest? Type3120 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<string, global::System.Collections.Generic.IList<string>, global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<string>>, global::System.Collections.Generic.IList<double>, global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<double>>, global::System.Collections.Generic.IList<global::OpenRouter.CreateEmbeddingsRequestInputVariant6Item>>? Type3121 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsRequestEncodingFormat? Type3121 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<string>>? Type3122 { get; set; }
+        public global::OpenRouter.AnyOf<string, global::System.Collections.Generic.IList<string>, global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<string>>, global::System.Collections.Generic.IList<double>, global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<double>>, global::System.Collections.Generic.IList<global::OpenRouter.CreateEmbeddingsRequestInputVariant6Item>>? Type3122 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<double>>? Type3123 { get; set; }
+        public global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<string>>? Type3123 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.CreateEmbeddingsRequestInputVariant6Item>? Type3124 { get; set; }
+        public global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<double>>? Type3124 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6Item? Type3125 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.CreateEmbeddingsRequestInputVariant6Item>? Type3125 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6ItemContentItemVariant1? Type3126 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6Item? Type3126 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6ItemContentItemVariant1Type? Type3127 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6ItemContentItemVariant1? Type3127 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6ItemContentItemVariant2? Type3128 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6ItemContentItemVariant1Type? Type3128 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6ItemContentItemVariant2ImageUrl? Type3129 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6ItemContentItemVariant2? Type3129 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6ItemContentItemVariant2Type? Type3130 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6ItemContentItemVariant2ImageUrl? Type3130 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UploadFileRequest? Type3131 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsRequestInputVariant6ItemContentItemVariant2Type? Type3131 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateKeysRequest? Type3132 { get; set; }
+        public global::OpenRouter.UploadFileRequest? Type3132 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateKeysRequestExternal? Type3133 { get; set; }
+        public global::OpenRouter.CreateKeysRequest? Type3133 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateKeysRequestLimitReset? Type3134 { get; set; }
+        public global::OpenRouter.CreateKeysRequestExternal? Type3134 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysRequestTag>? Type3135 { get; set; }
+        public global::OpenRouter.CreateKeysRequestLimitReset? Type3135 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateKeysRequestTag? Type3136 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysRequestTag>? Type3136 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateKeysRequest? Type3137 { get; set; }
+        public global::OpenRouter.CreateKeysRequestTag? Type3137 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateKeysRequestLimitReset? Type3138 { get; set; }
+        public global::OpenRouter.UpdateKeysRequest? Type3138 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateKeysRequestTag>? Type3139 { get; set; }
+        public global::OpenRouter.UpdateKeysRequestLimitReset? Type3139 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateKeysRequestTag? Type3140 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateKeysRequestTag>? Type3140 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateRerankRequest? Type3141 { get; set; }
+        public global::OpenRouter.UpdateKeysRequestTag? Type3141 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<string, global::OpenRouter.CreateRerankRequestDocument>>? Type3142 { get; set; }
+        public global::OpenRouter.CreateRerankRequest? Type3142 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<string, global::OpenRouter.CreateRerankRequestDocument>? Type3143 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<string, global::OpenRouter.CreateRerankRequestDocument>>? Type3143 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateRerankRequestDocument? Type3144 { get; set; }
+        public global::OpenRouter.AnyOf<string, global::OpenRouter.CreateRerankRequestDocument>? Type3144 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetUserActivityGroupBy? Type3145 { get; set; }
+        public global::OpenRouter.CreateRerankRequestDocument? Type3145 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.BatchListStatus>? Type3146 { get; set; }
+        public global::OpenRouter.GetUserActivityGroupBy? Type3146 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AllOf<global::OpenRouter.BatchListTimestamp?, object>? Type3147 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.BatchListStatus>? Type3147 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetBenchmarksSource? Type3148 { get; set; }
+        public global::OpenRouter.AllOf<global::OpenRouter.BatchListTimestamp?, object>? Type3148 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetBenchmarksTaskType? Type3149 { get; set; }
+        public global::OpenRouter.GetBenchmarksSource? Type3149 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetBenchmarksBenchmarkType? Type3150 { get; set; }
+        public global::OpenRouter.GetBenchmarksTaskType? Type3150 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetBenchmarksSearchSurface? Type3151 { get; set; }
+        public global::OpenRouter.GetBenchmarksBenchmarkType? Type3151 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetBenchmarksArena? Type3152 { get; set; }
+        public global::OpenRouter.GetBenchmarksSearchSurface? Type3152 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListBYOKKeysProvider? Type3153 { get; set; }
+        public global::OpenRouter.GetBenchmarksArena? Type3153 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetTaskClassificationsWindow? Type3154 { get; set; }
+        public global::OpenRouter.ListBYOKKeysProvider? Type3154 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetAppRankingsCategory? Type3155 { get; set; }
+        public global::OpenRouter.GetTaskClassificationsWindow? Type3155 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetAppRankingsSubcategory? Type3156 { get; set; }
+        public global::OpenRouter.GetAppRankingsCategory? Type3156 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetAppRankingsSort? Type3157 { get; set; }
+        public global::OpenRouter.GetAppRankingsSubcategory? Type3157 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetRankingsDailyPeriod? Type3158 { get; set; }
+        public global::OpenRouter.GetAppRankingsSort? Type3158 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetRankingsDailyModality? Type3159 { get; set; }
+        public global::OpenRouter.GetRankingsDailyPeriod? Type3159 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetRankingsDailyContextBucket? Type3160 { get; set; }
+        public global::OpenRouter.GetRankingsDailyModality? Type3160 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetRankingsDailyCategory? Type3161 { get; set; }
+        public global::OpenRouter.GetRankingsDailyContextBucket? Type3161 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetRankingsDailyLanguageType? Type3162 { get; set; }
+        public global::OpenRouter.GetRankingsDailyCategory? Type3162 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetSessionCostTurnRange? Type3163 { get; set; }
+        public global::OpenRouter.GetRankingsDailyLanguageType? Type3163 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListFilesOrder? Type3164 { get; set; }
+        public global::OpenRouter.GetSessionCostTurnRange? Type3164 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetApiKeyPolicyAssignmentPolicyType? Type3165 { get; set; }
+        public global::OpenRouter.ListFilesOrder? Type3165 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetMemberPolicyAssignmentPolicyType? Type3166 { get; set; }
+        public global::OpenRouter.GetApiKeyPolicyAssignmentPolicyType? Type3166 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DeleteScimGroupPolicyOptOutPolicyType? Type3167 { get; set; }
+        public global::OpenRouter.GetMemberPolicyAssignmentPolicyType? Type3167 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetModelsCategory? Type3168 { get; set; }
+        public global::OpenRouter.DeleteScimGroupPolicyOptOutPolicyType? Type3168 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetModelsSort? Type3169 { get; set; }
+        public global::OpenRouter.GetModelsCategory? Type3169 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetModelsDistillable? Type3170 { get; set; }
+        public global::OpenRouter.GetModelsSort? Type3170 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetModelsZdr? Type3171 { get; set; }
+        public global::OpenRouter.GetModelsDistillable? Type3171 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetModelsRegion? Type3172 { get; set; }
+        public global::OpenRouter.GetModelsZdr? Type3172 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListModelsUserSort? Type3173 { get; set; }
+        public global::OpenRouter.GetModelsRegion? Type3173 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListModelsUserClient? Type3174 { get; set; }
+        public global::OpenRouter.ListModelsUserSort? Type3174 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DeletePrivateEndpointDraftOnly? Type3175 { get; set; }
+        public global::OpenRouter.ListModelsUserClient? Type3175 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.DeleteScimGroupMappingKeepMembers2?, bool?>? Type3176 { get; set; }
+        public global::OpenRouter.DeletePrivateEndpointDraftOnly? Type3176 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DeleteScimGroupMappingKeepMembers2? Type3177 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.DeleteScimGroupMappingKeepMembers2?, bool?>? Type3177 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListToolsApiFormat? Type3178 { get; set; }
+        public global::OpenRouter.DeleteScimGroupMappingKeepMembers2? Type3178 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetAnalyticsMetaResponse? Type3179 { get; set; }
+        public global::OpenRouter.ListToolsApiFormat? Type3179 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetAnalyticsMetaResponseData? Type3180 { get; set; }
+        public global::OpenRouter.GetAnalyticsMetaResponse? Type3180 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.GetAnalyticsMetaResponseDataDimension>? Type3181 { get; set; }
+        public global::OpenRouter.GetAnalyticsMetaResponseData? Type3181 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetAnalyticsMetaResponseDataDimension? Type3182 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.GetAnalyticsMetaResponseDataDimension>? Type3182 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.GetAnalyticsMetaResponseDataGranularitie>? Type3183 { get; set; }
+        public global::OpenRouter.GetAnalyticsMetaResponseDataDimension? Type3183 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetAnalyticsMetaResponseDataGranularitie? Type3184 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.GetAnalyticsMetaResponseDataGranularitie>? Type3184 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetAnalyticsMetaResponseDataGranularitieName? Type3185 { get; set; }
+        public global::OpenRouter.GetAnalyticsMetaResponseDataGranularitie? Type3185 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.GetAnalyticsMetaResponseDataMetric>? Type3186 { get; set; }
+        public global::OpenRouter.GetAnalyticsMetaResponseDataGranularitieName? Type3186 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetAnalyticsMetaResponseDataMetric? Type3187 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.GetAnalyticsMetaResponseDataMetric>? Type3187 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetAnalyticsMetaResponseDataMetricDisplayFormat? Type3188 { get; set; }
+        public global::OpenRouter.GetAnalyticsMetaResponseDataMetric? Type3188 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.Operator>? Type3189 { get; set; }
+        public global::OpenRouter.GetAnalyticsMetaResponseDataMetricDisplayFormat? Type3189 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.QueryAnalyticsResponse? Type3190 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.Operator>? Type3190 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.QueryAnalyticsResponseData? Type3191 { get; set; }
+        public global::OpenRouter.QueryAnalyticsResponse? Type3191 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.QueryAnalyticsResponseDataMetadata? Type3192 { get; set; }
+        public global::OpenRouter.QueryAnalyticsResponseData? Type3192 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ExchangeAuthCodeForAPIKeyResponse? Type3193 { get; set; }
+        public global::OpenRouter.QueryAnalyticsResponseDataMetadata? Type3193 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateAuthKeysCodeResponse? Type3194 { get; set; }
+        public global::OpenRouter.ExchangeAuthCodeForAPIKeyResponse? Type3194 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateAuthKeysCodeResponseData? Type3195 { get; set; }
+        public global::OpenRouter.CreateAuthKeysCodeResponse? Type3195 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetCreditsResponse? Type3196 { get; set; }
+        public global::OpenRouter.CreateAuthKeysCodeResponseData? Type3196 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetCreditsResponseData? Type3197 { get; set; }
+        public global::OpenRouter.GetCreditsResponse? Type3197 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsResponse? Type3198 { get; set; }
+        public global::OpenRouter.GetCreditsResponseData? Type3198 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.CreateEmbeddingsResponseDataItem>? Type3199 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsResponse? Type3199 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsResponseDataItem? Type3200 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.CreateEmbeddingsResponseDataItem>? Type3200 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsResponseDataItemObject? Type3201 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsResponseDataItem? Type3201 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsResponseObject? Type3202 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsResponseDataItemObject? Type3202 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsResponseUsage? Type3203 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsResponseObject? Type3203 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateEmbeddingsResponseUsagePromptTokensDetails? Type3204 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsResponseUsage? Type3204 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListEndpointsZdrResponse? Type3205 { get; set; }
+        public global::OpenRouter.CreateEmbeddingsResponseUsagePromptTokensDetails? Type3205 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PublicZdrEndpoint>? Type3206 { get; set; }
+        public global::OpenRouter.ListEndpointsZdrResponse? Type3206 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetCurrentKeyResponse? Type3207 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PublicZdrEndpoint>? Type3207 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetCurrentKeyResponseData? Type3208 { get; set; }
+        public global::OpenRouter.GetCurrentKeyResponse? Type3208 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.GetCurrentKeyResponseDataAllowedDataRegion>? Type3209 { get; set; }
+        public global::OpenRouter.GetCurrentKeyResponseData? Type3209 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetCurrentKeyResponseDataAllowedDataRegion? Type3210 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.GetCurrentKeyResponseDataAllowedDataRegion>? Type3210 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.KeyBudget>? Type3211 { get; set; }
+        public global::OpenRouter.GetCurrentKeyResponseDataAllowedDataRegion? Type3211 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetCurrentKeyResponseDataRateLimit? Type3212 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.KeyBudget>? Type3212 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListResponse? Type3213 { get; set; }
+        public global::OpenRouter.GetCurrentKeyResponseDataRateLimit? Type3213 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ListResponseDataItem>? Type3214 { get; set; }
+        public global::OpenRouter.ListResponse? Type3214 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListResponseDataItem? Type3215 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ListResponseDataItem>? Type3215 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ListResponseDataItemTag>? Type3216 { get; set; }
+        public global::OpenRouter.ListResponseDataItem? Type3216 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListResponseDataItemTag? Type3217 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ListResponseDataItemTag>? Type3217 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateKeysResponse? Type3218 { get; set; }
+        public global::OpenRouter.ListResponseDataItemTag? Type3218 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateKeysResponseData? Type3219 { get; set; }
+        public global::OpenRouter.CreateKeysResponse? Type3219 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysResponseDataTag>? Type3220 { get; set; }
+        public global::OpenRouter.CreateKeysResponseData? Type3220 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateKeysResponseDataTag? Type3221 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysResponseDataTag>? Type3221 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DeleteKeysResponse? Type3222 { get; set; }
+        public global::OpenRouter.CreateKeysResponseDataTag? Type3222 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetKeyResponse? Type3223 { get; set; }
+        public global::OpenRouter.DeleteKeysResponse? Type3223 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetKeyResponseData? Type3224 { get; set; }
+        public global::OpenRouter.GetKeyResponse? Type3224 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.GetKeyResponseDataTag>? Type3225 { get; set; }
+        public global::OpenRouter.GetKeyResponseData? Type3225 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetKeyResponseDataTag? Type3226 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.GetKeyResponseDataTag>? Type3226 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateKeysResponse? Type3227 { get; set; }
+        public global::OpenRouter.GetKeyResponseDataTag? Type3227 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateKeysResponseData? Type3228 { get; set; }
+        public global::OpenRouter.UpdateKeysResponse? Type3228 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateKeysResponseDataTag>? Type3229 { get; set; }
+        public global::OpenRouter.UpdateKeysResponseData? Type3229 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateKeysResponseDataTag? Type3230 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateKeysResponseDataTag>? Type3230 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListEndpointsResponse2? Type3231 { get; set; }
+        public global::OpenRouter.UpdateKeysResponseDataTag? Type3231 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListOrganizationMembersResponse? Type3232 { get; set; }
+        public global::OpenRouter.ListEndpointsResponse2? Type3232 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ListOrganizationMembersResponseDataItem>? Type3233 { get; set; }
+        public global::OpenRouter.ListOrganizationMembersResponse? Type3233 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListOrganizationMembersResponseDataItem? Type3234 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ListOrganizationMembersResponseDataItem>? Type3234 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListOrganizationMembersResponseDataItemRole? Type3235 { get; set; }
+        public global::OpenRouter.ListOrganizationMembersResponseDataItem? Type3235 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetOrganizationSettingsResponse? Type3236 { get; set; }
+        public global::OpenRouter.ListOrganizationMembersResponseDataItemRole? Type3236 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdateOrganizationSettingsResponse? Type3237 { get; set; }
+        public global::OpenRouter.GetOrganizationSettingsResponse? Type3237 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.CreatePrivateEndpointValidationFailedResponse, global::OpenRouter.NotFoundResponse>? Type3238 { get; set; }
+        public global::OpenRouter.UpdateOrganizationSettingsResponse? Type3238 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.CreatePrivateEndpointValidationFailedResponse, global::OpenRouter.ConflictResponse>? Type3239 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.CreatePrivateEndpointValidationFailedResponse, global::OpenRouter.NotFoundResponse>? Type3239 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.CreatePrivateEndpointValidationFailedResponse, global::OpenRouter.UnprocessableEntityResponse>? Type3240 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.CreatePrivateEndpointValidationFailedResponse, global::OpenRouter.ConflictResponse>? Type3240 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.CreatePrivateEndpointValidationFailedResponse, global::OpenRouter.InternalServerResponse>? Type3241 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.CreatePrivateEndpointValidationFailedResponse, global::OpenRouter.UnprocessableEntityResponse>? Type3241 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<global::OpenRouter.CreatePrivateEndpointValidationFailedResponse, global::OpenRouter.BadGatewayResponse>? Type3242 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.CreatePrivateEndpointValidationFailedResponse, global::OpenRouter.InternalServerResponse>? Type3242 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListPrivateProvidersResponse? Type3243 { get; set; }
+        public global::OpenRouter.AnyOf<global::OpenRouter.CreatePrivateEndpointValidationFailedResponse, global::OpenRouter.BadGatewayResponse>? Type3243 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.PrivateProvider>? Type3244 { get; set; }
+        public global::OpenRouter.ListPrivateProvidersResponse? Type3244 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreatePrivateProviderResponse? Type3245 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.PrivateProvider>? Type3245 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DeletePrivateProviderResponse? Type3246 { get; set; }
+        public global::OpenRouter.CreatePrivateProviderResponse? Type3246 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.DeletePrivateProviderResponseData? Type3247 { get; set; }
+        public global::OpenRouter.DeletePrivateProviderResponse? Type3247 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.GetPrivateProviderResponse? Type3248 { get; set; }
+        public global::OpenRouter.DeletePrivateProviderResponseData? Type3248 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.UpdatePrivateProviderResponse? Type3249 { get; set; }
+        public global::OpenRouter.GetPrivateProviderResponse? Type3249 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListProvidersResponse? Type3250 { get; set; }
+        public global::OpenRouter.UpdatePrivateProviderResponse? Type3250 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ListProvidersResponseDataItem>? Type3251 { get; set; }
+        public global::OpenRouter.ListProvidersResponse? Type3251 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListProvidersResponseDataItem? Type3252 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ListProvidersResponseDataItem>? Type3252 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ListProvidersResponseDataItemDatacenter>? Type3253 { get; set; }
+        public global::OpenRouter.ListProvidersResponseDataItem? Type3253 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListProvidersResponseDataItemDatacenter? Type3254 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ListProvidersResponseDataItemDatacenter>? Type3254 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListProvidersResponseDataItemHeadquarters? Type3255 { get; set; }
+        public global::OpenRouter.ListProvidersResponseDataItemDatacenter? Type3255 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateRerankResponse? Type3256 { get; set; }
+        public global::OpenRouter.ListProvidersResponseDataItemHeadquarters? Type3256 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.CreateRerankResponseResult>? Type3257 { get; set; }
+        public global::OpenRouter.CreateRerankResponse? Type3257 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateRerankResponseResult? Type3258 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.CreateRerankResponseResult>? Type3258 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateRerankResponseResultDocument? Type3259 { get; set; }
+        public global::OpenRouter.CreateRerankResponseResult? Type3259 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.CreateRerankResponseUsage? Type3260 { get; set; }
+        public global::OpenRouter.CreateRerankResponseResultDocument? Type3260 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListInternConnectionsResponse? Type3261 { get; set; }
+        public global::OpenRouter.CreateRerankResponseUsage? Type3261 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::OpenRouter.ListInternConnectionsResponseDataItem>? Type3262 { get; set; }
+        public global::OpenRouter.ListInternConnectionsResponse? Type3262 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.ListInternConnectionsResponseDataItem? Type3263 { get; set; }
+        public global::System.Collections.Generic.IList<global::OpenRouter.ListInternConnectionsResponseDataItem>? Type3263 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.ListInternConnectionsResponseDataItem? Type3264 { get; set; }
 
         /// <summary>
         ///
