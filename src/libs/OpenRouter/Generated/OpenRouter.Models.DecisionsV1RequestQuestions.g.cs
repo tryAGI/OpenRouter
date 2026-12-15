@@ -4,9 +4,9 @@
 namespace OpenRouter
 {
     /// <summary>
-    ///
+    /// Questions keyed by name; each answer is returned under the same key.
     /// </summary>
-    public sealed partial class MessagesRequestDebug
+    public sealed partial class DecisionsV1RequestQuestions
     {
 
         /// <summary>

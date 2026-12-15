@@ -41,7 +41,7 @@ namespace OpenRouter
 
         /// <summary>
         /// List private endpoints<br/>
-        /// List the organization's private endpoints, including drafts. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// List the organization's private endpoints, including drafts, plus non-draft endpoints it has a routing grant for but does not manage (`is_owner: false`). Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -59,7 +59,7 @@ namespace OpenRouter
         }
         /// <summary>
         /// List private endpoints<br/>
-        /// List the organization's private endpoints, including drafts. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// List the organization's private endpoints, including drafts, plus non-draft endpoints it has a routing grant for but does not manage (`is_owner: false`). Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

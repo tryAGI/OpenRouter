@@ -665,7 +665,7 @@ namespace OpenRouter
         /// Example: true
         /// </param>
         /// <param name="limitUsd">
-        /// Spending limit in USD. Must be greater than 0.<br/>
+        /// Spending limit in USD. Must be at least 0.000001 and less than 1000000.<br/>
         /// Example: 100
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>

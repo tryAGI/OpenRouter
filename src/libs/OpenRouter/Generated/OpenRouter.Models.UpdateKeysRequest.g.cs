@@ -25,7 +25,7 @@ namespace OpenRouter
         public bool? IncludeByokInLimit { get; set; }
 
         /// <summary>
-        /// New spending limit for the API key in USD<br/>
+        /// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.<br/>
         /// Example: 75
         /// </summary>
         /// <example>75</example>
@@ -83,7 +83,7 @@ namespace OpenRouter
         /// Example: true
         /// </param>
         /// <param name="limit">
-        /// New spending limit for the API key in USD<br/>
+        /// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.<br/>
         /// Example: 75
         /// </param>
         /// <param name="limitReset">

@@ -44,6 +44,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ResponseIncludesEnum MessageOutputTextLogprobs { get; } = new("message.output_text.logprobs");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ResponseIncludesEnum OutputEncryptedContent { get; } = new("output.encrypted_content");
 
         /// <summary>
@@ -73,6 +78,7 @@ namespace OpenRouter
                 "computer_call_output.output.image_url" => ComputerCallOutputOutputImageUrl,
                 "file_search_call.results" => FileSearchCallResults,
                 "message.input_image.image_url" => MessageInputImageImageUrl,
+                "message.output_text.logprobs" => MessageOutputTextLogprobs,
                 "output.encrypted_content" => OutputEncryptedContent,
                 "reasoning.encrypted_content" => ReasoningEncryptedContent,
                 "web_search_call.action.sources" => WebSearchCallActionSources,
@@ -90,6 +96,7 @@ namespace OpenRouter
             "computer_call_output.output.image_url" => true,
             "file_search_call.results" => true,
             "message.input_image.image_url" => true,
+            "message.output_text.logprobs" => true,
             "output.encrypted_content" => true,
             "reasoning.encrypted_content" => true,
             "web_search_call.action.sources" => true,

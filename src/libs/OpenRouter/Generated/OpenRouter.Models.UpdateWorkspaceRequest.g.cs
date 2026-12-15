@@ -9,6 +9,13 @@ namespace OpenRouter
     public sealed partial class UpdateWorkspaceRequest
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("api_key_tag_policy")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.AllOfJsonConverter<global::OpenRouter.ApiKeyTagPolicyRequest, object>))]
+        public global::OpenRouter.AllOf<global::OpenRouter.ApiKeyTagPolicyRequest, object>? ApiKeyTagPolicy { get; set; }
+
+        /// <summary>
         /// Default image model for this workspace<br/>
         /// Example: openai/dall-e-3
         /// </summary>
@@ -113,6 +120,7 @@ namespace OpenRouter
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateWorkspaceRequest" /> class.
         /// </summary>
+        /// <param name="apiKeyTagPolicy"></param>
         /// <param name="defaultImageModel">
         /// Default image model for this workspace<br/>
         /// Example: openai/dall-e-3
@@ -165,6 +173,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public UpdateWorkspaceRequest(
+            global::OpenRouter.AllOf<global::OpenRouter.ApiKeyTagPolicyRequest, object>? apiKeyTagPolicy,
             string? defaultImageModel,
             string? defaultProviderSort,
             string? defaultTextModel,
@@ -178,6 +187,7 @@ namespace OpenRouter
             string? name,
             string? slug)
         {
+            this.ApiKeyTagPolicy = apiKeyTagPolicy;
             this.DefaultImageModel = defaultImageModel;
             this.DefaultProviderSort = defaultProviderSort;
             this.DefaultTextModel = defaultTextModel;

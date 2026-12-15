@@ -158,7 +158,7 @@ namespace OpenRouter
         public string? Size { get; set; }
 
         /// <summary>
-        /// If true, partial images are streamed as SSE events as they become available. Only supported by providers with native streaming (currently OpenAI). Non-streaming providers ignore this flag and return a buffered response.
+        /// If true, returns Server-Sent Events (SSE) on endpoints with `supports_streaming: true`. OpenRouter requests up to 2 partial images automatically on OpenAI streams (`partial_images` is not a separate request parameter), though whether intermediate `image_generation.partial_image` events arrive depends on the upstream model—OpenAI `gpt-image-2*` models emit only the final `image_generation.completed` event with no intermediate partial images. OpenRouter sends SSE comment keepalives while the image renders. Non-streaming endpoints ignore this flag and return a buffered response.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("stream")]
         public bool? Stream { get; set; }
@@ -259,7 +259,7 @@ namespace OpenRouter
         /// Example: 2K
         /// </param>
         /// <param name="stream">
-        /// If true, partial images are streamed as SSE events as they become available. Only supported by providers with native streaming (currently OpenAI). Non-streaming providers ignore this flag and return a buffered response.
+        /// If true, returns Server-Sent Events (SSE) on endpoints with `supports_streaming: true`. OpenRouter requests up to 2 partial images automatically on OpenAI streams (`partial_images` is not a separate request parameter), though whether intermediate `image_generation.partial_image` events arrive depends on the upstream model—OpenAI `gpt-image-2*` models emit only the final `image_generation.completed` event with no intermediate partial images. OpenRouter sends SSE comment keepalives while the image renders. Non-streaming endpoints ignore this flag and return a buffered response.
         /// </param>
         /// <param name="trace">
         /// Metadata for observability and tracing. Known keys (trace_id, trace_name, span_name, generation_name, parent_span_id) have special handling. Additional keys are passed through as custom metadata to configured broadcast destinations.<br/>

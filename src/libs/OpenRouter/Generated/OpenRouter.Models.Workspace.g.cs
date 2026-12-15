@@ -10,6 +10,14 @@ namespace OpenRouter
     public sealed partial class Workspace
     {
         /// <summary>
+        /// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.<br/>
+        /// Example: {"effective_required_tag_keys":["cost-center","team"],"is_admin_defined_keys_only":false,"is_tags_required_on_new_keys":true,"required_tag_keys":["team"]}
+        /// </summary>
+        /// <example>{"effective_required_tag_keys":["cost-center","team"],"is_admin_defined_keys_only":false,"is_tags_required_on_new_keys":true,"required_tag_keys":["team"]}</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("api_key_tag_policy")]
+        public global::OpenRouter.WorkspaceApiKeyTagPolicy? ApiKeyTagPolicy { get; set; }
+
+        /// <summary>
         /// ISO 8601 timestamp of when the workspace was created<br/>
         /// Example: 2025-08-24T10:30:00Z
         /// </summary>
@@ -187,6 +195,10 @@ namespace OpenRouter
         /// URL-friendly slug for the workspace<br/>
         /// Example: production
         /// </param>
+        /// <param name="apiKeyTagPolicy">
+        /// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.<br/>
+        /// Example: {"effective_required_tag_keys":["cost-center","team"],"is_admin_defined_keys_only":false,"is_tags_required_on_new_keys":true,"required_tag_keys":["team"]}
+        /// </param>
         /// <param name="createdBy">
         /// User ID of the workspace creator<br/>
         /// Example: user_abc123
@@ -248,6 +260,7 @@ namespace OpenRouter
             global::System.Guid id,
             string name,
             string slug,
+            global::OpenRouter.WorkspaceApiKeyTagPolicy? apiKeyTagPolicy,
             string? createdBy,
             string? defaultImageModel,
             string? defaultProviderSort,
@@ -262,6 +275,7 @@ namespace OpenRouter
             bool? isObservabilityIoLoggingEnabled,
             string? updatedAt)
         {
+            this.ApiKeyTagPolicy = apiKeyTagPolicy;
             this.CreatedAt = createdAt ?? throw new global::System.ArgumentNullException(nameof(createdAt));
             this.CreatedBy = createdBy;
             this.DefaultGuardrailId = defaultGuardrailId;

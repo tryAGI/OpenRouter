@@ -17,7 +17,7 @@ namespace OpenRouter
         public string? BaseUrl { get; set; }
 
         /// <summary>
-        /// Parameters you declared the upstream supports. Requests that use a parameter only route to this endpoint when it is tested or declared.<br/>
+        /// Parameters you declared the upstream supports. Requests that use a parameter route to this endpoint when it is declared, tested, or was inherited from the catalog for this model and provider when the endpoint was created.<br/>
         /// Example: [temperature, seed]
         /// </summary>
         /// <example>[temperature, seed]</example>
@@ -157,7 +157,7 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="PrivateEndpoint" /> class.
         /// </summary>
         /// <param name="declaredParameters">
-        /// Parameters you declared the upstream supports. Requests that use a parameter only route to this endpoint when it is tested or declared.<br/>
+        /// Parameters you declared the upstream supports. Requests that use a parameter route to this endpoint when it is declared, tested, or was inherited from the catalog for this model and provider when the endpoint was created.<br/>
         /// Example: [temperature, seed]
         /// </param>
         /// <param name="id">

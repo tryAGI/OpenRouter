@@ -47,6 +47,9 @@ namespace OpenRouter.JsonConverters
             if (__jsonProps.Contains("name")) __score8++;
             if (__jsonProps.Contains("server_label")) __score8++;
             if (__jsonProps.Contains("type")) __score8++;
+            var __score9 = 0;
+            if (__jsonProps.Contains("name")) __score9++;
+            if (__jsonProps.Contains("type")) __score9++;
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -58,6 +61,7 @@ namespace OpenRouter.JsonConverters
             if (__score6 > __bestScore) { __bestScore = __score6; __bestIndex = 6; }
             if (__score7 > __bestScore) { __bestScore = __score7; __bestIndex = 7; }
             if (__score8 > __bestScore) { __bestScore = __score8; __bestIndex = 8; }
+            if (__score9 > __bestScore) { __bestScore = __score9; __bestIndex = 9; }
 
             global::OpenRouter.OpenAIResponsesToolChoiceVariant1? openAIResponsesToolChoiceVariant1 = default;
             global::OpenRouter.OpenAIResponsesToolChoiceVariant2? openAIResponsesToolChoiceVariant2 = default;
@@ -68,6 +72,7 @@ namespace OpenRouter.JsonConverters
             global::OpenRouter.OpenAIResponsesToolChoiceVariant7? openAIResponsesToolChoiceVariant7 = default;
             global::OpenRouter.OpenAIResponsesToolChoiceVariant8? openAIResponsesToolChoiceVariant8 = default;
             global::OpenRouter.ToolChoiceMcp? mcp = default;
+            global::OpenRouter.ToolChoiceCustom? custom = default;
             if (__bestIndex >= 0)
             {
                 if (__bestIndex == 0)
@@ -241,9 +246,28 @@ namespace OpenRouter.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
+                else if (__bestIndex == 9)
+                {
+                    try
+                    {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ToolChoiceCustom), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ToolChoiceCustom> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ToolChoiceCustom).Name}");
+                        custom = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
             }
 
-            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null)
+            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null && custom == null)
             {
                 try
                 {
@@ -264,7 +288,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null)
+            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null && custom == null)
             {
                 try
                 {
@@ -285,7 +309,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null)
+            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null && custom == null)
             {
                 try
                 {
@@ -306,7 +330,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null)
+            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null && custom == null)
             {
                 try
                 {
@@ -327,7 +351,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null)
+            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null && custom == null)
             {
                 try
                 {
@@ -348,7 +372,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null)
+            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null && custom == null)
             {
                 try
                 {
@@ -369,7 +393,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null)
+            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null && custom == null)
             {
                 try
                 {
@@ -390,7 +414,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null)
+            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null && custom == null)
             {
                 try
                 {
@@ -411,7 +435,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null)
+            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null && custom == null)
             {
                 try
                 {
@@ -419,6 +443,27 @@ namespace OpenRouter.JsonConverters
                     var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ToolChoiceMcp), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ToolChoiceMcp> ??
                                    throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ToolChoiceMcp).Name}");
                     mcp = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (openAIResponsesToolChoiceVariant1 == null && openAIResponsesToolChoiceVariant2 == null && openAIResponsesToolChoiceVariant3 == null && openAIResponsesToolChoiceVariant4 == null && openAIResponsesToolChoiceVariant5 == null && allowed == null && openAIResponsesToolChoiceVariant7 == null && openAIResponsesToolChoiceVariant8 == null && mcp == null && custom == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ToolChoiceCustom), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ToolChoiceCustom> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ToolChoiceCustom).Name}");
+                    custom = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
                 }
                 catch (global::System.Text.Json.JsonException)
                 {
@@ -449,7 +494,9 @@ namespace OpenRouter.JsonConverters
 
                 openAIResponsesToolChoiceVariant8,
 
-                mcp
+                mcp,
+
+                custom
                 );
 
             return __value;
@@ -517,6 +564,12 @@ namespace OpenRouter.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ToolChoiceMcp), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ToolChoiceMcp?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ToolChoiceMcp).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMcp(), typeInfo);
+            }
+            else if (value.IsCustom)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ToolChoiceCustom), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ToolChoiceCustom?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ToolChoiceCustom).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCustom(), typeInfo);
             }
         }
     }

@@ -9,9 +9,9 @@ namespace OpenRouter
     public sealed partial class UpdateOrganizationSettingsResponse
     {
         /// <summary>
-        /// Example: {"id":"org_2dHFtVWx2n56w6HkM0000000000","is_filtered_model_catalog_enabled":true}
+        /// Example: {"api_key_tag_policy":{"is_admin_defined_keys_only":false,"is_tags_required_on_new_keys":true,"required_tag_keys":["team"]},"id":"org_2dHFtVWx2n56w6HkM0000000000","is_filtered_model_catalog_enabled":true}
         /// </summary>
-        /// <example>{"id":"org_2dHFtVWx2n56w6HkM0000000000","is_filtered_model_catalog_enabled":true}</example>
+        /// <example>{"api_key_tag_policy":{"is_admin_defined_keys_only":false,"is_tags_required_on_new_keys":true,"required_tag_keys":["team"]},"id":"org_2dHFtVWx2n56w6HkM0000000000","is_filtered_model_catalog_enabled":true}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("data")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::OpenRouter.OrganizationSettings Data { get; set; }
@@ -26,7 +26,7 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="UpdateOrganizationSettingsResponse" /> class.
         /// </summary>
         /// <param name="data">
-        /// Example: {"id":"org_2dHFtVWx2n56w6HkM0000000000","is_filtered_model_catalog_enabled":true}
+        /// Example: {"api_key_tag_policy":{"is_admin_defined_keys_only":false,"is_tags_required_on_new_keys":true,"required_tag_keys":["team"]},"id":"org_2dHFtVWx2n56w6HkM0000000000","is_filtered_model_catalog_enabled":true}
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

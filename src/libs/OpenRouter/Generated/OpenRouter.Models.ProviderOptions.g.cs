@@ -912,6 +912,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tinfoil")]
+        public object? Tinfoil { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("together")]
         public object? Together { get; set; }
 
@@ -1152,6 +1158,7 @@ namespace OpenRouter
         /// <param name="tencent"></param>
         /// <param name="tenstorrent"></param>
         /// <param name="thinkingmachines"></param>
+        /// <param name="tinfoil"></param>
         /// <param name="together"></param>
         /// <param name="togetherLite"></param>
         /// <param name="typesafe"></param>
@@ -1320,6 +1327,7 @@ namespace OpenRouter
             object? tencent,
             object? tenstorrent,
             object? thinkingmachines,
+            object? tinfoil,
             object? together,
             object? togetherLite,
             object? typesafe,
@@ -1485,6 +1493,7 @@ namespace OpenRouter
             this.Tencent = tencent;
             this.Tenstorrent = tenstorrent;
             this.Thinkingmachines = thinkingmachines;
+            this.Tinfoil = tinfoil;
             this.Together = together;
             this.TogetherLite = togetherLite;
             this.Typesafe = typesafe;

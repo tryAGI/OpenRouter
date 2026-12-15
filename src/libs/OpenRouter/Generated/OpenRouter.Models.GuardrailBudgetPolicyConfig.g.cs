@@ -17,7 +17,7 @@ namespace OpenRouter
         public bool? IncludeByokInBudgets { get; set; }
 
         /// <summary>
-        /// Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.<br/>
+        /// Spending limit in USD<br/>
         /// Example: 50
         /// </summary>
         /// <example>50</example>
@@ -47,7 +47,7 @@ namespace OpenRouter
         /// Example: false
         /// </param>
         /// <param name="limitUsd">
-        /// Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.<br/>
+        /// Spending limit in USD<br/>
         /// Example: 50
         /// </param>
         /// <param name="resetInterval">
