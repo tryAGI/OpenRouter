@@ -343,6 +343,44 @@ namespace OpenRouter
         public global::OpenRouter.ToolChoiceMcp PickMcp() => Mcp is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Mcp' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Force the model to call a specific custom tool<br/>
+        /// Example: {"name":"apply_patch","type":"custom"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.ToolChoiceCustom? Custom { get; init; }
+#else
+        public global::OpenRouter.ToolChoiceCustom? Custom { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Custom))]
+#endif
+        public bool IsCustom => Custom != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickCustom(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.ToolChoiceCustom? value)
+        {
+            value = Custom;
+            return IsCustom;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.ToolChoiceCustom PickCustom() => Custom is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Custom' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -553,6 +591,29 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator OpenAIResponsesToolChoice(global::OpenRouter.ToolChoiceCustom value) => new OpenAIResponsesToolChoice((global::OpenRouter.ToolChoiceCustom?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.ToolChoiceCustom?(OpenAIResponsesToolChoice @this) => @this.Custom;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public OpenAIResponsesToolChoice(global::OpenRouter.ToolChoiceCustom? value)
+        {
+            Custom = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static OpenAIResponsesToolChoice FromCustom(global::OpenRouter.ToolChoiceCustom? value) => new OpenAIResponsesToolChoice(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public OpenAIResponsesToolChoice(
             global::OpenRouter.OpenAIResponsesToolChoiceVariant1? openAIResponsesToolChoiceVariant1,
             global::OpenRouter.OpenAIResponsesToolChoiceVariant2? openAIResponsesToolChoiceVariant2,
@@ -562,7 +623,8 @@ namespace OpenRouter
             global::OpenRouter.ToolChoiceAllowed? allowed,
             global::OpenRouter.OpenAIResponsesToolChoiceVariant7? openAIResponsesToolChoiceVariant7,
             global::OpenRouter.OpenAIResponsesToolChoiceVariant8? openAIResponsesToolChoiceVariant8,
-            global::OpenRouter.ToolChoiceMcp? mcp
+            global::OpenRouter.ToolChoiceMcp? mcp,
+            global::OpenRouter.ToolChoiceCustom? custom
             )
         {
             OpenAIResponsesToolChoiceVariant1 = openAIResponsesToolChoiceVariant1;
@@ -574,12 +636,14 @@ namespace OpenRouter
             OpenAIResponsesToolChoiceVariant7 = openAIResponsesToolChoiceVariant7;
             OpenAIResponsesToolChoiceVariant8 = openAIResponsesToolChoiceVariant8;
             Mcp = mcp;
+            Custom = custom;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            Custom as object ??
             Mcp as object ??
             OpenAIResponsesToolChoiceVariant8 as object ??
             OpenAIResponsesToolChoiceVariant7 as object ??
@@ -603,7 +667,8 @@ namespace OpenRouter
             Allowed?.ToString() ??
             OpenAIResponsesToolChoiceVariant7?.ToString() ??
             OpenAIResponsesToolChoiceVariant8?.ToString() ??
-            Mcp?.ToString()
+            Mcp?.ToString() ??
+            Custom?.ToString()
             ;
 
         /// <summary>
@@ -611,7 +676,7 @@ namespace OpenRouter
         /// </summary>
         public bool Validate()
         {
-            return IsOpenAIResponsesToolChoiceVariant1 || IsOpenAIResponsesToolChoiceVariant2 || IsOpenAIResponsesToolChoiceVariant3 || IsOpenAIResponsesToolChoiceVariant4 || IsOpenAIResponsesToolChoiceVariant5 || IsAllowed || IsOpenAIResponsesToolChoiceVariant7 || IsOpenAIResponsesToolChoiceVariant8 || IsMcp;
+            return IsOpenAIResponsesToolChoiceVariant1 || IsOpenAIResponsesToolChoiceVariant2 || IsOpenAIResponsesToolChoiceVariant3 || IsOpenAIResponsesToolChoiceVariant4 || IsOpenAIResponsesToolChoiceVariant5 || IsAllowed || IsOpenAIResponsesToolChoiceVariant7 || IsOpenAIResponsesToolChoiceVariant8 || IsMcp || IsCustom;
         }
 
         /// <summary>
@@ -627,6 +692,7 @@ namespace OpenRouter
             global::System.Func<global::OpenRouter.OpenAIResponsesToolChoiceVariant7, TResult>? openAIResponsesToolChoiceVariant7 = null,
             global::System.Func<global::OpenRouter.OpenAIResponsesToolChoiceVariant8, TResult>? openAIResponsesToolChoiceVariant8 = null,
             global::System.Func<global::OpenRouter.ToolChoiceMcp, TResult>? mcp = null,
+            global::System.Func<global::OpenRouter.ToolChoiceCustom, TResult>? custom = null,
             bool validate = true)
         {
             if (validate)
@@ -670,6 +736,10 @@ namespace OpenRouter
             {
                 return mcp(__value8);
             }
+            else if (Custom is { } __value9 && custom != null)
+            {
+                return custom(__value9);
+            }
 
             return default(TResult);
         }
@@ -695,6 +765,8 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.OpenAIResponsesToolChoiceVariant8>? openAIResponsesToolChoiceVariant8 = null,
 
             global::System.Action<global::OpenRouter.ToolChoiceMcp>? mcp = null,
+
+            global::System.Action<global::OpenRouter.ToolChoiceCustom>? custom = null,
             bool validate = true)
         {
             if (validate)
@@ -737,6 +809,10 @@ namespace OpenRouter
             else if (Mcp is { } __value8)
             {
                 mcp?.Invoke(__value8);
+            }
+            else if (Custom is { } __value9)
+            {
+                custom?.Invoke(__value9);
             }
         }
 
@@ -753,6 +829,7 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.OpenAIResponsesToolChoiceVariant7>? openAIResponsesToolChoiceVariant7 = null,
             global::System.Action<global::OpenRouter.OpenAIResponsesToolChoiceVariant8>? openAIResponsesToolChoiceVariant8 = null,
             global::System.Action<global::OpenRouter.ToolChoiceMcp>? mcp = null,
+            global::System.Action<global::OpenRouter.ToolChoiceCustom>? custom = null,
             bool validate = true)
         {
             if (validate)
@@ -795,6 +872,10 @@ namespace OpenRouter
             else if (Mcp is { } __value8)
             {
                 mcp?.Invoke(__value8);
+            }
+            else if (Custom is { } __value9)
+            {
+                custom?.Invoke(__value9);
             }
         }
 
@@ -823,6 +904,8 @@ namespace OpenRouter
                 typeof(global::OpenRouter.OpenAIResponsesToolChoiceVariant8),
                 Mcp,
                 typeof(global::OpenRouter.ToolChoiceMcp),
+                Custom,
+                typeof(global::OpenRouter.ToolChoiceCustom),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -847,7 +930,8 @@ namespace OpenRouter
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ToolChoiceAllowed?>.Default.Equals(Allowed, other.Allowed) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OpenAIResponsesToolChoiceVariant7?>.Default.Equals(OpenAIResponsesToolChoiceVariant7, other.OpenAIResponsesToolChoiceVariant7) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OpenAIResponsesToolChoiceVariant8?>.Default.Equals(OpenAIResponsesToolChoiceVariant8, other.OpenAIResponsesToolChoiceVariant8) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ToolChoiceMcp?>.Default.Equals(Mcp, other.Mcp)
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ToolChoiceMcp?>.Default.Equals(Mcp, other.Mcp) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ToolChoiceCustom?>.Default.Equals(Custom, other.Custom)
                 ;
         }
 

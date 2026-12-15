@@ -641,6 +641,7 @@ namespace OpenRouter
         /// The workspace ID (UUID) or slug<br/>
         /// Example: production
         /// </param>
+        /// <param name="apiKeyTagPolicy"></param>
         /// <param name="defaultImageModel">
         /// Default image model for this workspace<br/>
         /// Example: openai/dall-e-3
@@ -694,6 +695,7 @@ namespace OpenRouter
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<global::OpenRouter.UpdateWorkspaceResponse> UpdateAsync(
             string id,
+            global::OpenRouter.AllOf<global::OpenRouter.ApiKeyTagPolicyRequest, object>? apiKeyTagPolicy = default,
             string? defaultImageModel = default,
             string? defaultProviderSort = default,
             string? defaultTextModel = default,
@@ -711,6 +713,7 @@ namespace OpenRouter
         {
             var __request = new global::OpenRouter.UpdateWorkspaceRequest
             {
+                ApiKeyTagPolicy = apiKeyTagPolicy,
                 DefaultImageModel = defaultImageModel,
                 DefaultProviderSort = defaultProviderSort,
                 DefaultTextModel = defaultTextModel,

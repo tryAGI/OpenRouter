@@ -86,6 +86,11 @@ namespace OpenRouter
         public AnalyticsClient Analytics { get; }
 
         /// <summary>
+        /// API Key Tags endpoints.
+        /// </summary>
+        public ApiKeyTagsClient ApiKeyTags { get; }
+
+        /// <summary>
         /// API key management endpoints.
         /// </summary>
         public ApiKeysClient ApiKeys { get; }
@@ -131,6 +136,11 @@ namespace OpenRouter
         public DatasetsClient Datasets { get; }
 
         /// <summary>
+        /// Decisions endpoints.
+        /// </summary>
+        public DecisionsClient Decisions { get; }
+
+        /// <summary>
         /// Text embedding endpoints.
         /// </summary>
         public EmbeddingsClient Embeddings { get; }
@@ -141,9 +151,14 @@ namespace OpenRouter
         public EndpointsClient Endpoints { get; }
 
         /// <summary>
-        ///
+        /// External Users endpoints.
         /// </summary>
         public ExternalUsersClient ExternalUsers { get; }
+
+        /// <summary>
+        /// Submit product feedback about OpenRouter.
+        /// </summary>
+        public FeedbackClient Feedback { get; }
 
         /// <summary>
         /// Files endpoints.

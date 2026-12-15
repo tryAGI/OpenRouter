@@ -645,6 +645,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static BYOKProviderSlug Tinfoil { get; } = new("tinfoil");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static BYOKProviderSlug Together { get; } = new("together");
 
         /// <summary>
@@ -834,6 +839,7 @@ namespace OpenRouter
                 "tencent" => Tencent,
                 "tenstorrent" => Tenstorrent,
                 "thinkingmachines" => Thinkingmachines,
+                "tinfoil" => Tinfoil,
                 "together" => Together,
                 "typesafe" => Typesafe,
                 "unbiased" => Unbiased,
@@ -979,6 +985,7 @@ namespace OpenRouter
             "tencent" => true,
             "tenstorrent" => true,
             "thinkingmachines" => true,
+            "tinfoil" => true,
             "together" => true,
             "typesafe" => true,
             "unbiased" => true,

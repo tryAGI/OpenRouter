@@ -759,6 +759,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static MessagesStartEventMessageProvider Tinfoil { get; } = new("Tinfoil");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static MessagesStartEventMessageProvider Together { get; } = new("Together");
 
         /// <summary>
@@ -976,6 +981,7 @@ namespace OpenRouter
                 "Tencent" => Tencent,
                 "Tenstorrent" => Tenstorrent,
                 "Thinking Machines" => ThinkingMachines,
+                "Tinfoil" => Tinfoil,
                 "Together" => Together,
                 "Together 2" => Together2,
                 "TypeSafe" => TypeSafe,
@@ -1145,6 +1151,7 @@ namespace OpenRouter
             "Tencent" => true,
             "Tenstorrent" => true,
             "Thinking Machines" => true,
+            "Tinfoil" => true,
             "Together" => true,
             "Together 2" => true,
             "TypeSafe" => true,

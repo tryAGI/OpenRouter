@@ -17,7 +17,7 @@ namespace OpenRouter
         public bool? IncludeByokInBudgets { get; set; }
 
         /// <summary>
-        /// Spending limit in USD. Must be greater than 0.<br/>
+        /// Spending limit in USD. Must be at least 0.000001 and less than 1000000.<br/>
         /// Example: 100
         /// </summary>
         /// <example>100</example>
@@ -35,7 +35,7 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="UpsertWorkspaceBudgetRequest" /> class.
         /// </summary>
         /// <param name="limitUsd">
-        /// Spending limit in USD. Must be greater than 0.<br/>
+        /// Spending limit in USD. Must be at least 0.000001 and less than 1000000.<br/>
         /// Example: 100
         /// </param>
         /// <param name="includeByokInBudgets">

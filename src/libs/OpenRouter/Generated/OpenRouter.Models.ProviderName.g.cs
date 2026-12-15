@@ -644,6 +644,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ProviderName Tinfoil { get; } = new("Tinfoil");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ProviderName Together { get; } = new("Together");
 
         /// <summary>
@@ -828,6 +833,7 @@ namespace OpenRouter
                 "Tencent" => Tencent,
                 "Tenstorrent" => Tenstorrent,
                 "Thinking Machines" => ThinkingMachines,
+                "Tinfoil" => Tinfoil,
                 "Together" => Together,
                 "TypeSafe" => TypeSafe,
                 "Unbiased" => Unbiased,
@@ -972,6 +978,7 @@ namespace OpenRouter
             "Tencent" => true,
             "Tenstorrent" => true,
             "Thinking Machines" => true,
+            "Tinfoil" => true,
             "Together" => true,
             "TypeSafe" => true,
             "Unbiased" => true,
