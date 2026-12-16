@@ -34,7 +34,9 @@ namespace OpenRouter
         /// Create a SCIM group mapping<br/>
         /// Create a SCIM group-to-workspace role mapping. Creating a mapping that already exists with the same role succeeds and re-applies the mapping to the group members. Requesting a different role for an existing mapping returns 409. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
-        /// <param name="role"></param>
+        /// <param name="role">
+        /// Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+        /// </param>
         /// <param name="scimGroupId"></param>
         /// <param name="workspaceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>

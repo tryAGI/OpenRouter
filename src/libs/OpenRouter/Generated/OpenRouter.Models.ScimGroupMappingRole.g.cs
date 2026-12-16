@@ -5,7 +5,7 @@ namespace OpenRouter
 {
 
     /// <summary>
-    ///
+    /// Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
     /// </summary>
     public readonly partial struct ScimGroupMappingRole : global::System.IEquatable<ScimGroupMappingRole>
     {
@@ -30,6 +30,16 @@ namespace OpenRouter
         ///
         /// </summary>
         public static ScimGroupMappingRole Member { get; } = new("member");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ScimGroupMappingRole RestrictedViewer { get; } = new("restricted_viewer");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ScimGroupMappingRole Viewer { get; } = new("viewer");
         /// <summary>
         ///
         /// </summary>
@@ -41,6 +51,8 @@ namespace OpenRouter
             {
                 "admin" => Admin,
                 "member" => Member,
+                "restricted_viewer" => RestrictedViewer,
+                "viewer" => Viewer,
                 _ => new ScimGroupMappingRole(value),
             };
         }
@@ -52,6 +64,8 @@ namespace OpenRouter
         {
             "admin" => true,
             "member" => true,
+            "restricted_viewer" => true,
+            "viewer" => true,
             _ => false,
         };
 

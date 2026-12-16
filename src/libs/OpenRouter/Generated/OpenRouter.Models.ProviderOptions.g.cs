@@ -666,6 +666,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ornn")]
+        public object? Ornn { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("parallel")]
         public object? Parallel { get; set; }
 
@@ -1129,6 +1135,7 @@ namespace OpenRouter
         /// <param name="ollama"></param>
         /// <param name="openInference"></param>
         /// <param name="openai"></param>
+        /// <param name="ornn"></param>
         /// <param name="parallel"></param>
         /// <param name="parasail"></param>
         /// <param name="paretoAlpha"></param>
@@ -1300,6 +1307,7 @@ namespace OpenRouter
             object? ollama,
             object? openInference,
             object? openai,
+            object? ornn,
             object? parallel,
             object? parasail,
             object? paretoAlpha,
@@ -1468,6 +1476,7 @@ namespace OpenRouter
             this.Ollama = ollama;
             this.OpenInference = openInference;
             this.Openai = openai;
+            this.Ornn = ornn;
             this.Parallel = parallel;
             this.Parasail = parasail;
             this.ParetoAlpha = paretoAlpha;

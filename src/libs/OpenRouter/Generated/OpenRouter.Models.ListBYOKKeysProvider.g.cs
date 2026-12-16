@@ -470,6 +470,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ListBYOKKeysProvider Ornn { get; } = new("ornn");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ListBYOKKeysProvider Parallel { get; } = new("parallel");
 
         /// <summary>
@@ -814,6 +819,7 @@ namespace OpenRouter
                 "ollama" => Ollama,
                 "open-inference" => OpenInference,
                 "openai" => Openai,
+                "ornn" => Ornn,
                 "parallel" => Parallel,
                 "parasail" => Parasail,
                 "pareto-alpha" => ParetoAlpha,
@@ -962,6 +968,7 @@ namespace OpenRouter
             "ollama" => true,
             "open-inference" => true,
             "openai" => true,
+            "ornn" => true,
             "parallel" => true,
             "parasail" => true,
             "pareto-alpha" => true,
