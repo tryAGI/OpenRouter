@@ -79,6 +79,14 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        VideoMetadataCall,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoReadCall,
+        /// <summary>
+        ///
+        /// </summary>
         WebSearchCall,
     }
 
@@ -111,6 +119,8 @@ namespace OpenRouter
                 AlignmentResponsesRejectedItemDiscriminatorType.Reasoning => "reasoning",
                 AlignmentResponsesRejectedItemDiscriminatorType.ReasoningDeadline => "reasoning_deadline",
                 AlignmentResponsesRejectedItemDiscriminatorType.ToolSearchCall => "tool_search_call",
+                AlignmentResponsesRejectedItemDiscriminatorType.VideoMetadataCall => "video_metadata_call",
+                AlignmentResponsesRejectedItemDiscriminatorType.VideoReadCall => "video_read_call",
                 AlignmentResponsesRejectedItemDiscriminatorType.WebSearchCall => "web_search_call",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -139,6 +149,8 @@ namespace OpenRouter
                 "reasoning" => AlignmentResponsesRejectedItemDiscriminatorType.Reasoning,
                 "reasoning_deadline" => AlignmentResponsesRejectedItemDiscriminatorType.ReasoningDeadline,
                 "tool_search_call" => AlignmentResponsesRejectedItemDiscriminatorType.ToolSearchCall,
+                "video_metadata_call" => AlignmentResponsesRejectedItemDiscriminatorType.VideoMetadataCall,
+                "video_read_call" => AlignmentResponsesRejectedItemDiscriminatorType.VideoReadCall,
                 "web_search_call" => AlignmentResponsesRejectedItemDiscriminatorType.WebSearchCall,
                 _ => null,
             };

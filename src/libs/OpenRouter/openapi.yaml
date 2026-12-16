@@ -613,6 +613,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/ClockTool"
+                },
+                {
+                  "$ref": "#/components/schemas/VideoReadTool"
                 }
               ]
             },
@@ -1211,6 +1214,8 @@
               "reasoning": "#/components/schemas/OutputItemReasoning",
               "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
               "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+              "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+              "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
               "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
             },
             "propertyName": "type"
@@ -1269,6 +1274,12 @@
             },
             {
               "$ref": "#/components/schemas/OutputItemToolSearchCall"
+            },
+            {
+              "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+            },
+            {
+              "$ref": "#/components/schemas/OutputItemVideoReadCall"
             }
           ]
         },
@@ -7438,6 +7449,8 @@
                   "reasoning": "#/components/schemas/OutputItemReasoning",
                   "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
                   "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+                  "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+                  "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
                   "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
                 },
                 "propertyName": "type"
@@ -7496,6 +7509,12 @@
                 },
                 {
                   "$ref": "#/components/schemas/OutputItemToolSearchCall"
+                },
+                {
+                  "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+                },
+                {
+                  "$ref": "#/components/schemas/OutputItemVideoReadCall"
                 }
               ]
             },
@@ -7681,6 +7700,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/ClockTool"
+                },
+                {
+                  "$ref": "#/components/schemas/VideoReadTool"
                 }
               ]
             },
@@ -11374,6 +11396,7 @@
           "inference-net",
           "infermatic",
           "inflection",
+          "inworld",
           "io-net",
           "ionstream",
           "juice",
@@ -11434,6 +11457,7 @@
           "speechify",
           "stepfun",
           "streamlake",
+          "subquadratic",
           "switchpoint",
           "tencent",
           "tenstorrent",
@@ -12231,6 +12255,20 @@
           "url": "https://example.com/video.mp4"
         },
         "properties": {
+          "end_offset": {
+            "description": "Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "40s",
+            "pattern": "^\\d+(\\.\\d{1,9})?s$",
+            "type": "string"
+          },
+          "fps": {
+            "description": "Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).",
+            "example": 1,
+            "exclusiveMinimum": 0,
+            "format": "double",
+            "maximum": 24,
+            "type": "number"
+          },
           "processing": {
             "description": "Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).",
             "enum": [
@@ -12240,6 +12278,12 @@
             "example": "agentic",
             "type": "string",
             "x-speakeasy-unknown-values": "allow"
+          },
+          "start_offset": {
+            "description": "Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "10s",
+            "pattern": "^\\d+(\\.\\d{1,9})?s$",
+            "type": "string"
           },
           "url": {
             "description": "URL of the video (data: URLs supported)",
@@ -18467,6 +18511,13 @@
             "format": "double",
             "type": "number"
           },
+          "evidence": {
+            "description": "Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsEvidence"
+            },
+            "type": "array"
+          },
           "probabilities": {
             "additionalProperties": {
               "format": "double",
@@ -18543,6 +18594,83 @@
         ],
         "type": "object"
       },
+      "DecisionsEvidence": {
+        "description": "A supporting excerpt with offsets in the provider’s formatted input, a relevance score and references to the original input.",
+        "properties": {
+          "end": {
+            "type": "integer"
+          },
+          "native_sources": {
+            "description": "Original LangSmith references that needed conversion to a path or lacked a complete range. Only references with both offsets also appear in sources.",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsNativeEvidenceSource"
+            },
+            "type": "array"
+          },
+          "score": {
+            "format": "double",
+            "type": "number"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionsEvidenceSource"
+            },
+            "type": "array"
+          },
+          "start": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text",
+          "score",
+          "sources"
+        ],
+        "type": "object"
+      },
+      "DecisionsEvidenceSource": {
+        "description": "A text range located by a path (optionally relative to a message) or by a message and block pair.",
+        "properties": {
+          "block": {
+            "description": "Zero-based content block index within the specified message.",
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "message": {
+            "description": "Zero-based message index in the input.",
+            "type": "integer"
+          },
+          "path": {
+            "description": "Field names and array indices from state, or from the specified message, to the source text.",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "start": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
       "DecisionsImageAsset": {
         "additionalProperties": false,
         "description": "An image sent once and referenced by its key in the `assets` map. `data_base64` is the PNG or JPEG file in standard base64 with no `data:` prefix. The multipart `part` field of TypeSafe's API is not accepted.",
@@ -18574,11 +18702,59 @@
         ],
         "type": "object"
       },
+      "DecisionsNativeEvidenceSource": {
+        "properties": {
+          "block": {
+            "description": "Zero-based content block index, or null for plain text.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "end": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "integer"
+          },
+          "path": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionsNativePathSegment"
+            },
+            "type": "array"
+          },
+          "start": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "message",
+          "block"
+        ],
+        "type": "object"
+      },
+      "DecisionsNativePathSegment": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      },
       "DecisionsNoulAnswer": {
         "properties": {
           "confidence": {
             "format": "double",
             "type": "number"
+          },
+          "evidence": {
+            "description": "Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsEvidence"
+            },
+            "type": "array"
           },
           "noul": {
             "format": "double",
@@ -18870,6 +19046,13 @@
           "confidence": {
             "format": "double",
             "type": "number"
+          },
+          "evidence": {
+            "description": "Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.",
+            "items": {
+              "$ref": "#/components/schemas/DecisionsEvidence"
+            },
+            "type": "array"
           },
           "legend": {
             "additionalProperties": {
@@ -21397,6 +21580,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/InputVideo"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InputVideoReference"
                     }
                   ]
                 },
@@ -29737,6 +29923,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/InputVideo"
+                },
+                {
+                  "$ref": "#/components/schemas/InputVideoReference"
                 }
               ]
             },
@@ -30097,6 +30286,18 @@
                 },
                 {
                   "$ref": "#/components/schemas/ToolSearchOutputItem"
+                },
+                {
+                  "$ref": "#/components/schemas/VideoMetadataCallItem"
+                },
+                {
+                  "$ref": "#/components/schemas/VideoMetadataCallOutputItem"
+                },
+                {
+                  "$ref": "#/components/schemas/VideoReadCallItem"
+                },
+                {
+                  "$ref": "#/components/schemas/VideoReadCallOutputItem"
                 }
               ]
             },
@@ -30144,6 +30345,20 @@
           "video_url": "https://example.com/video.mp4"
         },
         "properties": {
+          "end_offset": {
+            "description": "Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "40s",
+            "pattern": "^\\d+(\\.\\d{1,9})?s$",
+            "type": "string"
+          },
+          "fps": {
+            "description": "Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).",
+            "example": 1,
+            "exclusiveMinimum": 0,
+            "format": "double",
+            "maximum": 24,
+            "type": "number"
+          },
           "processing": {
             "description": "Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).",
             "enum": [
@@ -30153,6 +30368,12 @@
             "example": "agentic",
             "type": "string",
             "x-speakeasy-unknown-values": "allow"
+          },
+          "start_offset": {
+            "description": "Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "10s",
+            "pattern": "^\\d+(\\.\\d{1,9})?s$",
+            "type": "string"
           },
           "type": {
             "enum": [
@@ -30168,6 +30389,46 @@
         "required": [
           "type",
           "video_url"
+        ],
+        "type": "object"
+      },
+      "InputVideoReference": {
+        "additionalProperties": false,
+        "description": "A video your app holds. The model reads it through `video_read` calls instead of receiving the file. Requires the `video_read` tool.",
+        "example": {
+          "execution": "client",
+          "type": "input_video_reference",
+          "video_id": "checkout"
+        },
+        "properties": {
+          "execution": {
+            "description": "Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.",
+            "enum": [
+              "client"
+            ],
+            "example": "client",
+            "type": "string"
+          },
+          "prompt_cache_breakpoint": {
+            "$ref": "#/components/schemas/PromptCacheBreakpoint"
+          },
+          "type": {
+            "enum": [
+              "input_video_reference"
+            ],
+            "type": "string"
+          },
+          "video_id": {
+            "description": "Your own identifier for the video. It is never resolved by OpenRouter or OpenAI.",
+            "example": "checkout",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "execution",
+          "video_id"
         ],
         "type": "object"
       },
@@ -30556,6 +30817,20 @@
           "url": "https://example.com/video.mp4"
         },
         "properties": {
+          "end_offset": {
+            "description": "Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "40s",
+            "pattern": "^\\d+(\\.\\d{1,9})?s$",
+            "type": "string"
+          },
+          "fps": {
+            "description": "Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).",
+            "example": 1,
+            "exclusiveMinimum": 0,
+            "format": "double",
+            "maximum": 24,
+            "type": "number"
+          },
           "processing": {
             "description": "Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).",
             "enum": [
@@ -30565,6 +30840,12 @@
             "example": "agentic",
             "type": "string",
             "x-speakeasy-unknown-values": "allow"
+          },
+          "start_offset": {
+            "description": "Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).",
+            "example": "10s",
+            "pattern": "^\\d+(\\.\\d{1,9})?s$",
+            "type": "string"
           },
           "url": {
             "description": "URL of the video (data: URLs supported)",
@@ -35023,7 +35304,7 @@
                   "Amazon Bedrock",
                   "Amazon Nova",
                   "Anthropic",
-                  "AnyScale",
+                  "Anyscale",
                   "Arcee AI",
                   "AssemblyAI",
                   "AtlasCloud",
@@ -35073,6 +35354,7 @@
                   "Io Net",
                   "Inferact vLLM",
                   "Inflection",
+                  "Inworld",
                   "Juice",
                   "KT",
                   "LangChain",
@@ -35129,6 +35411,7 @@
                   "StepFun",
                   "Stealth",
                   "StreamLake",
+                  "Subquadratic",
                   "Switchpoint",
                   "Tencent",
                   "Tenstorrent",
@@ -37539,6 +37822,10 @@
           },
           "mandatory": {
             "description": "When true, reasoning cannot be disabled and effort \"none\" is rejected.",
+            "type": "boolean"
+          },
+          "persistent": {
+            "description": "Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.",
             "type": "boolean"
           },
           "supported_efforts": {
@@ -41108,7 +41395,7 @@
               },
               "pathTemplate": {
                 "default": "{prefix}/{date}",
-                "description": "Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}",
+                "description": "Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}",
                 "type": "string"
               },
               "prefix": {
@@ -45184,6 +45471,8 @@
                 "reasoning": "#/components/schemas/OutputItemReasoning",
                 "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
                 "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+                "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+                "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
                 "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
               },
               "propertyName": "type"
@@ -45242,6 +45531,12 @@
               },
               {
                 "$ref": "#/components/schemas/OutputItemToolSearchCall"
+              },
+              {
+                "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+              },
+              {
+                "$ref": "#/components/schemas/OutputItemVideoReadCall"
               }
             ]
           },
@@ -45538,6 +45833,8 @@
                 "reasoning": "#/components/schemas/OutputItemReasoning",
                 "reasoning_deadline": "#/components/schemas/ReasoningDeadlineItem",
                 "tool_search_call": "#/components/schemas/OutputItemToolSearchCall",
+                "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+                "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
                 "web_search_call": "#/components/schemas/OutputItemWebSearchCall"
               },
               "propertyName": "type"
@@ -45596,6 +45893,12 @@
               },
               {
                 "$ref": "#/components/schemas/OutputItemToolSearchCall"
+              },
+              {
+                "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+              },
+              {
+                "$ref": "#/components/schemas/OutputItemVideoReadCall"
               }
             ]
           },
@@ -46079,6 +46382,8 @@
             "shell_call": "#/components/schemas/OutputShellCallItem",
             "shell_call_output": "#/components/schemas/OutputShellCallOutputItem",
             "tool_search_call": "#/components/schemas/OutputToolSearchCallItem",
+            "video_metadata_call": "#/components/schemas/OutputItemVideoMetadataCall",
+            "video_read_call": "#/components/schemas/OutputItemVideoReadCall",
             "web_search_call": "#/components/schemas/OutputWebSearchCallItem"
           },
           "propertyName": "type"
@@ -46215,6 +46520,12 @@
           },
           {
             "$ref": "#/components/schemas/OutputArmorBlockedItem"
+          },
+          {
+            "$ref": "#/components/schemas/OutputItemVideoMetadataCall"
+          },
+          {
+            "$ref": "#/components/schemas/OutputItemVideoReadCall"
           }
         ]
       },
@@ -46263,6 +46574,136 @@
         },
         "required": [
           "type",
+          "call_id"
+        ],
+        "type": "object"
+      },
+      "OutputItemVideoMetadataCall": {
+        "additionalProperties": {},
+        "description": "The model asks your app for the metadata of a video. Answer with a `video_metadata_call_output`.",
+        "example": {
+          "call_id": "call_meta",
+          "execution": "client",
+          "id": "vmc_123",
+          "type": "video_metadata_call",
+          "video_id": "checkout"
+        },
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "execution": {
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "video_metadata_call"
+            ],
+            "type": "string"
+          },
+          "video_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "call_id"
+        ],
+        "type": "object"
+      },
+      "OutputItemVideoReadCall": {
+        "additionalProperties": {},
+        "description": "The model asks your app for frames or audio from a video. Answer with a `video_read_call_output`, and replay this item unchanged.",
+        "example": {
+          "call_id": "call_123",
+          "compression": 0.05,
+          "end_seconds": 3,
+          "execution": "client",
+          "frames": {
+            "fps": 2,
+            "size": {
+              "height": 432,
+              "width": 768
+            }
+          },
+          "id": "vrc_123",
+          "modalities": [
+            "frames",
+            "audio"
+          ],
+          "start_seconds": 1,
+          "status": "completed",
+          "type": "video_read_call",
+          "video_id": "checkout"
+        },
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "compression": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "end_seconds": {
+            "format": "double",
+            "type": "number"
+          },
+          "execution": {
+            "type": "string"
+          },
+          "frames": {
+            "$ref": "#/components/schemas/VideoReadFrames"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "modalities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "start_seconds": {
+            "format": "double",
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "in_progress",
+              "completed",
+              "incomplete"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          },
+          "type": {
+            "enum": [
+              "video_read_call"
+            ],
+            "type": "string"
+          },
+          "video_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
           "call_id"
         ],
         "type": "object"
@@ -47908,6 +48349,9 @@
           "reasoning": {
             "$ref": "#/components/schemas/PersistentReasoningUpdate"
           },
+          "tools": {
+            "$ref": "#/components/schemas/PersistentConfigurationUpdateTools"
+          },
           "type": {
             "enum": [
               "configuration_update"
@@ -47918,6 +48362,40 @@
         "required": [
           "type",
           "reasoning"
+        ],
+        "type": "object"
+      },
+      "PersistentConfigurationUpdateTools": {
+        "additionalProperties": false,
+        "description": "Tool changes applied with a mid-session switch to persistent reasoning.",
+        "example": {
+          "add": [
+            {
+              "definition": {
+                "type": "clock"
+              }
+            }
+          ]
+        },
+        "properties": {
+          "add": {
+            "description": "Tools added from this point in the conversation onward.",
+            "example": [
+              {
+                "definition": {
+                  "type": "clock"
+                }
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PersistentUpdateAddedTool"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "add"
         ],
         "type": "object"
       },
@@ -47957,6 +48435,43 @@
         },
         "required": [
           "experimental"
+        ],
+        "type": "object"
+      },
+      "PersistentUpdateAddedTool": {
+        "additionalProperties": false,
+        "description": "Tool added by a persistent reasoning configuration update.",
+        "example": {
+          "definition": {
+            "type": "clock"
+          }
+        },
+        "properties": {
+          "definition": {
+            "$ref": "#/components/schemas/PersistentUpdateClockToolDefinition"
+          }
+        },
+        "required": [
+          "definition"
+        ],
+        "type": "object"
+      },
+      "PersistentUpdateClockToolDefinition": {
+        "additionalProperties": false,
+        "description": "Hosted clock tool added when switching to persistent reasoning mid-session.",
+        "example": {
+          "type": "clock"
+        },
+        "properties": {
+          "type": {
+            "enum": [
+              "clock"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
         ],
         "type": "object"
       },
@@ -49493,232 +50008,6 @@
         ],
         "type": "object"
       },
-      "ProductFeedbackReceipt": {
-        "additionalProperties": false,
-        "properties": {
-          "data": {
-            "additionalProperties": false,
-            "properties": {
-              "feedback_item_id": {
-                "format": "uuid",
-                "type": "string"
-              },
-              "review_required": {
-                "const": true,
-                "type": "boolean"
-              },
-              "success": {
-                "const": true,
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "success",
-              "review_required",
-              "feedback_item_id"
-            ],
-            "type": "object"
-          }
-        },
-        "required": [
-          "data"
-        ],
-        "type": "object"
-      },
-      "ProductFeedbackRequest": {
-        "additionalProperties": false,
-        "properties": {
-          "actual": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": "string"
-          },
-          "details": {
-            "description": "No secrets/PII.",
-            "maxLength": 2180,
-            "minLength": 1,
-            "type": "string"
-          },
-          "expected": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": "string"
-          },
-          "impact": {
-            "enum": [
-              "blocked",
-              "worked_around",
-              "friction",
-              "none"
-            ],
-            "type": "string",
-            "x-speakeasy-unknown-values": "allow"
-          },
-          "other_type": {
-            "description": "A custom category of one to three words after trimming.",
-            "maxLength": 40,
-            "minLength": 1,
-            "type": "string"
-          },
-          "source": {
-            "default": "api",
-            "description": "The surface the feedback came from; defaults to api.",
-            "enum": [
-              "api",
-              "ori",
-              "web"
-            ],
-            "type": "string",
-            "x-speakeasy-unknown-values": "allow"
-          },
-          "submission_id": {
-            "description": "Idempotency UUID",
-            "format": "uuid",
-            "type": "string"
-          },
-          "summary": {
-            "maxLength": 300,
-            "minLength": 1,
-            "type": "string"
-          },
-          "task": {
-            "maxLength": 300,
-            "minLength": 1,
-            "type": "string"
-          },
-          "tool": {
-            "maxLength": 120,
-            "minLength": 1,
-            "pattern": "^[a-zA-Z0-9_./:{}-]+$",
-            "type": "string"
-          },
-          "topic": {
-            "description": "Use ori for Ori feedback. Other or omitted topics go to general product review.",
-            "maxLength": 32,
-            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "bug",
-              "friction",
-              "feature",
-              "docs",
-              "praise",
-              "other"
-            ],
-            "type": "string",
-            "x-speakeasy-unknown-values": "allow"
-          },
-          "user_consented": {
-            "const": true,
-            "description": "Legacy explicit consent flag",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "type",
-          "impact",
-          "summary",
-          "details"
-        ],
-        "type": "object"
-      },
-      "ProductFeedbackValidationError": {
-        "properties": {
-          "code": {
-            "enum": [
-              "validation_failed"
-            ],
-            "type": "string"
-          },
-          "detail": {
-            "type": "string"
-          },
-          "doc_url": {
-            "type": "string"
-          },
-          "error": {
-            "$ref": "#/components/schemas/BadRequestResponseErrorData"
-          },
-          "errors": {
-            "items": {
-              "properties": {
-                "allowed_values": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "format": "double",
-                        "type": "number"
-                      },
-                      {
-                        "type": "boolean"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                },
-                "code": {
-                  "type": "string"
-                },
-                "expected": {
-                  "type": "string"
-                },
-                "location": {
-                  "type": "string"
-                },
-                "path": {
-                  "description": "JSON Pointer to the invalid field.",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "location",
-                "path",
-                "code",
-                "expected"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "example": {
-            "$ref": "#/components/schemas/ProductFeedbackRequest"
-          },
-          "retryable": {
-            "const": false,
-            "type": "boolean"
-          },
-          "status": {
-            "type": "integer"
-          },
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "error",
-          "type",
-          "title",
-          "status",
-          "detail",
-          "code",
-          "retryable",
-          "doc_url",
-          "errors",
-          "example"
-        ],
-        "type": "object"
-      },
       "PromptCacheBreakpoint": {
         "description": "Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style `cache_control`, OpenRouter converts the marker to that format automatically. `ttl` (\"30m\" or \"12h\") overrides the request-level `prompt_cache_options.ttl` for this boundary; 12h writes bill at the higher cache-write rate.",
         "example": {
@@ -49799,7 +50088,7 @@
           "Amazon Bedrock",
           "Amazon Nova",
           "Anthropic",
-          "AnyScale",
+          "Anyscale",
           "Arcee AI",
           "AssemblyAI",
           "AtlasCloud",
@@ -49849,6 +50138,7 @@
           "Io Net",
           "Inferact vLLM",
           "Inflection",
+          "Inworld",
           "Juice",
           "KT",
           "LangChain",
@@ -49905,6 +50195,7 @@
           "StepFun",
           "Stealth",
           "StreamLake",
+          "Subquadratic",
           "Switchpoint",
           "Tencent",
           "Tenstorrent",
@@ -50220,6 +50511,10 @@
             "additionalProperties": {},
             "type": "object"
           },
+          "inworld": {
+            "additionalProperties": {},
+            "type": "object"
+          },
           "io-net": {
             "additionalProperties": {},
             "type": "object"
@@ -50513,6 +50808,10 @@
             "type": "object"
           },
           "streamlake": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "subquadratic": {
             "additionalProperties": {},
             "type": "object"
           },
@@ -50923,7 +51222,7 @@
               "Amazon Bedrock",
               "Amazon Nova",
               "Anthropic",
-              "AnyScale",
+              "Anyscale",
               "Arcee AI",
               "AssemblyAI",
               "AtlasCloud",
@@ -50973,6 +51272,7 @@
               "Io Net",
               "Inferact vLLM",
               "Inflection",
+              "Inworld",
               "Juice",
               "KT",
               "LangChain",
@@ -51029,6 +51329,7 @@
               "StepFun",
               "Stealth",
               "StreamLake",
+              "Subquadratic",
               "Switchpoint",
               "Tencent",
               "Tenstorrent",
@@ -53936,6 +54237,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/ClockTool"
+                },
+                {
+                  "$ref": "#/components/schemas/VideoReadTool"
                 }
               ]
             },
@@ -59589,6 +59893,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/ClockTool"
+                },
+                {
+                  "$ref": "#/components/schemas/VideoReadTool"
                 }
               ]
             },
@@ -64006,6 +64313,167 @@
         },
         "type": "object"
       },
+      "VideoMetadata": {
+        "additionalProperties": {},
+        "description": "Metadata your app read from the video.",
+        "example": {
+          "duration_seconds": 12,
+          "has_audio": true,
+          "height": 1080,
+          "source_fps": 30,
+          "width": 1920
+        },
+        "properties": {
+          "duration_seconds": {
+            "format": "double",
+            "type": "number"
+          },
+          "has_audio": {
+            "type": "boolean"
+          },
+          "height": {
+            "format": "double",
+            "type": "number"
+          },
+          "source_fps": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "width": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "duration_seconds",
+          "width",
+          "height",
+          "has_audio"
+        ],
+        "type": "object"
+      },
+      "VideoMetadataCallItem": {
+        "additionalProperties": {},
+        "description": "A replayed request from the model for the metadata of a video.",
+        "example": {
+          "call_id": "call_meta",
+          "execution": "client",
+          "id": "vmc_123",
+          "type": "video_metadata_call",
+          "video_id": "checkout"
+        },
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "execution": {
+            "description": "Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.",
+            "enum": [
+              "client"
+            ],
+            "example": "client",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "enum": [
+              "video_metadata_call"
+            ],
+            "type": "string"
+          },
+          "video_id": {
+            "description": "Your own identifier for the video. It is never resolved by OpenRouter or OpenAI.",
+            "example": "checkout",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "call_id",
+          "execution"
+        ],
+        "type": "object"
+      },
+      "VideoMetadataCallOutputItem": {
+        "additionalProperties": {},
+        "description": "Your answer to a `video_metadata_call`, matched by `call_id`.",
+        "example": {
+          "call_id": "call_meta",
+          "execution": "client",
+          "output": {
+            "duration_seconds": 12,
+            "has_audio": true,
+            "height": 1080,
+            "source_fps": 30,
+            "width": 1920
+          },
+          "type": "video_metadata_call_output"
+        },
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "execution": {
+            "description": "Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.",
+            "enum": [
+              "client"
+            ],
+            "example": "client",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "output": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VideoMetadata"
+              },
+              {
+                "description": "A short diagnostic for the model when the result could not be produced.",
+                "example": "The video could not be decoded.",
+                "type": "string"
+              }
+            ]
+          },
+          "type": {
+            "enum": [
+              "video_metadata_call_output"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "call_id",
+          "execution",
+          "output"
+        ],
+        "type": "object"
+      },
       "VideoModel": {
         "example": {
           "allowed_passthrough_parameters": [
@@ -64632,6 +65100,361 @@
         },
         "required": [
           "data"
+        ],
+        "type": "object"
+      },
+      "VideoReadCallItem": {
+        "additionalProperties": {},
+        "description": "A replayed request from the model for frames or audio. Send every field back unchanged, including `compression`.",
+        "example": {
+          "call_id": "call_123",
+          "compression": 0.05,
+          "end_seconds": 3,
+          "execution": "client",
+          "frames": {
+            "fps": 2,
+            "size": {
+              "height": 432,
+              "width": 768
+            }
+          },
+          "id": "vrc_123",
+          "modalities": [
+            "frames",
+            "audio"
+          ],
+          "start_seconds": 1,
+          "status": "completed",
+          "type": "video_read_call",
+          "video_id": "checkout"
+        },
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "compression": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "end_seconds": {
+            "format": "double",
+            "type": "number"
+          },
+          "execution": {
+            "description": "Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.",
+            "enum": [
+              "client"
+            ],
+            "example": "client",
+            "type": "string"
+          },
+          "frames": {
+            "$ref": "#/components/schemas/VideoReadFrames"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "modalities": {
+            "items": {
+              "enum": [
+                "frames",
+                "audio"
+              ],
+              "type": "string",
+              "x-speakeasy-unknown-values": "allow"
+            },
+            "type": "array"
+          },
+          "start_seconds": {
+            "format": "double",
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "in_progress",
+              "completed",
+              "incomplete"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          },
+          "type": {
+            "enum": [
+              "video_read_call"
+            ],
+            "type": "string"
+          },
+          "video_id": {
+            "description": "Your own identifier for the video. It is never resolved by OpenRouter or OpenAI.",
+            "example": "checkout",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "call_id",
+          "execution",
+          "status",
+          "start_seconds",
+          "end_seconds",
+          "modalities"
+        ],
+        "type": "object"
+      },
+      "VideoReadCallOutputItem": {
+        "additionalProperties": {},
+        "description": "Your answer to a `video_read_call`, matched by `call_id`.",
+        "example": {
+          "call_id": "call_123",
+          "execution": "client",
+          "output": {
+            "frames": [
+              {
+                "image_url": "data:image/jpeg;base64,/9j/4AAQ",
+                "timestamp_seconds": 1
+              }
+            ]
+          },
+          "status": "completed",
+          "type": "video_read_call_output"
+        },
+        "properties": {
+          "call_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "execution": {
+            "description": "Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.",
+            "enum": [
+              "client"
+            ],
+            "example": "client",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "output": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VideoReadResult"
+              },
+              {
+                "description": "A short diagnostic for the model when the result could not be produced.",
+                "example": "The video could not be decoded.",
+                "type": "string"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "video_read_call_output"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "call_id",
+          "execution",
+          "status",
+          "output"
+        ],
+        "type": "object"
+      },
+      "VideoReadFrames": {
+        "additionalProperties": {},
+        "description": "How to sample frames: crop in source pixels first, then resize to `size`.",
+        "example": {
+          "fps": 2,
+          "size": {
+            "height": 432,
+            "width": 768
+          }
+        },
+        "properties": {
+          "crop": {
+            "additionalProperties": {},
+            "properties": {
+              "height": {
+                "format": "double",
+                "type": "number"
+              },
+              "width": {
+                "format": "double",
+                "type": "number"
+              },
+              "x": {
+                "format": "double",
+                "type": "number"
+              },
+              "y": {
+                "format": "double",
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "fps": {
+            "format": "double",
+            "type": "number"
+          },
+          "size": {
+            "additionalProperties": {},
+            "properties": {
+              "height": {
+                "format": "double",
+                "type": "number"
+              },
+              "width": {
+                "format": "double",
+                "type": "number"
+              }
+            },
+            "required": [
+              "width",
+              "height"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "fps"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "VideoReadResult": {
+        "additionalProperties": {},
+        "description": "Frames as PNG or JPEG data URLs in timestamp order, and audio as one WAV or M4A data URL.",
+        "example": {
+          "audio": {
+            "audio_url": "data:audio/wav;base64,UklGRg==",
+            "start_seconds": 1
+          },
+          "frames": [
+            {
+              "image_url": "data:image/jpeg;base64,/9j/4AAQ",
+              "timestamp_seconds": 1
+            }
+          ]
+        },
+        "properties": {
+          "audio": {
+            "additionalProperties": {},
+            "properties": {
+              "audio_url": {
+                "type": "string"
+              },
+              "start_seconds": {
+                "format": "double",
+                "type": "number"
+              }
+            },
+            "required": [
+              "start_seconds",
+              "audio_url"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "frames": {
+            "items": {
+              "additionalProperties": {},
+              "properties": {
+                "image_url": {
+                  "type": "string"
+                },
+                "timestamp_seconds": {
+                  "format": "double",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "timestamp_seconds",
+                "image_url"
+              ],
+              "type": "object"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "prompt_cache_breakpoint": {
+            "$ref": "#/components/schemas/PromptCacheBreakpoint"
+          }
+        },
+        "type": "object"
+      },
+      "VideoReadTool": {
+        "additionalProperties": false,
+        "description": "Lets GPT-6.3 Astra ask your app for frames and audio from a video you reference with `input_video_reference`. Supply it once.",
+        "example": {
+          "execution": "client",
+          "type": "video_read"
+        },
+        "properties": {
+          "execution": {
+            "description": "Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.",
+            "enum": [
+              "client"
+            ],
+            "example": "client",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "video_read"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "execution"
         ],
         "type": "object"
       },
@@ -66765,7 +67588,7 @@
     },
     "/api-key-tags/{key}": {
       "delete": {
-        "description": "Delete a defined tag key. This also removes the tag from every API key that carries it and from the required tag keys of the organization and every workspace. Deleting the last defined key while a policy requires tags and allows only defined keys returns 400. Requires an organization-scoped management key that can update organization settings, every API key, and the settings of every workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Delete a defined tag key. This also removes the tag from every API key that carries it and from the required tag keys of the organization and every workspace. Deleting the last defined key while a policy requires tags and allows only defined keys returns 400. Requires an organization-scoped management key that can update organization settings and every API key. Deleting a key that a workspace requires also needs permission to update the settings of every workspace, and returns 403 without it. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "deleteApiKeyTag",
         "parameters": [
           {
@@ -71531,6 +72354,7 @@
                 "inference-net",
                 "infermatic",
                 "inflection",
+                "inworld",
                 "io-net",
                 "ionstream",
                 "juice",
@@ -71591,6 +72415,7 @@
                 "speechify",
                 "stepfun",
                 "streamlake",
+                "subquadratic",
                 "switchpoint",
                 "tencent",
                 "tenstorrent",
@@ -74285,7 +75110,9 @@
                 "coding",
                 "creative",
                 "productivity",
-                "entertainment"
+                "entertainment",
+                "business",
+                "developer-tools"
               ],
               "example": "coding",
               "type": "string",
@@ -74305,16 +75132,25 @@
                 "cloud-agent",
                 "programming-app",
                 "native-app-builder",
+                "agent-framework",
+                "security",
                 "creative-writing",
                 "video-gen",
                 "image-gen",
                 "audio-gen",
+                "design",
                 "roleplay",
                 "game",
                 "writing-assistant",
                 "general-chat",
                 "personal-agent",
-                "legal"
+                "legal",
+                "research",
+                "education",
+                "workflow-automation",
+                "meeting-assistant",
+                "sales-marketing",
+                "customer-support"
               ],
               "example": "cli-agent",
               "type": "string",
@@ -77078,159 +77914,6 @@
           "End Users"
         ],
         "x-speakeasy-name-override": "update"
-      },
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/AppIdentifier"
-        },
-        {
-          "$ref": "#/components/parameters/AppDisplayName"
-        },
-        {
-          "$ref": "#/components/parameters/AppCategories"
-        }
-      ]
-    },
-    "/feedback": {
-      "post": {
-        "description": "Send feedback about OpenRouter. No API key is required. You can include a personal API key to associate the report with your account. HIPAA workspaces are not supported. Do not include personal data, patient information, or secrets. If you retry the same report, reuse its `submission_id`.",
-        "operationId": "submitProductFeedback",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "example": {
-                "details": "I expected a filter in settings.",
-                "impact": "worked_around",
-                "summary": "Missing filter",
-                "type": "friction"
-              },
-              "schema": {
-                "$ref": "#/components/schemas/ProductFeedbackRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "data": {
-                    "feedback_item_id": "9773cfad-42de-446b-b1b0-f3370d5e18e3",
-                    "review_required": true,
-                    "success": true
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ProductFeedbackReceipt"
-                }
-              }
-            },
-            "description": "Submission receipt. It does not confirm that the report passed review or was delivered."
-          },
-          "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProductFeedbackValidationError"
-                }
-              }
-            },
-            "description": "The content type, JSON, or submission fields are invalid. Check the `errors` array for what to correct."
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 401,
-                    "message": "Invalid credentials"
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/UnauthorizedResponse"
-                }
-              }
-            },
-            "description": "The supplied credential is invalid."
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 403,
-                    "message": "Could not identify the authenticated account."
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ForbiddenResponse"
-                }
-              }
-            },
-            "description": "Feedback is not available to this caller."
-          },
-          "413": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 413,
-                    "message": "Request payload too large"
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/PayloadTooLargeResponse"
-                }
-              }
-            },
-            "description": "Payload Too Large - Request payload exceeds size limits"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 429,
-                    "message": "Rate limit exceeded"
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/TooManyRequestsResponse"
-                }
-              }
-            },
-            "description": "Feedback is limited to 4 requests per minute and 20 requests per day per user, organization, or anonymous IP."
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 503,
-                    "message": "Service temporarily unavailable"
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ServiceUnavailableResponse"
-                }
-              }
-            },
-            "description": "Service Unavailable - Service temporarily unavailable"
-          }
-        },
-        "security": [
-          {},
-          {
-            "apiKey": []
-          }
-        ],
-        "summary": "Submit product feedback",
-        "tags": [
-          "Feedback"
-        ],
-        "parameters": []
       },
       "parameters": [
         {
@@ -92436,7 +93119,7 @@
         "x-speakeasy-name-override": "get"
       },
       "patch": {
-        "description": "Update an existing observability destination. Only the fields provided in the request body are updated. Enabling a disabled destination returns 400 if the workspace is at or above its limit for enabled destinations. A workspace-scoped management key only reaches destinations in its own workspace; any other `id` returns 404. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Update an existing observability destination. Only the fields provided in the request body are updated. Enabling a disabled destination returns 400 if the workspace is at or above its limit for enabled destinations. A workspace-scoped management key only reaches destinations in its own workspace; any other `id` returns 404. Changing `config` of a destination that sends the member's email turns that email off: an organization admin, or the owner of a personal account, can turn it back on in the dashboard. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "updateObservabilityDestination",
         "parameters": [
           {
@@ -107354,10 +108037,6 @@
     {
       "description": "External Users endpoints",
       "name": "External Users"
-    },
-    {
-      "description": "Submit product feedback about OpenRouter.",
-      "name": "Feedback"
     },
     {
       "description": "Files endpoints",

@@ -30,6 +30,12 @@ namespace OpenRouter
         public required bool Mandatory { get; set; }
 
         /// <summary>
+        /// Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("persistent")]
+        public bool? Persistent { get; set; }
+
+        /// <summary>
         /// Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("supported_efforts")]
@@ -57,6 +63,9 @@ namespace OpenRouter
         /// <param name="defaultEnabled">
         /// Default reasoning enabled state when the client does not set `reasoning.enabled`.
         /// </param>
+        /// <param name="persistent">
+        /// Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+        /// </param>
         /// <param name="supportedEfforts">
         /// Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
         /// </param>
@@ -70,12 +79,14 @@ namespace OpenRouter
             bool mandatory,
             global::OpenRouter.AllOf<global::OpenRouter.ReasoningEffort?, object>? defaultEffort,
             bool? defaultEnabled,
+            bool? persistent,
             global::System.Collections.Generic.IList<global::OpenRouter.ReasoningEffort?>? supportedEfforts,
             bool? supportsMaxTokens)
         {
             this.DefaultEffort = defaultEffort;
             this.DefaultEnabled = defaultEnabled;
             this.Mandatory = mandatory;
+            this.Persistent = persistent;
             this.SupportedEfforts = supportedEfforts;
             this.SupportsMaxTokens = supportsMaxTokens;
         }

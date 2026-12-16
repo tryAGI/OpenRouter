@@ -25,12 +25,22 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static GetAppRankingsCategory Business { get; } = new("business");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static GetAppRankingsCategory Coding { get; } = new("coding");
 
         /// <summary>
         ///
         /// </summary>
         public static GetAppRankingsCategory Creative { get; } = new("creative");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static GetAppRankingsCategory DeveloperTools { get; } = new("developer-tools");
 
         /// <summary>
         ///
@@ -50,8 +60,10 @@ namespace OpenRouter
 
             return value switch
             {
+                "business" => Business,
                 "coding" => Coding,
                 "creative" => Creative,
+                "developer-tools" => DeveloperTools,
                 "entertainment" => Entertainment,
                 "productivity" => Productivity,
                 _ => new GetAppRankingsCategory(value),
@@ -63,8 +75,10 @@ namespace OpenRouter
         /// </summary>
         public bool IsKnown => Value switch
         {
+            "business" => true,
             "coding" => true,
             "creative" => true,
+            "developer-tools" => true,
             "entertainment" => true,
             "productivity" => true,
             _ => false,

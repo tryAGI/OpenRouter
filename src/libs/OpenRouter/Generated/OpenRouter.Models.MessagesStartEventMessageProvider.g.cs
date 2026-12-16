@@ -74,7 +74,7 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static MessagesStartEventMessageProvider AnyScale { get; } = new("AnyScale");
+        public static MessagesStartEventMessageProvider Anyscale { get; } = new("Anyscale");
 
         /// <summary>
         ///
@@ -365,6 +365,11 @@ namespace OpenRouter
         ///
         /// </summary>
         public static MessagesStartEventMessageProvider InoCloud { get; } = new("InoCloud");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static MessagesStartEventMessageProvider Inworld { get; } = new("Inworld");
 
         /// <summary>
         ///
@@ -734,6 +739,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static MessagesStartEventMessageProvider Subquadratic { get; } = new("Subquadratic");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static MessagesStartEventMessageProvider Switchpoint { get; } = new("Switchpoint");
 
         /// <summary>
@@ -844,7 +854,7 @@ namespace OpenRouter
                 "Ambient" => Ambient,
                 "Ant Digital" => AntDigital,
                 "Anthropic" => Anthropic,
-                "AnyScale" => AnyScale,
+                "Anyscale" => Anyscale,
                 "Arcee AI" => ArceeAi,
                 "AssemblyAI" => AssemblyAI,
                 "AtlasCloud" => AtlasCloud,
@@ -903,6 +913,7 @@ namespace OpenRouter
                 "Infermatic" => Infermatic,
                 "Inflection" => Inflection,
                 "InoCloud" => InoCloud,
+                "Inworld" => Inworld,
                 "Io Net" => IoNet,
                 "Ionstream" => Ionstream,
                 "Juice" => Juice,
@@ -976,6 +987,7 @@ namespace OpenRouter
                 "Stealth" => Stealth,
                 "StepFun" => StepFun,
                 "StreamLake" => StreamLake,
+                "Subquadratic" => Subquadratic,
                 "Switchpoint" => Switchpoint,
                 "Targon" => Targon,
                 "Tencent" => Tencent,
@@ -1014,7 +1026,7 @@ namespace OpenRouter
             "Ambient" => true,
             "Ant Digital" => true,
             "Anthropic" => true,
-            "AnyScale" => true,
+            "Anyscale" => true,
             "Arcee AI" => true,
             "AssemblyAI" => true,
             "AtlasCloud" => true,
@@ -1073,6 +1085,7 @@ namespace OpenRouter
             "Infermatic" => true,
             "Inflection" => true,
             "InoCloud" => true,
+            "Inworld" => true,
             "Io Net" => true,
             "Ionstream" => true,
             "Juice" => true,
@@ -1146,6 +1159,7 @@ namespace OpenRouter
             "Stealth" => true,
             "StepFun" => true,
             "StreamLake" => true,
+            "Subquadratic" => true,
             "Switchpoint" => true,
             "Targon" => true,
             "Tencent" => true,

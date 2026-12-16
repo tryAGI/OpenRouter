@@ -10,6 +10,22 @@ namespace OpenRouter
     public sealed partial class ChatContentVideoInput
     {
         /// <summary>
+        /// Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).<br/>
+        /// Example: 40s
+        /// </summary>
+        /// <example>40s</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("end_offset")]
+        public string? EndOffset { get; set; }
+
+        /// <summary>
+        /// Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).<br/>
+        /// Example: 1
+        /// </summary>
+        /// <example>1</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("fps")]
+        public double? Fps { get; set; }
+
+        /// <summary>
         /// Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).<br/>
         /// Example: agentic
         /// </summary>
@@ -17,6 +33,14 @@ namespace OpenRouter
         [global::System.Text.Json.Serialization.JsonPropertyName("processing")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.ChatContentVideoInputProcessingJsonConverter))]
         public global::OpenRouter.ChatContentVideoInputProcessing? Processing { get; set; }
+
+        /// <summary>
+        /// Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).<br/>
+        /// Example: 10s
+        /// </summary>
+        /// <example>10s</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("start_offset")]
+        public string? StartOffset { get; set; }
 
         /// <summary>
         /// URL of the video (data: URLs supported)
@@ -37,18 +61,36 @@ namespace OpenRouter
         /// <param name="url">
         /// URL of the video (data: URLs supported)
         /// </param>
+        /// <param name="endOffset">
+        /// Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).<br/>
+        /// Example: 40s
+        /// </param>
+        /// <param name="fps">
+        /// Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).<br/>
+        /// Example: 1
+        /// </param>
         /// <param name="processing">
         /// Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).<br/>
         /// Example: agentic
+        /// </param>
+        /// <param name="startOffset">
+        /// Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).<br/>
+        /// Example: 10s
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ChatContentVideoInput(
             string url,
-            global::OpenRouter.ChatContentVideoInputProcessing? processing)
+            string? endOffset,
+            double? fps,
+            global::OpenRouter.ChatContentVideoInputProcessing? processing,
+            string? startOffset)
         {
+            this.EndOffset = endOffset;
+            this.Fps = fps;
             this.Processing = processing;
+            this.StartOffset = startOffset;
             this.Url = url ?? throw new global::System.ArgumentNullException(nameof(url));
         }
 

@@ -15,6 +15,12 @@ namespace OpenRouter
         public double? Confidence { get; set; }
 
         /// <summary>
+        /// Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("evidence")]
+        public global::System.Collections.Generic.IList<global::OpenRouter.DecisionsEvidence>? Evidence { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("legend")]
@@ -51,6 +57,9 @@ namespace OpenRouter
         /// </summary>
         /// <param name="score"></param>
         /// <param name="confidence"></param>
+        /// <param name="evidence">
+        /// Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
+        /// </param>
         /// <param name="legend"></param>
         /// <param name="probabilities"></param>
         /// <param name="type"></param>
@@ -60,11 +69,13 @@ namespace OpenRouter
         public DecisionsScoreAnswer(
             double score,
             double? confidence,
+            global::System.Collections.Generic.IList<global::OpenRouter.DecisionsEvidence>? evidence,
             object? legend,
             global::System.Collections.Generic.Dictionary<string, double>? probabilities,
             global::OpenRouter.DecisionsScoreAnswerType type)
         {
             this.Confidence = confidence;
+            this.Evidence = evidence;
             this.Legend = legend;
             this.Probabilities = probabilities;
             this.Score = score;

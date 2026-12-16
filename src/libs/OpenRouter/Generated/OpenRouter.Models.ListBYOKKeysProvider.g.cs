@@ -325,6 +325,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ListBYOKKeysProvider Inworld { get; } = new("inworld");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ListBYOKKeysProvider IoNet { get; } = new("io-net");
 
         /// <summary>
@@ -625,6 +630,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ListBYOKKeysProvider Subquadratic { get; } = new("subquadratic");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ListBYOKKeysProvider Switchpoint { get; } = new("switchpoint");
 
         /// <summary>
@@ -775,6 +785,7 @@ namespace OpenRouter
                 "inference-net" => InferenceNet,
                 "infermatic" => Infermatic,
                 "inflection" => Inflection,
+                "inworld" => Inworld,
                 "io-net" => IoNet,
                 "ionstream" => Ionstream,
                 "juice" => Juice,
@@ -835,6 +846,7 @@ namespace OpenRouter
                 "speechify" => Speechify,
                 "stepfun" => Stepfun,
                 "streamlake" => Streamlake,
+                "subquadratic" => Subquadratic,
                 "switchpoint" => Switchpoint,
                 "tencent" => Tencent,
                 "tenstorrent" => Tenstorrent,
@@ -921,6 +933,7 @@ namespace OpenRouter
             "inference-net" => true,
             "infermatic" => true,
             "inflection" => true,
+            "inworld" => true,
             "io-net" => true,
             "ionstream" => true,
             "juice" => true,
@@ -981,6 +994,7 @@ namespace OpenRouter
             "speechify" => true,
             "stepfun" => true,
             "streamlake" => true,
+            "subquadratic" => true,
             "switchpoint" => true,
             "tencent" => true,
             "tenstorrent" => true,

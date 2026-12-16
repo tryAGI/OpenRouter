@@ -684,6 +684,82 @@ namespace OpenRouter
         public global::OpenRouter.OutputItemToolSearchCall PickToolSearchCall() => ToolSearchCall is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ToolSearchCall' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The model asks your app for the metadata of a video. Answer with a `video_metadata_call_output`.<br/>
+        /// Example: {"call_id":"call_meta","execution":"client","id":"vmc_123","type":"video_metadata_call","video_id":"checkout"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.OutputItemVideoMetadataCall? VideoMetadataCall { get; init; }
+#else
+        public global::OpenRouter.OutputItemVideoMetadataCall? VideoMetadataCall { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(VideoMetadataCall))]
+#endif
+        public bool IsVideoMetadataCall => VideoMetadataCall != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickVideoMetadataCall(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.OutputItemVideoMetadataCall? value)
+        {
+            value = VideoMetadataCall;
+            return IsVideoMetadataCall;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.OutputItemVideoMetadataCall PickVideoMetadataCall() => VideoMetadataCall is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'VideoMetadataCall' but the value was {ToString()}.");
+
+        /// <summary>
+        /// The model asks your app for frames or audio from a video. Answer with a `video_read_call_output`, and replay this item unchanged.<br/>
+        /// Example: {"call_id":"call_123","compression":0.05,"end_seconds":3,"execution":"client","frames":{"fps":2,"size":{"height":432,"width":768}},"id":"vrc_123","modalities":["frames","audio"],"start_seconds":1,"status":"completed","type":"video_read_call","video_id":"checkout"}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.OutputItemVideoReadCall? VideoReadCall { get; init; }
+#else
+        public global::OpenRouter.OutputItemVideoReadCall? VideoReadCall { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(VideoReadCall))]
+#endif
+        public bool IsVideoReadCall => VideoReadCall != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickVideoReadCall(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.OutputItemVideoReadCall? value)
+        {
+            value = VideoReadCall;
+            return IsVideoReadCall;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.OutputItemVideoReadCall PickVideoReadCall() => VideoReadCall is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'VideoReadCall' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -1101,6 +1177,52 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Item(global::OpenRouter.OutputItemVideoMetadataCall value) => new Item((global::OpenRouter.OutputItemVideoMetadataCall?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.OutputItemVideoMetadataCall?(Item @this) => @this.VideoMetadataCall;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Item(global::OpenRouter.OutputItemVideoMetadataCall? value)
+        {
+            VideoMetadataCall = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Item FromVideoMetadataCall(global::OpenRouter.OutputItemVideoMetadataCall? value) => new Item(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator Item(global::OpenRouter.OutputItemVideoReadCall value) => new Item((global::OpenRouter.OutputItemVideoReadCall?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.OutputItemVideoReadCall?(Item @this) => @this.VideoReadCall;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Item(global::OpenRouter.OutputItemVideoReadCall? value)
+        {
+            VideoReadCall = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Item FromVideoReadCall(global::OpenRouter.OutputItemVideoReadCall? value) => new Item(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public Item(
             global::OpenRouter.OutputItemDoneEventItemDiscriminatorType? type,
             global::OpenRouter.OutputMessage? message,
@@ -1120,7 +1242,9 @@ namespace OpenRouter
             global::OpenRouter.OutputItemMcpListTools? mcpListTools,
             global::OpenRouter.OutputItemMcpCall? mcpCall,
             global::OpenRouter.OutputItemMcpApprovalRequest? mcpApprovalRequest,
-            global::OpenRouter.OutputItemToolSearchCall? toolSearchCall
+            global::OpenRouter.OutputItemToolSearchCall? toolSearchCall,
+            global::OpenRouter.OutputItemVideoMetadataCall? videoMetadataCall,
+            global::OpenRouter.OutputItemVideoReadCall? videoReadCall
             )
         {
             Type = type;
@@ -1143,12 +1267,16 @@ namespace OpenRouter
             McpCall = mcpCall;
             McpApprovalRequest = mcpApprovalRequest;
             ToolSearchCall = toolSearchCall;
+            VideoMetadataCall = videoMetadataCall;
+            VideoReadCall = videoReadCall;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            VideoReadCall as object ??
+            VideoMetadataCall as object ??
             ToolSearchCall as object ??
             McpApprovalRequest as object ??
             McpCall as object ??
@@ -1190,7 +1318,9 @@ namespace OpenRouter
             McpListTools?.ToString() ??
             McpCall?.ToString() ??
             McpApprovalRequest?.ToString() ??
-            ToolSearchCall?.ToString()
+            ToolSearchCall?.ToString() ??
+            VideoMetadataCall?.ToString() ??
+            VideoReadCall?.ToString()
             ;
 
         /// <summary>
@@ -1198,7 +1328,7 @@ namespace OpenRouter
         /// </summary>
         public bool Validate()
         {
-            return IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && IsMcpApprovalRequest && !IsToolSearchCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && IsToolSearchCall;
+            return IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && IsToolSearchCall && !IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && IsVideoMetadataCall && !IsVideoReadCall || !IsMessage && !IsReasoning && !IsFunctionCall && !IsCustomToolCall && !IsWebSearchCall && !IsFileSearchCall && !IsImageGenerationCall && !IsApplyPatchCall && !IsCodeInterpreterCall && !IsCompaction && !IsReasoningDeadline && !IsCurrentTimeReminder && !IsClockCall && !IsClockCallOutput && !IsMcpListTools && !IsMcpCall && !IsMcpApprovalRequest && !IsToolSearchCall && !IsVideoMetadataCall && IsVideoReadCall;
         }
 
         /// <summary>
@@ -1223,6 +1353,8 @@ namespace OpenRouter
             global::System.Func<global::OpenRouter.OutputItemMcpCall, TResult>? mcpCall = null,
             global::System.Func<global::OpenRouter.OutputItemMcpApprovalRequest, TResult>? mcpApprovalRequest = null,
             global::System.Func<global::OpenRouter.OutputItemToolSearchCall, TResult>? toolSearchCall = null,
+            global::System.Func<global::OpenRouter.OutputItemVideoMetadataCall, TResult>? videoMetadataCall = null,
+            global::System.Func<global::OpenRouter.OutputItemVideoReadCall, TResult>? videoReadCall = null,
             bool validate = true)
         {
             if (validate)
@@ -1302,6 +1434,14 @@ namespace OpenRouter
             {
                 return toolSearchCall(__value17);
             }
+            else if (VideoMetadataCall is { } __value18 && videoMetadataCall != null)
+            {
+                return videoMetadataCall(__value18);
+            }
+            else if (VideoReadCall is { } __value19 && videoReadCall != null)
+            {
+                return videoReadCall(__value19);
+            }
 
             return default(TResult);
         }
@@ -1345,6 +1485,10 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.OutputItemMcpApprovalRequest>? mcpApprovalRequest = null,
 
             global::System.Action<global::OpenRouter.OutputItemToolSearchCall>? toolSearchCall = null,
+
+            global::System.Action<global::OpenRouter.OutputItemVideoMetadataCall>? videoMetadataCall = null,
+
+            global::System.Action<global::OpenRouter.OutputItemVideoReadCall>? videoReadCall = null,
             bool validate = true)
         {
             if (validate)
@@ -1423,6 +1567,14 @@ namespace OpenRouter
             else if (ToolSearchCall is { } __value17)
             {
                 toolSearchCall?.Invoke(__value17);
+            }
+            else if (VideoMetadataCall is { } __value18)
+            {
+                videoMetadataCall?.Invoke(__value18);
+            }
+            else if (VideoReadCall is { } __value19)
+            {
+                videoReadCall?.Invoke(__value19);
             }
         }
 
@@ -1448,6 +1600,8 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.OutputItemMcpCall>? mcpCall = null,
             global::System.Action<global::OpenRouter.OutputItemMcpApprovalRequest>? mcpApprovalRequest = null,
             global::System.Action<global::OpenRouter.OutputItemToolSearchCall>? toolSearchCall = null,
+            global::System.Action<global::OpenRouter.OutputItemVideoMetadataCall>? videoMetadataCall = null,
+            global::System.Action<global::OpenRouter.OutputItemVideoReadCall>? videoReadCall = null,
             bool validate = true)
         {
             if (validate)
@@ -1526,6 +1680,14 @@ namespace OpenRouter
             else if (ToolSearchCall is { } __value17)
             {
                 toolSearchCall?.Invoke(__value17);
+            }
+            else if (VideoMetadataCall is { } __value18)
+            {
+                videoMetadataCall?.Invoke(__value18);
+            }
+            else if (VideoReadCall is { } __value19)
+            {
+                videoReadCall?.Invoke(__value19);
             }
         }
 
@@ -1572,6 +1734,10 @@ namespace OpenRouter
                 typeof(global::OpenRouter.OutputItemMcpApprovalRequest),
                 ToolSearchCall,
                 typeof(global::OpenRouter.OutputItemToolSearchCall),
+                VideoMetadataCall,
+                typeof(global::OpenRouter.OutputItemVideoMetadataCall),
+                VideoReadCall,
+                typeof(global::OpenRouter.OutputItemVideoReadCall),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -1605,7 +1771,9 @@ namespace OpenRouter
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemMcpListTools?>.Default.Equals(McpListTools, other.McpListTools) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemMcpCall?>.Default.Equals(McpCall, other.McpCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemMcpApprovalRequest?>.Default.Equals(McpApprovalRequest, other.McpApprovalRequest) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemToolSearchCall?>.Default.Equals(ToolSearchCall, other.ToolSearchCall)
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemToolSearchCall?>.Default.Equals(ToolSearchCall, other.ToolSearchCall) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemVideoMetadataCall?>.Default.Equals(VideoMetadataCall, other.VideoMetadataCall) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.OutputItemVideoReadCall?>.Default.Equals(VideoReadCall, other.VideoReadCall)
                 ;
         }
 
