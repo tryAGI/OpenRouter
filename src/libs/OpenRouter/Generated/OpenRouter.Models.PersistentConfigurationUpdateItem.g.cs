@@ -25,6 +25,14 @@ namespace OpenRouter
         public required global::OpenRouter.PersistentReasoningUpdate Reasoning { get; set; }
 
         /// <summary>
+        /// Tool changes applied with a mid-session switch to persistent reasoning.<br/>
+        /// Example: {"add":[{"definition":{"type":"clock"}}]}
+        /// </summary>
+        /// <example>{"add":[{"definition":{"type":"clock"}}]}</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
+        public global::OpenRouter.PersistentConfigurationUpdateTools? Tools { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
@@ -45,6 +53,10 @@ namespace OpenRouter
         /// Example: {"experimental":{"persistent":{"deadline":"24h"}}}
         /// </param>
         /// <param name="id"></param>
+        /// <param name="tools">
+        /// Tool changes applied with a mid-session switch to persistent reasoning.<br/>
+        /// Example: {"add":[{"definition":{"type":"clock"}}]}
+        /// </param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -52,10 +64,12 @@ namespace OpenRouter
         public PersistentConfigurationUpdateItem(
             global::OpenRouter.PersistentReasoningUpdate reasoning,
             string? id,
+            global::OpenRouter.PersistentConfigurationUpdateTools? tools,
             global::OpenRouter.PersistentConfigurationUpdateItemType type)
         {
             this.Id = id;
             this.Reasoning = reasoning ?? throw new global::System.ArgumentNullException(nameof(reasoning));
+            this.Tools = tools;
             this.Type = type;
         }
 

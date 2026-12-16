@@ -15,6 +15,12 @@ namespace OpenRouter
         public double? Confidence { get; set; }
 
         /// <summary>
+        /// Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("evidence")]
+        public global::System.Collections.Generic.IList<global::OpenRouter.DecisionsEvidence>? Evidence { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("noul")]
@@ -39,6 +45,9 @@ namespace OpenRouter
         /// </summary>
         /// <param name="noul"></param>
         /// <param name="confidence"></param>
+        /// <param name="evidence">
+        /// Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
+        /// </param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -46,9 +55,11 @@ namespace OpenRouter
         public DecisionsNoulAnswer(
             double noul,
             double? confidence,
+            global::System.Collections.Generic.IList<global::OpenRouter.DecisionsEvidence>? evidence,
             global::OpenRouter.DecisionsNoulAnswerType type)
         {
             this.Confidence = confidence;
+            this.Evidence = evidence;
             this.Noul = noul;
             this.Type = type;
         }

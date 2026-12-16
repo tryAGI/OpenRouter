@@ -25,6 +25,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static GetAppRankingsSubcategory AgentFramework { get; } = new("agent-framework");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static GetAppRankingsSubcategory AudioGen { get; } = new("audio-gen");
 
         /// <summary>
@@ -41,6 +46,21 @@ namespace OpenRouter
         ///
         /// </summary>
         public static GetAppRankingsSubcategory CreativeWriting { get; } = new("creative-writing");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static GetAppRankingsSubcategory CustomerSupport { get; } = new("customer-support");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static GetAppRankingsSubcategory Design { get; } = new("design");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static GetAppRankingsSubcategory Education { get; } = new("education");
 
         /// <summary>
         ///
@@ -70,6 +90,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static GetAppRankingsSubcategory MeetingAssistant { get; } = new("meeting-assistant");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static GetAppRankingsSubcategory NativeAppBuilder { get; } = new("native-app-builder");
 
         /// <summary>
@@ -85,12 +110,32 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static GetAppRankingsSubcategory Research { get; } = new("research");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static GetAppRankingsSubcategory Roleplay { get; } = new("roleplay");
 
         /// <summary>
         ///
         /// </summary>
+        public static GetAppRankingsSubcategory SalesMarketing { get; } = new("sales-marketing");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static GetAppRankingsSubcategory Security { get; } = new("security");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static GetAppRankingsSubcategory VideoGen { get; } = new("video-gen");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static GetAppRankingsSubcategory WorkflowAutomation { get; } = new("workflow-automation");
 
         /// <summary>
         ///
@@ -105,20 +150,29 @@ namespace OpenRouter
 
             return value switch
             {
+                "agent-framework" => AgentFramework,
                 "audio-gen" => AudioGen,
                 "cli-agent" => CliAgent,
                 "cloud-agent" => CloudAgent,
                 "creative-writing" => CreativeWriting,
+                "customer-support" => CustomerSupport,
+                "design" => Design,
+                "education" => Education,
                 "game" => Game,
                 "general-chat" => GeneralChat,
                 "ide-extension" => IdeExtension,
                 "image-gen" => ImageGen,
                 "legal" => Legal,
+                "meeting-assistant" => MeetingAssistant,
                 "native-app-builder" => NativeAppBuilder,
                 "personal-agent" => PersonalAgent,
                 "programming-app" => ProgrammingApp,
+                "research" => Research,
                 "roleplay" => Roleplay,
+                "sales-marketing" => SalesMarketing,
+                "security" => Security,
                 "video-gen" => VideoGen,
+                "workflow-automation" => WorkflowAutomation,
                 "writing-assistant" => WritingAssistant,
                 _ => new GetAppRankingsSubcategory(value),
             };
@@ -129,20 +183,29 @@ namespace OpenRouter
         /// </summary>
         public bool IsKnown => Value switch
         {
+            "agent-framework" => true,
             "audio-gen" => true,
             "cli-agent" => true,
             "cloud-agent" => true,
             "creative-writing" => true,
+            "customer-support" => true,
+            "design" => true,
+            "education" => true,
             "game" => true,
             "general-chat" => true,
             "ide-extension" => true,
             "image-gen" => true,
             "legal" => true,
+            "meeting-assistant" => true,
             "native-app-builder" => true,
             "personal-agent" => true,
             "programming-app" => true,
+            "research" => true,
             "roleplay" => true,
+            "sales-marketing" => true,
+            "security" => true,
             "video-gen" => true,
+            "workflow-automation" => true,
             "writing-assistant" => true,
             _ => false,
         };

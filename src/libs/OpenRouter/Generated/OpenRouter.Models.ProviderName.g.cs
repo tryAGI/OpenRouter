@@ -69,7 +69,7 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static ProviderName AnyScale { get; } = new("AnyScale");
+        public static ProviderName Anyscale { get; } = new("Anyscale");
 
         /// <summary>
         ///
@@ -320,6 +320,11 @@ namespace OpenRouter
         ///
         /// </summary>
         public static ProviderName Inflection { get; } = new("Inflection");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ProviderName Inworld { get; } = new("Inworld");
 
         /// <summary>
         ///
@@ -624,6 +629,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ProviderName Subquadratic { get; } = new("Subquadratic");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ProviderName Switchpoint { get; } = new("Switchpoint");
 
         /// <summary>
@@ -718,7 +728,7 @@ namespace OpenRouter
                 "Ambient" => Ambient,
                 "Ant Digital" => AntDigital,
                 "Anthropic" => Anthropic,
-                "AnyScale" => AnyScale,
+                "Anyscale" => Anyscale,
                 "Arcee AI" => ArceeAi,
                 "AssemblyAI" => AssemblyAI,
                 "AtlasCloud" => AtlasCloud,
@@ -769,6 +779,7 @@ namespace OpenRouter
                 "InferenceNet" => InferenceNet,
                 "Infermatic" => Infermatic,
                 "Inflection" => Inflection,
+                "Inworld" => Inworld,
                 "Io Net" => IoNet,
                 "Ionstream" => Ionstream,
                 "Juice" => Juice,
@@ -829,6 +840,7 @@ namespace OpenRouter
                 "Stealth" => Stealth,
                 "StepFun" => StepFun,
                 "StreamLake" => StreamLake,
+                "Subquadratic" => Subquadratic,
                 "Switchpoint" => Switchpoint,
                 "Tencent" => Tencent,
                 "Tenstorrent" => Tenstorrent,
@@ -863,7 +875,7 @@ namespace OpenRouter
             "Ambient" => true,
             "Ant Digital" => true,
             "Anthropic" => true,
-            "AnyScale" => true,
+            "Anyscale" => true,
             "Arcee AI" => true,
             "AssemblyAI" => true,
             "AtlasCloud" => true,
@@ -914,6 +926,7 @@ namespace OpenRouter
             "InferenceNet" => true,
             "Infermatic" => true,
             "Inflection" => true,
+            "Inworld" => true,
             "Io Net" => true,
             "Ionstream" => true,
             "Juice" => true,
@@ -974,6 +987,7 @@ namespace OpenRouter
             "Stealth" => true,
             "StepFun" => true,
             "StreamLake" => true,
+            "Subquadratic" => true,
             "Switchpoint" => true,
             "Tencent" => true,
             "Tenstorrent" => true,

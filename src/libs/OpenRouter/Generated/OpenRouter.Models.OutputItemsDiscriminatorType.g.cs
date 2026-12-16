@@ -167,6 +167,14 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        VideoMetadataCall,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoReadCall,
+        /// <summary>
+        ///
+        /// </summary>
         WebSearchCall,
     }
 
@@ -221,6 +229,8 @@ namespace OpenRouter
                 OutputItemsDiscriminatorType.ShellCall => "shell_call",
                 OutputItemsDiscriminatorType.ShellCallOutput => "shell_call_output",
                 OutputItemsDiscriminatorType.ToolSearchCall => "tool_search_call",
+                OutputItemsDiscriminatorType.VideoMetadataCall => "video_metadata_call",
+                OutputItemsDiscriminatorType.VideoReadCall => "video_read_call",
                 OutputItemsDiscriminatorType.WebSearchCall => "web_search_call",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -271,6 +281,8 @@ namespace OpenRouter
                 "shell_call" => OutputItemsDiscriminatorType.ShellCall,
                 "shell_call_output" => OutputItemsDiscriminatorType.ShellCallOutput,
                 "tool_search_call" => OutputItemsDiscriminatorType.ToolSearchCall,
+                "video_metadata_call" => OutputItemsDiscriminatorType.VideoMetadataCall,
+                "video_read_call" => OutputItemsDiscriminatorType.VideoReadCall,
                 "web_search_call" => OutputItemsDiscriminatorType.WebSearchCall,
                 _ => null,
             };

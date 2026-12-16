@@ -22,6 +22,12 @@ namespace OpenRouter
         public double? Confidence { get; set; }
 
         /// <summary>
+        /// Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("evidence")]
+        public global::System.Collections.Generic.IList<global::OpenRouter.DecisionsEvidence>? Evidence { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("probabilities")]
@@ -45,6 +51,9 @@ namespace OpenRouter
         /// </summary>
         /// <param name="choice"></param>
         /// <param name="confidence"></param>
+        /// <param name="evidence">
+        /// Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
+        /// </param>
         /// <param name="probabilities"></param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
@@ -53,11 +62,13 @@ namespace OpenRouter
         public DecisionsChoiceAnswer(
             string choice,
             double? confidence,
+            global::System.Collections.Generic.IList<global::OpenRouter.DecisionsEvidence>? evidence,
             global::System.Collections.Generic.Dictionary<string, double>? probabilities,
             global::OpenRouter.DecisionsChoiceAnswerType type)
         {
             this.Choice = choice ?? throw new global::System.ArgumentNullException(nameof(choice));
             this.Confidence = confidence;
+            this.Evidence = evidence;
             this.Probabilities = probabilities;
             this.Type = type;
         }

@@ -156,11 +156,6 @@ namespace OpenRouter
         public ExternalUsersClient ExternalUsers { get; }
 
         /// <summary>
-        /// Submit product feedback about OpenRouter.
-        /// </summary>
-        public FeedbackClient Feedback { get; }
-
-        /// <summary>
         /// Files endpoints.
         /// </summary>
         public FilesClient Files { get; }

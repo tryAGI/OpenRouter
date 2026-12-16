@@ -79,6 +79,14 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        VideoMetadataCall,
+        /// <summary>
+        ///
+        /// </summary>
+        VideoReadCall,
+        /// <summary>
+        ///
+        /// </summary>
         WebSearchCall,
     }
 
@@ -111,6 +119,8 @@ namespace OpenRouter
                 BaseResponsesResultOutputItemDiscriminatorType.Reasoning => "reasoning",
                 BaseResponsesResultOutputItemDiscriminatorType.ReasoningDeadline => "reasoning_deadline",
                 BaseResponsesResultOutputItemDiscriminatorType.ToolSearchCall => "tool_search_call",
+                BaseResponsesResultOutputItemDiscriminatorType.VideoMetadataCall => "video_metadata_call",
+                BaseResponsesResultOutputItemDiscriminatorType.VideoReadCall => "video_read_call",
                 BaseResponsesResultOutputItemDiscriminatorType.WebSearchCall => "web_search_call",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -139,6 +149,8 @@ namespace OpenRouter
                 "reasoning" => BaseResponsesResultOutputItemDiscriminatorType.Reasoning,
                 "reasoning_deadline" => BaseResponsesResultOutputItemDiscriminatorType.ReasoningDeadline,
                 "tool_search_call" => BaseResponsesResultOutputItemDiscriminatorType.ToolSearchCall,
+                "video_metadata_call" => BaseResponsesResultOutputItemDiscriminatorType.VideoMetadataCall,
+                "video_read_call" => BaseResponsesResultOutputItemDiscriminatorType.VideoReadCall,
                 "web_search_call" => BaseResponsesResultOutputItemDiscriminatorType.WebSearchCall,
                 _ => null,
             };

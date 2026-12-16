@@ -49,7 +49,7 @@ namespace OpenRouter
         public global::System.Collections.Generic.Dictionary<string, string>? Headers { get; set; }
 
         /// <summary>
-        /// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}<br/>
+        /// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}<br/>
         /// Default Value: {prefix}/{date}
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("pathTemplate")]
@@ -118,7 +118,7 @@ namespace OpenRouter
         /// Custom HTTP headers to include in requests to this destination.
         /// </param>
         /// <param name="pathTemplate">
-        /// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}<br/>
+        /// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}<br/>
         /// Default Value: {prefix}/{date}
         /// </param>
         /// <param name="prefix">

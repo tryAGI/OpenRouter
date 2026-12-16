@@ -438,6 +438,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("inworld")]
+        public object? Inworld { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("io-net")]
         public object? IoNet { get; set; }
 
@@ -882,6 +888,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("subquadratic")]
+        public object? Subquadratic { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("switchpoint")]
         public object? Switchpoint { get; set; }
 
@@ -1079,6 +1091,7 @@ namespace OpenRouter
         /// <param name="infermatic"></param>
         /// <param name="inflection"></param>
         /// <param name="inocloud"></param>
+        /// <param name="inworld"></param>
         /// <param name="ioNet"></param>
         /// <param name="ionstream"></param>
         /// <param name="juice"></param>
@@ -1153,6 +1166,7 @@ namespace OpenRouter
         /// <param name="stealth"></param>
         /// <param name="stepfun"></param>
         /// <param name="streamlake"></param>
+        /// <param name="subquadratic"></param>
         /// <param name="switchpoint"></param>
         /// <param name="targon"></param>
         /// <param name="tencent"></param>
@@ -1248,6 +1262,7 @@ namespace OpenRouter
             object? infermatic,
             object? inflection,
             object? inocloud,
+            object? inworld,
             object? ioNet,
             object? ionstream,
             object? juice,
@@ -1322,6 +1337,7 @@ namespace OpenRouter
             object? stealth,
             object? stepfun,
             object? streamlake,
+            object? subquadratic,
             object? switchpoint,
             object? targon,
             object? tencent,
@@ -1414,6 +1430,7 @@ namespace OpenRouter
             this.Infermatic = infermatic;
             this.Inflection = inflection;
             this.Inocloud = inocloud;
+            this.Inworld = inworld;
             this.IoNet = ioNet;
             this.Ionstream = ionstream;
             this.Juice = juice;
@@ -1488,6 +1505,7 @@ namespace OpenRouter
             this.Stealth = stealth;
             this.Stepfun = stepfun;
             this.Streamlake = streamlake;
+            this.Subquadratic = subquadratic;
             this.Switchpoint = switchpoint;
             this.Targon = targon;
             this.Tencent = tencent;
