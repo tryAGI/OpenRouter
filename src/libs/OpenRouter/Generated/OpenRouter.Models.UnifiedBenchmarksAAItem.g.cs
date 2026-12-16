@@ -7,7 +7,7 @@ namespace OpenRouter
 {
     /// <summary>
     /// One model's Artificial Analysis index scores. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes.<br/>
-    /// Example: {"agentic_index":null,"coding_index":null,"cyber_index":36.4,"decision_index":75.7,"display_name":"GPT-4o","economics_index":57.2,"engineering_index":60.4,"finance_and_accounting_index":58.1,"healthcare_and_medical_index":56.9,"intelligence_index":71.4,"legal_index":52.3,"model_permaslug":"openai/gpt-4o","multilingual_index":82,"openness_index":33.3,"pricing":{"completion":"0.00001","prompt":"0.0000025"},"source":"artificial-analysis","strategy_and_ops_index":61.7}
+    /// Example: {"agentic_index":null,"coding_agent_index":64.2,"coding_agent_name":"Claude Code","coding_index":null,"cyber_index":36.4,"decision_index":75.7,"display_name":"GPT-4o","economics_index":57.2,"engineering_index":60.4,"finance_and_accounting_index":58.1,"healthcare_and_medical_index":56.9,"intelligence_index":71.4,"legal_index":52.3,"model_permaslug":"openai/gpt-4o","multilingual_index":82,"openness_index":33.3,"pricing":{"completion":"0.00001","prompt":"0.0000025"},"source":"artificial-analysis","strategy_and_ops_index":61.7}
     /// </summary>
     public sealed partial class UnifiedBenchmarksAAItem
     {
@@ -19,6 +19,22 @@ namespace OpenRouter
         [global::System.Text.Json.Serialization.JsonPropertyName("agentic_index")]
         [global::System.Obsolete("This property marked as deprecated.")]
         public double? AgenticIndex { get; set; }
+
+        /// <summary>
+        /// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.<br/>
+        /// Example: 64.2F
+        /// </summary>
+        /// <example>64.2F</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("coding_agent_index")]
+        public double? CodingAgentIndex { get; set; }
+
+        /// <summary>
+        /// Coding agent the `coding_agent_index` score was measured in, as Artificial Analysis names it. Null when `coding_agent_index` is null or its configuration names no agent.<br/>
+        /// Example: Claude Code
+        /// </summary>
+        /// <example>Claude Code</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("coding_agent_name")]
+        public string? CodingAgentName { get; set; }
 
         /// <summary>
         /// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.<br/>
@@ -167,6 +183,14 @@ namespace OpenRouter
         /// Stable OpenRouter model identifier.<br/>
         /// Example: openai/gpt-4o
         /// </param>
+        /// <param name="codingAgentIndex">
+        /// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.<br/>
+        /// Example: 64.2F
+        /// </param>
+        /// <param name="codingAgentName">
+        /// Coding agent the `coding_agent_index` score was measured in, as Artificial Analysis names it. Null when `coding_agent_index` is null or its configuration names no agent.<br/>
+        /// Example: Claude Code
+        /// </param>
         /// <param name="cyberIndex">
         /// Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.<br/>
         /// Example: 36.4F
@@ -224,6 +248,8 @@ namespace OpenRouter
         public UnifiedBenchmarksAAItem(
             string displayName,
             string modelPermaslug,
+            double? codingAgentIndex,
+            string? codingAgentName,
             double? cyberIndex,
             double? decisionIndex,
             double? economicsIndex,
@@ -238,6 +264,8 @@ namespace OpenRouter
             global::OpenRouter.UnifiedBenchmarksAAItemSource source,
             double? strategyAndOpsIndex)
         {
+            this.CodingAgentIndex = codingAgentIndex;
+            this.CodingAgentName = codingAgentName;
             this.CyberIndex = cyberIndex;
             this.DecisionIndex = decisionIndex;
             this.DisplayName = displayName ?? throw new global::System.ArgumentNullException(nameof(displayName));

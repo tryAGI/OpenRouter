@@ -35,6 +35,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static GetBenchmarksTaskType CodingAgent { get; } = new("coding-agent");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static GetBenchmarksTaskType Cyber { get; } = new("cyber");
 
         /// <summary>
@@ -97,6 +102,7 @@ namespace OpenRouter
             {
                 "agentic" => Agentic,
                 "coding" => Coding,
+                "coding-agent" => CodingAgent,
                 "cyber" => Cyber,
                 "decision" => Decision,
                 "economics" => Economics,
@@ -119,6 +125,7 @@ namespace OpenRouter
         {
             "agentic" => true,
             "coding" => true,
+            "coding-agent" => true,
             "cyber" => true,
             "decision" => true,
             "economics" => true,

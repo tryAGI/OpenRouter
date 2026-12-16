@@ -65,6 +65,7 @@
         "description": "Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.",
         "example": {
           "agentic_index": null,
+          "coding_agent_index": 64.2,
           "coding_index": null,
           "cyber_index": 36.4,
           "decision_index": 75.7,
@@ -83,6 +84,15 @@
             "deprecated": true,
             "description": "Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.",
             "example": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "coding_agent_index": {
+            "description": "Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.",
+            "example": 64.2,
             "format": "double",
             "type": [
               "number",
@@ -212,7 +222,8 @@
           "cyber_index",
           "openness_index",
           "multilingual_index",
-          "decision_index"
+          "decision_index",
+          "coding_agent_index"
         ],
         "type": "object"
       },
@@ -36708,6 +36719,7 @@
         "example": {
           "artificial_analysis": {
             "agentic_index": null,
+            "coding_agent_index": 64.2,
             "coding_index": null,
             "cyber_index": 36.4,
             "decision_index": 75.7,
@@ -60320,6 +60332,8 @@
         "description": "One model's Artificial Analysis index scores. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes.",
         "example": {
           "agentic_index": null,
+          "coding_agent_index": 64.2,
+          "coding_agent_name": "Claude Code",
           "coding_index": null,
           "cyber_index": 36.4,
           "decision_index": 75.7,
@@ -60348,6 +60362,23 @@
             "format": "double",
             "type": [
               "number",
+              "null"
+            ]
+          },
+          "coding_agent_index": {
+            "description": "Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.",
+            "example": 64.2,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "coding_agent_name": {
+            "description": "Coding agent the `coding_agent_index` score was measured in, as Artificial Analysis names it. Null when `coding_agent_index` is null or its configuration names no agent.",
+            "example": "Claude Code",
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -60498,6 +60529,8 @@
           "openness_index",
           "multilingual_index",
           "decision_index",
+          "coding_agent_index",
+          "coding_agent_name",
           "pricing"
         ],
         "type": "object"
@@ -60804,6 +60837,8 @@
           "data": [
             {
               "agentic_index": null,
+              "coding_agent_index": 64.2,
+              "coding_agent_name": "Claude Code",
               "coding_index": null,
               "cyber_index": 36.4,
               "decision_index": 75.7,
@@ -71953,7 +71988,7 @@
     },
     "/benchmarks": {
       "get": {
-        "description": "Unified benchmark endpoint that aggregates scores from multiple benchmark sources (Artificial Analysis, Design Arena, and OpenRouter's own tau-bench, GPQA, and web-search evals). Filter by source to reproduce the exact shapes from the legacy per-source endpoints, or use task_type to find models suited for specific workloads. Artificial Analysis items carry one score per Artificial Analysis index (Intelligence Index, Finance & Accounting Index, Strategy & Ops Index, Legal Index, Healthcare & Medical Index, Engineering Index, Economics Index, Cyber Index, Openness Index, Multilingual Index, Decision Index); attribute Artificial Analysis when you republish them. A response whose items all come from one source carries that source's citation in meta; in a mixed response, attribute each item by its source. Use task_type=search (or a search_* benchmark_type) for OpenRouter's search benchmarks, which publish each model's highest-scoring eligible evaluation configuration with same-configuration runs combined by task-weighted mean. Authenticate with any valid OpenRouter API key. Rate-limited to 30 requests/minute per key and 500 requests/day per account.",
+        "description": "Unified benchmark endpoint that aggregates scores from multiple benchmark sources (Artificial Analysis, Design Arena, and OpenRouter's own tau-bench, GPQA, and web-search evals). Filter by source to reproduce the exact shapes from the legacy per-source endpoints, or use task_type to find models suited for specific workloads. Artificial Analysis items carry one score per Artificial Analysis index (Intelligence Index, Finance & Accounting Index, Strategy & Ops Index, Legal Index, Healthcare & Medical Index, Engineering Index, Economics Index, Cyber Index, Openness Index, Multilingual Index, Decision Index, Coding Agent Index); attribute Artificial Analysis when you republish them. A response whose items all come from one source carries that source's citation in meta; in a mixed response, attribute each item by its source. Use task_type=search (or a search_* benchmark_type) for OpenRouter's search benchmarks, which publish each model's highest-scoring eligible evaluation configuration with same-configuration runs combined by task-weighted mean. Authenticate with any valid OpenRouter API key. Rate-limited to 30 requests/minute per key and 500 requests/day per account.",
         "operationId": "getBenchmarks",
         "parameters": [
           {
@@ -71993,6 +72028,7 @@
                 "cyber",
                 "multilingual",
                 "decision",
+                "coding-agent",
                 "search"
               ],
               "example": "intelligence",
@@ -72108,6 +72144,8 @@
                   "data": [
                     {
                       "agentic_index": null,
+                      "coding_agent_index": 64.2,
+                      "coding_agent_name": "Claude Code",
                       "coding_index": null,
                       "cyber_index": 36.4,
                       "decision_index": 75.7,
@@ -74390,7 +74428,7 @@
     },
     "/credits": {
       "get": {
-        "description": "Get total credits purchased and used for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Get total credits purchased and used for the authenticated user, along with active grant totals when present. Organization accounts require a management key or a key created by an organization admin. [API key](/docs/api-reference/authentication) required.",
         "operationId": "getCredits",
         "responses": {
           "200": {
@@ -74403,7 +74441,7 @@
                   }
                 },
                 "schema": {
-                  "description": "Total credits purchased and used",
+                  "description": "Total credits purchased and used, plus active grant totals when present",
                   "example": {
                     "data": {
                       "total_credits": 100.5,
@@ -74417,6 +74455,18 @@
                         "total_usage": 25.75
                       },
                       "properties": {
+                        "grant_credits": {
+                          "description": "Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.",
+                          "example": 250,
+                          "format": "double",
+                          "type": "number"
+                        },
+                        "grant_usage": {
+                          "description": "Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.",
+                          "example": 102.43,
+                          "format": "double",
+                          "type": "number"
+                        },
                         "total_credits": {
                           "description": "Total credits purchased",
                           "example": 100.5,
@@ -90788,6 +90838,7 @@
                 "openness-high-to-low",
                 "multilingual-high-to-low",
                 "decision-high-to-low",
+                "coding-agent-high-to-low",
                 "design-arena-elo-high-to-low"
               ],
               "example": "newest",
@@ -91395,6 +91446,36 @@
             "required": false,
             "schema": {
               "description": "Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded.",
+              "example": 100,
+              "minimum": 0,
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          {
+            "description": "Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.",
+            "in": "query",
+            "name": "min_coding_agent_index",
+            "required": false,
+            "schema": {
+              "description": "Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.",
+              "example": 50,
+              "minimum": 0,
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          {
+            "description": "Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.",
+            "in": "query",
+            "name": "max_coding_agent_index",
+            "required": false,
+            "schema": {
+              "description": "Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.",
               "example": 100,
               "minimum": 0,
               "type": [
@@ -92163,6 +92244,7 @@
                 "openness-high-to-low",
                 "multilingual-high-to-low",
                 "decision-high-to-low",
+                "coding-agent-high-to-low",
                 "design-arena-elo-high-to-low"
               ],
               "example": "newest",

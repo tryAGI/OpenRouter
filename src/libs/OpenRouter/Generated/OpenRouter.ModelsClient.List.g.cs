@@ -75,6 +75,8 @@ namespace OpenRouter
             ref double? maxMultilingualIndex,
             ref double? minDecisionIndex,
             ref double? maxDecisionIndex,
+            ref double? minCodingAgentIndex,
+            ref double? maxCodingAgentIndex,
             ref double? minToolSuccessRate,
             ref double? maxToolSuccessRate);
         partial void PrepareListRequest(
@@ -128,6 +130,8 @@ namespace OpenRouter
             double? maxMultilingualIndex,
             double? minDecisionIndex,
             double? maxDecisionIndex,
+            double? minCodingAgentIndex,
+            double? maxCodingAgentIndex,
             double? minToolSuccessRate,
             double? maxToolSuccessRate);
         partial void ProcessListResponse(
@@ -337,6 +341,14 @@ namespace OpenRouter
         /// Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded.<br/>
         /// Example: 100
         /// </param>
+        /// <param name="minCodingAgentIndex">
+        /// Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 50
+        /// </param>
+        /// <param name="maxCodingAgentIndex">
+        /// Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 100
+        /// </param>
         /// <param name="minToolSuccessRate">
         /// Minimum tool-calling success rate, as a fraction in [0, 1] (e.g. 0.9 = 90% of requests finishing with a tool_calls finish reason).<br/>
         /// Example: 0.9F
@@ -397,6 +409,8 @@ namespace OpenRouter
             double? maxMultilingualIndex = default,
             double? minDecisionIndex = default,
             double? maxDecisionIndex = default,
+            double? minCodingAgentIndex = default,
+            double? maxCodingAgentIndex = default,
             double? minToolSuccessRate = default,
             double? maxToolSuccessRate = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
@@ -451,6 +465,8 @@ namespace OpenRouter
                 maxMultilingualIndex: maxMultilingualIndex,
                 minDecisionIndex: minDecisionIndex,
                 maxDecisionIndex: maxDecisionIndex,
+                minCodingAgentIndex: minCodingAgentIndex,
+                maxCodingAgentIndex: maxCodingAgentIndex,
                 minToolSuccessRate: minToolSuccessRate,
                 maxToolSuccessRate: maxToolSuccessRate,
                 requestOptions: requestOptions,
@@ -657,6 +673,14 @@ namespace OpenRouter
         /// Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded.<br/>
         /// Example: 100
         /// </param>
+        /// <param name="minCodingAgentIndex">
+        /// Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 50
+        /// </param>
+        /// <param name="maxCodingAgentIndex">
+        /// Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 100
+        /// </param>
         /// <param name="minToolSuccessRate">
         /// Minimum tool-calling success rate, as a fraction in [0, 1] (e.g. 0.9 = 90% of requests finishing with a tool_calls finish reason).<br/>
         /// Example: 0.9F
@@ -717,6 +741,8 @@ namespace OpenRouter
             double? maxMultilingualIndex = default,
             double? minDecisionIndex = default,
             double? maxDecisionIndex = default,
+            double? minCodingAgentIndex = default,
+            double? maxCodingAgentIndex = default,
             double? minToolSuccessRate = default,
             double? maxToolSuccessRate = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
@@ -774,6 +800,8 @@ namespace OpenRouter
                 maxMultilingualIndex: ref maxMultilingualIndex,
                 minDecisionIndex: ref minDecisionIndex,
                 maxDecisionIndex: ref maxDecisionIndex,
+                minCodingAgentIndex: ref minCodingAgentIndex,
+                maxCodingAgentIndex: ref maxCodingAgentIndex,
                 minToolSuccessRate: ref minToolSuccessRate,
                 maxToolSuccessRate: ref maxToolSuccessRate);
 
@@ -852,6 +880,8 @@ namespace OpenRouter
                                 .AddOptionalParameter("max_multilingual_index", maxMultilingualIndex?.ToString())
                                 .AddOptionalParameter("min_decision_index", minDecisionIndex?.ToString())
                                 .AddOptionalParameter("max_decision_index", maxDecisionIndex?.ToString())
+                                .AddOptionalParameter("min_coding_agent_index", minCodingAgentIndex?.ToString())
+                                .AddOptionalParameter("max_coding_agent_index", maxCodingAgentIndex?.ToString())
                                 .AddOptionalParameter("min_tool_success_rate", minToolSuccessRate?.ToString())
                                 .AddOptionalParameter("max_tool_success_rate", maxToolSuccessRate?.ToString())
                                 ;
@@ -943,6 +973,8 @@ namespace OpenRouter
                     maxMultilingualIndex: maxMultilingualIndex,
                     minDecisionIndex: minDecisionIndex,
                     maxDecisionIndex: maxDecisionIndex,
+                    minCodingAgentIndex: minCodingAgentIndex,
+                    maxCodingAgentIndex: maxCodingAgentIndex,
                     minToolSuccessRate: minToolSuccessRate,
                     maxToolSuccessRate: maxToolSuccessRate);
 

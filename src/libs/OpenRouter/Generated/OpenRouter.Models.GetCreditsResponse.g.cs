@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Total credits purchased and used<br/>
+    /// Total credits purchased and used, plus active grant totals when present<br/>
     /// Example: {"data":{"total_credits":100.5,"total_usage":25.75}}
     /// </summary>
     public sealed partial class GetCreditsResponse

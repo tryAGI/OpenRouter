@@ -9,6 +9,22 @@ namespace OpenRouter
     public sealed partial class GetCreditsResponseData
     {
         /// <summary>
+        /// Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.<br/>
+        /// Example: 250
+        /// </summary>
+        /// <example>250</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("grant_credits")]
+        public double? GrantCredits { get; set; }
+
+        /// <summary>
+        /// Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.<br/>
+        /// Example: 102.43F
+        /// </summary>
+        /// <example>102.43F</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("grant_usage")]
+        public double? GrantUsage { get; set; }
+
+        /// <summary>
         /// Total credits purchased<br/>
         /// Example: 100.5F
         /// </summary>
@@ -43,13 +59,25 @@ namespace OpenRouter
         /// Total credits used<br/>
         /// Example: 25.75F
         /// </param>
+        /// <param name="grantCredits">
+        /// Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.<br/>
+        /// Example: 250
+        /// </param>
+        /// <param name="grantUsage">
+        /// Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.<br/>
+        /// Example: 102.43F
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public GetCreditsResponseData(
             double totalCredits,
-            double totalUsage)
+            double totalUsage,
+            double? grantCredits,
+            double? grantUsage)
         {
+            this.GrantCredits = grantCredits;
+            this.GrantUsage = grantUsage;
             this.TotalCredits = totalCredits;
             this.TotalUsage = totalUsage;
         }
