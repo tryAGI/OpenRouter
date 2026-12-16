@@ -41,7 +41,7 @@ namespace OpenRouter
 
         /// <summary>
         /// Get remaining credits<br/>
-        /// Get total credits purchased and used for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Get total credits purchased and used for the authenticated user, along with active grant totals when present. Organization accounts require a management key or a key created by an organization admin. [API key](/docs/api-reference/authentication) required.
         /// </summary>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -59,7 +59,7 @@ namespace OpenRouter
         }
         /// <summary>
         /// Get remaining credits<br/>
-        /// Get total credits purchased and used for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+        /// Get total credits purchased and used for the authenticated user, along with active grant totals when present. Organization accounts require a management key or a key created by an organization admin. [API key](/docs/api-reference/authentication) required.
         /// </summary>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

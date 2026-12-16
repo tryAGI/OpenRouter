@@ -30,6 +30,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ListModelsUserSort CodingAgentHighToLow { get; } = new("coding-agent-high-to-low");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ListModelsUserSort CodingHighToLow { get; } = new("coding-high-to-low");
 
         /// <summary>
@@ -141,6 +146,7 @@ namespace OpenRouter
             return value switch
             {
                 "agentic-high-to-low" => AgenticHighToLow,
+                "coding-agent-high-to-low" => CodingAgentHighToLow,
                 "coding-high-to-low" => CodingHighToLow,
                 "context-high-to-low" => ContextHighToLow,
                 "cyber-high-to-low" => CyberHighToLow,
@@ -172,6 +178,7 @@ namespace OpenRouter
         public bool IsKnown => Value switch
         {
             "agentic-high-to-low" => true,
+            "coding-agent-high-to-low" => true,
             "coding-high-to-low" => true,
             "context-high-to-low" => true,
             "cyber-high-to-low" => true,

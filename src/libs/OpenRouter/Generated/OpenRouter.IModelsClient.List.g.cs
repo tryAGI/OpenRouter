@@ -202,6 +202,14 @@ namespace OpenRouter
         /// Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded.<br/>
         /// Example: 100
         /// </param>
+        /// <param name="minCodingAgentIndex">
+        /// Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 50
+        /// </param>
+        /// <param name="maxCodingAgentIndex">
+        /// Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 100
+        /// </param>
         /// <param name="minToolSuccessRate">
         /// Minimum tool-calling success rate, as a fraction in [0, 1] (e.g. 0.9 = 90% of requests finishing with a tool_calls finish reason).<br/>
         /// Example: 0.9F
@@ -262,6 +270,8 @@ namespace OpenRouter
             double? maxMultilingualIndex = default,
             double? minDecisionIndex = default,
             double? maxDecisionIndex = default,
+            double? minCodingAgentIndex = default,
+            double? maxCodingAgentIndex = default,
             double? minToolSuccessRate = default,
             double? maxToolSuccessRate = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
@@ -464,6 +474,14 @@ namespace OpenRouter
         /// Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded.<br/>
         /// Example: 100
         /// </param>
+        /// <param name="minCodingAgentIndex">
+        /// Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 50
+        /// </param>
+        /// <param name="maxCodingAgentIndex">
+        /// Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.<br/>
+        /// Example: 100
+        /// </param>
         /// <param name="minToolSuccessRate">
         /// Minimum tool-calling success rate, as a fraction in [0, 1] (e.g. 0.9 = 90% of requests finishing with a tool_calls finish reason).<br/>
         /// Example: 0.9F
@@ -524,6 +542,8 @@ namespace OpenRouter
             double? maxMultilingualIndex = default,
             double? minDecisionIndex = default,
             double? maxDecisionIndex = default,
+            double? minCodingAgentIndex = default,
+            double? maxCodingAgentIndex = default,
             double? minToolSuccessRate = default,
             double? maxToolSuccessRate = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,

@@ -7,7 +7,7 @@ namespace OpenRouter
 {
     /// <summary>
     /// Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.<br/>
-    /// Example: {"agentic_index":null,"coding_index":null,"cyber_index":36.4,"decision_index":75.7,"economics_index":57.2,"engineering_index":60.4,"finance_and_accounting_index":58.1,"healthcare_and_medical_index":56.9,"intelligence_index":71.4,"legal_index":52.3,"multilingual_index":82,"openness_index":33.3,"strategy_and_ops_index":61.7}
+    /// Example: {"agentic_index":null,"coding_agent_index":64.2,"coding_index":null,"cyber_index":36.4,"decision_index":75.7,"economics_index":57.2,"engineering_index":60.4,"finance_and_accounting_index":58.1,"healthcare_and_medical_index":56.9,"intelligence_index":71.4,"legal_index":52.3,"multilingual_index":82,"openness_index":33.3,"strategy_and_ops_index":61.7}
     /// </summary>
     public sealed partial class AABenchmarkEntry
     {
@@ -19,6 +19,14 @@ namespace OpenRouter
         [global::System.Text.Json.Serialization.JsonPropertyName("agentic_index")]
         [global::System.Obsolete("This property marked as deprecated.")]
         public double? AgenticIndex { get; set; }
+
+        /// <summary>
+        /// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.<br/>
+        /// Example: 64.2F
+        /// </summary>
+        /// <example>64.2F</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("coding_agent_index")]
+        public double? CodingAgentIndex { get; set; }
 
         /// <summary>
         /// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.<br/>
@@ -126,6 +134,10 @@ namespace OpenRouter
         /// <summary>
         /// Initializes a new instance of the <see cref="AABenchmarkEntry" /> class.
         /// </summary>
+        /// <param name="codingAgentIndex">
+        /// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.<br/>
+        /// Example: 64.2F
+        /// </param>
         /// <param name="cyberIndex">
         /// Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.<br/>
         /// Example: 36.4F
@@ -174,6 +186,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AABenchmarkEntry(
+            double? codingAgentIndex,
             double? cyberIndex,
             double? decisionIndex,
             double? economicsIndex,
@@ -186,6 +199,7 @@ namespace OpenRouter
             double? opennessIndex,
             double? strategyAndOpsIndex)
         {
+            this.CodingAgentIndex = codingAgentIndex;
             this.CyberIndex = cyberIndex;
             this.DecisionIndex = decisionIndex;
             this.EconomicsIndex = economicsIndex;
