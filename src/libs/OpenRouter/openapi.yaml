@@ -25775,7 +25775,6 @@
                   "extractions",
                   "video",
                   "3d",
-                  "music",
                   "tts",
                   "stt",
                   "image",
@@ -38636,43 +38635,6 @@
         ],
         "type": "object"
       },
-      "MusicGeneration": {
-        "properties": {
-          "latency": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PercentileStats"
-              },
-              {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
-              }
-            ]
-          },
-          "request_count": {
-            "description": "Total music generation rows that qualify for the endpoint performance rollup in the window, not all accepted music jobs.",
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
-          "throughput": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PercentileStats"
-              },
-              {
-                "description": "Throughput percentiles in tokens per second; pN is the speed that N% of requests reached or exceeded, so p90 is lower than p50. Only meaningful for text generation; null for workloads without token throughput."
-              }
-            ]
-          }
-        },
-        "required": [
-          "latency",
-          "throughput",
-          "request_count"
-        ],
-        "type": "object"
-      },
       "NamespaceFunctionTool": {
         "description": "A function tool grouped inside a namespace tool",
         "example": {
@@ -48357,9 +48319,6 @@
           },
           "image_generation": {
             "$ref": "#/components/schemas/ImageGeneration"
-          },
-          "music_generation": {
-            "$ref": "#/components/schemas/MusicGeneration"
           },
           "rerank": {
             "$ref": "#/components/schemas/Rerank"
@@ -88398,6 +88357,35 @@
                           "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                         },
                         "properties": {
+                          "allowed_ips": {
+                            "description": "Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null means no key-level IP restriction. When set alongside an account IP allowlist, requests must match both.",
+                            "example": [
+                              {
+                                "label": "Production",
+                                "value": "203.0.113.0/24"
+                              }
+                            ],
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "label": {
+                                  "maxLength": 200,
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "type": "object"
+                            },
+                            "type": [
+                              "array",
+                              "null"
+                            ]
+                          },
                           "byok_usage": {
                             "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                             "example": 17.38,
@@ -88609,6 +88597,7 @@
                           "external_user",
                           "creator_user_id",
                           "workspace_id",
+                          "allowed_ips",
                           "tags"
                         ],
                         "type": "object"
@@ -88764,6 +88753,36 @@
                   "name": "My New API Key"
                 },
                 "properties": {
+                  "allowed_ips": {
+                    "description": "Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null or an empty array means no key-level IP restriction. Requires the IP Address Filtering entitlement. Do not include protected health information (PHI) or other sensitive personal data in entry labels.",
+                    "example": [
+                      {
+                        "label": "Production",
+                        "value": "203.0.113.0/24"
+                      }
+                    ],
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "label": {
+                          "maxLength": 200,
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 100,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
                   "creator_user_id": {
                     "description": "Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace.",
                     "example": "user_2dHFtVWx2n56w6HkM0000000000",
@@ -88975,6 +88994,35 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
+                        "allowed_ips": {
+                          "description": "Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null means no key-level IP restriction. When set alongside an account IP allowlist, requests must match both.",
+                          "example": [
+                            {
+                              "label": "Production",
+                              "value": "203.0.113.0/24"
+                            }
+                          ],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "label": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "value": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value"
+                            ],
+                            "type": "object"
+                          },
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -89186,6 +89234,7 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
+                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
@@ -89552,6 +89601,35 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
+                        "allowed_ips": {
+                          "description": "Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null means no key-level IP restriction. When set alongside an account IP allowlist, requests must match both.",
+                          "example": [
+                            {
+                              "label": "Production",
+                              "value": "203.0.113.0/24"
+                            }
+                          ],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "label": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "value": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value"
+                            ],
+                            "type": "object"
+                          },
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -89763,6 +89841,7 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
+                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
@@ -89899,6 +89978,36 @@
                   "name": "Updated API Key Name"
                 },
                 "properties": {
+                  "allowed_ips": {
+                    "description": "Replace the per-key IP allowlist (IPv4, IPv6, or CIDR entries). Send null or an empty array to remove key-level IP restrictions. Requires the IP Address Filtering entitlement. Do not include protected health information (PHI) or other sensitive personal data in entry labels.",
+                    "example": [
+                      {
+                        "label": "Production",
+                        "value": "203.0.113.0/24"
+                      }
+                    ],
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "label": {
+                          "maxLength": 200,
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 100,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
                   "disabled": {
                     "description": "Whether to disable the API key",
                     "example": false,
@@ -90075,6 +90184,35 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
+                        "allowed_ips": {
+                          "description": "Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null means no key-level IP restriction. When set alongside an account IP allowlist, requests must match both.",
+                          "example": [
+                            {
+                              "label": "Production",
+                              "value": "203.0.113.0/24"
+                            }
+                          ],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "label": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "value": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value"
+                            ],
+                            "type": "object"
+                          },
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -90286,6 +90424,7 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
+                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
