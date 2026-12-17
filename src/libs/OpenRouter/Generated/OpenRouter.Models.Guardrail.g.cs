@@ -190,7 +190,7 @@ namespace OpenRouter
         public required global::System.Guid Id { get; set; }
 
         /// <summary>
-        /// Array of model canonical_slugs to exclude from routing<br/>
+        /// Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model.<br/>
         /// Example: [openai/gpt-4o-mini-2024-07-18]
         /// </summary>
         /// <example>[openai/gpt-4o-mini-2024-07-18]</example>
@@ -358,7 +358,7 @@ namespace OpenRouter
         /// Example: false
         /// </param>
         /// <param name="ignoredModels">
-        /// Array of model canonical_slugs to exclude from routing<br/>
+        /// Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model.<br/>
         /// Example: [openai/gpt-4o-mini-2024-07-18]
         /// </param>
         /// <param name="ignoredProviders">
