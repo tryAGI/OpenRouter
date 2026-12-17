@@ -53,7 +53,7 @@ namespace OpenRouter
             : throw new global::System.InvalidOperationException($"Expected union variant 'InputText' but the value was {ToString()}.");
 
         /// <summary>
-        /// Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.<br/>
+        /// Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.<br/>
         /// Example: {"detail":"auto","image_url":"https://example.com/image.jpg","type":"input_image"}
         /// </summary>
 #if NET6_0_OR_GREATER
