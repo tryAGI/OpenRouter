@@ -25,10 +25,22 @@ namespace OpenRouter
         public global::OpenRouter.WebSearchEngineEnum? Engine { get; set; }
 
         /// <summary>
+        /// Alias of `excluded_domains`, matching the name the `web` plugin uses. Cannot be set together with `excluded_domains`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("exclude_domains")]
+        public global::System.Collections.Generic.IList<string>? ExcludeDomains { get; set; }
+
+        /// <summary>
         /// Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("excluded_domains")]
         public global::System.Collections.Generic.IList<string>? ExcludedDomains { get; set; }
+
+        /// <summary>
+        /// Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("include_domains")]
+        public global::System.Collections.Generic.IList<string>? IncludeDomains { get; set; }
 
         /// <summary>
         /// Exact maximum number of characters of content per search result. Applies to the Exa, Parallel, and Perplexity engines; ignored with native provider search and Firecrawl. For Exa, caps highlight content per result. For Parallel, caps excerpt content per result (default 1,500 when omitted). For Perplexity, maps to the native `max_tokens_per_page` parameter (converted from characters to tokens) and trims the response to the exact character cap. When both `max_characters` and `search_context_size` are set, `max_characters` takes precedence. When omitted, falls back to `search_context_size` mapping (Exa) or engine defaults (Parallel, Perplexity).<br/>
@@ -128,8 +140,14 @@ namespace OpenRouter
         /// Which search engine to use. "auto" (default) uses native if the provider supports it, otherwise Exa. "native" forces the provider's built-in search. "exa" forces the Exa search API. "firecrawl" uses the Firecrawl search API. "parallel" uses the Parallel search API. "perplexity" uses the Perplexity Search API (raw ranked results).<br/>
         /// Example: auto
         /// </param>
+        /// <param name="excludeDomains">
+        /// Alias of `excluded_domains`, matching the name the `web` plugin uses. Cannot be set together with `excluded_domains`.
+        /// </param>
         /// <param name="excludedDomains">
         /// Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains.
+        /// </param>
+        /// <param name="includeDomains">
+        /// Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`.
         /// </param>
         /// <param name="maxCharacters">
         /// Exact maximum number of characters of content per search result. Applies to the Exa, Parallel, and Perplexity engines; ignored with native provider search and Firecrawl. For Exa, caps highlight content per result. For Parallel, caps excerpt content per result (default 1,500 when omitted). For Perplexity, maps to the native `max_tokens_per_page` parameter (converted from characters to tokens) and trims the response to the exact character cap. When both `max_characters` and `search_context_size` are set, `max_characters` takes precedence. When omitted, falls back to `search_context_size` mapping (Exa) or engine defaults (Parallel, Perplexity).<br/>
@@ -173,7 +191,9 @@ namespace OpenRouter
             global::OpenRouter.ChatWebSearchShorthandType type,
             global::System.Collections.Generic.IList<string>? allowedDomains,
             global::OpenRouter.WebSearchEngineEnum? engine,
+            global::System.Collections.Generic.IList<string>? excludeDomains,
             global::System.Collections.Generic.IList<string>? excludedDomains,
+            global::System.Collections.Generic.IList<string>? includeDomains,
             int? maxCharacters,
             int? maxResults,
             int? maxTotalResults,
@@ -186,7 +206,9 @@ namespace OpenRouter
         {
             this.AllowedDomains = allowedDomains;
             this.Engine = engine;
+            this.ExcludeDomains = excludeDomains;
             this.ExcludedDomains = excludedDomains;
+            this.IncludeDomains = includeDomains;
             this.MaxCharacters = maxCharacters;
             this.MaxResults = maxResults;
             this.MaxTotalResults = maxTotalResults;

@@ -111,7 +111,9 @@ namespace OpenRouter.JsonConverters
             if (__jsonProps.Contains("parameters")) __score10++;
             if (__jsonProps.Contains("parameters.allowed_domains")) __score10++;
             if (__jsonProps.Contains("parameters.engine")) __score10++;
+            if (__jsonProps.Contains("parameters.exclude_domains")) __score10++;
             if (__jsonProps.Contains("parameters.excluded_domains")) __score10++;
+            if (__jsonProps.Contains("parameters.include_domains")) __score10++;
             if (__jsonProps.Contains("parameters.max_characters")) __score10++;
             if (__jsonProps.Contains("parameters.max_results")) __score10++;
             if (__jsonProps.Contains("parameters.max_total_results")) __score10++;
@@ -124,7 +126,9 @@ namespace OpenRouter.JsonConverters
             var __score11 = 0;
             if (__jsonProps.Contains("allowed_domains")) __score11++;
             if (__jsonProps.Contains("engine")) __score11++;
+            if (__jsonProps.Contains("exclude_domains")) __score11++;
             if (__jsonProps.Contains("excluded_domains")) __score11++;
+            if (__jsonProps.Contains("include_domains")) __score11++;
             if (__jsonProps.Contains("max_characters")) __score11++;
             if (__jsonProps.Contains("max_results")) __score11++;
             if (__jsonProps.Contains("max_total_results")) __score11++;
@@ -133,7 +137,9 @@ namespace OpenRouter.JsonConverters
             if (__jsonProps.Contains("parameters")) __score11++;
             if (__jsonProps.Contains("parameters.allowed_domains")) __score11++;
             if (__jsonProps.Contains("parameters.engine")) __score11++;
+            if (__jsonProps.Contains("parameters.exclude_domains")) __score11++;
             if (__jsonProps.Contains("parameters.excluded_domains")) __score11++;
+            if (__jsonProps.Contains("parameters.include_domains")) __score11++;
             if (__jsonProps.Contains("parameters.max_characters")) __score11++;
             if (__jsonProps.Contains("parameters.max_results")) __score11++;
             if (__jsonProps.Contains("parameters.max_total_results")) __score11++;
