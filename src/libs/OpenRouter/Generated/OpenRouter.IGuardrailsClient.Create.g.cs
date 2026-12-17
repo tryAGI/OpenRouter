@@ -113,7 +113,7 @@ namespace OpenRouter
         /// Example: false
         /// </param>
         /// <param name="ignoredModels">
-        /// Array of model identifiers to exclude from routing (slug or canonical_slug accepted)<br/>
+        /// Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.<br/>
         /// Example: [openai/gpt-4o-mini]
         /// </param>
         /// <param name="ignoredProviders">

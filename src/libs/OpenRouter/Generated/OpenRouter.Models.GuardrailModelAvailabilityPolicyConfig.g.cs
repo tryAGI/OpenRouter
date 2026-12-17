@@ -111,8 +111,10 @@ namespace OpenRouter
         public bool? EnforceZdrXai { get; set; }
 
         /// <summary>
-        ///
+        /// Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.<br/>
+        /// Example: [openai/gpt-4o-mini]
         /// </summary>
+        /// <example>[openai/gpt-4o-mini]</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("ignored_models")]
         public global::System.Collections.Generic.IList<string>? IgnoredModels { get; set; }
 
@@ -172,7 +174,10 @@ namespace OpenRouter
         /// <param name="enforceZdrOpenai"></param>
         /// <param name="enforceZdrOther"></param>
         /// <param name="enforceZdrXai"></param>
-        /// <param name="ignoredModels"></param>
+        /// <param name="ignoredModels">
+        /// Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.<br/>
+        /// Example: [openai/gpt-4o-mini]
+        /// </param>
         /// <param name="ignoredProviders"></param>
         /// <param name="platformBannedAuthors"></param>
         /// <param name="platformBannedModels"></param>

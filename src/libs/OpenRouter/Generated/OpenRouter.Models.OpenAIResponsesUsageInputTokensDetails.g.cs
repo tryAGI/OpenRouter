@@ -15,14 +15,6 @@ namespace OpenRouter
         public int? CacheWriteTokens { get; set; }
 
         /// <summary>
-        /// Breakdown of `cache_write_tokens` by cache TTL. Only returned when the provider bills cache writes by TTL.<br/>
-        /// Example: {"ttl_12h_tokens":1024,"ttl_30m_tokens":0}
-        /// </summary>
-        /// <example>{"ttl_12h_tokens":1024,"ttl_30m_tokens":0}</example>
-        [global::System.Text.Json.Serialization.JsonPropertyName("cache_write_tokens_details")]
-        public global::OpenRouter.CacheWriteTokensDetails? CacheWriteTokensDetails { get; set; }
-
-        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cached_tokens")]
@@ -40,20 +32,14 @@ namespace OpenRouter
         /// </summary>
         /// <param name="cachedTokens"></param>
         /// <param name="cacheWriteTokens"></param>
-        /// <param name="cacheWriteTokensDetails">
-        /// Breakdown of `cache_write_tokens` by cache TTL. Only returned when the provider bills cache writes by TTL.<br/>
-        /// Example: {"ttl_12h_tokens":1024,"ttl_30m_tokens":0}
-        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public OpenAIResponsesUsageInputTokensDetails(
             int cachedTokens,
-            int? cacheWriteTokens,
-            global::OpenRouter.CacheWriteTokensDetails? cacheWriteTokensDetails)
+            int? cacheWriteTokens)
         {
             this.CacheWriteTokens = cacheWriteTokens;
-            this.CacheWriteTokensDetails = cacheWriteTokensDetails;
             this.CachedTokens = cachedTokens;
         }
 
