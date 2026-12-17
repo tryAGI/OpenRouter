@@ -54,11 +54,6 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static GenerationResponseDataApiType Music { get; } = new("music");
-
-        /// <summary>
-        ///
-        /// </summary>
         public static GenerationResponseDataApiType Realtime { get; } = new("realtime");
 
         /// <summary>
@@ -100,7 +95,6 @@ namespace OpenRouter
                 "embeddings" => Embeddings,
                 "extractions" => Extractions,
                 "image" => Image,
-                "music" => Music,
                 "realtime" => Realtime,
                 "rerank" => Rerank,
                 "stt" => Stt,
@@ -122,7 +116,6 @@ namespace OpenRouter
             "embeddings" => true,
             "extractions" => true,
             "image" => true,
-            "music" => true,
             "realtime" => true,
             "rerank" => true,
             "stt" => true,
