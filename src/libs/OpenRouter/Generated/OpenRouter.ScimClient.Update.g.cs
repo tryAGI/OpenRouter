@@ -632,7 +632,9 @@ namespace OpenRouter
         /// Update a SCIM group mapping role. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="id"></param>
-        /// <param name="role"></param>
+        /// <param name="role">
+        /// Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>

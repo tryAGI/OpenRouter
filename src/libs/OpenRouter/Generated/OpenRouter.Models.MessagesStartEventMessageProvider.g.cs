@@ -559,6 +559,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static MessagesStartEventMessageProvider Ornn { get; } = new("Ornn");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static MessagesStartEventMessageProvider Parallel { get; } = new("Parallel");
 
         /// <summary>
@@ -951,6 +956,7 @@ namespace OpenRouter
                 "Ollama" => Ollama,
                 "OpenAI" => OpenAI,
                 "OpenInference" => OpenInference,
+                "Ornn" => Ornn,
                 "Parallel" => Parallel,
                 "Parasail" => Parasail,
                 "Pareto Inference" => ParetoInference,
@@ -1123,6 +1129,7 @@ namespace OpenRouter
             "Ollama" => true,
             "OpenAI" => true,
             "OpenInference" => true,
+            "Ornn" => true,
             "Parallel" => true,
             "Parasail" => true,
             "Pareto Inference" => true,

@@ -11436,6 +11436,7 @@
           "ollama",
           "open-inference",
           "openai",
+          "ornn",
           "parallel",
           "parasail",
           "pareto-alpha",
@@ -17585,9 +17586,12 @@
       "CreateScimGroupMappingRequest": {
         "properties": {
           "role": {
+            "description": "Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).",
             "enum": [
               "admin",
-              "member"
+              "member",
+              "viewer",
+              "restricted_viewer"
             ],
             "type": "string",
             "x-speakeasy-unknown-values": "allow"
@@ -35392,6 +35396,7 @@
                   "Ollama",
                   "OpenAI",
                   "OpenInference",
+                  "Ornn",
                   "Parallel",
                   "Parasail",
                   "ParetoAlpha",
@@ -50177,6 +50182,7 @@
           "Ollama",
           "OpenAI",
           "OpenInference",
+          "Ornn",
           "Parallel",
           "Parasail",
           "ParetoAlpha",
@@ -50672,6 +50678,10 @@
             "type": "object"
           },
           "openai": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "ornn": {
             "additionalProperties": {},
             "type": "object"
           },
@@ -51311,6 +51321,7 @@
               "Ollama",
               "OpenAI",
               "OpenInference",
+              "Ornn",
               "Parallel",
               "Parasail",
               "ParetoAlpha",
@@ -52219,7 +52230,7 @@
         "type": "object"
       },
       "PublicPricing": {
-        "description": "Pricing information for the model",
+        "description": "Pricing information for the model. A prompt and completion of \"-1\" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.",
         "example": {
           "completion": "0.00006",
           "image": "0",
@@ -54478,9 +54489,12 @@
             "type": "string"
           },
           "role": {
+            "description": "Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).",
             "enum": [
               "admin",
-              "member"
+              "member",
+              "viewer",
+              "restricted_viewer"
             ],
             "type": "string",
             "x-speakeasy-unknown-values": "allow"
@@ -62681,9 +62695,12 @@
       "UpdateScimGroupMappingRequest": {
         "properties": {
           "role": {
+            "description": "Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).",
             "enum": [
               "admin",
-              "member"
+              "member",
+              "viewer",
+              "restricted_viewer"
             ],
             "type": "string",
             "x-speakeasy-unknown-values": "allow"
@@ -63543,6 +63560,9 @@
                   "type": "object"
                 },
                 "type": "array"
+              },
+              "can_suggest_link": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -72421,6 +72441,7 @@
                 "ollama",
                 "open-inference",
                 "openai",
+                "ornn",
                 "parallel",
                 "parasail",
                 "pareto-alpha",

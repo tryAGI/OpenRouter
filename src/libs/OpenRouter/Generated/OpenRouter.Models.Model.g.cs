@@ -154,7 +154,7 @@ namespace OpenRouter
         public global::OpenRouter.PerRequestLimits? PerRequestLimits { get; set; }
 
         /// <summary>
-        /// Pricing information for the model<br/>
+        /// Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.<br/>
         /// Example: {"completion":"0.00006","image":"0","prompt":"0.00003","request":"0"}
         /// </summary>
         /// <example>{"completion":"0.00006","image":"0","prompt":"0.00003","request":"0"}</example>
@@ -232,7 +232,7 @@ namespace OpenRouter
         /// Example: GPT-4
         /// </param>
         /// <param name="pricing">
-        /// Pricing information for the model<br/>
+        /// Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.<br/>
         /// Example: {"completion":"0.00006","image":"0","prompt":"0.00003","request":"0"}
         /// </param>
         /// <param name="supportedParameters">
