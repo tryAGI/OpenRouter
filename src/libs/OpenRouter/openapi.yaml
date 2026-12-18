@@ -10,12 +10,22 @@
         "description": "The app identifier should be your app's URL and is used as the primary identifier for rankings.\nThis is used to track API usage per application.\n"
       },
       "AppDisplayName": {
-        "name": "X-Title",
+        "name": "X-OpenRouter-Title",
         "in": "header",
+        "x-speakeasy-name-override": "appTitle",
         "schema": {
           "type": "string"
         },
         "description": "The app display name allows you to customize how your app appears in OpenRouter's dashboard.\n"
+      },
+      "AppCategories": {
+        "name": "X-OpenRouter-Categories",
+        "in": "header",
+        "x-speakeasy-name-override": "appCategories",
+        "schema": {
+          "type": "string"
+        },
+        "description": "Comma-separated list of app categories (e.g. \"cli-agent,cloud-agent\"). Used for marketplace rankings.\n"
       }
     },
     "responses": {
@@ -7382,7 +7392,8 @@
             "type": "integer"
           },
           "error": {
-            "$ref": "#/components/schemas/ResponsesErrorField"
+            "$ref": "#/components/schemas/ResponsesErrorField",
+            "nullable": true
           },
           "frequency_penalty": {
             "format": "double",
@@ -7395,22 +7406,26 @@
             "type": "string"
           },
           "incomplete_details": {
-            "$ref": "#/components/schemas/IncompleteDetails"
+            "$ref": "#/components/schemas/IncompleteDetails",
+            "nullable": true
           },
           "instructions": {
-            "$ref": "#/components/schemas/BaseInputs"
+            "$ref": "#/components/schemas/BaseInputs",
+            "nullable": true
           },
           "max_output_tokens": {
             "type": [
               "integer",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "max_tool_calls": {
             "type": [
               "integer",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "metadata": {
             "$ref": "#/components/schemas/RequestMetadata"
@@ -7548,7 +7563,8 @@
             "$ref": "#/components/schemas/PromptCacheOptions"
           },
           "reasoning": {
-            "$ref": "#/components/schemas/BaseReasoningConfig"
+            "$ref": "#/components/schemas/BaseReasoningConfig",
+            "nullable": true
           },
           "safety_identifier": {
             "type": [
@@ -7573,7 +7589,8 @@
             ]
           },
           "text": {
-            "$ref": "#/components/schemas/TextConfig"
+            "$ref": "#/components/schemas/TextConfig",
+            "nullable": true
           },
           "tool_choice": {
             "$ref": "#/components/schemas/OpenAIResponsesToolChoice"
@@ -7703,7 +7720,8 @@
             "type": "array"
           },
           "top_logprobs": {
-            "type": "integer"
+            "type": "integer",
+            "nullable": true
           },
           "top_p": {
             "format": "double",
@@ -7713,7 +7731,8 @@
             ]
           },
           "truncation": {
-            "$ref": "#/components/schemas/Truncation"
+            "$ref": "#/components/schemas/Truncation",
+            "nullable": true
           },
           "usage": {
             "$ref": "#/components/schemas/OpenAIResponsesUsage"
@@ -8046,6 +8065,13 @@
       "BatchImageGenerationImage": {
         "description": "A generated image, as a link to its stored copy",
         "properties": {
+          "image_edit_details": {
+            "description": "Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.",
+            "items": {
+              "$ref": "#/components/schemas/ImageEditDetail"
+            },
+            "type": "array"
+          },
           "layer": {
             "$ref": "#/components/schemas/ImageGenerationLayer"
           },
@@ -17671,6 +17697,81 @@
         ],
         "type": "object"
       },
+      "CreateShadowRuleRequest": {
+        "example": {
+          "sample_percent": 10,
+          "source_model": "anthropic/claude-opus-5.5-20260921",
+          "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+          "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+        },
+        "properties": {
+          "enabled": {
+            "default": true,
+            "description": "Whether the rule copies traffic. A paused rule keeps its settings. Defaults to `true`.",
+            "example": true,
+            "type": "boolean"
+          },
+          "sample_percent": {
+            "description": "The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. `null` and `100` copy every matching request. Defaults to `null`.",
+            "example": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source_model": {
+            "description": "The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation.",
+            "example": "anthropic/claude-opus-5.5-20260921",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "target_byok_key_id": {
+            "default": null,
+            "description": "The BYOK credential (`id` from `/api/v1/byok`) every copy is pinned to, with no fallback. Exactly one of this and `target_endpoint_id` is set.",
+            "example": null,
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_endpoint_id": {
+            "default": null,
+            "description": "The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by `GET /api/v1/routing/shadow-rules/targets`. Exactly one of this and `target_byok_key_id` is set.",
+            "example": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_model": {
+            "default": null,
+            "description": "The model each copy runs. `null` runs the copy on `source_model`. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Defaults to `null`.",
+            "example": null,
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workspace_id": {
+            "description": "The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces.",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_id",
+          "source_model"
+        ],
+        "type": "object"
+      },
       "CreateWorkspaceRequest": {
         "example": {
           "default_image_model": "openai/dall-e-3",
@@ -21157,28 +21258,32 @@
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "presence_penalty": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "repetition_penalty": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "temperature": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "top_k": {
             "type": [
@@ -21191,7 +21296,8 @@
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "nullable": true
           }
         },
         "type": [
@@ -21603,6 +21709,23 @@
         "properties": {
           "deleted": {
             "const": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "type": "object"
+      },
+      "DeleteShadowRuleResponse": {
+        "example": {
+          "deleted": true
+        },
+        "properties": {
+          "deleted": {
+            "const": true,
+            "description": "Confirmation that the shadow rule was deleted.",
+            "example": true,
             "type": "boolean"
           }
         },
@@ -27922,6 +28045,45 @@
         },
         "type": "object"
       },
+      "ImageEditDetail": {
+        "description": "Encrypted provider state for continuing an edit of a generated image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`.",
+        "example": {
+          "data": "gAAAAABo...",
+          "format": "openai-images-v1",
+          "id": "6e9cd392-c86f-4fa9-92b4-b415e67cdb2a",
+          "type": "image_edit.encrypted"
+        },
+        "properties": {
+          "data": {
+            "description": "Opaque provider state. Pass it back unchanged.",
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "openai-images-v1",
+              "google-gemini-v1"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          },
+          "id": {
+            "description": "Provider identifier of the generation the state belongs to, when it returns one.",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "image_edit.encrypted"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "format",
+          "data"
+        ],
+        "type": "object"
+      },
       "ImageEndpoint": {
         "description": "An endpoint that serves a given image model.",
         "example": {
@@ -28691,6 +28853,14 @@
             "example": 100,
             "type": "integer"
           },
+          "image_edit_details": {
+            "description": "Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`.",
+            "items": {
+              "$ref": "#/components/schemas/ImageEditDetail"
+            },
+            "maxItems": 1,
+            "type": "array"
+          },
           "input_references": {
             "description": "Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs.",
             "items": {
@@ -28860,6 +29030,13 @@
                 "b64_json": {
                   "description": "Base64-encoded image bytes. Present unless the request asked for `response_format: \"url\"` and `url` was issued.",
                   "type": "string"
+                },
+                "image_edit_details": {
+                  "description": "Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.",
+                  "items": {
+                    "$ref": "#/components/schemas/ImageEditDetail"
+                  },
+                  "type": "array"
                 },
                 "layer": {
                   "$ref": "#/components/schemas/ImageGenerationLayer"
@@ -31888,6 +32065,93 @@
           "role_mapping_enabled",
           "data",
           "total_count"
+        ],
+        "type": "object"
+      },
+      "ListShadowRulesResponse": {
+        "example": {
+          "data": [
+            {
+              "created_at": "2026-10-21T10:30:00.000Z",
+              "enabled": true,
+              "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+              "sample_percent": 10,
+              "source_model": "anthropic/claude-opus-5.5-20260921",
+              "target_byok_key_id": null,
+              "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+              "target_model": null,
+              "updated_at": "2026-10-21T10:30:00.000Z",
+              "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+            }
+          ]
+        },
+        "properties": {
+          "data": {
+            "description": "The workspace shadow rules, oldest first.",
+            "items": {
+              "$ref": "#/components/schemas/ShadowRule"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "ListShadowRuleTargetsResponse": {
+        "example": {
+          "data": {
+            "byok_keys": [
+              {
+                "allowed_models": null,
+                "id": "3f2b9c1e-5d6a-4e7b-9c8d-0a1b2c3d4e5f",
+                "name": "Production Anthropic Key"
+              }
+            ],
+            "endpoints": [
+              {
+                "id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                "ineligibility_reasons": [],
+                "is_draft": false,
+                "is_private": true,
+                "model": "anthropic/claude-opus-5.5-20260921",
+                "provider_name": "Anthropic",
+                "provider_region": null,
+                "quantization": null,
+                "service_tier": null
+              }
+            ]
+          }
+        },
+        "properties": {
+          "data": {
+            "description": "The targets the workspace rules may pin.",
+            "properties": {
+              "byok_keys": {
+                "description": "BYOK credentials usable in the workspace whose allowed lists admit the workspace shadow key.",
+                "items": {
+                  "$ref": "#/components/schemas/ShadowRuleByokKeyTarget"
+                },
+                "type": "array"
+              },
+              "endpoints": {
+                "description": "Private endpoints granted to your organization, public endpoints serving `model` when given, and public endpoints the workspace rules already pin.",
+                "items": {
+                  "$ref": "#/components/schemas/ShadowRuleEndpointTarget"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "endpoints",
+              "byok_keys"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "data"
         ],
         "type": "object"
       },
@@ -55819,6 +56083,301 @@
         "type": "string",
         "x-speakeasy-unknown-values": "allow"
       },
+      "ShadowRule": {
+        "description": "A workspace shadow rule: copies of the live traffic one source model serves in a workspace, pinned to one target for testing under real load. Copies run as the workspace shadow key and never change the response the caller receives.",
+        "example": {
+          "created_at": "2026-10-21T10:30:00.000Z",
+          "enabled": true,
+          "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+          "sample_percent": 10,
+          "source_model": "anthropic/claude-opus-5.5-20260921",
+          "target_byok_key_id": null,
+          "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+          "target_model": null,
+          "updated_at": "2026-10-21T10:30:00.000Z",
+          "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+        },
+        "properties": {
+          "created_at": {
+            "description": "ISO 8601 timestamp of when the rule was created.",
+            "example": "2026-10-21T10:30:00.000Z",
+            "type": "string"
+          },
+          "enabled": {
+            "description": "Whether the rule copies traffic. A paused rule keeps its settings.",
+            "example": true,
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Stable identifier of the shadow rule.",
+            "example": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+            "format": "uuid",
+            "type": "string"
+          },
+          "sample_percent": {
+            "description": "The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. `null` and `100` copy every matching request.",
+            "example": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source_model": {
+            "description": "The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation.",
+            "example": "anthropic/claude-opus-5.5-20260921",
+            "type": "string"
+          },
+          "target_byok_key_id": {
+            "description": "The BYOK credential (`id` from `/api/v1/byok`) every copy is pinned to, with no fallback. Exactly one of this and `target_endpoint_id` is set.",
+            "example": null,
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_endpoint_id": {
+            "description": "The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by `GET /api/v1/routing/shadow-rules/targets`. Exactly one of this and `target_byok_key_id` is set.",
+            "example": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_model": {
+            "description": "The model each copy runs. `null` runs the copy on `source_model`. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "description": "ISO 8601 timestamp of when the rule was last edited, paused or resumed.",
+            "example": "2026-10-21T10:30:00.000Z",
+            "type": "string"
+          },
+          "workspace_id": {
+            "description": "The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces.",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "workspace_id",
+          "source_model",
+          "target_model",
+          "target_endpoint_id",
+          "target_byok_key_id",
+          "sample_percent",
+          "enabled",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "ShadowRuleByokKeyTarget": {
+        "properties": {
+          "allowed_models": {
+            "description": "The model variants the credential is limited to; `null` or an empty list serves any model of its provider.",
+            "example": null,
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The BYOK credential ID, for `target_byok_key_id`.",
+            "example": "3f2b9c1e-5d6a-4e7b-9c8d-0a1b2c3d4e5f",
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "description": "The credential name, or its masked label when it has none.",
+            "example": "Production Anthropic Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "allowed_models"
+        ],
+        "type": "object"
+      },
+      "ShadowRuleEndpointTarget": {
+        "properties": {
+          "id": {
+            "description": "The endpoint ID, for `target_endpoint_id`.",
+            "example": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+            "format": "uuid",
+            "type": "string"
+          },
+          "ineligibility_reasons": {
+            "description": "Why the workspace's data policy (account privacy settings and the guardrails its shadow key runs under) refuses copies on this endpoint. Empty when it accepts them; a rule can pin the endpoint only then. `null` when the workspace has no live shadow key to check against.",
+            "example": [],
+            "items": {
+              "enum": [
+                "provider-not-allowed-by-guardrail",
+                "provider-not-allowed-by-account",
+                "provider-ignored-by-account",
+                "provider-ignored-by-guardrail",
+                "model-ignored-by-guardrail",
+                "model-author-not-allowed-by-account",
+                "model-author-blocked-by-account",
+                "provisional-provider-not-allowed-by-account",
+                "provisional-provider-not-allowed-by-guardrail",
+                "data-region-not-allowed-by-guardrail",
+                "zdr-violation-by-account",
+                "zdr-violation-by-guardrail",
+                "verified-zdr-violation-by-account",
+                "verified-zdr-violation-by-guardrail",
+                "free-model-training-violation-by-account",
+                "free-model-training-violation-by-guardrail",
+                "paid-model-training-violation-by-account",
+                "paid-model-training-violation-by-guardrail",
+                "free-model-publication-violation-by-account",
+                "free-model-publication-violation-by-guardrail",
+                "provider-requires-workspace-key",
+                "byok-only-requires-own-key",
+                "private-endpoint-requires-own-key",
+                "service-tier-disabled-by-workspace",
+                "model-not-served-by-required-preset",
+                "approval-required-by-openrouter"
+              ],
+              "type": "string",
+              "x-speakeasy-unknown-values": "allow"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "is_draft": {
+            "description": "Whether the endpoint is not yet active, so it receives shadow copies only.",
+            "example": false,
+            "type": "boolean"
+          },
+          "is_private": {
+            "description": "Whether this is a private endpoint granted to your organization.",
+            "example": true,
+            "type": "boolean"
+          },
+          "model": {
+            "description": "The model variant the endpoint serves. A rule pinning the endpoint must copy this model: its `target_model`, or its `source_model` when `target_model` is `null`.",
+            "example": "anthropic/claude-opus-5.5-20260921",
+            "type": "string"
+          },
+          "provider_name": {
+            "description": "The provider as the catalog names it.",
+            "example": "Anthropic",
+            "type": "string"
+          },
+          "provider_region": {
+            "description": "The region the endpoint is pinned to, `null` when it pins none.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quantization": {
+            "description": "The endpoint quantization, `null` when unknown.",
+            "enum": [
+              "int4",
+              "int8",
+              "fp4",
+              "mxfp4",
+              "nvfp4",
+              "fp6",
+              "fp8",
+              "mxfp8",
+              "fp16",
+              "bf16",
+              "fp32",
+              "unknown",
+              null
+            ],
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-speakeasy-unknown-values": "allow"
+          },
+          "service_tier": {
+            "description": "The service tier the endpoint sells under, `null` for the default tier.",
+            "enum": [
+              "flex",
+              "priority",
+              "ultrafast",
+              "fast",
+              "turbo",
+              "highspeed",
+              "prime",
+              null
+            ],
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-speakeasy-unknown-values": "allow"
+          }
+        },
+        "required": [
+          "id",
+          "model",
+          "provider_name",
+          "is_private",
+          "is_draft",
+          "quantization",
+          "service_tier",
+          "provider_region",
+          "ineligibility_reasons"
+        ],
+        "type": "object"
+      },
+      "ShadowRuleResponse": {
+        "example": {
+          "data": {
+            "created_at": "2026-10-21T10:30:00.000Z",
+            "enabled": true,
+            "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+            "sample_percent": 10,
+            "source_model": "anthropic/claude-opus-5.5-20260921",
+            "target_byok_key_id": null,
+            "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+            "target_model": null,
+            "updated_at": "2026-10-21T10:30:00.000Z",
+            "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        },
+        "properties": {
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ShadowRule"
+              },
+              {
+                "description": "The shadow rule."
+              }
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
       "ShellCallItem": {
         "description": "A shell command execution call (newer variant)",
         "example": {
@@ -60398,7 +60957,8 @@
             "type": [
               "integer",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "is_moderated": {
             "description": "Whether the top provider moderates content",
@@ -60411,7 +60971,8 @@
             "type": [
               "integer",
               "null"
-            ]
+            ],
+            "nullable": true
           }
         },
         "required": [
@@ -63113,6 +63674,71 @@
         },
         "type": "object"
       },
+      "UpdateShadowRuleRequest": {
+        "example": {
+          "enabled": false,
+          "sample_percent": 25
+        },
+        "properties": {
+          "enabled": {
+            "description": "Whether the rule copies traffic. A paused rule keeps its settings. Omit to keep the stored value.",
+            "example": false,
+            "type": "boolean"
+          },
+          "sample_percent": {
+            "description": "The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. `null` and `100` copy every matching request. Omit to keep the stored value; `null` copies every matching request.",
+            "example": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source_model": {
+            "description": "The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation. Accepted only when equal to the stored value.",
+            "example": "anthropic/claude-opus-5.5-20260921",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "target_byok_key_id": {
+            "description": "The BYOK credential (`id` from `/api/v1/byok`) every copy is pinned to, with no fallback. Exactly one of this and `target_endpoint_id` is set. Omit to keep the stored value. Switching to an endpoint sends this as `null` with `target_endpoint_id`.",
+            "example": null,
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_endpoint_id": {
+            "description": "The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by `GET /api/v1/routing/shadow-rules/targets`. Exactly one of this and `target_byok_key_id` is set. Omit to keep the stored value. Switching to a BYOK credential sends this as `null` with `target_byok_key_id`.",
+            "example": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_model": {
+            "description": "The model each copy runs. `null` runs the copy on `source_model`. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Omit to keep the stored value; `null` clears it.",
+            "example": null,
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workspace_id": {
+            "description": "The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces. Accepted only when equal to the stored value.",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "UpdateWorkspaceRequest": {
         "example": {
           "name": "Updated Workspace",
@@ -63230,6 +63856,15 @@
             "maxLength": 100,
             "minLength": 1,
             "type": "string"
+          },
+          "shadow_api_key_hash": {
+            "description": "Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.",
+            "example": null,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "slug": {
             "description": "New URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)",
@@ -66690,6 +67325,14 @@
             "example": "Production",
             "type": "string"
           },
+          "shadow_api_key_hash": {
+            "description": "Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "slug": {
             "description": "URL-friendly slug for the workspace",
             "example": "production",
@@ -67168,7 +67811,18 @@
           "Analytics"
         ],
         "x-speakeasy-max-method-params": 5
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/analytics/meta": {
       "get": {
@@ -67384,7 +68038,18 @@
           "Analytics"
         ],
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/analytics/query": {
       "post": {
@@ -67726,7 +68391,18 @@
           "Analytics"
         ],
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/api-key-tags": {
       "get": {
@@ -67975,7 +68651,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/api-key-tags/{key}": {
       "delete": {
@@ -68350,7 +69037,18 @@
           "API Key Tags"
         ],
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/api/alpha/decisions": {
       "post": {
@@ -68657,7 +69355,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/api/alpha/extractions": {
       "post": {
@@ -68984,7 +69693,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/audio/speech": {
       "post": {
@@ -69237,7 +69957,18 @@
         "x-speakeasy-max-method-params": 1,
         "x-speakeasy-name-override": "createSpeech",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/audio/speech/jobs": {
       "post": {
@@ -69395,7 +70126,18 @@
         ],
         "x-speakeasy-name-override": "createSpeechJob",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/audio/speech/jobs/{jobId}": {
       "get": {
@@ -69503,7 +70245,18 @@
           "TTS"
         ],
         "x-speakeasy-name-override": "getSpeechJob"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/audio/speech/models": {
       "get": {
@@ -69660,7 +70413,18 @@
         ],
         "x-speakeasy-name-override": "listModels",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/audio/speech/models/{author}/{slug}": {
       "get": {
@@ -69852,7 +70616,18 @@
           "TTS"
         ],
         "x-speakeasy-name-override": "getModel"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/audio/transcriptions": {
       "post": {
@@ -70209,7 +70984,18 @@
         "x-speakeasy-max-method-params": 1,
         "x-speakeasy-name-override": "createTranscription",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/audio/transcriptions/models": {
       "get": {
@@ -70356,7 +71142,18 @@
         ],
         "x-speakeasy-name-override": "listModels",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/audio/transcriptions/models/{author}/{slug}": {
       "get": {
@@ -70538,7 +71335,18 @@
           "STT"
         ],
         "x-speakeasy-name-override": "getModel"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/auth/keys": {
       "post": {
@@ -70685,7 +71493,18 @@
           "OAuth"
         ],
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/auth/keys/code": {
       "post": {
@@ -70940,7 +71759,18 @@
         ],
         "x-speakeasy-name-override": "createAuthCode",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/batches": {
       "get": {
@@ -71422,7 +72252,18 @@
           "strategy": "backoff"
         },
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/batches/{id}": {
       "delete": {
@@ -71727,7 +72568,18 @@
         "tags": [
           "Batch"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/batches/{id}/cancel": {
       "post": {
@@ -71908,7 +72760,18 @@
           "Batch"
         ],
         "x-speakeasy-name-override": "cancel"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/batches/{id}/results": {
       "get": {
@@ -72153,7 +73016,18 @@
           },
           "type": "cursor"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/benchmarks": {
       "get": {
@@ -72433,7 +73307,18 @@
         "tags": [
           "Benchmarks"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/byok": {
       "get": {
@@ -72882,7 +73767,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/byok/{id}": {
       "delete": {
@@ -73272,7 +74168,18 @@
           "BYOK"
         ],
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/chat/completions": {
       "post": {
@@ -73660,7 +74567,18 @@
         "x-speakeasy-group": "chat",
         "x-speakeasy-name-override": "send",
         "x-speakeasy-stream-request-field": "stream"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/classifications/task": {
       "get": {
@@ -73795,7 +74713,18 @@
         "tags": [
           "Classifications"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/containers/{container_id}/files": {
       "get": {
@@ -73968,7 +74897,18 @@
         "tags": [
           "Containers"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/containers/{container_id}/files/{file_id}": {
       "get": {
@@ -74135,7 +75075,18 @@
         "tags": [
           "Containers"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/containers/{container_id}/files/{file_id}/content": {
       "get": {
@@ -74295,7 +75246,18 @@
         "tags": [
           "Containers"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/containers/{container_id}/files/{file_id}/promote": {
       "post": {
@@ -74495,7 +75457,18 @@
         "tags": [
           "Containers"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/credits": {
       "get": {
@@ -74622,7 +75595,18 @@
         ],
         "x-speakeasy-name-override": "getCredits",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/credits/coinbase": {
       "post": {
@@ -74659,7 +75643,18 @@
         "x-speakeasy-ignore": true,
         "x-speakeasy-name-override": "createCoinbaseCharge",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/credits/purchases": {
       "get": {
@@ -74942,7 +75937,18 @@
           ]
         },
         "x-speakeasy-ignore": true
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/credits/purchases/{id}": {
       "get": {
@@ -75095,7 +76101,18 @@
         "x-fern-ignore": true,
         "x-hidden": true,
         "x-speakeasy-ignore": true
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/credits/purchases/setup": {
       "get": {
@@ -75121,7 +76138,18 @@
         "x-hidden": true,
         "x-speakeasy-ignore": true,
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/credits/purchases/SKILL.md": {
       "get": {
@@ -75147,7 +76175,18 @@
         "x-hidden": true,
         "x-speakeasy-ignore": true,
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/datasets/app-rankings": {
       "get": {
@@ -75407,7 +76446,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/datasets/rankings-daily": {
       "get": {
@@ -75641,7 +76691,18 @@
         "tags": [
           "Datasets"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/datasets/session-cost": {
       "get": {
@@ -75835,7 +76896,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/decisions": {
       "post": {
@@ -76199,7 +77271,18 @@
           "strategy": "backoff"
         },
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/embeddings": {
       "post": {
@@ -76847,7 +77930,18 @@
         ],
         "x-speakeasy-name-override": "generate",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/embeddings/models": {
       "get": {
@@ -77024,7 +78118,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/endpoints/zdr": {
       "get": {
@@ -77220,7 +78325,18 @@
         ],
         "x-speakeasy-name-override": "listZdrEndpoints",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/external-users": {
       "get": {
@@ -77389,9 +78505,9 @@
         },
         "summary": "List registered external users",
         "tags": [
-          "External Users"
+          "External Users",
+          "End Users"
         ],
-        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "list",
         "x-speakeasy-pagination": {
           "inputs": [
@@ -77530,12 +78646,23 @@
         },
         "summary": "Register an external user",
         "tags": [
-          "External Users"
+          "External Users",
+          "End Users"
         ],
-        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/external-users/{user}": {
       "delete": {
@@ -77628,9 +78755,9 @@
         },
         "summary": "Deactivate a registered external user",
         "tags": [
-          "External Users"
+          "External Users",
+          "End Users"
         ],
-        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "delete"
       },
       "get": {
@@ -77754,9 +78881,9 @@
         },
         "summary": "Get a registered external user",
         "tags": [
-          "External Users"
+          "External Users",
+          "End Users"
         ],
-        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "get"
       },
       "patch": {
@@ -77877,11 +79004,22 @@
         },
         "summary": "Update a registered external user",
         "tags": [
-          "External Users"
+          "External Users",
+          "End Users"
         ],
-        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/files": {
       "get": {
@@ -78364,7 +79502,18 @@
           "Files"
         ],
         "x-speakeasy-name-override": "upload"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/files/{file_id}": {
       "delete": {
@@ -78717,7 +79866,18 @@
           "Files"
         ],
         "x-speakeasy-name-override": "retrieve"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/files/{file_id}/content": {
       "get": {
@@ -78906,7 +80066,18 @@
           "Files"
         ],
         "x-speakeasy-name-override": "download"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/files/usage": {
       "get": {
@@ -79093,7 +80264,18 @@
           "Files"
         ],
         "x-speakeasy-name-override": "usage"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/generation": {
       "get": {
@@ -79336,7 +80518,18 @@
         "tags": [
           "Generations"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/generation/content": {
       "get": {
@@ -79549,7 +80742,18 @@
         "tags": [
           "Generations"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/generation/feedback": {
       "post": {
@@ -79721,7 +80925,18 @@
         ],
         "x-speakeasy-name-override": "submitFeedback",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails": {
       "get": {
@@ -80040,7 +81255,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/{id}": {
       "delete": {
@@ -80469,7 +81695,18 @@
           "Guardrails"
         ],
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/{id}/assignments/keys": {
       "get": {
@@ -80765,7 +82002,18 @@
           "Guardrails"
         ],
         "x-speakeasy-name-override": "bulkAssignKeys"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/{id}/assignments/keys/remove": {
       "post": {
@@ -80900,7 +82148,18 @@
           "Guardrails"
         ],
         "x-speakeasy-name-override": "bulkUnassignKeys"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/{id}/assignments/members": {
       "get": {
@@ -81196,7 +82455,18 @@
           "Guardrails"
         ],
         "x-speakeasy-name-override": "bulkAssignMembers"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/{id}/assignments/members/remove": {
       "post": {
@@ -81332,7 +82602,18 @@
           "Guardrails"
         ],
         "x-speakeasy-name-override": "bulkUnassignMembers"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/assignments/keys": {
       "get": {
@@ -81511,7 +82792,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/assignments/members": {
       "get": {
@@ -81689,7 +82981,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/account": {
       "get": {
@@ -81965,7 +83268,18 @@
         ],
         "x-speakeasy-name-override": "createAccountPolicy",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/account/{id}": {
       "delete": {
@@ -82239,7 +83553,18 @@
           "Guardrail Policies"
         ],
         "x-speakeasy-name-override": "updateAccountPolicy"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/assignments/api-keys/{hash}": {
       "get": {
@@ -82527,7 +83852,18 @@
           "Guardrail Policies"
         ],
         "x-speakeasy-name-override": "changeApiKeyPolicyAssignment"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/assignments/members/{member_id}": {
       "get": {
@@ -82815,7 +84151,18 @@
           "Guardrail Policies"
         ],
         "x-speakeasy-name-override": "changeMemberPolicyAssignment"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/assignments/scim-groups": {
       "get": {
@@ -82934,7 +84281,18 @@
           "Guardrail Policies"
         ],
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/assignments/scim-groups/{mapping_id}": {
       "get": {
@@ -83200,7 +84558,18 @@
         "tags": [
           "Guardrail Policies"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs": {
       "delete": {
@@ -83481,7 +84850,18 @@
         "tags": [
           "Guardrail Policies"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/budget": {
       "get": {
@@ -83769,7 +85149,18 @@
         ],
         "x-speakeasy-name-override": "createBudgetPolicy",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/budget/{id}": {
       "delete": {
@@ -84182,7 +85573,18 @@
           "Guardrail Policies"
         ],
         "x-speakeasy-name-override": "updateBudgetPolicy"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/capacity": {
       "get": {
@@ -84470,7 +85872,18 @@
         ],
         "x-speakeasy-name-override": "createCapacityPolicy",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/capacity/{id}": {
       "delete": {
@@ -84883,7 +86296,18 @@
           "Guardrail Policies"
         ],
         "x-speakeasy-name-override": "updateCapacityPolicy"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/model-availability": {
       "get": {
@@ -85171,7 +86595,18 @@
         ],
         "x-speakeasy-name-override": "createModelAvailabilityPolicy",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/model-availability/{id}": {
       "delete": {
@@ -85584,7 +87019,18 @@
           "Guardrail Policies"
         ],
         "x-speakeasy-name-override": "updateModelAvailabilityPolicy"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/moderation": {
       "get": {
@@ -85872,7 +87318,18 @@
         ],
         "x-speakeasy-name-override": "createModerationPolicy",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/guardrails/policies/moderation/{id}": {
       "delete": {
@@ -86285,7 +87742,18 @@
           "Guardrail Policies"
         ],
         "x-speakeasy-name-override": "updateModerationPolicy"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/images": {
       "post": {
@@ -86529,7 +87997,18 @@
         ],
         "x-speakeasy-name-override": "generate",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/images/jobs": {
       "post": {
@@ -86749,7 +88228,18 @@
         ],
         "x-speakeasy-name-override": "createJob",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/images/jobs/{jobId}": {
       "get": {
@@ -86864,7 +88354,18 @@
           "Images"
         ],
         "x-speakeasy-name-override": "getJob"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/images/models": {
       "get": {
@@ -86976,7 +88477,18 @@
         ],
         "x-speakeasy-name-override": "listModels",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/images/models/{author}/{slug}/endpoints": {
       "get": {
@@ -87126,7 +88638,18 @@
           "Images"
         ],
         "x-speakeasy-name-override": "listModelEndpoints"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/key": {
       "get": {
@@ -87655,7 +89178,18 @@
         ],
         "x-speakeasy-name-override": "getCurrentKeyMetadata",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/keys": {
       "get": {
@@ -88725,7 +90259,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/keys/{hash}": {
       "delete": {
@@ -89862,7 +91407,18 @@
           "API Keys"
         ],
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/messages": {
       "post": {
@@ -90132,7 +91688,18 @@
         "x-speakeasy-ignore": true,
         "x-speakeasy-name-override": "create",
         "x-speakeasy-stream-request-field": "stream"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/model/{author}/{slug}": {
       "get": {
@@ -90227,7 +91794,18 @@
           "Models"
         ],
         "x-speakeasy-name-override": "get"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/models": {
       "get": {
@@ -91253,7 +92831,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/models/{author}/{slug}/endpoints": {
       "get": {
@@ -91469,7 +93058,18 @@
           "Endpoints"
         ],
         "x-speakeasy-name-override": "list"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/models/count": {
       "get": {
@@ -91637,7 +93237,18 @@
           "Models"
         ],
         "x-speakeasy-name-override": "count"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/models/user": {
       "get": {
@@ -91962,7 +93573,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/oauth/jwks": {
       "get": {
@@ -91995,7 +93617,18 @@
           "OAuth"
         ],
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/oauth/token": {
       "post": {
@@ -92068,7 +93701,18 @@
           "OAuth"
         ],
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/observability/destinations": {
       "get": {
@@ -92395,7 +94039,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/observability/destinations/{id}": {
       "delete": {
@@ -92797,7 +94452,18 @@
           "Observability"
         ],
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/organization/members": {
       "get": {
@@ -93020,7 +94686,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/organization/settings": {
       "get": {
@@ -93265,7 +94942,18 @@
         ],
         "x-speakeasy-name-override": "updateSettings",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/presets": {
       "get": {
@@ -93469,7 +95157,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/presets/{slug}": {
       "delete": {
@@ -93795,7 +95494,18 @@
           "Presets"
         ],
         "x-speakeasy-name-override": "get"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/presets/{slug}/chat/completions": {
       "post": {
@@ -93996,7 +95706,18 @@
         "tags": [
           "Presets"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/presets/{slug}/messages": {
       "post": {
@@ -94194,7 +95915,18 @@
         "tags": [
           "Presets"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/presets/{slug}/responses": {
       "post": {
@@ -94385,7 +96117,18 @@
         "tags": [
           "Presets"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/presets/{slug}/restore": {
       "post": {
@@ -94535,7 +96278,18 @@
           "Presets"
         ],
         "x-speakeasy-name-override": "restore"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/presets/{slug}/versions": {
       "get": {
@@ -94751,7 +96505,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/presets/{slug}/versions/{version}": {
       "get": {
@@ -94928,7 +96693,18 @@
           "Presets"
         ],
         "x-speakeasy-name-override": "getVersion"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/private-endpoints": {
       "get": {
@@ -95211,7 +96987,18 @@
           "Private Endpoints"
         ],
         "x-speakeasy-name-override": "create"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/private-endpoints/{id}": {
       "delete": {
@@ -95711,7 +97498,18 @@
           "Private Endpoints"
         ],
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/private-endpoints/{id}/activate": {
       "post": {
@@ -95892,7 +97690,18 @@
           "Private Endpoints"
         ],
         "x-speakeasy-name-override": "activate"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/private-endpoints/{id}/disable": {
       "post": {
@@ -96073,7 +97882,18 @@
           "Private Endpoints"
         ],
         "x-speakeasy-name-override": "disable"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/private-endpoints/{id}/enable": {
       "post": {
@@ -96254,7 +98074,18 @@
           "Private Endpoints"
         ],
         "x-speakeasy-name-override": "enable"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/private-endpoints/{id}/validate": {
       "post": {
@@ -96445,7 +98276,18 @@
           "Private Endpoints"
         ],
         "x-speakeasy-name-override": "validate"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/private-providers": {
       "get": {
@@ -96728,7 +98570,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/private-providers/{slug}": {
       "delete": {
@@ -97254,7 +99107,18 @@
           "Private Providers"
         ],
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/providers": {
       "get": {
@@ -97916,7 +99780,18 @@
         ],
         "x-speakeasy-name-override": "list",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/rerank": {
       "post": {
@@ -98364,7 +100239,18 @@
         ],
         "x-speakeasy-name-override": "rerank",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/rerank/models": {
       "get": {
@@ -98538,7 +100424,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/responses": {
       "post": {
@@ -98949,7 +100846,18 @@
         ],
         "x-speakeasy-name-override": "send",
         "x-speakeasy-stream-request-field": "stream"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/routing/provider-configs": {
       "get": {
@@ -99081,7 +100989,18 @@
         ],
         "x-speakeasy-name-override": "list",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/routing/provider-configs/{workspace_id}": {
       "delete": {
@@ -99570,7 +101489,870 @@
           "Provider Routing"
         ],
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
+    },
+    "/routing/shadow-rules": {
+      "get": {
+        "description": "List a workspace's shadow rules, oldest first. A workspace holds at most 20 rules. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:read`, `private_endpoints:read` and `byok:read`.",
+        "operationId": "listShadowRules",
+        "parameters": [
+          {
+            "description": "The workspace whose rules are listed.",
+            "in": "query",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "description": "The workspace whose rules are listed.",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "created_at": "2026-10-21T10:30:00.000Z",
+                      "enabled": true,
+                      "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+                      "sample_percent": 10,
+                      "source_model": "anthropic/claude-opus-5.5-20260921",
+                      "target_byok_key_id": null,
+                      "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                      "target_model": null,
+                      "updated_at": "2026-10-21T10:30:00.000Z",
+                      "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ListShadowRulesResponse"
+                }
+              }
+            },
+            "description": "The workspace shadow rules"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "List shadow rules",
+        "tags": [
+          "Shadow Routing"
+        ],
+        "x-speakeasy-name-override": "list"
+      },
+      "post": {
+        "description": "Create a shadow rule that copies the traffic `source_model` serves in a workspace to one pinned target. The workspace must have a shadow key, and its mode must allow shadow traffic (HIPAA workspaces refuse it). A workspace holds at most 20 rules; a 21st returns 409. A target the workspace cannot use, including an endpoint its data policy refuses (see `ineligibility_reasons` on the targets list), returns 400. Copies start only once shadow routing is enabled for your account. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:write`, `private_endpoints:read` and `byok:read`.",
+        "operationId": "createShadowRule",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "sample_percent": 10,
+                "source_model": "anthropic/claude-opus-5.5-20260921",
+                "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+              },
+              "schema": {
+                "$ref": "#/components/schemas/CreateShadowRuleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "created_at": "2026-10-21T10:30:00.000Z",
+                    "enabled": true,
+                    "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+                    "sample_percent": 10,
+                    "source_model": "anthropic/claude-opus-5.5-20260921",
+                    "target_byok_key_id": null,
+                    "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                    "target_model": null,
+                    "updated_at": "2026-10-21T10:30:00.000Z",
+                    "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowRuleResponse"
+                }
+              }
+            },
+            "description": "Shadow rule created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Create a shadow rule",
+        "tags": [
+          "Shadow Routing"
+        ],
+        "x-speakeasy-name-override": "create",
+        "parameters": []
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
+    },
+    "/routing/shadow-rules/{id}": {
+      "delete": {
+        "description": "Delete a shadow rule by its `id`. Deleting stays available in every workspace mode, so a restricted workspace can always remove the rules it holds. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:write`, `private_endpoints:read` and `byok:read`.",
+        "operationId": "deleteShadowRule",
+        "parameters": [
+          {
+            "description": "The shadow rule ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "The shadow rule ID.",
+              "example": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "deleted": true
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteShadowRuleResponse"
+                }
+              }
+            },
+            "description": "Shadow rule deleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Delete a shadow rule",
+        "tags": [
+          "Shadow Routing"
+        ],
+        "x-speakeasy-name-override": "delete"
+      },
+      "get": {
+        "description": "Get a shadow rule by its `id`. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:read`, `private_endpoints:read` and `byok:read`.",
+        "operationId": "getShadowRule",
+        "parameters": [
+          {
+            "description": "The shadow rule ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "The shadow rule ID.",
+              "example": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "created_at": "2026-10-21T10:30:00.000Z",
+                    "enabled": true,
+                    "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+                    "sample_percent": 10,
+                    "source_model": "anthropic/claude-opus-5.5-20260921",
+                    "target_byok_key_id": null,
+                    "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                    "target_model": null,
+                    "updated_at": "2026-10-21T10:30:00.000Z",
+                    "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowRuleResponse"
+                }
+              }
+            },
+            "description": "The shadow rule"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Get a shadow rule",
+        "tags": [
+          "Shadow Routing"
+        ],
+        "x-speakeasy-name-override": "get"
+      },
+      "patch": {
+        "description": "Update a shadow rule by its `id`. Omitted fields keep their value and `null` clears a nullable field; a field equal to its stored value is not a change. `workspace_id` and `source_model` are fixed at creation and return 400 when they differ. Editing the target, `target_model` or `sample_percent`, and resuming a paused rule, need the same workspace shadow key and mode as creating one. Pausing (`enabled: false`) is always allowed. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:write`, `private_endpoints:read` and `byok:read`.",
+        "operationId": "updateShadowRule",
+        "parameters": [
+          {
+            "description": "The shadow rule ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "The shadow rule ID.",
+              "example": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "enabled": false,
+                "sample_percent": 25
+              },
+              "schema": {
+                "$ref": "#/components/schemas/UpdateShadowRuleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "created_at": "2026-10-21T10:30:00.000Z",
+                    "enabled": false,
+                    "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+                    "sample_percent": 25,
+                    "source_model": "anthropic/claude-opus-5.5-20260921",
+                    "target_byok_key_id": null,
+                    "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+                    "target_model": null,
+                    "updated_at": "2026-10-21T10:30:00.000Z",
+                    "workspace_id": "550e8400-e29b-41d4-a716-446655440000"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowRuleResponse"
+                }
+              }
+            },
+            "description": "The updated shadow rule"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "Update a shadow rule",
+        "tags": [
+          "Shadow Routing"
+        ],
+        "x-speakeasy-name-override": "update"
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
+    },
+    "/routing/shadow-rules/targets": {
+      "get": {
+        "description": "List the endpoints and BYOK credentials a workspace's shadow rules may pin copies to, by the same eligibility rule writes enforce. Each endpoint lists the reasons the workspace's data policy refuses its copies there, empty when a rule can pin it. Pass `model` to include the public endpoints serving it. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:read`, `private_endpoints:read` and `byok:read`.",
+        "operationId": "listShadowRuleTargets",
+        "parameters": [
+          {
+            "description": "The workspace whose rules would pin the targets.",
+            "in": "query",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "description": "The workspace whose rules would pin the targets.",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Also list the public endpoints serving this model. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved.",
+            "in": "query",
+            "name": "model",
+            "required": false,
+            "schema": {
+              "description": "Also list the public endpoints serving this model. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved.",
+              "example": "anthropic/claude-opus-5.5-20260921",
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListShadowRuleTargetsResponse"
+                }
+              }
+            },
+            "description": "The targets the workspace rules may pin"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 400,
+                    "message": "Invalid request parameters"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Invalid request parameters or malformed input"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 401,
+                    "message": "Missing Authentication header"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication required or invalid credentials"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 403,
+                    "message": "Only management keys can perform this operation"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Authentication successful but insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 404,
+                    "message": "Resource not found"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource does not exist"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 500,
+                    "message": "Internal Server Error"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Unexpected server error"
+          }
+        },
+        "summary": "List shadow rule targets",
+        "tags": [
+          "Shadow Routing"
+        ],
+        "x-speakeasy-name-override": "listTargets"
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/scim/group-mappings": {
       "get": {
@@ -99835,7 +102617,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/scim/group-mappings/{id}": {
       "delete": {
@@ -100190,7 +102983,18 @@
           "SCIM"
         ],
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/scim/groups": {
       "get": {
@@ -100349,7 +103153,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/scim/organization-role-mappings": {
       "get": {
@@ -100565,7 +103380,18 @@
         ],
         "x-speakeasy-name-override": "createOrganizationRoleMapping",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/scim/organization-role-mappings/{id}": {
       "delete": {
@@ -100696,7 +103522,18 @@
           "SCIM"
         ],
         "x-speakeasy-name-override": "deleteOrganizationRoleMapping"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/scim/sync-jobs": {
       "post": {
@@ -100794,7 +103631,18 @@
         ],
         "x-speakeasy-name-override": "createSyncJob",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/scim/sync-jobs/{id}": {
       "get": {
@@ -100892,7 +103740,18 @@
           "SCIM"
         ],
         "x-speakeasy-name-override": "getSyncJob"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/systemone": {
       "post": {
@@ -101194,7 +104053,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/tools": {
       "get": {
@@ -101334,7 +104204,18 @@
         "tags": [
           "Tools"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/tools/{name}": {
       "get": {
@@ -101450,7 +104331,18 @@
         "tags": [
           "Tools"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/vault/interns/{internId}/connections": {
       "get": {
@@ -101854,7 +104746,18 @@
         "tags": [
           "Vault"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/vault/interns/{internId}/effective-secrets": {
       "get": {
@@ -102199,7 +105102,18 @@
         "tags": [
           "Vault"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/vault/interns/{internId}/secrets": {
       "get": {
@@ -102533,7 +105447,18 @@
         "tags": [
           "Vault"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/vault/interns/{internId}/secrets/{name}": {
       "delete": {
@@ -103214,7 +106139,18 @@
         "tags": [
           "Vault"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/vault/interns/{internId}/secrets/copy": {
       "post": {
@@ -103570,7 +106506,18 @@
         "tags": [
           "Vault"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/vault/secrets": {
       "get": {
@@ -103892,7 +106839,18 @@
         "tags": [
           "Vault"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/vault/secrets/{name}": {
       "delete": {
@@ -104549,7 +107507,18 @@
         "tags": [
           "Vault"
         ]
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/videos": {
       "post": {
@@ -104756,7 +107725,18 @@
         ],
         "x-speakeasy-name-override": "generate",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/videos/{jobId}": {
       "get": {
@@ -104867,7 +107847,18 @@
           "Video Generation"
         ],
         "x-speakeasy-name-override": "getGeneration"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/videos/{jobId}/content": {
       "get": {
@@ -105049,7 +108040,18 @@
           "Video Generation"
         ],
         "x-speakeasy-name-override": "getVideoContent"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/videos/models": {
       "get": {
@@ -105230,7 +108232,18 @@
           "Video Generation"
         ],
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/workspaces": {
       "get": {
@@ -105502,7 +108515,18 @@
         ],
         "x-speakeasy-name-override": "create",
         "parameters": []
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/workspaces/{id}": {
       "delete": {
@@ -105911,7 +108935,18 @@
           "Workspaces"
         ],
         "x-speakeasy-name-override": "update"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/workspaces/{id}/members": {
       "get": {
@@ -106072,7 +109107,18 @@
           },
           "type": "offsetLimit"
         }
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/workspaces/{id}/members/add": {
       "post": {
@@ -106217,7 +109263,18 @@
           "Workspaces"
         ],
         "x-speakeasy-name-override": "bulkAddMembers"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/workspaces/{id}/members/remove": {
       "post": {
@@ -106353,7 +109410,18 @@
           "Workspaces"
         ],
         "x-speakeasy-name-override": "bulkRemoveMembers"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/workspaces/{workspace_ref}/budgets": {
       "get": {
@@ -106467,7 +109535,18 @@
           "Workspaces"
         ],
         "x-speakeasy-name-override": "listBudgets"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     },
     "/workspaces/{workspace_ref}/budgets/{interval}": {
       "delete": {
@@ -106883,7 +109962,18 @@
           "Workspaces"
         ],
         "x-speakeasy-name-override": "setBudget"
-      }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppIdentifier"
+        },
+        {
+          "$ref": "#/components/parameters/AppDisplayName"
+        },
+        {
+          "$ref": "#/components/parameters/AppCategories"
+        }
+      ]
     }
   },
   "security": [
@@ -107037,6 +110127,10 @@
       "x-displayName": "Transcriptions"
     },
     {
+      "description": "Copy sampled workspace traffic to a pinned endpoint or BYOK key. Enterprise private beta. Requires an organization management key with shadow rule, private endpoint and BYOK access.",
+      "name": "Shadow Routing"
+    },
+    {
       "description": "System One endpoints for models such as Jev, compatible with the TypeSafe SDKs. See https://openrouter.ai/docs/guides/community/typesafe-sdk.",
       "name": "SystemOne",
       "x-displayName": "System One"
@@ -107073,6 +110167,10 @@
     {
       "name": "beta.responses",
       "description": "Deprecated alias of responses. Use responses instead; scheduled for removal (sunset date TBD)."
+    },
+    {
+      "name": "End Users",
+      "description": "Deprecated alias of externalUsers. Use externalUsers instead; scheduled for removal (sunset date TBD)."
     }
   ],
   "x-retry-strategy": {
@@ -107101,6 +110199,9 @@
       },
       {
         "$ref": "#/components/parameters/AppDisplayName"
+      },
+      {
+        "$ref": "#/components/parameters/AppCategories"
       }
     ]
   }

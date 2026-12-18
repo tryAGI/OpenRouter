@@ -9,6 +9,12 @@ namespace OpenRouter
     public sealed partial class BatchImageGenerationImage
     {
         /// <summary>
+        /// Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("image_edit_details")]
+        public global::System.Collections.Generic.IList<global::OpenRouter.ImageEditDetail>? ImageEditDetails { get; set; }
+
+        /// <summary>
         /// Layer metadata, present when the request asked the provider to split the image into layers (Seedream: `provider.options.seed.layer_decomposition: true` with the required `layer_decomposition_options.max_images`, 2 to 16). Decomposition requires `n` to be 1 or omitted; the response returns up to `max_images` images (the base image plus its layers).<br/>
         /// Example: {"background":"transparent","bounding_box":{"absolute":[238,124,786,673],"normalized":[232,121,768,657]},"description":"A solid red circle","name":"Red circle","z_index":1}
         /// </summary>
@@ -41,6 +47,9 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="BatchImageGenerationImage" /> class.
         /// </summary>
         /// <param name="url"></param>
+        /// <param name="imageEditDetails">
+        /// Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.
+        /// </param>
         /// <param name="layer">
         /// Layer metadata, present when the request asked the provider to split the image into layers (Seedream: `provider.options.seed.layer_decomposition: true` with the required `layer_decomposition_options.max_images`, 2 to 16). Decomposition requires `n` to be 1 or omitted; the response returns up to `max_images` images (the base image plus its layers).<br/>
         /// Example: {"background":"transparent","bounding_box":{"absolute":[238,124,786,673],"normalized":[232,121,768,657]},"description":"A solid red circle","name":"Red circle","z_index":1}
@@ -54,9 +63,11 @@ namespace OpenRouter
 #endif
         public BatchImageGenerationImage(
             string url,
+            global::System.Collections.Generic.IList<global::OpenRouter.ImageEditDetail>? imageEditDetails,
             global::OpenRouter.ImageGenerationLayer? layer,
             string? mediaType)
         {
+            this.ImageEditDetails = imageEditDetails;
             this.Layer = layer;
             this.MediaType = mediaType;
             this.Url = url ?? throw new global::System.ArgumentNullException(nameof(url));

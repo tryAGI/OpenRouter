@@ -150,6 +150,14 @@ namespace OpenRouter
         public required string Name { get; set; }
 
         /// <summary>
+        /// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.<br/>
+        /// Example: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        /// <example>openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("shadow_api_key_hash")]
+        public string? ShadowApiKeyHash { get; set; }
+
+        /// <summary>
         /// URL-friendly slug for the workspace<br/>
         /// Example: production
         /// </summary>
@@ -247,6 +255,10 @@ namespace OpenRouter
         /// Whether private logging is enabled for this workspace<br/>
         /// Example: false
         /// </param>
+        /// <param name="shadowApiKeyHash">
+        /// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.<br/>
+        /// Example: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="updatedAt">
         /// ISO 8601 timestamp of when the workspace was last updated<br/>
         /// Example: 2025-08-24T15:45:00Z
@@ -273,6 +285,7 @@ namespace OpenRouter
             bool? isDataDiscountLoggingEnabled,
             bool? isObservabilityBroadcastEnabled,
             bool? isObservabilityIoLoggingEnabled,
+            string? shadowApiKeyHash,
             string? updatedAt)
         {
             this.ApiKeyTagPolicy = apiKeyTagPolicy;
@@ -292,6 +305,7 @@ namespace OpenRouter
             this.IsObservabilityBroadcastEnabled = isObservabilityBroadcastEnabled;
             this.IsObservabilityIoLoggingEnabled = isObservabilityIoLoggingEnabled;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
+            this.ShadowApiKeyHash = shadowApiKeyHash;
             this.Slug = slug ?? throw new global::System.ArgumentNullException(nameof(slug));
             this.UpdatedAt = updatedAt;
         }
