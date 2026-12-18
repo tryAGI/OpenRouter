@@ -7,7 +7,7 @@ namespace OpenRouter
 {
     /// <summary>
     /// Current API key information<br/>
-    /// Example: {"allowed_data_regions":["global","europe","us"],"budgets":[{"budget_id":null,"guardrail_id":"0df9e665-d932-5740-b2c7-b52af166bc11","include_byok":false,"limit_usd":50,"remaining_usd":17.5,"reset_interval":"weekly","resets_at":"2026-10-12T00:00:00.000Z","scope":"member","spend_usd":32.5}],"byok_usage":17.38,"byok_usage_daily":17.38,"byok_usage_monthly":17.38,"byok_usage_weekly":17.38,"creator_user_id":"user_2dHFtVWx2n56w6HkM0000000000","effective_budget":{"budget_id":null,"guardrail_id":"0df9e665-d932-5740-b2c7-b52af166bc11","include_byok":false,"limit_usd":50,"remaining_usd":17.5,"reset_interval":"weekly","resets_at":"2026-10-12T00:00:00.000Z","scope":"member","spend_usd":32.5},"expires_at":"2027-12-31T23:59:59Z","free_model_daily_requests":{"limit":50,"remaining":38,"used":12},"include_byok_in_limit":false,"is_free_tier":false,"is_management_key":false,"is_provisioning_key":false,"label":"sk-or-v1-au7...890","limit":100,"limit_remaining":74.5,"limit_reset":"monthly","rate_limit":{"interval":"1h","note":"This field is deprecated and safe to ignore.","requests":1000},"usage":25.5,"usage_daily":25.5,"usage_monthly":25.5,"usage_weekly":25.5}
+    /// Example: {"allowed_data_regions":["global","europe","us"],"budgets":[{"budget_id":null,"guardrail_id":"0df9e665-d932-5740-b2c7-b52af166bc11","include_byok":false,"limit_usd":50,"remaining_usd":17.5,"reset_interval":"weekly","resets_at":"2026-10-12T00:00:00.000Z","scope":"member","spend_usd":32.5}],"byok_usage":17.38,"byok_usage_daily":17.38,"byok_usage_monthly":17.38,"byok_usage_weekly":17.38,"creator_user_id":"user_2dHFtVWx2n56w6HkM0000000000","data_policy":{"free_model_training_disabled":true,"paid_model_training_disabled":true,"zdr_required":{"anthropic":true,"google":true,"openai":true,"other":true,"xai":true}},"effective_budget":{"budget_id":null,"guardrail_id":"0df9e665-d932-5740-b2c7-b52af166bc11","include_byok":false,"limit_usd":50,"remaining_usd":17.5,"reset_interval":"weekly","resets_at":"2026-10-12T00:00:00.000Z","scope":"member","spend_usd":32.5},"expires_at":"2027-12-31T23:59:59Z","free_model_daily_requests":{"limit":50,"remaining":38,"used":12},"include_byok_in_limit":false,"is_free_tier":false,"is_management_key":false,"is_provisioning_key":false,"label":"sk-or-v1-au7...890","limit":100,"limit_remaining":74.5,"limit_reset":"monthly","rate_limit":{"interval":"1h","note":"This field is deprecated and safe to ignore.","requests":1000},"usage":25.5,"usage_daily":25.5,"usage_monthly":25.5,"usage_weekly":25.5}
     /// </summary>
     public sealed partial class GetCurrentKeyResponseData
     {
@@ -72,6 +72,14 @@ namespace OpenRouter
         /// <example>user_2dHFtVWx2n56w6HkM0000000000</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("creator_user_id")]
         public string? CreatorUserId { get; set; }
+
+        /// <summary>
+        /// Zero Data Retention and training rules for requests made with this key. Null when the key cannot read guardrails: a Custom management key without the `guardrails:read` grant.<br/>
+        /// Example: {"free_model_training_disabled":true,"paid_model_training_disabled":true,"zdr_required":{"anthropic":true,"google":true,"openai":true,"other":true,"xai":true}}
+        /// </summary>
+        /// <example>{"free_model_training_disabled":true,"paid_model_training_disabled":true,"zdr_required":{"anthropic":true,"google":true,"openai":true,"other":true,"xai":true}}</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("data_policy")]
+        public global::OpenRouter.KeyDataPolicy? DataPolicy { get; set; }
 
         /// <summary>
         ///
@@ -307,6 +315,10 @@ namespace OpenRouter
         /// The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
         /// </param>
+        /// <param name="dataPolicy">
+        /// Zero Data Retention and training rules for requests made with this key. Null when the key cannot read guardrails: a Custom management key without the `guardrails:read` grant.<br/>
+        /// Example: {"free_model_training_disabled":true,"paid_model_training_disabled":true,"zdr_required":{"anthropic":true,"google":true,"openai":true,"other":true,"xai":true}}
+        /// </param>
         /// <param name="effectiveBudget"></param>
         /// <param name="expiresAt">
         /// ISO 8601 UTC timestamp when the API key expires, or null if no expiration<br/>
@@ -354,6 +366,7 @@ namespace OpenRouter
             double usageMonthly,
             double usageWeekly,
             string? creatorUserId,
+            global::OpenRouter.KeyDataPolicy? dataPolicy,
             global::OpenRouter.KeyBudget? effectiveBudget,
             global::System.DateTime? expiresAt,
             double? limit,
@@ -369,6 +382,7 @@ namespace OpenRouter
             this.ByokUsageMonthly = byokUsageMonthly;
             this.ByokUsageWeekly = byokUsageWeekly;
             this.CreatorUserId = creatorUserId;
+            this.DataPolicy = dataPolicy;
             this.EffectiveBudget = effectiveBudget;
             this.ExpiresAt = expiresAt;
             this.FreeModelDailyRequests = freeModelDailyRequests ?? throw new global::System.ArgumentNullException(nameof(freeModelDailyRequests));

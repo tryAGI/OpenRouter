@@ -74,6 +74,13 @@ namespace OpenRouter.JsonConverters
             if (__jsonProps.Contains("supported_inputs.references")) __score4++;
             if (__jsonProps.Contains("supported_inputs.sources")) __score4++;
             if (__jsonProps.Contains("type")) __score4++;
+            var __score5 = 0;
+            if (__jsonProps.Contains("passthrough_parameters")) __score5++;
+            if (__jsonProps.Contains("supported_inputs")) __score5++;
+            if (__jsonProps.Contains("supported_inputs.assets")) __score5++;
+            if (__jsonProps.Contains("supported_inputs.media_parts")) __score5++;
+            if (__jsonProps.Contains("supported_inputs.state")) __score5++;
+            if (__jsonProps.Contains("type")) __score5++;
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -81,12 +88,14 @@ namespace OpenRouter.JsonConverters
             if (__score2 > __bestScore) { __bestScore = __score2; __bestIndex = 2; }
             if (__score3 > __bestScore) { __bestScore = __score3; __bestIndex = 3; }
             if (__score4 > __bestScore) { __bestScore = __score4; __bestIndex = 4; }
+            if (__score5 > __bestScore) { __bestScore = __score5; __bestIndex = 5; }
 
             global::OpenRouter.ModelInputModalityV2Variant1? modelInputModalityV2Variant1 = default;
             global::OpenRouter.ModelInputModalityV2Variant2? modelInputModalityV2Variant2 = default;
             global::OpenRouter.ModelInputModalityV2Variant3? modelInputModalityV2Variant3 = default;
             global::OpenRouter.ModelInputModalityV2Variant4? modelInputModalityV2Variant4 = default;
             global::OpenRouter.ModelInputModalityV2Variant5? modelInputModalityV2Variant5 = default;
+            global::OpenRouter.ModelInputModalityV2Variant6? modelInputModalityV2Variant6 = default;
             if (__bestIndex >= 0)
             {
                 if (__bestIndex == 0)
@@ -184,9 +193,28 @@ namespace OpenRouter.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
+                else if (__bestIndex == 5)
+                {
+                    try
+                    {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ModelInputModalityV2Variant6), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ModelInputModalityV2Variant6> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ModelInputModalityV2Variant6).Name}");
+                        modelInputModalityV2Variant6 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
             }
 
-            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null)
+            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null && modelInputModalityV2Variant6 == null)
             {
                 try
                 {
@@ -207,7 +235,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null)
+            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null && modelInputModalityV2Variant6 == null)
             {
                 try
                 {
@@ -228,7 +256,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null)
+            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null && modelInputModalityV2Variant6 == null)
             {
                 try
                 {
@@ -249,7 +277,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null)
+            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null && modelInputModalityV2Variant6 == null)
             {
                 try
                 {
@@ -270,7 +298,7 @@ namespace OpenRouter.JsonConverters
                 }
             }
 
-            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null)
+            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null && modelInputModalityV2Variant6 == null)
             {
                 try
                 {
@@ -278,6 +306,27 @@ namespace OpenRouter.JsonConverters
                     var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ModelInputModalityV2Variant5), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ModelInputModalityV2Variant5> ??
                                    throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ModelInputModalityV2Variant5).Name}");
                     modelInputModalityV2Variant5 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (modelInputModalityV2Variant1 == null && modelInputModalityV2Variant2 == null && modelInputModalityV2Variant3 == null && modelInputModalityV2Variant4 == null && modelInputModalityV2Variant5 == null && modelInputModalityV2Variant6 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ModelInputModalityV2Variant6), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ModelInputModalityV2Variant6> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ModelInputModalityV2Variant6).Name}");
+                    modelInputModalityV2Variant6 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
                 }
                 catch (global::System.Text.Json.JsonException)
                 {
@@ -300,7 +349,9 @@ namespace OpenRouter.JsonConverters
 
                 modelInputModalityV2Variant4,
 
-                modelInputModalityV2Variant5
+                modelInputModalityV2Variant5,
+
+                modelInputModalityV2Variant6
                 );
 
             return __value;
@@ -344,6 +395,12 @@ namespace OpenRouter.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ModelInputModalityV2Variant5), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ModelInputModalityV2Variant5?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ModelInputModalityV2Variant5).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickModelInputModalityV2Variant5(), typeInfo);
+            }
+            else if (value.IsModelInputModalityV2Variant6)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.ModelInputModalityV2Variant6), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.ModelInputModalityV2Variant6?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.ModelInputModalityV2Variant6).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickModelInputModalityV2Variant6(), typeInfo);
             }
         }
     }

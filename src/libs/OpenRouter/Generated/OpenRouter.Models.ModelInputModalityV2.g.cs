@@ -193,6 +193,43 @@ namespace OpenRouter
         public global::OpenRouter.ModelInputModalityV2Variant5 PickModelInputModalityV2Variant5() => ModelInputModalityV2Variant5 is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ModelInputModalityV2Variant5' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.ModelInputModalityV2Variant6? ModelInputModalityV2Variant6 { get; init; }
+#else
+        public global::OpenRouter.ModelInputModalityV2Variant6? ModelInputModalityV2Variant6 { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ModelInputModalityV2Variant6))]
+#endif
+        public bool IsModelInputModalityV2Variant6 => ModelInputModalityV2Variant6 != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickModelInputModalityV2Variant6(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.ModelInputModalityV2Variant6? value)
+        {
+            value = ModelInputModalityV2Variant6;
+            return IsModelInputModalityV2Variant6;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.ModelInputModalityV2Variant6 PickModelInputModalityV2Variant6() => ModelInputModalityV2Variant6 is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ModelInputModalityV2Variant6' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -311,12 +348,36 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator ModelInputModalityV2(global::OpenRouter.ModelInputModalityV2Variant6 value) => new ModelInputModalityV2((global::OpenRouter.ModelInputModalityV2Variant6?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.ModelInputModalityV2Variant6?(ModelInputModalityV2 @this) => @this.ModelInputModalityV2Variant6;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ModelInputModalityV2(global::OpenRouter.ModelInputModalityV2Variant6? value)
+        {
+            ModelInputModalityV2Variant6 = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ModelInputModalityV2 FromModelInputModalityV2Variant6(global::OpenRouter.ModelInputModalityV2Variant6? value) => new ModelInputModalityV2(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public ModelInputModalityV2(
             global::OpenRouter.ModelInputModalityV2Variant1? modelInputModalityV2Variant1,
             global::OpenRouter.ModelInputModalityV2Variant2? modelInputModalityV2Variant2,
             global::OpenRouter.ModelInputModalityV2Variant3? modelInputModalityV2Variant3,
             global::OpenRouter.ModelInputModalityV2Variant4? modelInputModalityV2Variant4,
-            global::OpenRouter.ModelInputModalityV2Variant5? modelInputModalityV2Variant5
+            global::OpenRouter.ModelInputModalityV2Variant5? modelInputModalityV2Variant5,
+            global::OpenRouter.ModelInputModalityV2Variant6? modelInputModalityV2Variant6
             )
         {
             ModelInputModalityV2Variant1 = modelInputModalityV2Variant1;
@@ -324,12 +385,14 @@ namespace OpenRouter
             ModelInputModalityV2Variant3 = modelInputModalityV2Variant3;
             ModelInputModalityV2Variant4 = modelInputModalityV2Variant4;
             ModelInputModalityV2Variant5 = modelInputModalityV2Variant5;
+            ModelInputModalityV2Variant6 = modelInputModalityV2Variant6;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            ModelInputModalityV2Variant6 as object ??
             ModelInputModalityV2Variant5 as object ??
             ModelInputModalityV2Variant4 as object ??
             ModelInputModalityV2Variant3 as object ??
@@ -345,7 +408,8 @@ namespace OpenRouter
             ModelInputModalityV2Variant2?.ToString() ??
             ModelInputModalityV2Variant3?.ToString() ??
             ModelInputModalityV2Variant4?.ToString() ??
-            ModelInputModalityV2Variant5?.ToString()
+            ModelInputModalityV2Variant5?.ToString() ??
+            ModelInputModalityV2Variant6?.ToString()
             ;
 
         /// <summary>
@@ -353,7 +417,7 @@ namespace OpenRouter
         /// </summary>
         public bool Validate()
         {
-            return IsModelInputModalityV2Variant1 && !IsModelInputModalityV2Variant2 && !IsModelInputModalityV2Variant3 && !IsModelInputModalityV2Variant4 && !IsModelInputModalityV2Variant5 || !IsModelInputModalityV2Variant1 && IsModelInputModalityV2Variant2 && !IsModelInputModalityV2Variant3 && !IsModelInputModalityV2Variant4 && !IsModelInputModalityV2Variant5 || !IsModelInputModalityV2Variant1 && !IsModelInputModalityV2Variant2 && IsModelInputModalityV2Variant3 && !IsModelInputModalityV2Variant4 && !IsModelInputModalityV2Variant5 || !IsModelInputModalityV2Variant1 && !IsModelInputModalityV2Variant2 && !IsModelInputModalityV2Variant3 && IsModelInputModalityV2Variant4 && !IsModelInputModalityV2Variant5 || !IsModelInputModalityV2Variant1 && !IsModelInputModalityV2Variant2 && !IsModelInputModalityV2Variant3 && !IsModelInputModalityV2Variant4 && IsModelInputModalityV2Variant5;
+            return IsModelInputModalityV2Variant1 && !IsModelInputModalityV2Variant2 && !IsModelInputModalityV2Variant3 && !IsModelInputModalityV2Variant4 && !IsModelInputModalityV2Variant5 && !IsModelInputModalityV2Variant6 || !IsModelInputModalityV2Variant1 && IsModelInputModalityV2Variant2 && !IsModelInputModalityV2Variant3 && !IsModelInputModalityV2Variant4 && !IsModelInputModalityV2Variant5 && !IsModelInputModalityV2Variant6 || !IsModelInputModalityV2Variant1 && !IsModelInputModalityV2Variant2 && IsModelInputModalityV2Variant3 && !IsModelInputModalityV2Variant4 && !IsModelInputModalityV2Variant5 && !IsModelInputModalityV2Variant6 || !IsModelInputModalityV2Variant1 && !IsModelInputModalityV2Variant2 && !IsModelInputModalityV2Variant3 && IsModelInputModalityV2Variant4 && !IsModelInputModalityV2Variant5 && !IsModelInputModalityV2Variant6 || !IsModelInputModalityV2Variant1 && !IsModelInputModalityV2Variant2 && !IsModelInputModalityV2Variant3 && !IsModelInputModalityV2Variant4 && IsModelInputModalityV2Variant5 && !IsModelInputModalityV2Variant6 || !IsModelInputModalityV2Variant1 && !IsModelInputModalityV2Variant2 && !IsModelInputModalityV2Variant3 && !IsModelInputModalityV2Variant4 && !IsModelInputModalityV2Variant5 && IsModelInputModalityV2Variant6;
         }
 
         /// <summary>
@@ -365,6 +429,7 @@ namespace OpenRouter
             global::System.Func<global::OpenRouter.ModelInputModalityV2Variant3, TResult>? modelInputModalityV2Variant3 = null,
             global::System.Func<global::OpenRouter.ModelInputModalityV2Variant4, TResult>? modelInputModalityV2Variant4 = null,
             global::System.Func<global::OpenRouter.ModelInputModalityV2Variant5, TResult>? modelInputModalityV2Variant5 = null,
+            global::System.Func<global::OpenRouter.ModelInputModalityV2Variant6, TResult>? modelInputModalityV2Variant6 = null,
             bool validate = true)
         {
             if (validate)
@@ -392,6 +457,10 @@ namespace OpenRouter
             {
                 return modelInputModalityV2Variant5(__value4);
             }
+            else if (ModelInputModalityV2Variant6 is { } __value5 && modelInputModalityV2Variant6 != null)
+            {
+                return modelInputModalityV2Variant6(__value5);
+            }
 
             return default(TResult);
         }
@@ -409,6 +478,8 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.ModelInputModalityV2Variant4>? modelInputModalityV2Variant4 = null,
 
             global::System.Action<global::OpenRouter.ModelInputModalityV2Variant5>? modelInputModalityV2Variant5 = null,
+
+            global::System.Action<global::OpenRouter.ModelInputModalityV2Variant6>? modelInputModalityV2Variant6 = null,
             bool validate = true)
         {
             if (validate)
@@ -435,6 +506,10 @@ namespace OpenRouter
             else if (ModelInputModalityV2Variant5 is { } __value4)
             {
                 modelInputModalityV2Variant5?.Invoke(__value4);
+            }
+            else if (ModelInputModalityV2Variant6 is { } __value5)
+            {
+                modelInputModalityV2Variant6?.Invoke(__value5);
             }
         }
 
@@ -447,6 +522,7 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.ModelInputModalityV2Variant3>? modelInputModalityV2Variant3 = null,
             global::System.Action<global::OpenRouter.ModelInputModalityV2Variant4>? modelInputModalityV2Variant4 = null,
             global::System.Action<global::OpenRouter.ModelInputModalityV2Variant5>? modelInputModalityV2Variant5 = null,
+            global::System.Action<global::OpenRouter.ModelInputModalityV2Variant6>? modelInputModalityV2Variant6 = null,
             bool validate = true)
         {
             if (validate)
@@ -473,6 +549,10 @@ namespace OpenRouter
             else if (ModelInputModalityV2Variant5 is { } __value4)
             {
                 modelInputModalityV2Variant5?.Invoke(__value4);
+            }
+            else if (ModelInputModalityV2Variant6 is { } __value5)
+            {
+                modelInputModalityV2Variant6?.Invoke(__value5);
             }
         }
 
@@ -493,6 +573,8 @@ namespace OpenRouter
                 typeof(global::OpenRouter.ModelInputModalityV2Variant4),
                 ModelInputModalityV2Variant5,
                 typeof(global::OpenRouter.ModelInputModalityV2Variant5),
+                ModelInputModalityV2Variant6,
+                typeof(global::OpenRouter.ModelInputModalityV2Variant6),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -513,7 +595,8 @@ namespace OpenRouter
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ModelInputModalityV2Variant2?>.Default.Equals(ModelInputModalityV2Variant2, other.ModelInputModalityV2Variant2) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ModelInputModalityV2Variant3?>.Default.Equals(ModelInputModalityV2Variant3, other.ModelInputModalityV2Variant3) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ModelInputModalityV2Variant4?>.Default.Equals(ModelInputModalityV2Variant4, other.ModelInputModalityV2Variant4) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ModelInputModalityV2Variant5?>.Default.Equals(ModelInputModalityV2Variant5, other.ModelInputModalityV2Variant5)
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ModelInputModalityV2Variant5?>.Default.Equals(ModelInputModalityV2Variant5, other.ModelInputModalityV2Variant5) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.ModelInputModalityV2Variant6?>.Default.Equals(ModelInputModalityV2Variant6, other.ModelInputModalityV2Variant6)
                 ;
         }
 

@@ -12,7 +12,6 @@
       "AppDisplayName": {
         "name": "X-OpenRouter-Title",
         "in": "header",
-        "x-speakeasy-name-override": "appTitle",
         "schema": {
           "type": "string"
         },
@@ -21,7 +20,6 @@
       "AppCategories": {
         "name": "X-OpenRouter-Categories",
         "in": "header",
-        "x-speakeasy-name-override": "appCategories",
         "schema": {
           "type": "string"
         },
@@ -7392,8 +7390,7 @@
             "type": "integer"
           },
           "error": {
-            "$ref": "#/components/schemas/ResponsesErrorField",
-            "nullable": true
+            "$ref": "#/components/schemas/ResponsesErrorField"
           },
           "frequency_penalty": {
             "format": "double",
@@ -7406,26 +7403,22 @@
             "type": "string"
           },
           "incomplete_details": {
-            "$ref": "#/components/schemas/IncompleteDetails",
-            "nullable": true
+            "$ref": "#/components/schemas/IncompleteDetails"
           },
           "instructions": {
-            "$ref": "#/components/schemas/BaseInputs",
-            "nullable": true
+            "$ref": "#/components/schemas/BaseInputs"
           },
           "max_output_tokens": {
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "max_tool_calls": {
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "metadata": {
             "$ref": "#/components/schemas/RequestMetadata"
@@ -7563,8 +7556,7 @@
             "$ref": "#/components/schemas/PromptCacheOptions"
           },
           "reasoning": {
-            "$ref": "#/components/schemas/BaseReasoningConfig",
-            "nullable": true
+            "$ref": "#/components/schemas/BaseReasoningConfig"
           },
           "safety_identifier": {
             "type": [
@@ -7589,8 +7581,7 @@
             ]
           },
           "text": {
-            "$ref": "#/components/schemas/TextConfig",
-            "nullable": true
+            "$ref": "#/components/schemas/TextConfig"
           },
           "tool_choice": {
             "$ref": "#/components/schemas/OpenAIResponsesToolChoice"
@@ -7720,8 +7711,7 @@
             "type": "array"
           },
           "top_logprobs": {
-            "type": "integer",
-            "nullable": true
+            "type": "integer"
           },
           "top_p": {
             "format": "double",
@@ -7731,8 +7721,7 @@
             ]
           },
           "truncation": {
-            "$ref": "#/components/schemas/Truncation",
-            "nullable": true
+            "$ref": "#/components/schemas/Truncation"
           },
           "usage": {
             "$ref": "#/components/schemas/OpenAIResponsesUsage"
@@ -16869,6 +16858,14 @@
               "null"
             ]
           },
+          "enforce_verified_zdr": {
+            "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.",
+            "example": false,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "enforce_zdr": {
             "deprecated": true,
             "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
@@ -21059,32 +21056,28 @@
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "presence_penalty": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "repetition_penalty": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "temperature": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "top_k": {
             "type": [
@@ -21097,8 +21090,7 @@
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           }
         },
         "type": [
@@ -25888,6 +25880,16 @@
                   "null"
                 ]
               },
+              "metadata": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Metadata stored on this generation: the request body `metadata` plus custom `trace` keys. Present only when the workspace has request metadata storage enabled and the generation has metadata.",
+                "example": {
+                  "customer_id": "cust_123"
+                },
+                "type": "object"
+              },
               "model": {
                 "description": "Model used for the generation",
                 "example": "sao10k/l3-stheno-8b",
@@ -26781,6 +26783,14 @@
               "null"
             ]
           },
+          "enforce_verified_zdr": {
+            "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.",
+            "example": false,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "enforce_zdr": {
             "deprecated": true,
             "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
@@ -27198,6 +27208,12 @@
               "null"
             ]
           },
+          "enforce_verified_zdr": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "enforce_zdr": {
             "type": [
               "boolean",
@@ -27377,6 +27393,12 @@
             ]
           },
           "enforce_first_party_harness_models": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "enforce_verified_zdr": {
             "type": [
               "boolean",
               "null"
@@ -30822,6 +30844,89 @@
           "reset_interval",
           "resets_at",
           "include_byok"
+        ],
+        "type": "object"
+      },
+      "KeyDataPolicy": {
+        "description": "Zero Data Retention and training rules for requests made with this key. Null when the key cannot read guardrails: a Custom management key without the `guardrails:read` grant.",
+        "example": {
+          "free_model_training_disabled": true,
+          "paid_model_training_disabled": true,
+          "zdr_required": {
+            "anthropic": true,
+            "google": true,
+            "openai": true,
+            "other": true,
+            "xai": true
+          }
+        },
+        "properties": {
+          "free_model_training_disabled": {
+            "description": "Whether this key's account settings or guardrails stop providers from training on prompts to free models.",
+            "example": true,
+            "type": "boolean"
+          },
+          "paid_model_training_disabled": {
+            "description": "Whether this key's account settings or guardrails stop providers from training on prompts to paid models.",
+            "example": true,
+            "type": "boolean"
+          },
+          "zdr_required": {
+            "$ref": "#/components/schemas/KeyDataPolicyZdrRequired"
+          }
+        },
+        "required": [
+          "zdr_required",
+          "free_model_training_disabled",
+          "paid_model_training_disabled"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "KeyDataPolicyZdrRequired": {
+        "description": "Whether this key's account settings or guardrails require Zero Data Retention for models from each lab.",
+        "example": {
+          "anthropic": true,
+          "google": true,
+          "openai": true,
+          "other": true,
+          "xai": true
+        },
+        "properties": {
+          "anthropic": {
+            "description": "Anthropic models",
+            "example": true,
+            "type": "boolean"
+          },
+          "google": {
+            "description": "Google models",
+            "example": true,
+            "type": "boolean"
+          },
+          "openai": {
+            "description": "OpenAI models",
+            "example": true,
+            "type": "boolean"
+          },
+          "other": {
+            "description": "Models from every other author",
+            "example": true,
+            "type": "boolean"
+          },
+          "xai": {
+            "description": "SpaceXSI models (author `x-ai`)",
+            "example": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "anthropic",
+          "openai",
+          "google",
+          "xai",
+          "other"
         ],
         "type": "object"
       },
@@ -37495,6 +37600,120 @@
               "type": {
                 "enum": [
                   "file"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "passthrough_parameters": {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/ParameterDescriptor"
+                },
+                "type": "object"
+              },
+              "supported_inputs": {
+                "additionalProperties": false,
+                "properties": {
+                  "assets": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "enum"
+                        ],
+                        "type": "string"
+                      },
+                      "values": {
+                        "items": {
+                          "enum": [
+                            "png",
+                            "jpg",
+                            "jpeg",
+                            "webp",
+                            "pdf"
+                          ],
+                          "type": "string",
+                          "x-speakeasy-unknown-values": "allow"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "values"
+                    ],
+                    "type": "object"
+                  },
+                  "media_parts": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "enum"
+                        ],
+                        "type": "string"
+                      },
+                      "values": {
+                        "items": {
+                          "enum": [
+                            "image_url",
+                            "input_audio",
+                            "video_url",
+                            "file"
+                          ],
+                          "type": "string",
+                          "x-speakeasy-unknown-values": "allow"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "values"
+                    ],
+                    "type": "object"
+                  },
+                  "state": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "enum"
+                        ],
+                        "type": "string"
+                      },
+                      "values": {
+                        "items": {
+                          "enum": [
+                            "string",
+                            "object",
+                            "array"
+                          ],
+                          "type": "string",
+                          "x-speakeasy-unknown-values": "allow"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "values"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              },
+              "type": {
+                "enum": [
+                  "decisions"
                 ],
                 "type": "string"
               }
@@ -49490,7 +49709,7 @@
           {
             "properties": {
               "is_owner": {
-                "description": "Whether your organization manages this endpoint. `false` means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 404. Check `status` for whether the endpoint is currently routable.",
+                "description": "Whether your organization manages this endpoint. `false` means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 403 `endpoint_not_managed`. Check `status` for whether the endpoint is currently routable.",
                 "example": true,
                 "type": "boolean"
               }
@@ -60077,8 +60296,7 @@
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "is_moderated": {
             "description": "Whether the top provider moderates content",
@@ -60091,8 +60309,7 @@
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           }
         },
         "required": [
@@ -61693,6 +61910,14 @@
           "enforce_first_party_harness_models": {
             "description": "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.",
             "example": true,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "enforce_verified_zdr": {
+            "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.",
+            "example": false,
             "type": [
               "boolean",
               "null"
@@ -72368,7 +72593,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -75350,7 +75576,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           }
         ],
@@ -75807,7 +76034,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           }
         ],
@@ -76991,7 +77219,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -77386,7 +77615,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -77535,9 +77765,9 @@
         },
         "summary": "List registered external users",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "list",
         "x-speakeasy-pagination": {
           "inputs": [
@@ -77676,9 +77906,9 @@
         },
         "summary": "Register an external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "create",
         "parameters": []
       },
@@ -77785,9 +78015,9 @@
         },
         "summary": "Deactivate a registered external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "delete"
       },
       "get": {
@@ -77911,9 +78141,9 @@
         },
         "summary": "Get a registered external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "get"
       },
       "patch": {
@@ -78034,9 +78264,9 @@
         },
         "summary": "Update a registered external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "update"
       },
       "parameters": [
@@ -79986,7 +80216,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -80768,7 +80999,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -81221,7 +81453,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -81663,7 +81896,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -81853,7 +82087,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -82038,7 +82273,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -83907,7 +84143,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -84630,7 +84867,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -85353,7 +85591,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -86076,7 +86315,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -87714,6 +87954,17 @@
                     "byok_usage_monthly": 17.38,
                     "byok_usage_weekly": 17.38,
                     "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000",
+                    "data_policy": {
+                      "free_model_training_disabled": true,
+                      "paid_model_training_disabled": true,
+                      "zdr_required": {
+                        "anthropic": true,
+                        "google": true,
+                        "openai": true,
+                        "other": true,
+                        "xai": true
+                      }
+                    },
                     "effective_budget": {
                       "budget_id": null,
                       "guardrail_id": "0df9e665-d932-5740-b2c7-b52af166bc11",
@@ -87778,6 +88029,17 @@
                       "byok_usage_monthly": 17.38,
                       "byok_usage_weekly": 17.38,
                       "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000",
+                      "data_policy": {
+                        "free_model_training_disabled": true,
+                        "paid_model_training_disabled": true,
+                        "zdr_required": {
+                          "anthropic": true,
+                          "google": true,
+                          "openai": true,
+                          "other": true,
+                          "xai": true
+                        }
+                      },
                       "effective_budget": {
                         "budget_id": null,
                         "guardrail_id": "0df9e665-d932-5740-b2c7-b52af166bc11",
@@ -87841,6 +88103,17 @@
                         "byok_usage_monthly": 17.38,
                         "byok_usage_weekly": 17.38,
                         "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000",
+                        "data_policy": {
+                          "free_model_training_disabled": true,
+                          "paid_model_training_disabled": true,
+                          "zdr_required": {
+                            "anthropic": true,
+                            "google": true,
+                            "openai": true,
+                            "other": true,
+                            "xai": true
+                          }
+                        },
                         "effective_budget": {
                           "budget_id": null,
                           "guardrail_id": "0df9e665-d932-5740-b2c7-b52af166bc11",
@@ -87946,6 +88219,9 @@
                             "string",
                             "null"
                           ]
+                        },
+                        "data_policy": {
+                          "$ref": "#/components/schemas/KeyDataPolicy"
                         },
                         "effective_budget": {
                           "anyOf": [
@@ -88117,6 +88393,7 @@
                         "organization_id",
                         "workspace_id",
                         "allowed_data_regions",
+                        "data_policy",
                         "free_model_daily_requests",
                         "rate_limit"
                       ],
@@ -88225,7 +88502,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -88357,35 +88635,6 @@
                           "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                         },
                         "properties": {
-                          "allowed_ips": {
-                            "description": "Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null means no key-level IP restriction. When set alongside an account IP allowlist, requests must match both.",
-                            "example": [
-                              {
-                                "label": "Production",
-                                "value": "203.0.113.0/24"
-                              }
-                            ],
-                            "items": {
-                              "additionalProperties": false,
-                              "properties": {
-                                "label": {
-                                  "maxLength": 200,
-                                  "type": "string"
-                                },
-                                "value": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "value"
-                              ],
-                              "type": "object"
-                            },
-                            "type": [
-                              "array",
-                              "null"
-                            ]
-                          },
                           "byok_usage": {
                             "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                             "example": 17.38,
@@ -88597,7 +88846,6 @@
                           "external_user",
                           "creator_user_id",
                           "workspace_id",
-                          "allowed_ips",
                           "tags"
                         ],
                         "type": "object"
@@ -88753,36 +89001,6 @@
                   "name": "My New API Key"
                 },
                 "properties": {
-                  "allowed_ips": {
-                    "description": "Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null or an empty array means no key-level IP restriction. Requires the IP Address Filtering entitlement. Do not include protected health information (PHI) or other sensitive personal data in entry labels.",
-                    "example": [
-                      {
-                        "label": "Production",
-                        "value": "203.0.113.0/24"
-                      }
-                    ],
-                    "items": {
-                      "additionalProperties": false,
-                      "properties": {
-                        "label": {
-                          "maxLength": 200,
-                          "type": "string"
-                        },
-                        "value": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "value"
-                      ],
-                      "type": "object"
-                    },
-                    "maxItems": 100,
-                    "type": [
-                      "array",
-                      "null"
-                    ]
-                  },
                   "creator_user_id": {
                     "description": "Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace.",
                     "example": "user_2dHFtVWx2n56w6HkM0000000000",
@@ -88994,35 +89212,6 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
-                        "allowed_ips": {
-                          "description": "Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null means no key-level IP restriction. When set alongside an account IP allowlist, requests must match both.",
-                          "example": [
-                            {
-                              "label": "Production",
-                              "value": "203.0.113.0/24"
-                            }
-                          ],
-                          "items": {
-                            "additionalProperties": false,
-                            "properties": {
-                              "label": {
-                                "maxLength": 200,
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "value"
-                            ],
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -89234,7 +89423,6 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
-                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
@@ -89601,35 +89789,6 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
-                        "allowed_ips": {
-                          "description": "Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null means no key-level IP restriction. When set alongside an account IP allowlist, requests must match both.",
-                          "example": [
-                            {
-                              "label": "Production",
-                              "value": "203.0.113.0/24"
-                            }
-                          ],
-                          "items": {
-                            "additionalProperties": false,
-                            "properties": {
-                              "label": {
-                                "maxLength": 200,
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "value"
-                            ],
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -89841,7 +90000,6 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
-                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
@@ -89978,36 +90136,6 @@
                   "name": "Updated API Key Name"
                 },
                 "properties": {
-                  "allowed_ips": {
-                    "description": "Replace the per-key IP allowlist (IPv4, IPv6, or CIDR entries). Send null or an empty array to remove key-level IP restrictions. Requires the IP Address Filtering entitlement. Do not include protected health information (PHI) or other sensitive personal data in entry labels.",
-                    "example": [
-                      {
-                        "label": "Production",
-                        "value": "203.0.113.0/24"
-                      }
-                    ],
-                    "items": {
-                      "additionalProperties": false,
-                      "properties": {
-                        "label": {
-                          "maxLength": 200,
-                          "type": "string"
-                        },
-                        "value": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "value"
-                      ],
-                      "type": "object"
-                    },
-                    "maxItems": 100,
-                    "type": [
-                      "array",
-                      "null"
-                    ]
-                  },
                   "disabled": {
                     "description": "Whether to disable the API key",
                     "example": false,
@@ -90184,35 +90312,6 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
-                        "allowed_ips": {
-                          "description": "Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null means no key-level IP restriction. When set alongside an account IP allowlist, requests must match both.",
-                          "example": [
-                            {
-                              "label": "Production",
-                              "value": "203.0.113.0/24"
-                            }
-                          ],
-                          "items": {
-                            "additionalProperties": false,
-                            "properties": {
-                              "label": {
-                                "maxLength": 200,
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "value"
-                            ],
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -90424,7 +90523,6 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
-                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
@@ -90998,7 +91096,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -92441,7 +92540,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -92905,7 +93005,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -93656,7 +93757,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -94146,7 +94248,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -95494,7 +95597,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -96369,7 +96473,7 @@
         "x-speakeasy-name-override": "delete"
       },
       "get": {
-        "description": "Get one private endpoint with its upstream configuration and current pricing. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Get one private endpoint your organization manages, with its upstream configuration and current pricing. For an endpoint your organization can route to but does not manage (`is_owner: false` in the list), returns 403 `endpoint_not_managed`. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "getPrivateEndpoint",
         "parameters": [
           {
@@ -99443,7 +99547,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -100693,7 +100798,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -101335,7 +101441,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -102405,7 +102512,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -103122,7 +103230,8 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           }
         ],
@@ -103478,7 +103587,8 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           }
         ],
@@ -104870,7 +104980,8 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           }
         ],
@@ -106584,7 +106695,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -107299,7 +107411,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -108483,11 +108596,8 @@
     },
     {
       "name": "beta.responses",
-      "description": "Deprecated alias of responses. Use responses instead; scheduled for removal (sunset date TBD)."
-    },
-    {
-      "name": "End Users",
-      "description": "Deprecated alias of externalUsers. Use externalUsers instead; scheduled for removal (sunset date TBD)."
+      "deprecated": true,
+      "description": "Deprecated alias for responses endpoints. Use responses instead. Scheduled for removal (sunset date TBD)."
     }
   ],
   "x-retry-strategy": {

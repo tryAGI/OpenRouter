@@ -123,6 +123,14 @@ namespace OpenRouter
         public double? Latency { get; set; }
 
         /// <summary>
+        /// Metadata stored on this generation: the request body `metadata` plus custom `trace` keys. Present only when the workspace has request metadata storage enabled and the generation has metadata.<br/>
+        /// Example: {"customer_id":"cust_123"}
+        /// </summary>
+        /// <example>{"customer_id":"cust_123"}</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("metadata")]
+        public global::System.Collections.Generic.Dictionary<string, string>? Metadata { get; set; }
+
+        /// <summary>
         /// Model used for the generation<br/>
         /// Example: sao10k/l3-stheno-8b
         /// </summary>
@@ -477,6 +485,10 @@ namespace OpenRouter
         /// Total latency in milliseconds<br/>
         /// Example: 1250
         /// </param>
+        /// <param name="metadata">
+        /// Metadata stored on this generation: the request body `metadata` plus custom `trace` keys. Present only when the workspace has request metadata storage enabled and the generation has metadata.<br/>
+        /// Example: {"customer_id":"cust_123"}
+        /// </param>
         /// <param name="moderationLatency">
         /// Moderation latency in milliseconds<br/>
         /// Example: 50
@@ -619,6 +631,7 @@ namespace OpenRouter
             double? generationTime,
             string? httpReferer,
             double? latency,
+            global::System.Collections.Generic.Dictionary<string, string>? metadata,
             double? moderationLatency,
             string? nativeFinishReason,
             int? nativeTokensCached,
@@ -665,6 +678,7 @@ namespace OpenRouter
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.IsByok = isByok;
             this.Latency = latency;
+            this.Metadata = metadata;
             this.Model = model ?? throw new global::System.ArgumentNullException(nameof(model));
             this.ModerationLatency = moderationLatency;
             this.NativeFinishReason = nativeFinishReason;
