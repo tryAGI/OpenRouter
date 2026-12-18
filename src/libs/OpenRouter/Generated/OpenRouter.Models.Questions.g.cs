@@ -5,7 +5,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.
+    /// A Decisions question using a boolean, choice, multiple-choice, ordered score, or image bounding-box evaluation.
     /// </summary>
     public readonly partial struct Questions : global::System.IEquatable<Questions>
     {
@@ -161,6 +161,43 @@ namespace OpenRouter
         public global::OpenRouter.DecisionsBoxQuestion PickBox() => Box is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Box' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Selects every option in `criteria` that applies, possibly none, in one pass. Answered only by endpoints that serve it natively; every other endpoint rejects it with `400` before anything is sent upstream.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::OpenRouter.DecisionsMultiChoiceQuestion? MultiChoice { get; init; }
+#else
+        public global::OpenRouter.DecisionsMultiChoiceQuestion? MultiChoice { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(MultiChoice))]
+#endif
+        public bool IsMultiChoice => MultiChoice != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickMultiChoice(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::OpenRouter.DecisionsMultiChoiceQuestion? value)
+        {
+            value = MultiChoice;
+            return IsMultiChoice;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::OpenRouter.DecisionsMultiChoiceQuestion PickMultiChoice() => MultiChoice is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'MultiChoice' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -256,12 +293,36 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Questions(global::OpenRouter.DecisionsMultiChoiceQuestion value) => new Questions((global::OpenRouter.DecisionsMultiChoiceQuestion?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::OpenRouter.DecisionsMultiChoiceQuestion?(Questions @this) => @this.MultiChoice;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Questions(global::OpenRouter.DecisionsMultiChoiceQuestion? value)
+        {
+            MultiChoice = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Questions FromMultiChoice(global::OpenRouter.DecisionsMultiChoiceQuestion? value) => new Questions(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public Questions(
             global::OpenRouter.DecisionsRequestQuestionsDiscriminatorType? type,
             global::OpenRouter.DecisionsNoulQuestion? noul,
             global::OpenRouter.DecisionsChoiceQuestion? choice,
             global::OpenRouter.DecisionsScoreQuestion? score,
-            global::OpenRouter.DecisionsBoxQuestion? box
+            global::OpenRouter.DecisionsBoxQuestion? box,
+            global::OpenRouter.DecisionsMultiChoiceQuestion? multiChoice
             )
         {
             Type = type;
@@ -270,12 +331,14 @@ namespace OpenRouter
             Choice = choice;
             Score = score;
             Box = box;
+            MultiChoice = multiChoice;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            MultiChoice as object ??
             Box as object ??
             Score as object ??
             Choice as object ??
@@ -289,7 +352,8 @@ namespace OpenRouter
             Noul?.ToString() ??
             Choice?.ToString() ??
             Score?.ToString() ??
-            Box?.ToString()
+            Box?.ToString() ??
+            MultiChoice?.ToString()
             ;
 
         /// <summary>
@@ -297,7 +361,7 @@ namespace OpenRouter
         /// </summary>
         public bool Validate()
         {
-            return IsNoul && !IsChoice && !IsScore && !IsBox || !IsNoul && IsChoice && !IsScore && !IsBox || !IsNoul && !IsChoice && IsScore && !IsBox || !IsNoul && !IsChoice && !IsScore && IsBox;
+            return IsNoul && !IsChoice && !IsScore && !IsBox && !IsMultiChoice || !IsNoul && IsChoice && !IsScore && !IsBox && !IsMultiChoice || !IsNoul && !IsChoice && IsScore && !IsBox && !IsMultiChoice || !IsNoul && !IsChoice && !IsScore && IsBox && !IsMultiChoice || !IsNoul && !IsChoice && !IsScore && !IsBox && IsMultiChoice;
         }
 
         /// <summary>
@@ -308,6 +372,7 @@ namespace OpenRouter
             global::System.Func<global::OpenRouter.DecisionsChoiceQuestion, TResult>? choice = null,
             global::System.Func<global::OpenRouter.DecisionsScoreQuestion, TResult>? score = null,
             global::System.Func<global::OpenRouter.DecisionsBoxQuestion, TResult>? box = null,
+            global::System.Func<global::OpenRouter.DecisionsMultiChoiceQuestion, TResult>? multiChoice = null,
             bool validate = true)
         {
             if (validate)
@@ -331,6 +396,10 @@ namespace OpenRouter
             {
                 return box(__value3);
             }
+            else if (MultiChoice is { } __value4 && multiChoice != null)
+            {
+                return multiChoice(__value4);
+            }
 
             return default(TResult);
         }
@@ -346,6 +415,8 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.DecisionsScoreQuestion>? score = null,
 
             global::System.Action<global::OpenRouter.DecisionsBoxQuestion>? box = null,
+
+            global::System.Action<global::OpenRouter.DecisionsMultiChoiceQuestion>? multiChoice = null,
             bool validate = true)
         {
             if (validate)
@@ -368,6 +439,10 @@ namespace OpenRouter
             else if (Box is { } __value3)
             {
                 box?.Invoke(__value3);
+            }
+            else if (MultiChoice is { } __value4)
+            {
+                multiChoice?.Invoke(__value4);
             }
         }
 
@@ -379,6 +454,7 @@ namespace OpenRouter
             global::System.Action<global::OpenRouter.DecisionsChoiceQuestion>? choice = null,
             global::System.Action<global::OpenRouter.DecisionsScoreQuestion>? score = null,
             global::System.Action<global::OpenRouter.DecisionsBoxQuestion>? box = null,
+            global::System.Action<global::OpenRouter.DecisionsMultiChoiceQuestion>? multiChoice = null,
             bool validate = true)
         {
             if (validate)
@@ -401,6 +477,10 @@ namespace OpenRouter
             else if (Box is { } __value3)
             {
                 box?.Invoke(__value3);
+            }
+            else if (MultiChoice is { } __value4)
+            {
+                multiChoice?.Invoke(__value4);
             }
         }
 
@@ -419,6 +499,8 @@ namespace OpenRouter
                 typeof(global::OpenRouter.DecisionsScoreQuestion),
                 Box,
                 typeof(global::OpenRouter.DecisionsBoxQuestion),
+                MultiChoice,
+                typeof(global::OpenRouter.DecisionsMultiChoiceQuestion),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -438,7 +520,8 @@ namespace OpenRouter
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsNoulQuestion?>.Default.Equals(Noul, other.Noul) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsChoiceQuestion?>.Default.Equals(Choice, other.Choice) &&
                 global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsScoreQuestion?>.Default.Equals(Score, other.Score) &&
-                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsBoxQuestion?>.Default.Equals(Box, other.Box)
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsBoxQuestion?>.Default.Equals(Box, other.Box) &&
+                global::System.Collections.Generic.EqualityComparer<global::OpenRouter.DecisionsMultiChoiceQuestion?>.Default.Equals(MultiChoice, other.MultiChoice)
                 ;
         }
 

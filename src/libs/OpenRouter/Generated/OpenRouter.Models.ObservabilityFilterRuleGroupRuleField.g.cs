@@ -80,6 +80,11 @@ namespace OpenRouter
         ///
         /// </summary>
         public static ObservabilityFilterRuleGroupRuleField UserId { get; } = new("user_id");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ObservabilityFilterRuleGroupRuleField ZdrEnforced { get; } = new("zdr_enforced");
         /// <summary>
         ///
         /// </summary>
@@ -101,6 +106,7 @@ namespace OpenRouter
                 "total_cost" => TotalCost,
                 "total_tokens" => TotalTokens,
                 "user_id" => UserId,
+                "zdr_enforced" => ZdrEnforced,
                 _ => new ObservabilityFilterRuleGroupRuleField(value),
             };
         }
@@ -122,6 +128,7 @@ namespace OpenRouter
             "total_cost" => true,
             "total_tokens" => true,
             "user_id" => true,
+            "zdr_enforced" => true,
             _ => false,
         };
 

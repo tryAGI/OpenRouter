@@ -49,6 +49,13 @@ namespace OpenRouter.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.DecisionsBoxQuestion)}");
                 box = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::OpenRouter.DecisionsMultiChoiceQuestion? multiChoice = default;
+            if (discriminator?.Type == global::OpenRouter.DecisionsRequestQuestionsDiscriminatorType.MultiChoice)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.DecisionsMultiChoiceQuestion), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.DecisionsMultiChoiceQuestion> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::OpenRouter.DecisionsMultiChoiceQuestion)}");
+                multiChoice = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
 
             var __value = new global::OpenRouter.Questions(
                 discriminator?.Type,
@@ -58,7 +65,9 @@ namespace OpenRouter.JsonConverters
 
                 score,
 
-                box
+                box,
+
+                multiChoice
                 );
 
             return __value;
@@ -96,6 +105,12 @@ namespace OpenRouter.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.DecisionsBoxQuestion), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.DecisionsBoxQuestion?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.DecisionsBoxQuestion).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickBox(), typeInfo);
+            }
+            else if (value.IsMultiChoice)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::OpenRouter.DecisionsMultiChoiceQuestion), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::OpenRouter.DecisionsMultiChoiceQuestion?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::OpenRouter.DecisionsMultiChoiceQuestion).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMultiChoice(), typeInfo);
             }
         }
     }

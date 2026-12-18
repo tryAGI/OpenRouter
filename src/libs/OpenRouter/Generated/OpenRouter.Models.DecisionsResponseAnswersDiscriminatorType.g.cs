@@ -19,6 +19,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        MultiChoice,
+        /// <summary>
+        ///
+        /// </summary>
         Noul,
         /// <summary>
         ///
@@ -44,6 +48,7 @@ namespace OpenRouter
             {
                 DecisionsResponseAnswersDiscriminatorType.Box => "box",
                 DecisionsResponseAnswersDiscriminatorType.Choice => "choice",
+                DecisionsResponseAnswersDiscriminatorType.MultiChoice => "multi_choice",
                 DecisionsResponseAnswersDiscriminatorType.Noul => "noul",
                 DecisionsResponseAnswersDiscriminatorType.Refusal => "refusal",
                 DecisionsResponseAnswersDiscriminatorType.Score => "score",
@@ -59,6 +64,7 @@ namespace OpenRouter
             {
                 "box" => DecisionsResponseAnswersDiscriminatorType.Box,
                 "choice" => DecisionsResponseAnswersDiscriminatorType.Choice,
+                "multi_choice" => DecisionsResponseAnswersDiscriminatorType.MultiChoice,
                 "noul" => DecisionsResponseAnswersDiscriminatorType.Noul,
                 "refusal" => DecisionsResponseAnswersDiscriminatorType.Refusal,
                 "score" => DecisionsResponseAnswersDiscriminatorType.Score,

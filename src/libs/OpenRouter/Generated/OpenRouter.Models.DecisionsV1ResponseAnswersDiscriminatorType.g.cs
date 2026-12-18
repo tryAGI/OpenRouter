@@ -51,6 +51,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        MultiChoice,
+        /// <summary>
+        ///
+        /// </summary>
         MultiExtractDate,
         /// <summary>
         ///
@@ -96,6 +100,7 @@ namespace OpenRouter
                 DecisionsV1ResponseAnswersDiscriminatorType.ExtractNumber => "extract_number",
                 DecisionsV1ResponseAnswersDiscriminatorType.ExtractText => "extract_text",
                 DecisionsV1ResponseAnswersDiscriminatorType.ExtractTime => "extract_time",
+                DecisionsV1ResponseAnswersDiscriminatorType.MultiChoice => "multi_choice",
                 DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractDate => "multi_extract_date",
                 DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractNumber => "multi_extract_number",
                 DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractText => "multi_extract_text",
@@ -122,6 +127,7 @@ namespace OpenRouter
                 "extract_number" => DecisionsV1ResponseAnswersDiscriminatorType.ExtractNumber,
                 "extract_text" => DecisionsV1ResponseAnswersDiscriminatorType.ExtractText,
                 "extract_time" => DecisionsV1ResponseAnswersDiscriminatorType.ExtractTime,
+                "multi_choice" => DecisionsV1ResponseAnswersDiscriminatorType.MultiChoice,
                 "multi_extract_date" => DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractDate,
                 "multi_extract_number" => DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractNumber,
                 "multi_extract_text" => DecisionsV1ResponseAnswersDiscriminatorType.MultiExtractText,
