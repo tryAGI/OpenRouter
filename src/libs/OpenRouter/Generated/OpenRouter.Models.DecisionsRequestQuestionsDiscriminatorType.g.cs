@@ -19,6 +19,10 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        MultiChoice,
+        /// <summary>
+        ///
+        /// </summary>
         Noul,
         /// <summary>
         ///
@@ -40,6 +44,7 @@ namespace OpenRouter
             {
                 DecisionsRequestQuestionsDiscriminatorType.Box => "box",
                 DecisionsRequestQuestionsDiscriminatorType.Choice => "choice",
+                DecisionsRequestQuestionsDiscriminatorType.MultiChoice => "multi_choice",
                 DecisionsRequestQuestionsDiscriminatorType.Noul => "noul",
                 DecisionsRequestQuestionsDiscriminatorType.Score => "score",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -54,6 +59,7 @@ namespace OpenRouter
             {
                 "box" => DecisionsRequestQuestionsDiscriminatorType.Box,
                 "choice" => DecisionsRequestQuestionsDiscriminatorType.Choice,
+                "multi_choice" => DecisionsRequestQuestionsDiscriminatorType.MultiChoice,
                 "noul" => DecisionsRequestQuestionsDiscriminatorType.Noul,
                 "score" => DecisionsRequestQuestionsDiscriminatorType.Score,
                 _ => null,
