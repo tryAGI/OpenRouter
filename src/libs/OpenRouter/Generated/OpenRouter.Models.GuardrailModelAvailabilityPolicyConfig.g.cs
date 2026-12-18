@@ -77,6 +77,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("enforce_verified_zdr")]
+        public bool? EnforceVerifiedZdr { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("enforce_zdr")]
         public bool? EnforceZdr { get; set; }
 
@@ -168,6 +174,7 @@ namespace OpenRouter
         /// <param name="enableFreeModelTraining"></param>
         /// <param name="enablePaidModelTraining"></param>
         /// <param name="enforceFirstPartyHarnessModels"></param>
+        /// <param name="enforceVerifiedZdr"></param>
         /// <param name="enforceZdr"></param>
         /// <param name="enforceZdrAnthropic"></param>
         /// <param name="enforceZdrGoogle"></param>
@@ -198,6 +205,7 @@ namespace OpenRouter
             bool? enableFreeModelTraining,
             bool? enablePaidModelTraining,
             bool? enforceFirstPartyHarnessModels,
+            bool? enforceVerifiedZdr,
             bool? enforceZdr,
             bool? enforceZdrAnthropic,
             bool? enforceZdrGoogle,
@@ -222,6 +230,7 @@ namespace OpenRouter
             this.EnableFreeModelTraining = enableFreeModelTraining;
             this.EnablePaidModelTraining = enablePaidModelTraining;
             this.EnforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels;
+            this.EnforceVerifiedZdr = enforceVerifiedZdr;
             this.EnforceZdr = enforceZdr;
             this.EnforceZdrAnthropic = enforceZdrAnthropic;
             this.EnforceZdrGoogle = enforceZdrGoogle;

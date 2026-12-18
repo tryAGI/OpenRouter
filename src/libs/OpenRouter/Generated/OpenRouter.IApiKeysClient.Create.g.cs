@@ -34,10 +34,6 @@ namespace OpenRouter
         /// Create a new API key<br/>
         /// Create a new API key for the authenticated user. The plaintext `key` is returned only in this response. Treat it as a write-only, sensitive value; it cannot be retrieved later. Authenticate with a [management key](/docs/guides/overview/auth/management-api-keys). The optional `external` object associates the key with a partner-defined user and lookup key.
         /// </summary>
-        /// <param name="allowedIps">
-        /// Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null or an empty array means no key-level IP restriction. Requires the IP Address Filtering entitlement. Do not include protected health information (PHI) or other sensitive personal data in entry labels.<br/>
-        /// Example: [{"label":"Production","value":"203.0.113.0/24"}]
-        /// </param>
         /// <param name="creatorUserId">
         /// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
@@ -78,7 +74,6 @@ namespace OpenRouter
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::OpenRouter.CreateKeysResponse> CreateAsync(
             string name,
-            global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysRequestAllowedIp>? allowedIps = default,
             string? creatorUserId = default,
             global::System.DateTime? expiresAt = default,
             global::OpenRouter.CreateKeysRequestExternal? external = default,

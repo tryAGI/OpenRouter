@@ -60,10 +60,6 @@ namespace OpenRouter
         /// The hash identifier of the API key to update<br/>
         /// Example: f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943
         /// </param>
-        /// <param name="allowedIps">
-        /// Replace the per-key IP allowlist (IPv4, IPv6, or CIDR entries). Send null or an empty array to remove key-level IP restrictions. Requires the IP Address Filtering entitlement. Do not include protected health information (PHI) or other sensitive personal data in entry labels.<br/>
-        /// Example: [{"label":"Production","value":"203.0.113.0/24"}]
-        /// </param>
         /// <param name="disabled">
         /// Whether to disable the API key<br/>
         /// Example: false
@@ -97,7 +93,6 @@ namespace OpenRouter
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::OpenRouter.UpdateKeysResponse> UpdateAsync(
             string hash,
-            global::System.Collections.Generic.IList<global::OpenRouter.UpdateKeysRequestAllowedIp>? allowedIps = default,
             bool? disabled = default,
             bool? includeByokInLimit = default,
             double? limit = default,

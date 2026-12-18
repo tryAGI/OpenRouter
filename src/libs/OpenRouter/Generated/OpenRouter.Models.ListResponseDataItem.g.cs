@@ -9,14 +9,6 @@ namespace OpenRouter
     public sealed partial class ListResponseDataItem
     {
         /// <summary>
-        /// Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null means no key-level IP restriction. When set alongside an account IP allowlist, requests must match both.<br/>
-        /// Example: [{"label":"Production","value":"203.0.113.0/24"}]
-        /// </summary>
-        /// <example>[{"label":"Production","value":"203.0.113.0/24"}]</example>
-        [global::System.Text.Json.Serialization.JsonPropertyName("allowed_ips")]
-        public global::System.Collections.Generic.IList<global::OpenRouter.ListResponseDataItemAllowedIp>? AllowedIps { get; set; }
-
-        /// <summary>
         /// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.<br/>
         /// Example: 17.38F
         /// </summary>
@@ -297,10 +289,6 @@ namespace OpenRouter
         /// The workspace ID this API key belongs to.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
         /// </param>
-        /// <param name="allowedIps">
-        /// Optional per-key IP allowlist (IPv4, IPv6, or CIDR entries). Null means no key-level IP restriction. When set alongside an account IP allowlist, requests must match both.<br/>
-        /// Example: [{"label":"Production","value":"203.0.113.0/24"}]
-        /// </param>
         /// <param name="creatorUserId">
         /// The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
@@ -353,7 +341,6 @@ namespace OpenRouter
             double usageMonthly,
             double usageWeekly,
             string workspaceId,
-            global::System.Collections.Generic.IList<global::OpenRouter.ListResponseDataItemAllowedIp>? allowedIps,
             string? creatorUserId,
             global::System.DateTime? expiresAt,
             string? externalUser,
@@ -363,7 +350,6 @@ namespace OpenRouter
             string? limitReset,
             string? updatedAt)
         {
-            this.AllowedIps = allowedIps;
             this.ByokUsage = byokUsage;
             this.ByokUsageDaily = byokUsageDaily;
             this.ByokUsageMonthly = byokUsageMonthly;

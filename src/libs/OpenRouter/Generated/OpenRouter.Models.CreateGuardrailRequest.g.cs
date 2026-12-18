@@ -123,6 +123,14 @@ namespace OpenRouter
         public bool? EnforceFirstPartyHarnessModels { get; set; }
 
         /// <summary>
+        /// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.<br/>
+        /// Example: false
+        /// </summary>
+        /// <example>false</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("enforce_verified_zdr")]
+        public bool? EnforceVerifiedZdr { get; set; }
+
+        /// <summary>
         /// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.<br/>
         /// Example: false
         /// </summary>
@@ -298,6 +306,10 @@ namespace OpenRouter
         /// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.<br/>
         /// Example: false
         /// </param>
+        /// <param name="enforceVerifiedZdr">
+        /// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.<br/>
+        /// Example: false
+        /// </param>
         /// <param name="enforceZdrAnthropic">
         /// Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.<br/>
         /// Example: false
@@ -361,6 +373,7 @@ namespace OpenRouter
             bool? enableFreeModelTraining,
             bool? enablePaidModelTraining,
             bool? enforceFirstPartyHarnessModels,
+            bool? enforceVerifiedZdr,
             bool? enforceZdrAnthropic,
             bool? enforceZdrGoogle,
             bool? enforceZdrOpenai,
@@ -387,6 +400,7 @@ namespace OpenRouter
             this.EnableFreeModelTraining = enableFreeModelTraining;
             this.EnablePaidModelTraining = enablePaidModelTraining;
             this.EnforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels;
+            this.EnforceVerifiedZdr = enforceVerifiedZdr;
             this.EnforceZdrAnthropic = enforceZdrAnthropic;
             this.EnforceZdrGoogle = enforceZdrGoogle;
             this.EnforceZdrOpenai = enforceZdrOpenai;
