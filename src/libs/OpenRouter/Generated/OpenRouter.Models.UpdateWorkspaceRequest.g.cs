@@ -104,6 +104,14 @@ namespace OpenRouter
         public string? Name { get; set; }
 
         /// <summary>
+        /// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.<br/>
+        /// Example: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        /// <example>openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("shadow_api_key_hash")]
+        public string? ShadowApiKeyHash { get; set; }
+
+        /// <summary>
         /// New URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)<br/>
         /// Example: updated-workspace
         /// </summary>
@@ -165,6 +173,10 @@ namespace OpenRouter
         /// New name for the workspace<br/>
         /// Example: Updated Workspace
         /// </param>
+        /// <param name="shadowApiKeyHash">
+        /// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.<br/>
+        /// Example: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="slug">
         /// New URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)<br/>
         /// Example: updated-workspace
@@ -185,6 +197,7 @@ namespace OpenRouter
             bool? isObservabilityBroadcastEnabled,
             bool? isObservabilityIoLoggingEnabled,
             string? name,
+            string? shadowApiKeyHash,
             string? slug)
         {
             this.ApiKeyTagPolicy = apiKeyTagPolicy;
@@ -199,6 +212,7 @@ namespace OpenRouter
             this.IsObservabilityBroadcastEnabled = isObservabilityBroadcastEnabled;
             this.IsObservabilityIoLoggingEnabled = isObservabilityIoLoggingEnabled;
             this.Name = name;
+            this.ShadowApiKeyHash = shadowApiKeyHash;
             this.Slug = slug;
         }
 

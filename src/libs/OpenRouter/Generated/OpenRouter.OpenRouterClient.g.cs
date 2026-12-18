@@ -231,7 +231,7 @@ namespace OpenRouter
         };
 
         /// <summary>
-        ///
+        /// External Users endpoints.
         /// </summary>
         public ExternalUsersClient ExternalUsers => new ExternalUsersClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
         {
@@ -421,6 +421,17 @@ namespace OpenRouter
         /// Management endpoints for SCIM group-to-workspace mappings, authenticated with a management key. These are not the SCIM 2.0 connector endpoints for your identity provider. In your identity provider, enter the SCIM endpoint URL shown when you enable provisioning under Settings &gt; Members &gt; SCIM Mappings. See https://openrouter.ai/docs/guides/features/scim-mappings#set-up-provisioning.
         /// </summary>
         public ScimClient Scim => new ScimClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
+        {
+            ReadResponseAsString = ReadResponseAsString,
+            CreateIdempotencyKey = CreateIdempotencyKey,
+            JsonSerializerContextProvider = JsonSerializerContextProvider,
+            AutoSDKServerConfiguration = AutoSDKServerConfiguration,
+        };
+
+        /// <summary>
+        /// Copy sampled workspace traffic to a pinned endpoint or BYOK key. Enterprise private beta. Requires an organization management key with shadow rule, private endpoint and BYOK access.
+        /// </summary>
+        public ShadowRoutingClient ShadowRouting => new ShadowRoutingClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
         {
             ReadResponseAsString = ReadResponseAsString,
             CreateIdempotencyKey = CreateIdempotencyKey,

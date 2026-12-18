@@ -86,6 +86,7 @@ namespace OpenRouter
                 Background = request.Background,
                 FrameCount = request.FrameCount,
                 FrameDurationMs = request.FrameDurationMs,
+                ImageEditDetails = request.ImageEditDetails,
                 InputReferences = request.InputReferences,
                 Markup = request.Markup,
                 Model = request.Model,
@@ -888,6 +889,9 @@ namespace OpenRouter
         /// Display time of each animation frame in milliseconds (20-2000) when `output_format` is `gif`. Ignored by models that do not produce animations.<br/>
         /// Example: 100
         /// </param>
+        /// <param name="imageEditDetails">
+        /// Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`.
+        /// </param>
         /// <param name="inputReferences">
         /// Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs.
         /// </param>
@@ -959,6 +963,7 @@ namespace OpenRouter
             global::OpenRouter.ImageGenerationRequestBackground? background = default,
             int? frameCount = default,
             int? frameDurationMs = default,
+            global::System.Collections.Generic.IList<global::OpenRouter.ImageEditDetail>? imageEditDetails = default,
             global::System.Collections.Generic.IList<global::OpenRouter.ContentPartImage>? inputReferences = default,
             global::OpenRouter.AllOf<global::OpenRouter.ContentPartImage, object>? markup = default,
             int? n = default,
@@ -983,6 +988,7 @@ namespace OpenRouter
                 Background = background,
                 FrameCount = frameCount,
                 FrameDurationMs = frameDurationMs,
+                ImageEditDetails = imageEditDetails,
                 InputReferences = inputReferences,
                 Markup = markup,
                 Model = model,

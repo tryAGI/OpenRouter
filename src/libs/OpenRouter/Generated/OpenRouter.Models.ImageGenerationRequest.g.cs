@@ -44,6 +44,12 @@ namespace OpenRouter
         public int? FrameDurationMs { get; set; }
 
         /// <summary>
+        /// Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("image_edit_details")]
+        public global::System.Collections.Generic.IList<global::OpenRouter.ImageEditDetail>? ImageEditDetails { get; set; }
+
+        /// <summary>
         /// Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("input_references")]
@@ -208,6 +214,9 @@ namespace OpenRouter
         /// Display time of each animation frame in milliseconds (20-2000) when `output_format` is `gif`. Ignored by models that do not produce animations.<br/>
         /// Example: 100
         /// </param>
+        /// <param name="imageEditDetails">
+        /// Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`.
+        /// </param>
         /// <param name="inputReferences">
         /// Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs.
         /// </param>
@@ -278,6 +287,7 @@ namespace OpenRouter
             global::OpenRouter.ImageGenerationRequestBackground? background,
             int? frameCount,
             int? frameDurationMs,
+            global::System.Collections.Generic.IList<global::OpenRouter.ImageEditDetail>? imageEditDetails,
             global::System.Collections.Generic.IList<global::OpenRouter.ContentPartImage>? inputReferences,
             global::OpenRouter.AllOf<global::OpenRouter.ContentPartImage, object>? markup,
             int? n,
@@ -299,6 +309,7 @@ namespace OpenRouter
             this.Background = background;
             this.FrameCount = frameCount;
             this.FrameDurationMs = frameDurationMs;
+            this.ImageEditDetails = imageEditDetails;
             this.InputReferences = inputReferences;
             this.Markup = markup;
             this.Model = model ?? throw new global::System.ArgumentNullException(nameof(model));
