@@ -54,11 +54,6 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static ORAnthropicStopReason SchemaEnforcementFailed { get; } = new("schema_enforcement_failed");
-
-        /// <summary>
-        ///
-        /// </summary>
         public static ORAnthropicStopReason StopSequence { get; } = new("stop_sequence");
 
         /// <summary>
@@ -80,7 +75,6 @@ namespace OpenRouter
                 "model_context_window_exceeded" => ModelContextWindowExceeded,
                 "pause_turn" => PauseTurn,
                 "refusal" => Refusal,
-                "schema_enforcement_failed" => SchemaEnforcementFailed,
                 "stop_sequence" => StopSequence,
                 "tool_use" => ToolUse,
                 _ => new ORAnthropicStopReason(value),
@@ -98,7 +92,6 @@ namespace OpenRouter
             "model_context_window_exceeded" => true,
             "pause_turn" => true,
             "refusal" => true,
-            "schema_enforcement_failed" => true,
             "stop_sequence" => true,
             "tool_use" => true,
             _ => false,
