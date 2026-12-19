@@ -10409,7 +10409,7 @@
             "items": {
               "properties": {
                 "body": {
-                  "additionalProperties": true,
+                  "additionalProperties": {},
                   "description": "Request payload for the batch `endpoint`.",
                   "type": "object"
                 },
@@ -44262,8 +44262,7 @@
               "misalignment_policy_violation",
               "data_residency_mismatch",
               "flex_unavailable",
-              "permission_denied",
-              "schema_enforcement_failed"
+              "permission_denied"
             ],
             "title": "CodeEnum",
             "type": "string",
@@ -45193,7 +45192,6 @@
           "pause_turn",
           "refusal",
           "compaction",
-          "schema_enforcement_failed",
           null
         ],
         "example": "end_turn",
@@ -54497,8 +54495,7 @@
               "misalignment_policy_violation",
               "data_residency_mismatch",
               "flex_unavailable",
-              "permission_denied",
-              "schema_enforcement_failed"
+              "permission_denied"
             ],
             "type": "string",
             "x-speakeasy-unknown-values": "allow"

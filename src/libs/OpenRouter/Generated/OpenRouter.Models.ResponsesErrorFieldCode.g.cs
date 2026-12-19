@@ -129,11 +129,6 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static ResponsesErrorFieldCode SchemaEnforcementFailed { get; } = new("schema_enforcement_failed");
-
-        /// <summary>
-        ///
-        /// </summary>
         public static ResponsesErrorFieldCode ServerError { get; } = new("server_error");
 
         /// <summary>
@@ -175,7 +170,6 @@ namespace OpenRouter
                 "misalignment_policy_violation" => MisalignmentPolicyViolation,
                 "permission_denied" => PermissionDenied,
                 "rate_limit_exceeded" => RateLimitExceeded,
-                "schema_enforcement_failed" => SchemaEnforcementFailed,
                 "server_error" => ServerError,
                 "unsupported_image_media_type" => UnsupportedImageMediaType,
                 "vector_store_timeout" => VectorStoreTimeout,
@@ -209,7 +203,6 @@ namespace OpenRouter
             "misalignment_policy_violation" => true,
             "permission_denied" => true,
             "rate_limit_exceeded" => true,
-            "schema_enforcement_failed" => true,
             "server_error" => true,
             "unsupported_image_media_type" => true,
             "vector_store_timeout" => true,
