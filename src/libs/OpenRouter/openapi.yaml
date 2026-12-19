@@ -18337,6 +18337,12 @@
                         },
                         {
                           "$ref": "#/components/schemas/InputFile"
+                        },
+                        {
+                          "$ref": "#/components/schemas/InputAudio"
+                        },
+                        {
+                          "$ref": "#/components/schemas/InputVideo"
                         }
                       ]
                     },
@@ -24723,6 +24729,12 @@
                         },
                         {
                           "$ref": "#/components/schemas/InputFile"
+                        },
+                        {
+                          "$ref": "#/components/schemas/InputAudio"
+                        },
+                        {
+                          "$ref": "#/components/schemas/InputVideo"
                         }
                       ]
                     },
@@ -30094,6 +30106,100 @@
       },
       "InputAudio": {
         "description": "Audio input content item. Send either `input_audio` or `audio_url`.",
+        "else": {
+          "anyOf": [
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/wav|audio/x-wav|audio/wave);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/wav"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/mpeg|audio/mp3);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/mpeg"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/mp4|audio/m4a);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/mp4"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/webm);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/webm"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/ogg);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/ogg"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "audio_url": {
+                  "pattern": "^data:(?:audio/pcm);base64,"
+                },
+                "format": {
+                  "properties": {
+                    "type": {
+                      "const": "audio/pcm"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "format"
+              ]
+            }
+          ],
+          "required": [
+            "audio_url"
+          ]
+        },
         "example": {
           "input_audio": {
             "data": "SGVsbG8gV29ybGQ=",
@@ -30101,12 +30207,28 @@
           },
           "type": "input_audio"
         },
+        "if": {
+          "required": [
+            "input_audio"
+          ]
+        },
         "properties": {
           "audio_url": {
-            "description": "Base64 audio as a `data:audio/wav` or `data:audio/mpeg` data URL",
+            "description": "Base64 audio data URL for WAV, MP3, MP4/M4A, WebM, Ogg, or raw PCM.",
             "type": "string"
           },
+          "format": {
+            "$ref": "#/components/schemas/ResponsesInputAudioFormat"
+          },
           "input_audio": {
+            "description": "Base64 audio with its container format or raw PCM sample rate.",
+            "if": {
+              "properties": {
+                "format": {
+                  "const": "pcm"
+                }
+              }
+            },
             "properties": {
               "data": {
                 "type": "string"
@@ -30114,16 +30236,37 @@
               "format": {
                 "enum": [
                   "mp3",
-                  "wav"
+                  "wav",
+                  "m4a",
+                  "mp4",
+                  "webm",
+                  "ogg",
+                  "pcm"
                 ],
                 "type": "string",
                 "x-speakeasy-unknown-values": "allow"
+              },
+              "sample_rate": {
+                "description": "Sample rate in Hz. Required only for raw PCM."
               }
             },
             "required": [
               "data",
               "format"
             ],
+            "then": {
+              "properties": {
+                "sample_rate": {
+                  "description": "Sample rate in Hz. Required only for raw PCM.",
+                  "maximum": 48000,
+                  "minimum": 8000,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "sample_rate"
+              ]
+            },
             "type": "object"
           },
           "type": {
@@ -30136,6 +30279,22 @@
         "required": [
           "type"
         ],
+        "then": {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "audio_url"
+                ]
+              },
+              {
+                "required": [
+                  "format"
+                ]
+              }
+            ]
+          }
+        },
         "type": "object"
       },
       "InputFile": {
@@ -44103,7 +44262,8 @@
               "misalignment_policy_violation",
               "data_residency_mismatch",
               "flex_unavailable",
-              "permission_denied"
+              "permission_denied",
+              "schema_enforcement_failed"
             ],
             "title": "CodeEnum",
             "type": "string",
@@ -45033,6 +45193,7 @@
           "pause_turn",
           "refusal",
           "compaction",
+          "schema_enforcement_failed",
           null
         ],
         "example": "end_turn",
@@ -54336,7 +54497,8 @@
               "misalignment_policy_violation",
               "data_residency_mismatch",
               "flex_unavailable",
-              "permission_denied"
+              "permission_denied",
+              "schema_enforcement_failed"
             ],
             "type": "string",
             "x-speakeasy-unknown-values": "allow"
@@ -54353,6 +54515,56 @@
           "object",
           "null"
         ]
+      },
+      "ResponsesInputAudioFormat": {
+        "description": "Raw PCM requires the source sample rate in Hz. Encoded containers carry their own sample rate.",
+        "else": {
+          "not": {
+            "required": [
+              "sample_rate"
+            ]
+          }
+        },
+        "example": {
+          "sample_rate": 16000,
+          "type": "audio/pcm"
+        },
+        "if": {
+          "properties": {
+            "type": {
+              "const": "audio/pcm"
+            }
+          }
+        },
+        "properties": {
+          "sample_rate": {
+            "description": "Sample rate in Hz. Required only for raw PCM.",
+            "maximum": 48000,
+            "minimum": 8000,
+            "type": "integer"
+          },
+          "type": {
+            "enum": [
+              "audio/wav",
+              "audio/mpeg",
+              "audio/mp4",
+              "audio/webm",
+              "audio/ogg",
+              "audio/pcm"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "then": {
+          "required": [
+            "sample_rate"
+          ]
+        },
+        "type": "object"
       },
       "ResponsesInputTransformation": {
         "description": "One input item the upstream provider changed before inference, e.g. a replayed reasoning item removed because the conversation before it was edited.",
@@ -70661,7 +70873,7 @@
                     "type": "boolean"
                   },
                   "file": {
-                    "description": "The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB on buffered/non-offload paths, or up to 70 MB on Durable Object-offloaded providers; send larger files by URL via source_url. Exactly one of file or source_url is required.",
+                    "description": "The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB; send larger files as base64 JSON via input_audio, or by URL via source_url. Exactly one of file or source_url is required.",
                     "format": "binary",
                     "type": "string"
                   },

@@ -24,12 +24,37 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static InputAudioInputAudio1Format M4a { get; } = new("m4a");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static InputAudioInputAudio1Format Mp3 { get; } = new("mp3");
 
         /// <summary>
         ///
         /// </summary>
+        public static InputAudioInputAudio1Format Mp4 { get; } = new("mp4");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static InputAudioInputAudio1Format Ogg { get; } = new("ogg");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static InputAudioInputAudio1Format Pcm { get; } = new("pcm");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static InputAudioInputAudio1Format Wav { get; } = new("wav");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static InputAudioInputAudio1Format Webm { get; } = new("webm");
         /// <summary>
         ///
         /// </summary>
@@ -39,8 +64,13 @@ namespace OpenRouter
 
             return value switch
             {
+                "m4a" => M4a,
                 "mp3" => Mp3,
+                "mp4" => Mp4,
+                "ogg" => Ogg,
+                "pcm" => Pcm,
                 "wav" => Wav,
+                "webm" => Webm,
                 _ => new InputAudioInputAudio1Format(value),
             };
         }
@@ -50,8 +80,13 @@ namespace OpenRouter
         /// </summary>
         public bool IsKnown => Value switch
         {
+            "m4a" => true,
             "mp3" => true,
+            "mp4" => true,
+            "ogg" => true,
+            "pcm" => true,
             "wav" => true,
+            "webm" => true,
             _ => false,
         };
 
