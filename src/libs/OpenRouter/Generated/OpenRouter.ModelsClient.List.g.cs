@@ -214,7 +214,7 @@ namespace OpenRouter
         /// Example: true
         /// </param>
         /// <param name="zdr">
-        /// Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.<br/>
+        /// When set to "true", return only models with zero data retention endpoints.<br/>
         /// Example: true
         /// </param>
         /// <param name="region">
@@ -546,7 +546,7 @@ namespace OpenRouter
         /// Example: true
         /// </param>
         /// <param name="zdr">
-        /// Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.<br/>
+        /// When set to "true", return only models with zero data retention endpoints.<br/>
         /// Example: true
         /// </param>
         /// <param name="region">
