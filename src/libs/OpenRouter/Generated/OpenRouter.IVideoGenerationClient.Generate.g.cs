@@ -6,7 +6,7 @@ namespace OpenRouter
     {
         /// <summary>
         /// Submit a video generation request<br/>
-        /// Submits a video generation request and returns a polling URL. Send the same Idempotency-Key and request body within 24 hours to recover an accepted job receipt.
+        /// Submits a video generation request and returns a polling URL to check status
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -19,7 +19,7 @@ namespace OpenRouter
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Submit a video generation request<br/>
-        /// Submits a video generation request and returns a polling URL. Send the same Idempotency-Key and request body within 24 hours to recover an accepted job receipt.
+        /// Submits a video generation request and returns a polling URL to check status
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -32,7 +32,7 @@ namespace OpenRouter
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Submit a video generation request<br/>
-        /// Submits a video generation request and returns a polling URL. Send the same Idempotency-Key and request body within 24 hours to recover an accepted job receipt.
+        /// Submits a video generation request and returns a polling URL to check status
         /// </summary>
         /// <param name="aspectRatio">
         /// Aspect ratio of the generated video. Omit it to use the model default, which on models with adaptive aspect ratio (e.g. BytePlus Seedance) follows the input image or video.<br/>

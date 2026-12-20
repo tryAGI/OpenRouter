@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.<br/>
+    /// Request-level prompt-cache controls. `mode` defaults to "implicit", where OpenAI places an automatic breakpoint in addition to blocks marked with `prompt_cache_breakpoint`. `mode: "explicit"` disables OpenAI-managed breakpoints so only marked blocks are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes, in either mode: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.<br/>
     /// Example: {"mode":"explicit","ttl":"30m"}
     /// </summary>
     public sealed partial class PromptCacheOptions
@@ -14,7 +14,7 @@ namespace OpenRouter
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("mode")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.PromptCacheOptionsModeJsonConverter))]
-        public global::OpenRouter.PromptCacheOptionsMode Mode { get; set; }
+        public global::OpenRouter.PromptCacheOptionsMode? Mode { get; set; }
 
         /// <summary>
         ///
@@ -37,7 +37,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public PromptCacheOptions(
-            global::OpenRouter.PromptCacheOptionsMode mode,
+            global::OpenRouter.PromptCacheOptionsMode? mode,
             string? ttl)
         {
             this.Mode = mode;
