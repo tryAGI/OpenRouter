@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Negotiated per-token rates reported for requests routed to this endpoint.<br/>
+    /// Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.<br/>
     /// Example: {"cache_read":"0.00000025","cache_write":"0.000003125","completion":"0.00001","prompt":"0.0000025"}
     /// </summary>
     public sealed partial class PrivateEndpointPricing

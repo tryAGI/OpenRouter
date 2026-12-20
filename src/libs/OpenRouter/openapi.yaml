@@ -7560,7 +7560,7 @@
             ]
           },
           "prompt_cache_options": {
-            "$ref": "#/components/schemas/PromptCacheOptions"
+            "$ref": "#/components/schemas/PromptCacheOptionsEcho"
           },
           "reasoning": {
             "$ref": "#/components/schemas/BaseReasoningConfig",
@@ -8351,6 +8351,29 @@
                       "null"
                     ]
                   },
+                  "cache_write_tokens_details": {
+                    "description": "Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.",
+                    "properties": {
+                      "ttl_12h_tokens": {
+                        "description": "Cache-write tokens written with a 12-hour TTL.",
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "ttl_30m_tokens": {
+                        "description": "Cache-write tokens written with a 30-minute TTL.",
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
                   "cached_tokens": {
                     "description": "Tokens cached by the endpoint.",
                     "type": [
@@ -8723,6 +8746,29 @@
                       "null"
                     ]
                   },
+                  "cache_write_tokens_details": {
+                    "description": "Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.",
+                    "properties": {
+                      "ttl_12h_tokens": {
+                        "description": "Cache-write tokens written with a 12-hour TTL.",
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "ttl_30m_tokens": {
+                        "description": "Cache-write tokens written with a 30-minute TTL.",
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
                   "cached_tokens": {
                     "description": "Tokens cached by the endpoint.",
                     "type": [
@@ -9020,6 +9066,29 @@
                     "description": "Tokens written to cache. Only returned for models with explicit caching and cache write pricing.",
                     "type": [
                       "integer",
+                      "null"
+                    ]
+                  },
+                  "cache_write_tokens_details": {
+                    "description": "Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.",
+                    "properties": {
+                      "ttl_12h_tokens": {
+                        "description": "Cache-write tokens written with a 12-hour TTL.",
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "ttl_30m_tokens": {
+                        "description": "Cache-write tokens written with a 30-minute TTL.",
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
                       "null"
                     ]
                   },
@@ -9656,6 +9725,29 @@
                                 "description": "Tokens written to cache. Only returned for models with explicit caching and cache write pricing.",
                                 "type": [
                                   "integer",
+                                  "null"
+                                ]
+                              },
+                              "cache_write_tokens_details": {
+                                "description": "Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.",
+                                "properties": {
+                                  "ttl_12h_tokens": {
+                                    "description": "Cache-write tokens written with a 12-hour TTL.",
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ]
+                                  },
+                                  "ttl_30m_tokens": {
+                                    "description": "Cache-write tokens written with a 30-minute TTL.",
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "type": [
+                                  "object",
                                   "null"
                                 ]
                               },
@@ -11498,6 +11590,33 @@
         "example": "openai",
         "type": "string",
         "x-speakeasy-unknown-values": "allow"
+      },
+      "CacheWriteTokensDetails": {
+        "description": "Breakdown of `cache_write_tokens` by cache TTL. Only returned when the provider bills cache writes by TTL.",
+        "example": {
+          "ttl_12h_tokens": 1024,
+          "ttl_30m_tokens": 0
+        },
+        "properties": {
+          "ttl_12h_tokens": {
+            "description": "Cache-write tokens written with a 12-hour TTL.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ttl_30m_tokens": {
+            "description": "Cache-write tokens written with a 30-minute TTL.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
       },
       "CapabilityDescriptor": {
         "description": "A typed descriptor for one supported request parameter.",
@@ -14400,6 +14519,9 @@
               "cache_write_tokens": {
                 "description": "Tokens written to cache. Only returned for models with explicit caching and cache write pricing.",
                 "type": "integer"
+              },
+              "cache_write_tokens_details": {
+                "$ref": "#/components/schemas/CacheWriteTokensDetails"
               },
               "cached_tokens": {
                 "description": "Cached prompt tokens",
@@ -29331,6 +29453,29 @@
                   "null"
                 ]
               },
+              "cache_write_tokens_details": {
+                "description": "Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.",
+                "properties": {
+                  "ttl_12h_tokens": {
+                    "description": "Cache-write tokens written with a 12-hour TTL.",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "ttl_30m_tokens": {
+                    "description": "Cache-write tokens written with a 30-minute TTL.",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
               "cached_tokens": {
                 "description": "Tokens cached by the endpoint.",
                 "type": [
@@ -44078,6 +44223,9 @@
                   "null"
                 ]
               },
+              "cache_write_tokens_details": {
+                "$ref": "#/components/schemas/CacheWriteTokensDetails"
+              },
               "cached_tokens": {
                 "type": "integer"
               }
@@ -50267,7 +50415,7 @@
         "type": "object"
       },
       "PrivateEndpointPricing": {
-        "description": "Negotiated per-token rates reported for requests routed to this endpoint.",
+        "description": "Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.",
         "example": {
           "cache_read": "0.00000025",
           "cache_write": "0.000003125",
@@ -50823,7 +50971,38 @@
         ]
       },
       "PromptCacheOptions": {
-        "description": "Request-level prompt-cache controls. `mode: \"explicit\"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: \"30m\" (default) or \"12h\" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.",
+        "description": "Request-level prompt-cache controls. `mode` defaults to \"implicit\", where OpenAI places an automatic breakpoint in addition to blocks marked with `prompt_cache_breakpoint`. `mode: \"explicit\"` disables OpenAI-managed breakpoints so only marked blocks are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes, in either mode: \"30m\" (default) or \"12h\" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.",
+        "example": {
+          "mode": "explicit",
+          "ttl": "30m"
+        },
+        "properties": {
+          "mode": {
+            "enum": [
+              "explicit",
+              "implicit",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-speakeasy-unknown-values": "allow"
+          },
+          "ttl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "PromptCacheOptionsEcho": {
+        "description": "The request's `prompt_cache_options` when it set `mode: \"explicit\"`. Null when the request omitted `prompt_cache_options` or used implicit mode.",
         "example": {
           "mode": "explicit",
           "ttl": "30m"
@@ -68225,6 +68404,22 @@
             },
             "description": "Forbidden - Authentication successful but insufficient permissions"
           },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 429,
+                    "message": "Rate limit exceeded"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429."
+          },
           "500": {
             "content": {
               "application/json": {
@@ -68577,6 +68772,22 @@
               }
             },
             "description": "Request Timeout - Operation exceeded time limit"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 429,
+                    "message": "Rate limit exceeded"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429."
           },
           "500": {
             "content": {
@@ -70181,7 +70392,7 @@
     },
     "/audio/speech/jobs": {
       "post": {
-        "description": "Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: \"sse\"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours. Send the same Idempotency-Key and request body within 24 hours to recover an accepted job receipt.",
+        "description": "Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: \"sse\"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.",
         "operationId": "createAudioSpeechJobs",
         "requestBody": {
           "content": {
@@ -70295,22 +70506,6 @@
               }
             },
             "description": "Not Found - Resource does not exist"
-          },
-          "413": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 413,
-                    "message": "Request payload too large"
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/PayloadTooLargeResponse"
-                }
-              }
-            },
-            "description": "Payload Too Large - Request payload exceeds size limits"
           },
           "429": {
             "content": {
@@ -88237,7 +88432,7 @@
     },
     "/images/jobs": {
       "post": {
-        "description": "Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours. Send the same Idempotency-Key and request body within 24 hours to recover an accepted job receipt.",
+        "description": "Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours.",
         "operationId": "createImagesJobs",
         "requestBody": {
           "content": {
@@ -89619,7 +89814,7 @@
                             "type": "string"
                           },
                           "creator_user_id": {
-                            "description": "The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.",
+                            "description": "The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.",
                             "example": "user_2dHFtVWx2n56w6HkM0000000000",
                             "type": [
                               "string",
@@ -89894,7 +90089,7 @@
                 }
               }
             },
-            "description": "Too Many Requests - Rate limit exceeded"
+            "description": "Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429."
           },
           "500": {
             "content": {
@@ -89934,7 +90129,7 @@
         }
       },
       "post": {
-        "description": "Create a new API key for the authenticated user. The plaintext `key` is returned only in this response. Treat it as a write-only, sensitive value; it cannot be retrieved later. Authenticate with a [management key](/docs/guides/overview/auth/management-api-keys). The optional `external` object associates the key with a partner-defined user and lookup key.",
+        "description": "Create a new API key in the workspace given by `workspace_id`. For an organization, omit `creator_user_id` or set it to null to create a workspace-owned key that no individual member owns, or set it to a member's user ID to create a key owned by that member. The plaintext `key` is returned only in this response. Treat it as a write-only, sensitive value; it cannot be retrieved later. Authenticate with a [management key](/docs/guides/overview/auth/management-api-keys). The optional `external` object associates the key with a partner-defined user and lookup key.",
         "operationId": "createKeys",
         "requestBody": {
           "content": {
@@ -89956,7 +90151,7 @@
                 },
                 "properties": {
                   "creator_user_id": {
-                    "description": "Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace.",
+                    "description": "Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace.",
                     "example": "user_2dHFtVWx2n56w6HkM0000000000",
                     "minLength": 1,
                     "type": [
@@ -90196,7 +90391,7 @@
                           "type": "string"
                         },
                         "creator_user_id": {
-                          "description": "The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.",
+                          "description": "The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.",
                           "example": "user_2dHFtVWx2n56w6HkM0000000000",
                           "type": [
                             "string",
@@ -90459,7 +90654,7 @@
                 }
               }
             },
-            "description": "Too Many Requests - Rate limit exceeded"
+            "description": "Too Many Requests - Rate limit exceeded. Each client IP can make 64 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429. This endpoint also counts against a per-account daily limit on key creations, updates and deletions, which defaults to 10,000 and can be higher for your account. That 429 includes the `X-RateLimit-*` headers but not `Retry-After`; wait until `X-RateLimit-Reset`."
           },
           "500": {
             "content": {
@@ -90615,7 +90810,7 @@
                 }
               }
             },
-            "description": "Too Many Requests - Rate limit exceeded"
+            "description": "Too Many Requests - Rate limit exceeded. Each client IP can make 64 requests per minute to this endpoint and `PATCH /keys/{hash}` combined, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429. This endpoint also counts against a per-account daily limit on key creations, updates and deletions, which defaults to 10,000 and can be higher for your account. That 429 includes the `X-RateLimit-*` headers but not `Retry-After`; wait until `X-RateLimit-Reset`."
           },
           "500": {
             "content": {
@@ -90773,7 +90968,7 @@
                           "type": "string"
                         },
                         "creator_user_id": {
-                          "description": "The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.",
+                          "description": "The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.",
                           "example": "user_2dHFtVWx2n56w6HkM0000000000",
                           "type": [
                             "string",
@@ -91030,7 +91225,7 @@
                 }
               }
             },
-            "description": "Too Many Requests - Rate limit exceeded"
+            "description": "Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429."
           },
           "500": {
             "content": {
@@ -91296,7 +91491,7 @@
                           "type": "string"
                         },
                         "creator_user_id": {
-                          "description": "The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.",
+                          "description": "The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.",
                           "example": "user_2dHFtVWx2n56w6HkM0000000000",
                           "type": [
                             "string",
@@ -91608,7 +91803,7 @@
                 }
               }
             },
-            "description": "Too Many Requests - Rate limit exceeded"
+            "description": "Too Many Requests - Rate limit exceeded. Each client IP can make 64 requests per minute to this endpoint and `DELETE /keys/{hash}` combined, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429. This endpoint also counts against a per-account daily limit on key creations, updates and deletions, which defaults to 10,000 and can be higher for your account. That 429 includes the `X-RateLimit-*` headers but not `Retry-After`; wait until `X-RateLimit-Reset`."
           },
           "500": {
             "content": {
@@ -92277,17 +92472,19 @@
             }
           },
           {
-            "description": "When set to \"true\", return only models with zero data retention endpoints.",
+            "description": "Filter to models with zero data retention endpoints. \"true\" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; \"strict\" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.",
             "in": "query",
             "name": "zdr",
             "required": false,
             "schema": {
-              "description": "When set to \"true\", return only models with zero data retention endpoints.",
+              "description": "Filter to models with zero data retention endpoints. \"true\" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; \"strict\" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.",
               "enum": [
-                "true"
+                "true",
+                "strict"
               ],
               "example": "true",
-              "type": "string"
+              "type": "string",
+              "x-speakeasy-unknown-values": "allow"
             }
           },
           {
@@ -107747,7 +107944,7 @@
     },
     "/videos": {
       "post": {
-        "description": "Submits a video generation request and returns a polling URL. Send the same Idempotency-Key and request body within 24 hours to recover an accepted job receipt.",
+        "description": "Submits a video generation request and returns a polling URL to check status",
         "operationId": "createVideos",
         "requestBody": {
           "content": {
@@ -107863,22 +108060,6 @@
             },
             "description": "Not Found - Resource does not exist"
           },
-          "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 409,
-                    "message": "Resource conflict. Please try again later."
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ConflictResponse"
-                }
-              }
-            },
-            "description": "Conflict - Resource conflict or concurrent modification"
-          },
           "413": {
             "content": {
               "application/json": {
@@ -107894,22 +108075,6 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 422,
-                    "message": "Invalid argument"
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
-                }
-              }
-            },
-            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
