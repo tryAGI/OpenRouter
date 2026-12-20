@@ -6,11 +6,8 @@ namespace OpenRouter
     {
         /// <summary>
         /// Create a speech generation job<br/>
-        /// Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
+        /// Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -18,16 +15,12 @@ namespace OpenRouter
         global::System.Threading.Tasks.Task<global::OpenRouter.SpeechGenerationJobResponse> CreateSpeechJobAsync(
 
             global::OpenRouter.SpeechRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a speech generation job<br/>
-        /// Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
+        /// Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -35,16 +28,12 @@ namespace OpenRouter
         global::System.Threading.Tasks.Task<global::OpenRouter.AutoSDKHttpResponse<global::OpenRouter.SpeechGenerationJobResponse>> CreateSpeechJobAsResponseAsync(
 
             global::OpenRouter.SpeechRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a speech generation job<br/>
-        /// Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
+        /// Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="input">
         /// Text to synthesize, or a list of turns for multi-speaker input. Each turn has its own text, voice, and instructions. Multi-speaker input is supported by Gemini TTS models, by Fish Audio models other than S1, and by Speechify dialogue models.<br/>
         /// Example: Hello world
@@ -110,7 +99,6 @@ namespace OpenRouter
         global::System.Threading.Tasks.Task<global::OpenRouter.SpeechGenerationJobResponse> CreateSpeechJobAsync(
             global::OpenRouter.SpeechInput input,
             string model,
-            string? idempotencyKey = default,
             global::System.Collections.Generic.IList<global::OpenRouter.SpeechInputReference>? inputReferences = default,
             string? instructions = default,
             global::OpenRouter.SpeechRequestOutputDelivery? outputDelivery = default,
