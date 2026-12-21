@@ -11476,6 +11476,7 @@
           "ai21",
           "aion-labs",
           "akashml",
+          "alchemy",
           "alibaba",
           "amazon-bedrock",
           "amazon-bedrock/claude-on-aws",
@@ -17118,7 +17119,7 @@
           "limit_usd": {
             "description": "Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.",
             "example": 50,
-            "exclusiveMaximum": 1000000,
+            "exclusiveMaximum": 100000000,
             "format": "double",
             "minimum": 0.000001,
             "type": [
@@ -27318,7 +27319,7 @@
             "type": "boolean"
           },
           "limit_usd": {
-            "exclusiveMaximum": 1000000,
+            "exclusiveMaximum": 100000000,
             "format": "double",
             "minimum": 0.000001,
             "type": [
@@ -27379,6 +27380,7 @@
           "limit": {
             "description": "Bucket capacity and per-minute refill rate.",
             "example": 100000,
+            "maximum": 1000000000,
             "minimum": 1,
             "type": "integer"
           },
@@ -28193,6 +28195,9 @@
             {
               "format": "double",
               "type": "number"
+            },
+            {
+              "type": "boolean"
             },
             {
               "items": {},
@@ -29358,6 +29363,9 @@
             {
               "format": "double",
               "type": "number"
+            },
+            {
+              "type": "boolean"
             },
             {
               "items": {},
@@ -36154,6 +36162,7 @@
                   "AkashML",
                   "AI21",
                   "AionLabs",
+                  "Alchemy",
                   "Alibaba",
                   "Ambient",
                   "Ant Digital",
@@ -51101,6 +51110,7 @@
           "AkashML",
           "AI21",
           "AionLabs",
+          "Alchemy",
           "Alibaba",
           "Ambient",
           "Ant Digital",
@@ -51261,6 +51271,10 @@
             "type": "object"
           },
           "akashml": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "alchemy": {
             "additionalProperties": {},
             "type": "object"
           },
@@ -52240,6 +52254,7 @@
               "AkashML",
               "AI21",
               "AionLabs",
+              "Alchemy",
               "Alibaba",
               "Ambient",
               "Ant Digital",
@@ -63115,7 +63130,7 @@
           "limit_usd": {
             "description": "New spending limit in USD",
             "example": 75,
-            "exclusiveMaximum": 1000000,
+            "exclusiveMaximum": 100000000,
             "format": "double",
             "minimum": 0.000001,
             "type": [
@@ -64373,9 +64388,9 @@
             "type": "boolean"
           },
           "limit_usd": {
-            "description": "Spending limit in USD. Must be at least 0.000001 and less than 1000000.",
+            "description": "Spending limit in USD. Must be at least 0.000001 and less than 100000000.",
             "example": 100,
-            "exclusiveMaximum": 1000000,
+            "exclusiveMaximum": 100000000,
             "format": "double",
             "minimum": 0.000001,
             "type": "number"
@@ -73931,6 +73946,7 @@
                 "ai21",
                 "aion-labs",
                 "akashml",
+                "alchemy",
                 "alibaba",
                 "amazon-bedrock",
                 "amazon-bedrock/claude-on-aws",

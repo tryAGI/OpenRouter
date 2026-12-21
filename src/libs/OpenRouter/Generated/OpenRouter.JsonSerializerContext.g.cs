@@ -2021,7 +2021,7 @@ namespace OpenRouter
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.GuardrailModerationPolicyConfigPiiFilterAction), TypeInfoPropertyName = "GuardrailModerationPolicyConfigPiiFilterAction2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.GuardrailPolicyAssignmentResponse))]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.AnyOf<string, double?, global::System.Collections.Generic.IList<object>>), TypeInfoPropertyName = "AnyOfStringDoubleIListObject2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.AnyOf<string, double?, bool?, global::System.Collections.Generic.IList<object>>), TypeInfoPropertyName = "AnyOfStringDoubleBooleanIListObject2")]
     #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.ImageEditDetailFormat), TypeInfoPropertyName = "ImageEditDetailFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.ImageEditDetailType), TypeInfoPropertyName = "ImageEditDetailType2")]
@@ -5194,7 +5194,7 @@ namespace OpenRouter
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.GuardrailModerationPolicyConfigModelArmorInjectionProtectionMode?), TypeInfoPropertyName = "NullableGuardrailModerationPolicyConfigModelArmorInjectionProtectionMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.GuardrailModerationPolicyConfigPiiFilterAction?), TypeInfoPropertyName = "NullableGuardrailModerationPolicyConfigPiiFilterAction2")]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.AnyOf<string, double?, global::System.Collections.Generic.IList<object>>?), TypeInfoPropertyName = "NullableAnyOfStringDoubleIListObject2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.AnyOf<string, double?, bool?, global::System.Collections.Generic.IList<object>>?), TypeInfoPropertyName = "NullableAnyOfStringDoubleBooleanIListObject2")]
     #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.ImageEditDetailFormat?), TypeInfoPropertyName = "NullableImageEditDetailFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.ImageEditDetailType?), TypeInfoPropertyName = "NullableImageEditDetailType2")]
@@ -6489,7 +6489,7 @@ namespace OpenRouter
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::OpenRouter.GuardrailModerationPolicyConfigContentFilter>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::OpenRouter.GuardrailModerationPolicyConfigPiiFilter>))]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.AnyOf<string, double?, global::System.Collections.Generic.List<object>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::OpenRouter.AnyOf<string, double?, bool?, global::System.Collections.Generic.List<object>>))]
     #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::OpenRouter.ImagePricingEntry>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::OpenRouter.ImageGenerationLayerTextRecognitionLine>))]
@@ -7176,7 +7176,7 @@ namespace OpenRouter
             options.Converters.Add(new global::OpenRouter.JsonConverters.AllOfJsonConverter<global::OpenRouter.Workspace, object>());
             options.Converters.Add(new global::OpenRouter.JsonConverters.AnyOfJsonConverter<global::OpenRouter.GuardrailCapacityLimitModels?, global::System.Collections.Generic.IList<string>>());
             #pragma warning disable CS0618 // Converter references a deprecated API model.
-            options.Converters.Add(new global::OpenRouter.JsonConverters.AnyOfJsonConverter<string, double?, global::System.Collections.Generic.IList<object>>());
+            options.Converters.Add(new global::OpenRouter.JsonConverters.AnyOfJsonConverter<string, double?, bool?, global::System.Collections.Generic.IList<object>>());
             #pragma warning restore CS0618
             options.Converters.Add(new global::OpenRouter.JsonConverters.AllOfJsonConverter<global::System.Collections.Generic.Dictionary<string, global::OpenRouter.CapabilityDescriptor>, object>());
             options.Converters.Add(new global::OpenRouter.JsonConverters.AllOfJsonConverter<global::OpenRouter.PercentileStats, object>());
@@ -7191,7 +7191,7 @@ namespace OpenRouter
             options.Converters.Add(new global::OpenRouter.JsonConverters.AnyOfJsonConverter<global::OpenRouter.ProviderSort?, global::OpenRouter.ProviderSortConfig>());
             options.Converters.Add(new global::OpenRouter.JsonConverters.AllOfJsonConverter<global::OpenRouter.ContentPartImage, object>());
             #pragma warning disable CS0618 // Converter references a deprecated API model.
-            options.Converters.Add(new global::OpenRouter.JsonConverters.AnyOfJsonConverter<string, double?, global::System.Collections.Generic.IList<object>>());
+            options.Converters.Add(new global::OpenRouter.JsonConverters.AnyOfJsonConverter<string, double?, bool?, global::System.Collections.Generic.IList<object>>());
             #pragma warning restore CS0618
             options.Converters.Add(new global::OpenRouter.JsonConverters.AnyOfJsonConverter<global::OpenRouter.ImageGenPartialImageEvent, global::OpenRouter.ImageGenTextChunkEvent, global::OpenRouter.ImageGenCompletedEvent, global::OpenRouter.ImageGenStreamErrorEvent>());
             options.Converters.Add(new global::OpenRouter.JsonConverters.OneOfJsonConverter<global::OpenRouter.InputText, global::OpenRouter.AllOf<global::OpenRouter.InputImage, object>?, global::OpenRouter.InputFile, global::OpenRouter.InputAudio, global::OpenRouter.InputVideo, global::OpenRouter.InputVideoReference>());

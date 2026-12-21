@@ -36,6 +36,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("alchemy")]
+        public object? Alchemy { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("alibaba")]
         public object? Alibaba { get; set; }
 
@@ -1030,6 +1036,7 @@ namespace OpenRouter
         /// <param name="ai21"></param>
         /// <param name="aionLabs"></param>
         /// <param name="akashml"></param>
+        /// <param name="alchemy"></param>
         /// <param name="alibaba"></param>
         /// <param name="amazonBedrock"></param>
         /// <param name="amazonBedrockClaudeOnAws"></param>
@@ -1202,6 +1209,7 @@ namespace OpenRouter
             object? ai21,
             object? aionLabs,
             object? akashml,
+            object? alchemy,
             object? alibaba,
             object? amazonBedrock,
             object? amazonBedrockClaudeOnAws,
@@ -1371,6 +1379,7 @@ namespace OpenRouter
             this.Ai21 = ai21;
             this.AionLabs = aionLabs;
             this.Akashml = akashml;
+            this.Alchemy = alchemy;
             this.Alibaba = alibaba;
             this.AmazonBedrock = amazonBedrock;
             this.AmazonBedrockClaudeOnAws = amazonBedrockClaudeOnAws;

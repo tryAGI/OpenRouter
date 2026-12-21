@@ -40,6 +40,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ListBYOKKeysProvider Alchemy { get; } = new("alchemy");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ListBYOKKeysProvider Alibaba { get; } = new("alibaba");
 
         /// <summary>
@@ -733,6 +738,7 @@ namespace OpenRouter
                 "ai21" => Ai21,
                 "aion-labs" => AionLabs,
                 "akashml" => Akashml,
+                "alchemy" => Alchemy,
                 "alibaba" => Alibaba,
                 "amazon-bedrock" => AmazonBedrock,
                 "amazon-bedrock/claude-on-aws" => AmazonBedrockClaudeOnAws,
@@ -882,6 +888,7 @@ namespace OpenRouter
             "ai21" => true,
             "aion-labs" => true,
             "akashml" => true,
+            "alchemy" => true,
             "alibaba" => true,
             "amazon-bedrock" => true,
             "amazon-bedrock/claude-on-aws" => true,

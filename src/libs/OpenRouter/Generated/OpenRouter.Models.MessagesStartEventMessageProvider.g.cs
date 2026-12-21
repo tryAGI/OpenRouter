@@ -44,6 +44,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static MessagesStartEventMessageProvider Alchemy { get; } = new("Alchemy");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static MessagesStartEventMessageProvider Alibaba { get; } = new("Alibaba");
 
         /// <summary>
@@ -853,6 +858,7 @@ namespace OpenRouter
                 "AI21" => Ai21,
                 "AionLabs" => AionLabs,
                 "AkashML" => AkashML,
+                "Alchemy" => Alchemy,
                 "Alibaba" => Alibaba,
                 "Amazon Bedrock" => AmazonBedrock,
                 "Amazon Nova" => AmazonNova,
@@ -1026,6 +1032,7 @@ namespace OpenRouter
             "AI21" => true,
             "AionLabs" => true,
             "AkashML" => true,
+            "Alchemy" => true,
             "Alibaba" => true,
             "Amazon Bedrock" => true,
             "Amazon Nova" => true,

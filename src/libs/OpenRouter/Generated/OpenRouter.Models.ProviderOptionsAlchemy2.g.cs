@@ -6,7 +6,7 @@ namespace OpenRouter
     /// <summary>
     ///
     /// </summary>
-    public sealed partial class ImageConfigVariant3Item
+    public sealed partial class ProviderOptionsAlchemy2
     {
 
         /// <summary>
