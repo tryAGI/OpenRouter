@@ -27,10 +27,12 @@ namespace OpenRouter
             };
         partial void PrepareCreateJobArguments(
             global::System.Net.Http.HttpClient httpClient,
+            ref string? idempotencyKey,
             global::OpenRouter.ImageGenerationRequest request);
         partial void PrepareCreateJobRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
+            string? idempotencyKey,
             global::OpenRouter.ImageGenerationRequest request);
         partial void ProcessCreateJobResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -43,8 +45,11 @@ namespace OpenRouter
 
         /// <summary>
         /// Create an image generation job<br/>
-        /// Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours.
+        /// Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
         /// </summary>
+        /// <param name="idempotencyKey">
+        /// Optional idempotency key. When omitted, the SDK generates one for this request.
+        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -52,12 +57,14 @@ namespace OpenRouter
         public async global::System.Threading.Tasks.Task<global::OpenRouter.ImageGenerationJobResponse> CreateJobAsync(
 
             global::OpenRouter.ImageGenerationRequest request,
+            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await CreateJobAsResponseAsync(
 
                 request: request,
+                idempotencyKey: idempotencyKey,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -66,8 +73,11 @@ namespace OpenRouter
         }
         /// <summary>
         /// Create an image generation job<br/>
-        /// Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours.
+        /// Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
         /// </summary>
+        /// <param name="idempotencyKey">
+        /// Optional idempotency key. When omitted, the SDK generates one for this request.
+        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -75,6 +85,7 @@ namespace OpenRouter
         public async global::System.Threading.Tasks.Task<global::OpenRouter.AutoSDKHttpResponse<global::OpenRouter.ImageGenerationJobResponse>> CreateJobAsResponseAsync(
 
             global::OpenRouter.ImageGenerationRequest request,
+            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -84,6 +95,7 @@ namespace OpenRouter
                 client: HttpClient);
             PrepareCreateJobArguments(
                 httpClient: HttpClient,
+                idempotencyKey: ref idempotencyKey,
                 request: request);
 
 
@@ -141,6 +153,12 @@ namespace OpenRouter
                     __httpRequest.Headers.Add(__authorization.Name, __authorization.Value);
                 }
             }
+
+            var __idempotencyKey = global::System.String.IsNullOrWhiteSpace(idempotencyKey)
+                ? CreateIdempotencyKey()
+                : idempotencyKey;
+            __httpRequest.Headers.TryAddWithoutValidation("Idempotency-Key", __idempotencyKey);
+
                             var __httpRequestContentBody = request.ToJson(JsonSerializerContext);
                             var __httpRequestContent = new global::System.Net.Http.StringContent(
                                 content: __httpRequestContentBody,
@@ -158,6 +176,7 @@ namespace OpenRouter
                 PrepareCreateJobRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
+                    idempotencyKey: idempotencyKey,
                     request: request);
 
                 return __httpRequest;
@@ -522,6 +541,43 @@ namespace OpenRouter
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // Conflict - Resource conflict or concurrent modification
+                            if ((int)__response.StatusCode == 409)
+                            {
+                                string? __content_409 = null;
+                                global::System.Exception? __exception_409 = null;
+                                global::OpenRouter.ConflictResponse? __value_409 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::OpenRouter.ConflictResponse.FromJson(__content_409, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::OpenRouter.ConflictResponse.FromJson(__content_409, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_409 = __ex;
+                                }
+
+
+                                throw global::OpenRouter.ApiException<global::OpenRouter.ConflictResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_409 is { Length: > 0 } ? __content_409 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_409,
+                                    responseBody: __content_409,
+                                    responseObject: __value_409,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Payload Too Large - Request payload exceeds size limits
                             if ((int)__response.StatusCode == 413)
                             {
@@ -554,6 +610,43 @@ namespace OpenRouter
                                     innerException: __exception_413,
                                     responseBody: __content_413,
                                     responseObject: __value_413,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Unprocessable Entity - Semantic validation failure
+                            if ((int)__response.StatusCode == 422)
+                            {
+                                string? __content_422 = null;
+                                global::System.Exception? __exception_422 = null;
+                                global::OpenRouter.UnprocessableEntityResponse? __value_422 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::OpenRouter.UnprocessableEntityResponse.FromJson(__content_422, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::OpenRouter.UnprocessableEntityResponse.FromJson(__content_422, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_422 = __ex;
+                                }
+
+
+                                throw global::OpenRouter.ApiException<global::OpenRouter.UnprocessableEntityResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_422,
+                                    responseBody: __content_422,
+                                    responseObject: __value_422,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -665,6 +758,43 @@ namespace OpenRouter
                                     innerException: __exception_502,
                                     responseBody: __content_502,
                                     responseObject: __value_502,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Service Unavailable - Service temporarily unavailable
+                            if ((int)__response.StatusCode == 503)
+                            {
+                                string? __content_503 = null;
+                                global::System.Exception? __exception_503 = null;
+                                global::OpenRouter.ServiceUnavailableResponse? __value_503 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::OpenRouter.ServiceUnavailableResponse.FromJson(__content_503, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::OpenRouter.ServiceUnavailableResponse.FromJson(__content_503, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_503 = __ex;
+                                }
+
+
+                                throw global::OpenRouter.ApiException<global::OpenRouter.ServiceUnavailableResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_503,
+                                    responseBody: __content_503,
+                                    responseObject: __value_503,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -842,8 +972,11 @@ namespace OpenRouter
         }
         /// <summary>
         /// Create an image generation job<br/>
-        /// Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours.
+        /// Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
         /// </summary>
+        /// <param name="idempotencyKey">
+        /// Optional idempotency key. When omitted, the SDK generates one for this request.
+        /// </param>
         /// <param name="aspectRatio">
         /// Normalized aspect ratio of the generated image. Providers clamp to their supported subset.<br/>
         /// Example: 16:9
@@ -933,6 +1066,7 @@ namespace OpenRouter
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<global::OpenRouter.ImageGenerationJobResponse> CreateJobAsync(
             string model,
+            string? idempotencyKey = default,
             global::OpenRouter.ImageGenerationRequestAspectRatio? aspectRatio = default,
             global::OpenRouter.ImageGenerationRequestBackground? background = default,
             int? frameCount = default,
@@ -984,6 +1118,7 @@ namespace OpenRouter
             };
 
             return await CreateJobAsync(
+                idempotencyKey: idempotencyKey,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken).ConfigureAwait(false);

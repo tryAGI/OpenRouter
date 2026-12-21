@@ -23,6 +23,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("signature")]
+        public string? Signature { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.MessagesContentBlockStartEventContentBlockTypeJsonConverter))]
         public global::OpenRouter.MessagesContentBlockStartEventContentBlockType Type { get; set; }
@@ -38,6 +44,7 @@ namespace OpenRouter
         /// </summary>
         /// <param name="content"></param>
         /// <param name="encryptedContent"></param>
+        /// <param name="signature"></param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -45,10 +52,12 @@ namespace OpenRouter
         public MessagesContentBlockStartEventContentBlock(
             string? content,
             string? encryptedContent,
+            string? signature,
             global::OpenRouter.MessagesContentBlockStartEventContentBlockType type)
         {
             this.Content = content;
             this.EncryptedContent = encryptedContent;
+            this.Signature = signature;
             this.Type = type;
         }
 

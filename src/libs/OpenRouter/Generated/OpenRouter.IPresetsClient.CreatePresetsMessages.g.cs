@@ -68,6 +68,10 @@ namespace OpenRouter
         /// Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching — OpenRouter converts them to the provider's native format.<br/>
         /// Example: {"type":"ephemeral"}
         /// </param>
+        /// <param name="compaction">
+        /// Return a signed summary of the conversation for replay in a later request.<br/>
+        /// Example: {"type":"summarize"}
+        /// </param>
         /// <param name="contextManagement"></param>
         /// <param name="deferredTools">
         /// Opt-in versioned router-level deferred-tool protocol. Replay assistant reasoning unchanged on continuation. The portable profile needs the catalog unchanged across a continuation; the universal profile accepts a changed catalog and, with `announce_catalog_changes`, tells the model about it.<br/>
@@ -130,6 +134,7 @@ namespace OpenRouter
             string model,
             global::System.Guid? workspaceId = default,
             global::OpenRouter.AnthropicCacheControlDirective? cacheControl = default,
+            global::OpenRouter.AnthropicOnDemandCompaction? compaction = default,
             global::OpenRouter.MessagesRequestContextManagement? contextManagement = default,
             global::OpenRouter.DeferredToolsControl? deferredTools = default,
             global::System.Collections.Generic.IList<global::OpenRouter.MessagesFallbackParam>? fallbacks = default,

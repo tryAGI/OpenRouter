@@ -11,6 +11,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("estimated_tokens")]
+        public int? EstimatedTokens { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("thinking")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Thinking { get; set; }
@@ -32,14 +38,17 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="MessagesContentBlockDeltaEventDeltaVariant3" /> class.
         /// </summary>
         /// <param name="thinking"></param>
+        /// <param name="estimatedTokens"></param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public MessagesContentBlockDeltaEventDeltaVariant3(
             string thinking,
+            int? estimatedTokens,
             global::OpenRouter.MessagesContentBlockDeltaEventDeltaVariant3Type type)
         {
+            this.EstimatedTokens = estimatedTokens;
             this.Thinking = thinking ?? throw new global::System.ArgumentNullException(nameof(thinking));
             this.Type = type;
         }

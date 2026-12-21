@@ -20,6 +20,14 @@ namespace OpenRouter
         public global::OpenRouter.AnthropicCacheControlDirective? CacheControl { get; set; }
 
         /// <summary>
+        /// Return a signed summary of the conversation for replay in a later request.<br/>
+        /// Example: {"type":"summarize"}
+        /// </summary>
+        /// <example>{"type":"summarize"}</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("compaction")]
+        public global::OpenRouter.AnthropicOnDemandCompaction? Compaction { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("context_management")]
@@ -228,6 +236,10 @@ namespace OpenRouter
         /// Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching — OpenRouter converts them to the provider's native format.<br/>
         /// Example: {"type":"ephemeral"}
         /// </param>
+        /// <param name="compaction">
+        /// Return a signed summary of the conversation for replay in a later request.<br/>
+        /// Example: {"type":"summarize"}
+        /// </param>
         /// <param name="contextManagement"></param>
         /// <param name="deferredTools">
         /// Opt-in versioned router-level deferred-tool protocol. Replay assistant reasoning unchanged on continuation. The portable profile needs the catalog unchanged across a continuation; the universal profile accepts a changed catalog and, with `announce_catalog_changes`, tells the model about it.<br/>
@@ -287,6 +299,7 @@ namespace OpenRouter
         public MessagesRequest(
             string model,
             global::OpenRouter.AnthropicCacheControlDirective? cacheControl,
+            global::OpenRouter.AnthropicOnDemandCompaction? compaction,
             global::OpenRouter.MessagesRequestContextManagement? contextManagement,
             global::OpenRouter.DeferredToolsControl? deferredTools,
             global::System.Collections.Generic.IList<global::OpenRouter.MessagesFallbackParam>? fallbacks,
@@ -316,6 +329,7 @@ namespace OpenRouter
             string? user)
         {
             this.CacheControl = cacheControl;
+            this.Compaction = compaction;
             this.ContextManagement = contextManagement;
             this.DeferredTools = deferredTools;
             this.Fallbacks = fallbacks;
