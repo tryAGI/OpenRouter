@@ -545,7 +545,7 @@ namespace OpenRouter
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Too Many Requests - Rate limit exceeded
+                            // Too Many Requests - Rate limit exceeded. Each client IP can make 64 requests per minute to this endpoint and `DELETE /keys/{hash}` combined, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429. This endpoint also counts against a per-account daily limit on key creations, updates and deletions, which defaults to 10,000 and can be higher for your account. That 429 includes the `X-RateLimit-*` headers but not `Retry-After`; wait until `X-RateLimit-Reset`.
                             if ((int)__response.StatusCode == 429)
                             {
                                 string? __content_429 = null;

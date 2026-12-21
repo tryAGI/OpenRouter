@@ -34,6 +34,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static AnthropicThinkingDisplay Titles { get; } = new("titles");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static AnthropicThinkingDisplay Updates { get; } = new("updates");
         /// <summary>
         ///
@@ -46,6 +51,7 @@ namespace OpenRouter
             {
                 "omitted" => Omitted,
                 "summarized" => Summarized,
+                "titles" => Titles,
                 "updates" => Updates,
                 _ => new AnthropicThinkingDisplay(value),
             };
@@ -58,6 +64,7 @@ namespace OpenRouter
         {
             "omitted" => true,
             "summarized" => true,
+            "titles" => true,
             "updates" => true,
             _ => false,
         };
