@@ -23,6 +23,11 @@ namespace OpenRouter.JsonConverters
 
                     break;
                 }
+                case global::System.Text.Json.JsonTokenType.Number:
+                {
+                    var numValue = reader.GetInt32();
+                    return (global::OpenRouter.PromptCacheOptionsMode)numValue;
+                }
                 case global::System.Text.Json.JsonTokenType.Null:
                 {
                     return default(global::OpenRouter.PromptCacheOptionsMode?);

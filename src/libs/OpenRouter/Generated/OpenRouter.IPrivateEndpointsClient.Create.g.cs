@@ -72,7 +72,7 @@ namespace OpenRouter
         /// Example: openai/gpt-4o-2024-08-06
         /// </param>
         /// <param name="pricing">
-        /// Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.<br/>
+        /// Negotiated per-token rates reported for requests routed to this endpoint.<br/>
         /// Example: {"cache_read":"0.00000025","cache_write":"0.000003125","completion":"0.00001","prompt":"0.0000025"}
         /// </param>
         /// <param name="providerSlug">

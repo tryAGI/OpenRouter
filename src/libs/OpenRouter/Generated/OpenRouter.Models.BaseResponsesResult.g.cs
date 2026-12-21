@@ -143,12 +143,12 @@ namespace OpenRouter
         public string? PromptCacheKey { get; set; }
 
         /// <summary>
-        /// The request's `prompt_cache_options` when it set `mode: "explicit"`. Null when the request omitted `prompt_cache_options` or used implicit mode.<br/>
+        /// Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.<br/>
         /// Example: {"mode":"explicit","ttl":"30m"}
         /// </summary>
         /// <example>{"mode":"explicit","ttl":"30m"}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("prompt_cache_options")]
-        public global::OpenRouter.PromptCacheOptionsEcho? PromptCacheOptions { get; set; }
+        public global::OpenRouter.PromptCacheOptions? PromptCacheOptions { get; set; }
 
         /// <summary>
         /// Example: {"effort":"medium","summary":"auto"}
@@ -298,7 +298,7 @@ namespace OpenRouter
         /// </param>
         /// <param name="promptCacheKey"></param>
         /// <param name="promptCacheOptions">
-        /// The request's `prompt_cache_options` when it set `mode: "explicit"`. Null when the request omitted `prompt_cache_options` or used implicit mode.<br/>
+        /// Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.<br/>
         /// Example: {"mode":"explicit","ttl":"30m"}
         /// </param>
         /// <param name="reasoning">
@@ -350,7 +350,7 @@ namespace OpenRouter
             string? previousResponseId,
             global::OpenRouter.StoredPromptTemplate? prompt,
             string? promptCacheKey,
-            global::OpenRouter.PromptCacheOptionsEcho? promptCacheOptions,
+            global::OpenRouter.PromptCacheOptions? promptCacheOptions,
             global::OpenRouter.BaseReasoningConfig? reasoning,
             string? safetyIdentifier,
             global::OpenRouter.ServiceTier? serviceTier,

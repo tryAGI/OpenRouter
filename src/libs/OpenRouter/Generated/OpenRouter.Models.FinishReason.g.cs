@@ -29,6 +29,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static FinishReason Error { get; } = new("error");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static FinishReason FunctionCall { get; } = new("function_call");
 
         /// <summary>
@@ -55,6 +60,7 @@ namespace OpenRouter
             return value switch
             {
                 "content_filter" => ContentFilter,
+                "error" => Error,
                 "function_call" => FunctionCall,
                 "length" => Length,
                 "stop" => Stop,
@@ -69,6 +75,7 @@ namespace OpenRouter
         public bool IsKnown => Value switch
         {
             "content_filter" => true,
+            "error" => true,
             "function_call" => true,
             "length" => true,
             "stop" => true,

@@ -93,14 +93,6 @@ namespace OpenRouter
         public global::OpenRouter.AllOf<global::OpenRouter.OpenAIResponsesUsage, global::OpenRouter.UsageVariant12>? Usage { get; set; }
 
         /// <summary>
-        /// Notices about how OpenRouter served the request, e.g. a 12h prompt cache setting that was not applied because the provider does not support 12h. Absent when there are none.<br/>
-        /// Example: [The request asked for a 12h prompt cache, but Amazon Bedrock does not support that TTL; the 12h setting was not applied.]
-        /// </summary>
-        /// <example>[The request asked for a 12h prompt cache, but Amazon Bedrock does not support that TTL; the 12h setting was not applied.]</example>
-        [global::System.Text.Json.Serialization.JsonPropertyName("warnings")]
-        public global::System.Collections.Generic.IList<string>? Warnings { get; set; }
-
-        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -146,10 +138,6 @@ namespace OpenRouter
         /// Token usage information for the response<br/>
         /// Example: {"cost":0.0012,"cost_details":{"upstream_inference_cost":null,"upstream_inference_input_cost":0.0008,"upstream_inference_output_cost":0.0004},"input_tokens":10,"input_tokens_details":{"cached_tokens":0},"output_tokens":25,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":35}
         /// </param>
-        /// <param name="warnings">
-        /// Notices about how OpenRouter served the request, e.g. a 12h prompt cache setting that was not applied because the provider does not support 12h. Absent when there are none.<br/>
-        /// Example: [The request asked for a 12h prompt cache, but Amazon Bedrock does not support that TTL; the 12h setting was not applied.]
-        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -164,8 +152,7 @@ namespace OpenRouter
             global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.AnthropicSafeguardResult, global::OpenRouter.ArmorSafeguardResult>>? safeguardResults,
             string? serviceTier,
             global::OpenRouter.TextExtendedConfig? text,
-            global::OpenRouter.AllOf<global::OpenRouter.OpenAIResponsesUsage, global::OpenRouter.UsageVariant12>? usage,
-            global::System.Collections.Generic.IList<string>? warnings)
+            global::OpenRouter.AllOf<global::OpenRouter.OpenAIResponsesUsage, global::OpenRouter.UsageVariant12>? usage)
         {
             this.AccessPrograms = accessPrograms;
             this.Alignment = alignment;
@@ -178,7 +165,6 @@ namespace OpenRouter
             this.ServiceTier = serviceTier;
             this.Text = text;
             this.Usage = usage;
-            this.Warnings = warnings;
         }
 
         /// <summary>

@@ -21,12 +21,6 @@ namespace OpenRouter
         public int? CacheWriteTokens { get; set; }
 
         /// <summary>
-        /// Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("cache_write_tokens_details")]
-        public global::OpenRouter.ImageGenerationUsagePromptTokensDetailsCacheWriteTokensDetails? CacheWriteTokensDetails { get; set; }
-
-        /// <summary>
         /// Tokens cached by the endpoint.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cached_tokens")]
@@ -59,9 +53,6 @@ namespace OpenRouter
         /// <param name="cacheWriteTokens">
         /// Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
         /// </param>
-        /// <param name="cacheWriteTokensDetails">
-        /// Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
-        /// </param>
         /// <param name="cachedTokens">
         /// Tokens cached by the endpoint.
         /// </param>
@@ -77,14 +68,12 @@ namespace OpenRouter
         public ImageGenerationUsagePromptTokensDetails(
             int? audioTokens,
             int? cacheWriteTokens,
-            global::OpenRouter.ImageGenerationUsagePromptTokensDetailsCacheWriteTokensDetails? cacheWriteTokensDetails,
             int? cachedTokens,
             int? fileTokens,
             int? videoTokens)
         {
             this.AudioTokens = audioTokens;
             this.CacheWriteTokens = cacheWriteTokens;
-            this.CacheWriteTokensDetails = cacheWriteTokensDetails;
             this.CachedTokens = cachedTokens;
             this.FileTokens = fileTokens;
             this.VideoTokens = videoTokens;
