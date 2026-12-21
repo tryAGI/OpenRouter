@@ -6422,7 +6422,7 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<string, double?, global::System.Collections.Generic.IList<object>>? Type1596 { get; set; }
+        public global::OpenRouter.AnyOf<string, double?, bool?, global::System.Collections.Generic.IList<object>>? Type1596 { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -14447,7 +14447,7 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public global::OpenRouter.AnyOf<string, double?, global::System.Collections.Generic.List<object>>? ListType129 { get; set; }
+        public global::OpenRouter.AnyOf<string, double?, bool?, global::System.Collections.Generic.List<object>>? ListType129 { get; set; }
         /// <summary>
         ///
         /// </summary>
