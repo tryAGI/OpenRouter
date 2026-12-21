@@ -485,43 +485,6 @@ namespace OpenRouter
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429.
-                            if ((int)__response.StatusCode == 429)
-                            {
-                                string? __content_429 = null;
-                                global::System.Exception? __exception_429 = null;
-                                global::OpenRouter.TooManyRequestsResponse? __value_429 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::OpenRouter.TooManyRequestsResponse.FromJson(__content_429, JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::OpenRouter.TooManyRequestsResponse.FromJson(__content_429, JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_429 = __ex;
-                                }
-
-
-                                throw global::OpenRouter.ApiException<global::OpenRouter.TooManyRequestsResponse>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_429 is { Length: > 0 } ? __content_429 : __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_429,
-                                    responseBody: __content_429,
-                                    responseObject: __value_429,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
                             // Internal Server Error - Unexpected server error
                             if ((int)__response.StatusCode == 500)
                             {

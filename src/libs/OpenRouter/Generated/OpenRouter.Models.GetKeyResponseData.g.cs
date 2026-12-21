@@ -55,7 +55,7 @@ namespace OpenRouter
         public required string CreatedAt { get; set; }
 
         /// <summary>
-        /// The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.<br/>
+        /// The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
         /// </summary>
         /// <example>user_2dHFtVWx2n56w6HkM0000000000</example>
@@ -291,7 +291,7 @@ namespace OpenRouter
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
         /// </param>
         /// <param name="creatorUserId">
-        /// The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.<br/>
+        /// The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
         /// </param>
         /// <param name="expiresAt">
