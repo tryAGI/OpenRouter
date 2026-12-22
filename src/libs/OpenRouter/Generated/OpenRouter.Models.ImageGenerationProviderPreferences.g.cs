@@ -60,7 +60,7 @@ namespace OpenRouter
         public global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<global::OpenRouter.ProviderName?, string>>? Order { get; set; }
 
         /// <summary>
-        /// The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.<br/>
+        /// The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.<br/>
         /// Example: price
         /// </summary>
         /// <example>price</example>
@@ -110,7 +110,7 @@ namespace OpenRouter
         /// Example: [openai, anthropic]
         /// </param>
         /// <param name="sort">
-        /// The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.<br/>
+        /// The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.<br/>
         /// Example: price
         /// </param>
         /// <param name="zdr">

@@ -105,7 +105,7 @@ namespace OpenRouter
         public bool? RequireParameters { get; set; }
 
         /// <summary>
-        /// The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.<br/>
+        /// The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.<br/>
         /// Example: price
         /// </summary>
         /// <example>price</example>
@@ -187,7 +187,7 @@ namespace OpenRouter
         /// Whether to filter providers to only those that support the parameters you've provided. If this setting is omitted or set to false, then providers will receive only the parameters they support, and ignore the rest.
         /// </param>
         /// <param name="sort">
-        /// The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.<br/>
+        /// The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.<br/>
         /// Example: price
         /// </param>
         /// <param name="tee">

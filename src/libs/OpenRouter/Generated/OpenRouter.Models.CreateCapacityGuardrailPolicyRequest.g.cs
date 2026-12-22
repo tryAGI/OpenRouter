@@ -22,7 +22,7 @@ namespace OpenRouter
         /// <example>{"bucket_by":["member","model"],"limits":[{"limit":100000,"models":"all","unit":"tokens"}]}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("config")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::OpenRouter.GuardrailCapacityPolicyConfig Config { get; set; }
+        public required global::OpenRouter.GuardrailCapacityPolicyAuthoringConfig Config { get; set; }
 
         /// <summary>
         /// Make this the workspace default for its policy type. Defaults to `false`.
@@ -132,7 +132,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public CreateCapacityGuardrailPolicyRequest(
-            global::OpenRouter.GuardrailCapacityPolicyConfig config,
+            global::OpenRouter.GuardrailCapacityPolicyAuthoringConfig config,
             string name,
             global::System.Guid workspaceId,
             global::System.Collections.Generic.IList<string>? apiKeyHashes,
