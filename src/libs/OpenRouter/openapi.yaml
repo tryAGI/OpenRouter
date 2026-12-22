@@ -12,7 +12,6 @@
       "AppDisplayName": {
         "name": "X-OpenRouter-Title",
         "in": "header",
-        "x-speakeasy-name-override": "appTitle",
         "schema": {
           "type": "string"
         },
@@ -21,7 +20,6 @@
       "AppCategories": {
         "name": "X-OpenRouter-Categories",
         "in": "header",
-        "x-speakeasy-name-override": "appCategories",
         "schema": {
           "type": "string"
         },
@@ -7419,8 +7417,7 @@
             "type": "integer"
           },
           "error": {
-            "$ref": "#/components/schemas/ResponsesErrorField",
-            "nullable": true
+            "$ref": "#/components/schemas/ResponsesErrorField"
           },
           "frequency_penalty": {
             "format": "double",
@@ -7433,26 +7430,22 @@
             "type": "string"
           },
           "incomplete_details": {
-            "$ref": "#/components/schemas/IncompleteDetails",
-            "nullable": true
+            "$ref": "#/components/schemas/IncompleteDetails"
           },
           "instructions": {
-            "$ref": "#/components/schemas/BaseInputs",
-            "nullable": true
+            "$ref": "#/components/schemas/BaseInputs"
           },
           "max_output_tokens": {
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "max_tool_calls": {
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "metadata": {
             "$ref": "#/components/schemas/RequestMetadata"
@@ -7590,8 +7583,7 @@
             "$ref": "#/components/schemas/PromptCacheOptionsEcho"
           },
           "reasoning": {
-            "$ref": "#/components/schemas/BaseReasoningConfig",
-            "nullable": true
+            "$ref": "#/components/schemas/BaseReasoningConfig"
           },
           "safety_identifier": {
             "type": [
@@ -7616,8 +7608,7 @@
             ]
           },
           "text": {
-            "$ref": "#/components/schemas/TextConfig",
-            "nullable": true
+            "$ref": "#/components/schemas/TextConfig"
           },
           "tool_choice": {
             "$ref": "#/components/schemas/OpenAIResponsesToolChoice"
@@ -7747,8 +7738,7 @@
             "type": "array"
           },
           "top_logprobs": {
-            "type": "integer",
-            "nullable": true
+            "type": "integer"
           },
           "top_p": {
             "format": "double",
@@ -7758,8 +7748,7 @@
             ]
           },
           "truncation": {
-            "$ref": "#/components/schemas/Truncation",
-            "nullable": true
+            "$ref": "#/components/schemas/Truncation"
           },
           "usage": {
             "$ref": "#/components/schemas/OpenAIResponsesUsage"
@@ -11942,7 +11931,7 @@
             "type": "string"
           },
           "policy_type": {
-            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.",
+            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
             "enum": [
               "budget",
               "model_availability",
@@ -16751,7 +16740,7 @@
             "type": "string"
           },
           "workspace_id": {
-            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
             "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
             "format": "uuid",
             "type": "string"
@@ -16760,8 +16749,7 @@
         "required": [
           "name",
           "policy_type",
-          "config",
-          "workspace_id"
+          "config"
         ],
         "type": "object"
       },
@@ -21415,32 +21403,28 @@
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "presence_penalty": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "repetition_penalty": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "temperature": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "top_k": {
             "type": [
@@ -21453,8 +21437,7 @@
             "type": [
               "number",
               "null"
-            ],
-            "nullable": true
+            ]
           }
         },
         "type": [
@@ -27386,30 +27369,7 @@
             "type": "integer"
           },
           "models": {
-            "anyOf": [
-              {
-                "description": "Apply this limit to every model.",
-                "enum": [
-                  "all"
-                ],
-                "type": "string"
-              },
-              {
-                "description": "Exact model slugs covered by this limit (wildcards are not supported).",
-                "example": [
-                  "openai/gpt-4o"
-                ],
-                "items": {
-                  "maxLength": 255,
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "minItems": 1,
-                "type": "array"
-              }
-            ],
-            "description": "Either `\"all\"` to cover every model or a non-empty list of exact model slugs.",
-            "example": "all"
+            "$ref": "#/components/schemas/GuardrailCapacityLimitModels"
           },
           "unit": {
             "description": "Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).",
@@ -27439,30 +27399,7 @@
             "type": "integer"
           },
           "models": {
-            "anyOf": [
-              {
-                "description": "Apply this limit to every model.",
-                "enum": [
-                  "all"
-                ],
-                "type": "string"
-              },
-              {
-                "description": "Exact model slugs covered by this limit (wildcards are not supported).",
-                "example": [
-                  "openai/gpt-4o"
-                ],
-                "items": {
-                  "maxLength": 255,
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "minItems": 1,
-                "type": "array"
-              }
-            ],
-            "description": "Either `\"all\"` to cover every model or a non-empty list of exact model slugs.",
-            "example": "all"
+            "$ref": "#/components/schemas/GuardrailCapacityLimitModels"
           },
           "unit": {
             "description": "Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).",
@@ -27481,6 +27418,33 @@
           "models"
         ],
         "type": "object"
+      },
+      "GuardrailCapacityLimitModels": {
+        "anyOf": [
+          {
+            "description": "Apply this limit to every model.",
+            "enum": [
+              "all"
+            ],
+            "type": "string",
+            "x-speakeasy-name-override": "ModelsEnum"
+          },
+          {
+            "description": "Exact model slugs covered by this limit (wildcards are not supported).",
+            "example": [
+              "openai/gpt-4o"
+            ],
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        ],
+        "description": "Either `\"all\"` to cover every model or a non-empty list of exact model slugs.",
+        "example": "all"
       },
       "GuardrailCapacityPolicyAuthoringConfig": {
         "additionalProperties": false,
@@ -58717,7 +58681,9 @@
             "enum": [
               "mp3",
               "pcm",
-              "wav"
+              "wav",
+              "opus",
+              "flac"
             ],
             "example": "pcm",
             "type": "string",
@@ -61833,8 +61799,7 @@
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           },
           "is_moderated": {
             "description": "Whether the top provider moderates content",
@@ -61847,8 +61812,7 @@
             "type": [
               "integer",
               "null"
-            ],
-            "nullable": true
+            ]
           }
         },
         "required": [
@@ -63272,7 +63236,7 @@
             "type": "array"
           },
           "workspace_id": {
-            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
             "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
             "format": "uuid",
             "type": "string"
@@ -63280,8 +63244,7 @@
         },
         "required": [
           "name",
-          "config",
-          "workspace_id"
+          "config"
         ],
         "type": "object"
       },
@@ -74323,7 +74286,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -77291,7 +77255,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           }
         ],
@@ -77748,7 +77713,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           }
         ],
@@ -78932,7 +78898,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -79327,7 +79294,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -79476,9 +79444,9 @@
         },
         "summary": "List registered external users",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "list",
         "x-speakeasy-pagination": {
           "inputs": [
@@ -79617,9 +79585,9 @@
         },
         "summary": "Register an external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "create",
         "parameters": []
       },
@@ -79726,9 +79694,9 @@
         },
         "summary": "Deactivate a registered external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "delete"
       },
       "get": {
@@ -79852,9 +79820,9 @@
         },
         "summary": "Get a registered external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "get"
       },
       "patch": {
@@ -79975,9 +79943,9 @@
         },
         "summary": "Update a registered external user",
         "tags": [
-          "External Users",
-          "End Users"
+          "External Users"
         ],
+        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "update"
       },
       "parameters": [
@@ -82080,7 +82048,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -82862,7 +82831,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -83315,7 +83285,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -83757,7 +83728,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -83947,7 +83919,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -84132,7 +84105,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -84720,12 +84694,12 @@
             }
           },
           {
-            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.",
+            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
             "in": "query",
             "name": "policy_type",
             "required": true,
             "schema": {
-              "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.",
+              "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
               "enum": [
                 "budget",
                 "model_availability",
@@ -85019,12 +84993,12 @@
             }
           },
           {
-            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.",
+            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
             "in": "query",
             "name": "policy_type",
             "required": true,
             "schema": {
-              "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.",
+              "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
               "enum": [
                 "budget",
                 "model_availability",
@@ -86001,7 +85975,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -86724,7 +86699,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -86741,12 +86717,12 @@
             }
           },
           {
-            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
             "in": "query",
             "name": "workspace_id",
-            "required": true,
+            "required": false,
             "schema": {
-              "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+              "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
               "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
               "format": "uuid",
               "type": "string"
@@ -87027,12 +87003,12 @@
             }
           },
           {
-            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
             "in": "query",
             "name": "workspace_id",
-            "required": true,
+            "required": false,
             "schema": {
-              "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+              "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
               "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
               "format": "uuid",
               "type": "string"
@@ -87170,12 +87146,12 @@
             }
           },
           {
-            "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+            "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
             "in": "query",
             "name": "workspace_id",
-            "required": true,
+            "required": false,
             "schema": {
-              "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.",
+              "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.",
               "example": "0df9e665-d932-5740-b2c7-b52af166bc11",
               "format": "uuid",
               "type": "string"
@@ -87447,7 +87423,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -88170,7 +88147,8 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           },
           {
@@ -90417,7 +90395,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -93010,7 +92989,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -93237,17 +93217,19 @@
             }
           },
           {
-            "description": "When set to \"true\", return only models with zero data retention endpoints.",
+            "description": "Filter to models with zero data retention endpoints. \"true\" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; \"strict\" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.",
             "in": "query",
             "name": "zdr",
             "required": false,
             "schema": {
-              "description": "When set to \"true\", return only models with zero data retention endpoints.",
+              "description": "Filter to models with zero data retention endpoints. \"true\" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; \"strict\" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.",
               "enum": [
-                "true"
+                "true",
+                "strict"
               ],
               "example": "true",
-              "type": "string"
+              "type": "string",
+              "x-speakeasy-unknown-values": "allow"
             }
           },
           {
@@ -94453,7 +94435,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -94917,7 +94900,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -95668,7 +95652,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -96158,7 +96143,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -97506,7 +97492,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -101455,7 +101442,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -103557,7 +103545,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -104199,7 +104188,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -105269,7 +105259,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -105986,7 +105977,8 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           }
         ],
@@ -106342,7 +106334,8 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           }
         ],
@@ -107734,7 +107727,8 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer"
+              "type": "integer",
+              "nullable": false
             }
           }
         ],
@@ -109493,7 +109487,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -110208,7 +110203,8 @@
               "type": [
                 "integer",
                 "null"
-              ]
+              ],
+              "nullable": false
             }
           },
           {
@@ -111400,11 +111396,8 @@
     },
     {
       "name": "beta.responses",
-      "description": "Deprecated alias of responses. Use responses instead; scheduled for removal (sunset date TBD)."
-    },
-    {
-      "name": "End Users",
-      "description": "Deprecated alias of externalUsers. Use externalUsers instead; scheduled for removal (sunset date TBD)."
+      "deprecated": true,
+      "description": "Deprecated alias for responses endpoints. Use responses instead. Scheduled for removal (sunset date TBD)."
     }
   ],
   "x-retry-strategy": {

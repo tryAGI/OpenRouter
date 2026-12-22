@@ -23,9 +23,9 @@ namespace OpenRouter
         /// </summary>
         /// <example>all</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("models")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.AnyOfJsonConverter<global::OpenRouter.GuardrailCapacityAuthoringLimitModels?, global::System.Collections.Generic.IList<string>>))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.GuardrailCapacityLimitModelsJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::OpenRouter.AnyOf<global::OpenRouter.GuardrailCapacityAuthoringLimitModels?, global::System.Collections.Generic.IList<string>> Models { get; set; }
+        public required global::OpenRouter.GuardrailCapacityLimitModels Models { get; set; }
 
         /// <summary>
         /// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).<br/>
@@ -63,7 +63,7 @@ namespace OpenRouter
 #endif
         public GuardrailCapacityAuthoringLimit(
             int limit,
-            global::OpenRouter.AnyOf<global::OpenRouter.GuardrailCapacityAuthoringLimitModels?, global::System.Collections.Generic.IList<string>> models,
+            global::OpenRouter.GuardrailCapacityLimitModels models,
             global::OpenRouter.GuardrailCapacityAuthoringLimitUnit unit)
         {
             this.Limit = limit;
