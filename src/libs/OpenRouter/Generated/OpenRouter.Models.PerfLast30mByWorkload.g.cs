@@ -41,6 +41,12 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("realtime")]
+        public global::OpenRouter.Realtime? Realtime { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("rerank")]
         public global::OpenRouter.Rerank? Rerank { get; set; }
 
@@ -88,6 +94,7 @@ namespace OpenRouter
         /// <param name="embeddings"></param>
         /// <param name="extractions"></param>
         /// <param name="imageGeneration"></param>
+        /// <param name="realtime"></param>
         /// <param name="rerank"></param>
         /// <param name="stt"></param>
         /// <param name="textGeneration"></param>
@@ -103,6 +110,7 @@ namespace OpenRouter
             global::OpenRouter.Embeddings? embeddings,
             global::OpenRouter.Extractions? extractions,
             global::OpenRouter.ImageGeneration? imageGeneration,
+            global::OpenRouter.Realtime? realtime,
             global::OpenRouter.Rerank? rerank,
             global::OpenRouter.Stt? stt,
             global::OpenRouter.TextGeneration? textGeneration,
@@ -115,6 +123,7 @@ namespace OpenRouter
             this.Embeddings = embeddings;
             this.Extractions = extractions;
             this.ImageGeneration = imageGeneration;
+            this.Realtime = realtime;
             this.Rerank = rerank;
             this.Stt = stt;
             this.TextGeneration = textGeneration;

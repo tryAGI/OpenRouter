@@ -697,7 +697,7 @@ namespace OpenRouter
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<global::OpenRouter.CapacityGuardrailPolicyResponse> CreateCapacityPolicyAsync(
-            global::OpenRouter.GuardrailCapacityPolicyConfig config,
+            global::OpenRouter.GuardrailCapacityPolicyAuthoringConfig config,
             string name,
             global::System.Guid workspaceId,
             global::System.Collections.Generic.IList<string>? apiKeyHashes = default,

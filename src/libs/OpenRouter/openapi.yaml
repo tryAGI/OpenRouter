@@ -16691,7 +16691,7 @@
             "type": "array"
           },
           "config": {
-            "$ref": "#/components/schemas/GuardrailCapacityPolicyConfig"
+            "$ref": "#/components/schemas/GuardrailCapacityPolicyAuthoringConfig"
           },
           "is_workspace_default": {
             "description": "Make this the workspace default for its policy type. Defaults to `false`.",
@@ -18670,7 +18670,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },
@@ -22124,7 +22124,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },
@@ -23657,7 +23657,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },
@@ -27374,7 +27374,7 @@
         },
         "type": "object"
       },
-      "GuardrailCapacityLimit": {
+      "GuardrailCapacityAuthoringLimit": {
         "additionalProperties": false,
         "properties": {
           "limit": {
@@ -27425,6 +27425,110 @@
           "unit",
           "limit",
           "models"
+        ],
+        "type": "object"
+      },
+      "GuardrailCapacityLimit": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Bucket capacity and per-minute refill rate.",
+            "example": 100000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "models": {
+            "anyOf": [
+              {
+                "description": "Apply this limit to every model.",
+                "enum": [
+                  "all"
+                ],
+                "type": "string"
+              },
+              {
+                "description": "Exact model slugs covered by this limit (wildcards are not supported).",
+                "example": [
+                  "openai/gpt-4o"
+                ],
+                "items": {
+                  "maxLength": 255,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              }
+            ],
+            "description": "Either `\"all\"` to cover every model or a non-empty list of exact model slugs.",
+            "example": "all"
+          },
+          "unit": {
+            "description": "Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).",
+            "enum": [
+              "tokens",
+              "requests"
+            ],
+            "example": "tokens",
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          }
+        },
+        "required": [
+          "unit",
+          "limit",
+          "models"
+        ],
+        "type": "object"
+      },
+      "GuardrailCapacityPolicyAuthoringConfig": {
+        "additionalProperties": false,
+        "example": {
+          "bucket_by": [
+            "member",
+            "model"
+          ],
+          "limits": [
+            {
+              "limit": 100000,
+              "models": "all",
+              "unit": "tokens"
+            }
+          ]
+        },
+        "properties": {
+          "bucket_by": {
+            "description": "Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.",
+            "example": [
+              "member",
+              "model"
+            ],
+            "items": {
+              "enum": [
+                "workspace",
+                "member",
+                "api_key",
+                "model"
+              ],
+              "type": "string",
+              "x-speakeasy-unknown-values": "allow"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "limits": {
+            "description": "One or more per-minute token or request limits (up to 200 entries and 200 listed models total).",
+            "items": {
+              "$ref": "#/components/schemas/GuardrailCapacityAuthoringLimit"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "bucket_by",
+          "limits"
         ],
         "type": "object"
       },
@@ -28540,7 +28644,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },
@@ -28941,7 +29045,7 @@
                 "type": "null"
               }
             ],
-            "description": "The sorting strategy to use for this request, if \"order\" is not specified. When set, no load balancing is performed.",
+            "description": "The sorting strategy to use for this request, if \"order\" is not specified. With partition \"none\", no load balancing is performed; otherwise \"price\", \"latency\" and \"throughput\" keep load balancing but prioritize the endpoints that do best on that attribute.",
             "example": "price"
           },
           "zdr": {
@@ -40743,8 +40847,16 @@
           "rules": {
             "items": {
               "properties": {
+                "classifier_id": {
+                  "type": "string"
+                },
+                "dimension": {
+                  "minLength": 1,
+                  "type": "string"
+                },
                 "field": {
                   "enum": [
+                    "classification",
                     "model",
                     "provider",
                     "session_id",
@@ -49276,6 +49388,9 @@
           "image_generation": {
             "$ref": "#/components/schemas/ImageGeneration"
           },
+          "realtime": {
+            "$ref": "#/components/schemas/Realtime"
+          },
           "rerank": {
             "$ref": "#/components/schemas/Rerank"
           },
@@ -52158,7 +52273,7 @@
                 "type": "null"
               }
             ],
-            "description": "The sorting strategy to use for this request, if \"order\" is not specified. When set, no load balancing is performed.",
+            "description": "The sorting strategy to use for this request, if \"order\" is not specified. With partition \"none\", no load balancing is performed; otherwise \"price\", \"latency\" and \"throughput\" keep load balancing but prioritize the endpoints that do best on that attribute.",
             "example": "price"
           },
           "tee": {
@@ -53574,6 +53689,43 @@
         ],
         "type": "object"
       },
+      "Realtime": {
+        "properties": {
+          "latency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PercentileStats"
+              },
+              {
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
+              }
+            ]
+          },
+          "request_count": {
+            "description": "Total requests admitted for this workload in the window.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "throughput": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PercentileStats"
+              },
+              {
+                "description": "Throughput percentiles in tokens per second; pN is the speed that N% of requests reached or exceeded, so p90 is lower than p50. Only meaningful for text generation; null for workloads without token throughput."
+              }
+            ]
+          }
+        },
+        "required": [
+          "latency",
+          "throughput",
+          "request_count"
+        ],
+        "type": "object"
+      },
       "ReasoningConfig": {
         "anyOf": [
           {
@@ -54263,7 +54415,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },
@@ -59430,7 +59582,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },
@@ -60672,7 +60824,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },
@@ -60709,7 +60861,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },
@@ -61592,7 +61744,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },
@@ -62443,7 +62595,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },
@@ -62805,7 +62957,7 @@
             "type": "array"
           },
           "config": {
-            "$ref": "#/components/schemas/GuardrailCapacityPolicyConfig"
+            "$ref": "#/components/schemas/GuardrailCapacityPolicyAuthoringConfig"
           },
           "is_workspace_default": {
             "description": "Omit to keep the stored default status; `false` unsets the policy as the workspace default.",
@@ -65414,7 +65566,7 @@
                 "$ref": "#/components/schemas/PercentileStats"
               },
               {
-                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result."
+                "description": "Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result."
               }
             ]
           },

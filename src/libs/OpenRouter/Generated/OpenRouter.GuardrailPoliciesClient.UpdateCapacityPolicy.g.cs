@@ -713,7 +713,7 @@ namespace OpenRouter
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<global::OpenRouter.CapacityGuardrailPolicyResponse> UpdateCapacityPolicyAsync(
             global::System.Guid id,
-            global::OpenRouter.GuardrailCapacityPolicyConfig config,
+            global::OpenRouter.GuardrailCapacityPolicyAuthoringConfig config,
             string name,
             global::System.Guid workspaceId,
             global::System.Collections.Generic.IList<string>? apiKeyHashes = default,
