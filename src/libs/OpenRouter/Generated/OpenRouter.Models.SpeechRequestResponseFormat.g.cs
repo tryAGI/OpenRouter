@@ -25,7 +25,17 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static SpeechRequestResponseFormat Flac { get; } = new("flac");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static SpeechRequestResponseFormat Mp3 { get; } = new("mp3");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static SpeechRequestResponseFormat Opus { get; } = new("opus");
 
         /// <summary>
         ///
@@ -45,7 +55,9 @@ namespace OpenRouter
 
             return value switch
             {
+                "flac" => Flac,
                 "mp3" => Mp3,
+                "opus" => Opus,
                 "pcm" => Pcm,
                 "wav" => Wav,
                 _ => new SpeechRequestResponseFormat(value),
@@ -57,7 +69,9 @@ namespace OpenRouter
         /// </summary>
         public bool IsKnown => Value switch
         {
+            "flac" => true,
             "mp3" => true,
+            "opus" => true,
             "pcm" => true,
             "wav" => true,
             _ => false,

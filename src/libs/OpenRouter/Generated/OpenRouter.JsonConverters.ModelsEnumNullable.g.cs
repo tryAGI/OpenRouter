@@ -3,10 +3,10 @@
 namespace OpenRouter.JsonConverters
 {
     /// <inheritdoc />
-    public sealed class GuardrailCapacityAuthoringLimitModelsJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::OpenRouter.GuardrailCapacityAuthoringLimitModels>
+    public sealed class ModelsEnumNullableJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::OpenRouter.ModelsEnum?>
     {
         /// <inheritdoc />
-        public override global::OpenRouter.GuardrailCapacityAuthoringLimitModels Read(
+        public override global::OpenRouter.ModelsEnum? Read(
             ref global::System.Text.Json.Utf8JsonReader reader,
             global::System.Type typeToConvert,
             global::System.Text.Json.JsonSerializerOptions options)
@@ -18,7 +18,7 @@ namespace OpenRouter.JsonConverters
                     var stringValue = reader.GetString();
                     if (stringValue != null)
                     {
-                        return global::OpenRouter.GuardrailCapacityAuthoringLimitModelsExtensions.ToEnum(stringValue) ?? default;
+                        return global::OpenRouter.ModelsEnumExtensions.ToEnum(stringValue);
                     }
 
                     break;
@@ -26,11 +26,11 @@ namespace OpenRouter.JsonConverters
                 case global::System.Text.Json.JsonTokenType.Number:
                 {
                     var numValue = reader.GetInt32();
-                    return (global::OpenRouter.GuardrailCapacityAuthoringLimitModels)numValue;
+                    return (global::OpenRouter.ModelsEnum)numValue;
                 }
                 case global::System.Text.Json.JsonTokenType.Null:
                 {
-                    return default(global::OpenRouter.GuardrailCapacityAuthoringLimitModels);
+                    return default(global::OpenRouter.ModelsEnum?);
                 }
                 default:
                     throw new global::System.ArgumentOutOfRangeException(nameof(reader));
@@ -42,12 +42,19 @@ namespace OpenRouter.JsonConverters
         /// <inheritdoc />
         public override void Write(
             global::System.Text.Json.Utf8JsonWriter writer,
-            global::OpenRouter.GuardrailCapacityAuthoringLimitModels value,
+            global::OpenRouter.ModelsEnum? value,
             global::System.Text.Json.JsonSerializerOptions options)
         {
             writer = writer ?? throw new global::System.ArgumentNullException(nameof(writer));
 
-            writer.WriteStringValue(global::OpenRouter.GuardrailCapacityAuthoringLimitModelsExtensions.ToValueString(value));
+            if (value == null)
+            {
+                writer.WriteNullValue();
+            }
+            else
+            {
+                writer.WriteStringValue(global::OpenRouter.ModelsEnumExtensions.ToValueString(value.Value));
+            }
         }
     }
 }
