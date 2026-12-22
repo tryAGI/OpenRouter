@@ -35,7 +35,7 @@ namespace OpenRouter
         /// Map a SCIM group to an organization role (`admin` or `member`). Members of the group receive that organization role on their next SCIM sync. Organization role mapping must be enabled for the SCIM directory in the dashboard; otherwise writes return `409`. [Management key](/docs/guides/overview/auth/management-api-keys) required.
         /// </summary>
         /// <param name="role">
-        /// Organization role granted to members of the mapped SCIM group.<br/>
+        /// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.<br/>
         /// Example: member
         /// </param>
         /// <param name="scimGroupId"></param>

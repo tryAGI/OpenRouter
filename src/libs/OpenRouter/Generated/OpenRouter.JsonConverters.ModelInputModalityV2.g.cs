@@ -46,8 +46,10 @@ namespace OpenRouter.JsonConverters
             if (__jsonProps.Contains("supported_inputs.detail_levels")) __score1++;
             if (__jsonProps.Contains("supported_inputs.formats")) __score1++;
             if (__jsonProps.Contains("supported_inputs.max_content_size_bytes")) __score1++;
+            if (__jsonProps.Contains("supported_inputs.max_total_content_size_bytes")) __score1++;
             if (__jsonProps.Contains("supported_inputs.references")) __score1++;
             if (__jsonProps.Contains("supported_inputs.role")) __score1++;
+            if (__jsonProps.Contains("supported_inputs.side_length")) __score1++;
             if (__jsonProps.Contains("supported_inputs.sources")) __score1++;
             if (__jsonProps.Contains("type")) __score1++;
             var __score2 = 0;

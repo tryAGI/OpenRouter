@@ -21,10 +21,16 @@ namespace OpenRouter
         public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormats? Formats { get; set; }
 
         /// <summary>
-        ///
+        /// Largest accepted size of each decoded image
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("max_content_size_bytes")]
         public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxContentSizeBytes? MaxContentSizeBytes { get; set; }
+
+        /// <summary>
+        /// Largest accepted combined size of all decoded images in one request
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("max_total_content_size_bytes")]
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxTotalContentSizeBytes? MaxTotalContentSizeBytes { get; set; }
 
         /// <summary>
         ///
@@ -37,6 +43,12 @@ namespace OpenRouter
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
         public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRole? Role { get; set; }
+
+        /// <summary>
+        /// Accepted width and height of each image; both sides must be in range
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("side_length")]
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSideLength? SideLength { get; set; }
 
         /// <summary>
         ///
@@ -55,9 +67,17 @@ namespace OpenRouter
         /// </summary>
         /// <param name="detailLevels"></param>
         /// <param name="formats"></param>
-        /// <param name="maxContentSizeBytes"></param>
+        /// <param name="maxContentSizeBytes">
+        /// Largest accepted size of each decoded image
+        /// </param>
+        /// <param name="maxTotalContentSizeBytes">
+        /// Largest accepted combined size of all decoded images in one request
+        /// </param>
         /// <param name="references"></param>
         /// <param name="role"></param>
+        /// <param name="sideLength">
+        /// Accepted width and height of each image; both sides must be in range
+        /// </param>
         /// <param name="sources"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -66,15 +86,19 @@ namespace OpenRouter
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevels? detailLevels,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormats? formats,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxContentSizeBytes? maxContentSizeBytes,
+            global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxTotalContentSizeBytes? maxTotalContentSizeBytes,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsReferences? references,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRole? role,
+            global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSideLength? sideLength,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSources? sources)
         {
             this.DetailLevels = detailLevels;
             this.Formats = formats;
             this.MaxContentSizeBytes = maxContentSizeBytes;
+            this.MaxTotalContentSizeBytes = maxTotalContentSizeBytes;
             this.References = references;
             this.Role = role;
+            this.SideLength = sideLength;
             this.Sources = sources;
         }
 

@@ -29,11 +29,6 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
-        public static ObservabilityFilterRuleGroupRuleField Classification { get; } = new("classification");
-
-        /// <summary>
-        ///
-        /// </summary>
         public static ObservabilityFilterRuleGroupRuleField CompletionTokens { get; } = new("completion_tokens");
 
         /// <summary>
@@ -100,7 +95,6 @@ namespace OpenRouter
             return value switch
             {
                 "api_key_name" => ApiKeyName,
-                "classification" => Classification,
                 "completion_tokens" => CompletionTokens,
                 "finish_reason" => FinishReason,
                 "input" => Input,
@@ -123,7 +117,6 @@ namespace OpenRouter
         public bool IsKnown => Value switch
         {
             "api_key_name" => true,
-            "classification" => true,
             "completion_tokens" => true,
             "finish_reason" => true,
             "input" => true,

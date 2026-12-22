@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    ///
+    /// Largest accepted size of each decoded image
     /// </summary>
     public sealed partial class ModelInputModalityV2Variant2SupportedInputsMaxContentSizeBytes
     {
