@@ -9,7 +9,7 @@ namespace OpenRouter
     public sealed partial class CreateScimOrganizationRoleMappingRequest
     {
         /// <summary>
-        /// Organization role granted to members of the mapped SCIM group.<br/>
+        /// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.<br/>
         /// Example: member
         /// </summary>
         /// <example>member</example>
@@ -35,7 +35,7 @@ namespace OpenRouter
         /// Initializes a new instance of the <see cref="CreateScimOrganizationRoleMappingRequest" /> class.
         /// </summary>
         /// <param name="role">
-        /// Organization role granted to members of the mapped SCIM group.<br/>
+        /// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.<br/>
         /// Example: member
         /// </param>
         /// <param name="scimGroupId"></param>

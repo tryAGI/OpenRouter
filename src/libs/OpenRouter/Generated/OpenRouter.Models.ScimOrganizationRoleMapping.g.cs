@@ -30,7 +30,7 @@ namespace OpenRouter
         public required int Precedence { get; set; }
 
         /// <summary>
-        /// Organization role granted to members of the mapped SCIM group.<br/>
+        /// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.<br/>
         /// Example: member
         /// </summary>
         /// <example>member</example>
@@ -74,7 +74,7 @@ namespace OpenRouter
         /// Resolution order when a user is in several mapped groups; lower wins.
         /// </param>
         /// <param name="role">
-        /// Organization role granted to members of the mapped SCIM group.<br/>
+        /// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.<br/>
         /// Example: member
         /// </param>
         /// <param name="scimGroupDisplayName"></param>

@@ -5,7 +5,7 @@ namespace OpenRouter
 {
 
     /// <summary>
-    /// Organization role granted to members of the mapped SCIM group.<br/>
+    /// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.<br/>
     /// Example: member
     /// </summary>
     public readonly partial struct CreateScimOrganizationRoleMappingRequestRole : global::System.IEquatable<CreateScimOrganizationRoleMappingRequestRole>
@@ -31,6 +31,11 @@ namespace OpenRouter
         ///
         /// </summary>
         public static CreateScimOrganizationRoleMappingRequestRole Member { get; } = new("member");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static CreateScimOrganizationRoleMappingRequestRole Viewer { get; } = new("viewer");
         /// <summary>
         ///
         /// </summary>
@@ -42,6 +47,7 @@ namespace OpenRouter
             {
                 "admin" => Admin,
                 "member" => Member,
+                "viewer" => Viewer,
                 _ => new CreateScimOrganizationRoleMappingRequestRole(value),
             };
         }
@@ -53,6 +59,7 @@ namespace OpenRouter
         {
             "admin" => true,
             "member" => true,
+            "viewer" => true,
             _ => false,
         };
 
