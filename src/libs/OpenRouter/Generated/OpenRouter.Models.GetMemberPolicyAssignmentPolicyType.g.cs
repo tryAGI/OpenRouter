@@ -5,7 +5,7 @@ namespace OpenRouter
 {
 
     /// <summary>
-    /// Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.<br/>
+    /// Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.<br/>
     /// Example: budget
     /// </summary>
     public readonly partial struct GetMemberPolicyAssignmentPolicyType : global::System.IEquatable<GetMemberPolicyAssignmentPolicyType>

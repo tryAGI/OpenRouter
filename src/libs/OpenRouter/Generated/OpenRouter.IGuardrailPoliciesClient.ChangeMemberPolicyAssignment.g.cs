@@ -58,7 +58,7 @@ namespace OpenRouter
         /// Example: 550e8400-e29b-41d4-a716-446655440000
         /// </param>
         /// <param name="policyType">
-        /// Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.<br/>
+        /// Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.<br/>
         /// Example: budget
         /// </param>
         /// <param name="workspaceId">

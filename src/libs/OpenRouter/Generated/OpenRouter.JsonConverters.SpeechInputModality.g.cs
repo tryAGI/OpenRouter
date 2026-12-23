@@ -35,6 +35,7 @@ namespace OpenRouter.JsonConverters
             }
 
             var __score0 = 0;
+            if (__jsonProps.Contains("max_characters")) __score0++;
             if (__jsonProps.Contains("turns")) __score0++;
             if (__jsonProps.Contains("type")) __score0++;
             var __score1 = 0;

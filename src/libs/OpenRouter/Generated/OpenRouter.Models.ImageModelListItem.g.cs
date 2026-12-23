@@ -54,7 +54,7 @@ namespace OpenRouter
         public required string Id { get; set; }
 
         /// <summary>
-        /// Typed inputs the model accepts, following the Models API V2 document.
+        /// Typed inputs the model accepts, following the Models API V2 document. Input limits cover every endpoint of the model: each is the widest any endpoint accepts, and is absent when an endpoint declares none. One endpoint may accept less; its own limits are behind the endpoints URL.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("input_modalities")]
         public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2>? InputModalities { get; set; }
@@ -132,7 +132,7 @@ namespace OpenRouter
         /// Example: false
         /// </param>
         /// <param name="inputModalities">
-        /// Typed inputs the model accepts, following the Models API V2 document.
+        /// Typed inputs the model accepts, following the Models API V2 document. Input limits cover every endpoint of the model: each is the widest any endpoint accepts, and is absent when an endpoint declares none. One endpoint may accept less; its own limits are behind the endpoints URL.
         /// </param>
         /// <param name="outputModalities">
         /// Typed outputs with the request fields each accepts, following the Models API V2 document.

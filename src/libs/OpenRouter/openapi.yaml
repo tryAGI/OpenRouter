@@ -12,6 +12,7 @@
       "AppDisplayName": {
         "name": "X-OpenRouter-Title",
         "in": "header",
+        "x-speakeasy-name-override": "appTitle",
         "schema": {
           "type": "string"
         },
@@ -20,6 +21,7 @@
       "AppCategories": {
         "name": "X-OpenRouter-Categories",
         "in": "header",
+        "x-speakeasy-name-override": "appCategories",
         "schema": {
           "type": "string"
         },
@@ -7417,7 +7419,8 @@
             "type": "integer"
           },
           "error": {
-            "$ref": "#/components/schemas/ResponsesErrorField"
+            "$ref": "#/components/schemas/ResponsesErrorField",
+            "nullable": true
           },
           "frequency_penalty": {
             "format": "double",
@@ -7430,22 +7433,26 @@
             "type": "string"
           },
           "incomplete_details": {
-            "$ref": "#/components/schemas/IncompleteDetails"
+            "$ref": "#/components/schemas/IncompleteDetails",
+            "nullable": true
           },
           "instructions": {
-            "$ref": "#/components/schemas/BaseInputs"
+            "$ref": "#/components/schemas/BaseInputs",
+            "nullable": true
           },
           "max_output_tokens": {
             "type": [
               "integer",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "max_tool_calls": {
             "type": [
               "integer",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "metadata": {
             "$ref": "#/components/schemas/RequestMetadata"
@@ -7583,7 +7590,8 @@
             "$ref": "#/components/schemas/PromptCacheOptionsEcho"
           },
           "reasoning": {
-            "$ref": "#/components/schemas/BaseReasoningConfig"
+            "$ref": "#/components/schemas/BaseReasoningConfig",
+            "nullable": true
           },
           "safety_identifier": {
             "type": [
@@ -7608,7 +7616,8 @@
             ]
           },
           "text": {
-            "$ref": "#/components/schemas/TextConfig"
+            "$ref": "#/components/schemas/TextConfig",
+            "nullable": true
           },
           "tool_choice": {
             "$ref": "#/components/schemas/OpenAIResponsesToolChoice"
@@ -7738,7 +7747,8 @@
             "type": "array"
           },
           "top_logprobs": {
-            "type": "integer"
+            "type": "integer",
+            "nullable": true
           },
           "top_p": {
             "format": "double",
@@ -7748,7 +7758,8 @@
             ]
           },
           "truncation": {
-            "$ref": "#/components/schemas/Truncation"
+            "$ref": "#/components/schemas/Truncation",
+            "nullable": true
           },
           "usage": {
             "$ref": "#/components/schemas/OpenAIResponsesUsage"
@@ -11931,7 +11942,7 @@
             "type": "string"
           },
           "policy_type": {
-            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
+            "description": "Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.",
             "enum": [
               "budget",
               "model_availability",
@@ -21403,28 +21414,32 @@
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "presence_penalty": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "repetition_penalty": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "temperature": {
             "format": "double",
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "top_k": {
             "type": [
@@ -21437,7 +21452,8 @@
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "nullable": true
           }
         },
         "type": [
@@ -28408,7 +28424,7 @@
             "x-speakeasy-unknown-values": "allow"
           },
           "input_modalities": {
-            "description": "Typed inputs the model accepts, following the Models API V2 document.",
+            "description": "Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only.",
             "items": {
               "$ref": "#/components/schemas/ModelInputModalityV2"
             },
@@ -30019,7 +30035,7 @@
             "type": "string"
           },
           "input_modalities": {
-            "description": "Typed inputs the model accepts, following the Models API V2 document.",
+            "description": "Typed inputs the model accepts, following the Models API V2 document. Input limits cover every endpoint of the model: each is the widest any endpoint accepts, and is absent when an endpoint declares none. One endpoint may accept less; its own limits are behind the endpoints URL.",
             "items": {
               "$ref": "#/components/schemas/ModelInputModalityV2"
             },
@@ -37872,6 +37888,31 @@
                   "max_content_size_bytes": {
                     "additionalProperties": false,
                     "description": "Largest accepted size of each decoded image",
+                    "properties": {
+                      "unit": {
+                        "enum": [
+                          "second",
+                          "pixel",
+                          "byte",
+                          "token",
+                          "character"
+                        ],
+                        "type": "string",
+                        "x-speakeasy-unknown-values": "allow"
+                      },
+                      "value": {
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "max_pixels": {
+                    "additionalProperties": false,
+                    "description": "Largest accepted pixel count (width x height) of each image",
                     "properties": {
                       "unit": {
                         "enum": [
@@ -55995,7 +56036,7 @@
         "type": "object"
       },
       "ScimGroupPolicyAssignment": {
-        "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or `null` when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. `rate_limit` is `null` unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).",
+        "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or `null` when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. `rate_limit` is `null` unless capacity policies are enabled for the account (included with the Enterprise plan).",
         "example": {
           "budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f",
           "model_availability": null,
@@ -57812,6 +57853,11 @@
           {
             "description": "The `input` text.",
             "properties": {
+              "max_characters": {
+                "description": "The most characters `input` may hold by the limit the provider states, summed over turns. A longer request is rejected before it reaches the provider, except that ElevenLabs accepts up to 10% more. On the model, the highest limit of its endpoints. Absent: no character limit is published, which does not mean the input is unlimited.",
+                "example": 10000,
+                "type": "integer"
+              },
               "turns": {
                 "description": "`optional`: `input` may also be a multi-speaker turn array, which cannot be combined with `input_references`. `required`: `input` must be a turn array with at least two distinct voices. Absent: `input` is a string.",
                 "enum": [
@@ -61799,7 +61845,8 @@
             "type": [
               "integer",
               "null"
-            ]
+            ],
+            "nullable": true
           },
           "is_moderated": {
             "description": "Whether the top provider moderates content",
@@ -61812,7 +61859,8 @@
             "type": [
               "integer",
               "null"
-            ]
+            ],
+            "nullable": true
           }
         },
         "required": [
@@ -70102,6 +70150,22 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -70117,6 +70181,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -70440,6 +70520,22 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -70455,6 +70551,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -71796,6 +71908,22 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -71811,6 +71939,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -74286,8 +74430,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -77255,8 +77398,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           }
         ],
@@ -77713,8 +77855,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           }
         ],
@@ -78082,6 +78223,22 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -78097,6 +78254,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -78716,6 +78889,22 @@
             },
             "description": "Request Timeout - Operation exceeded time limit"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -78731,6 +78920,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -78898,8 +79103,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -79294,8 +79498,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -79444,9 +79647,9 @@
         },
         "summary": "List registered external users",
         "tags": [
-          "External Users"
+          "External Users",
+          "End Users"
         ],
-        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "list",
         "x-speakeasy-pagination": {
           "inputs": [
@@ -79585,9 +79788,9 @@
         },
         "summary": "Register an external user",
         "tags": [
-          "External Users"
+          "External Users",
+          "End Users"
         ],
-        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "create",
         "parameters": []
       },
@@ -79694,9 +79897,9 @@
         },
         "summary": "Deactivate a registered external user",
         "tags": [
-          "External Users"
+          "External Users",
+          "End Users"
         ],
-        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "delete"
       },
       "get": {
@@ -79820,9 +80023,9 @@
         },
         "summary": "Get a registered external user",
         "tags": [
-          "External Users"
+          "External Users",
+          "End Users"
         ],
-        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "get"
       },
       "patch": {
@@ -79943,9 +80146,9 @@
         },
         "summary": "Update a registered external user",
         "tags": [
-          "External Users"
+          "External Users",
+          "End Users"
         ],
-        "x-speakeasy-group": "externalUsers",
         "x-speakeasy-name-override": "update"
       },
       "parameters": [
@@ -82048,8 +82251,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -82831,8 +83033,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -83285,8 +83486,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -83728,8 +83928,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -83919,8 +84118,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -84105,8 +84303,7 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer",
-              "nullable": false
+              "type": "integer"
             }
           },
           {
@@ -84694,12 +84891,12 @@
             }
           },
           {
-            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
+            "description": "Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.",
             "in": "query",
             "name": "policy_type",
             "required": true,
             "schema": {
-              "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
+              "description": "Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.",
               "enum": [
                 "budget",
                 "model_availability",
@@ -84993,12 +85190,12 @@
             }
           },
           {
-            "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
+            "description": "Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.",
             "in": "query",
             "name": "policy_type",
             "required": true,
             "schema": {
-              "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
+              "description": "Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.",
               "enum": [
                 "budget",
                 "model_availability",
@@ -85975,8 +86172,7 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer",
-              "nullable": false
+              "type": "integer"
             }
           },
           {
@@ -86687,7 +86883,7 @@
     },
     "/guardrails/policies/capacity": {
       "get": {
-        "description": "List the capacity policies in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "List the capacity policies in a workspace. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "listCapacityPolicies",
         "parameters": [
           {
@@ -86699,8 +86895,7 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer",
-              "nullable": false
+              "type": "integer"
             }
           },
           {
@@ -86778,7 +86973,7 @@
                 "example": {
                   "error": {
                     "code": 403,
-                    "message": "Capacity policies are only available to Enterprise customers in the private beta."
+                    "message": "Capacity policies are only available on the Enterprise plan."
                   }
                 },
                 "schema": {
@@ -86786,7 +86981,7 @@
                 }
               }
             },
-            "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta"
+            "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access"
           },
           "404": {
             "content": {
@@ -86846,7 +87041,7 @@
         }
       },
       "post": {
-        "description": "Create a capacity policy in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Create a capacity policy in a workspace. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "createCapacityPolicy",
         "requestBody": {
           "content": {
@@ -86907,7 +87102,7 @@
                 "example": {
                   "error": {
                     "code": 403,
-                    "message": "Capacity policies are only available to Enterprise customers in the private beta."
+                    "message": "Capacity policies are only available on the Enterprise plan."
                   }
                 },
                 "schema": {
@@ -86915,7 +87110,7 @@
                 }
               }
             },
-            "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta"
+            "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access"
           },
           "404": {
             "content": {
@@ -86987,7 +87182,7 @@
     },
     "/guardrails/policies/capacity/{id}": {
       "delete": {
-        "description": "Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Delete a capacity policy. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "deleteCapacityPolicy",
         "parameters": [
           {
@@ -87064,7 +87259,7 @@
                 "example": {
                   "error": {
                     "code": 403,
-                    "message": "Capacity policies are only available to Enterprise customers in the private beta."
+                    "message": "Capacity policies are only available on the Enterprise plan."
                   }
                 },
                 "schema": {
@@ -87072,7 +87267,7 @@
                 }
               }
             },
-            "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta"
+            "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access"
           },
           "404": {
             "content": {
@@ -87130,7 +87325,7 @@
         "x-speakeasy-name-override": "deleteCapacityPolicy"
       },
       "get": {
-        "description": "Get a capacity policy with its member and API key assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Get a capacity policy with its member and API key assignments. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "getCapacityPolicy",
         "parameters": [
           {
@@ -87207,7 +87402,7 @@
                 "example": {
                   "error": {
                     "code": 403,
-                    "message": "Capacity policies are only available to Enterprise customers in the private beta."
+                    "message": "Capacity policies are only available on the Enterprise plan."
                   }
                 },
                 "schema": {
@@ -87215,7 +87410,7 @@
                 }
               }
             },
-            "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta"
+            "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access"
           },
           "404": {
             "content": {
@@ -87257,7 +87452,7 @@
         "x-speakeasy-name-override": "getCapacityPolicy"
       },
       "put": {
-        "description": "Replace a capacity policy's name and config, and optionally its assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+        "description": "Replace a capacity policy's name and config, and optionally its assignments. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
         "operationId": "updateCapacityPolicy",
         "parameters": [
           {
@@ -87332,7 +87527,7 @@
                 "example": {
                   "error": {
                     "code": 403,
-                    "message": "Capacity policies are only available to Enterprise customers in the private beta."
+                    "message": "Capacity policies are only available on the Enterprise plan."
                   }
                 },
                 "schema": {
@@ -87340,7 +87535,7 @@
                 }
               }
             },
-            "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta"
+            "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access"
           },
           "404": {
             "content": {
@@ -87423,8 +87618,7 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer",
-              "nullable": false
+              "type": "integer"
             }
           },
           {
@@ -88147,8 +88341,7 @@
               "description": "Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned",
               "example": 0,
               "minimum": 0,
-              "type": "integer",
-              "nullable": false
+              "type": "integer"
             }
           },
           {
@@ -90395,8 +90588,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -92989,8 +93181,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -94435,8 +94626,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -94900,8 +95090,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -95652,8 +95841,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -96143,8 +96331,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -97492,8 +97679,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -101292,6 +101478,22 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -101307,6 +101509,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -101442,8 +101660,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -103545,8 +103762,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -104188,8 +104404,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -105109,6 +105324,22 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "Resource conflict. Please try again later."
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict or concurrent modification"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -105124,6 +105355,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -105259,8 +105506,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -105977,8 +106223,7 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer",
-              "nullable": false
+              "type": "integer"
             }
           }
         ],
@@ -106334,8 +106579,7 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer",
-              "nullable": false
+              "type": "integer"
             }
           }
         ],
@@ -107727,8 +107971,7 @@
               "example": 0,
               "maximum": 10000,
               "minimum": 0,
-              "type": "integer",
-              "nullable": false
+              "type": "integer"
             }
           }
         ],
@@ -109487,8 +109730,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -110203,8 +110445,7 @@
               "type": [
                 "integer",
                 "null"
-              ],
-              "nullable": false
+              ]
             }
           },
           {
@@ -111396,8 +111637,11 @@
     },
     {
       "name": "beta.responses",
-      "deprecated": true,
-      "description": "Deprecated alias for responses endpoints. Use responses instead. Scheduled for removal (sunset date TBD)."
+      "description": "Deprecated alias of responses. Use responses instead; scheduled for removal (sunset date TBD)."
+    },
+    {
+      "name": "End Users",
+      "description": "Deprecated alias of externalUsers. Use externalUsers instead; scheduled for removal (sunset date TBD)."
     }
   ],
   "x-retry-strategy": {

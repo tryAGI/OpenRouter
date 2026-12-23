@@ -27,6 +27,12 @@ namespace OpenRouter
         public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxContentSizeBytes? MaxContentSizeBytes { get; set; }
 
         /// <summary>
+        /// Largest accepted pixel count (width x height) of each image
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("max_pixels")]
+        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxPixels? MaxPixels { get; set; }
+
+        /// <summary>
         /// Largest accepted combined size of all decoded images in one request
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("max_total_content_size_bytes")]
@@ -70,6 +76,9 @@ namespace OpenRouter
         /// <param name="maxContentSizeBytes">
         /// Largest accepted size of each decoded image
         /// </param>
+        /// <param name="maxPixels">
+        /// Largest accepted pixel count (width x height) of each image
+        /// </param>
         /// <param name="maxTotalContentSizeBytes">
         /// Largest accepted combined size of all decoded images in one request
         /// </param>
@@ -86,6 +95,7 @@ namespace OpenRouter
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevels? detailLevels,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormats? formats,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxContentSizeBytes? maxContentSizeBytes,
+            global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxPixels? maxPixels,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxTotalContentSizeBytes? maxTotalContentSizeBytes,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsReferences? references,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsRole? role,
@@ -95,6 +105,7 @@ namespace OpenRouter
             this.DetailLevels = detailLevels;
             this.Formats = formats;
             this.MaxContentSizeBytes = maxContentSizeBytes;
+            this.MaxPixels = maxPixels;
             this.MaxTotalContentSizeBytes = maxTotalContentSizeBytes;
             this.References = references;
             this.Role = role;
