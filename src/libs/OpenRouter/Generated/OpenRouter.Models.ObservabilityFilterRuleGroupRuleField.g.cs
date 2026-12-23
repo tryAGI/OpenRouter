@@ -69,6 +69,16 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ObservabilityFilterRuleGroupRuleField StorageRestricted { get; } = new("storage_restricted");
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ObservabilityFilterRuleGroupRuleField StorageRestrictionReasons { get; } = new("storage_restriction_reasons");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ObservabilityFilterRuleGroupRuleField TotalCost { get; } = new("total_cost");
 
         /// <summary>
@@ -103,6 +113,8 @@ namespace OpenRouter
                 "prompt_tokens" => PromptTokens,
                 "provider" => Provider,
                 "session_id" => SessionId,
+                "storage_restricted" => StorageRestricted,
+                "storage_restriction_reasons" => StorageRestrictionReasons,
                 "total_cost" => TotalCost,
                 "total_tokens" => TotalTokens,
                 "user_id" => UserId,
@@ -125,6 +137,8 @@ namespace OpenRouter
             "prompt_tokens" => true,
             "provider" => true,
             "session_id" => true,
+            "storage_restricted" => true,
+            "storage_restriction_reasons" => true,
             "total_cost" => true,
             "total_tokens" => true,
             "user_id" => true,
