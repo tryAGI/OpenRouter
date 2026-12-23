@@ -522,7 +522,7 @@ namespace OpenRouter
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Conflict - Resource conflict or concurrent modification
+                            // Conflict - A request with this `Idempotency-Key` was already billed, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one.
                             if ((int)__response.StatusCode == 409)
                             {
                                 string? __content_409 = null;
