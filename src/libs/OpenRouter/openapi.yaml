@@ -53824,6 +53824,10 @@
             "format": "double",
             "type": "number"
           },
+          "max_edge": {
+            "description": "`input_references` only: largest accepted longer side of each reference image, in pixels. Absent when none is declared.",
+            "type": "integer"
+          },
           "max_pixels": {
             "description": "`input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.",
             "type": "integer"
@@ -70156,7 +70160,11 @@
                 "example": {
                   "error": {
                     "code": 409,
-                    "message": "Resource conflict. Please try again later."
+                    "message": "A request with this Idempotency-Key was already billed.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
                   }
                 },
                 "schema": {
@@ -70164,7 +70172,7 @@
                 }
               }
             },
-            "description": "Conflict - Resource conflict or concurrent modification"
+            "description": "Conflict - A request with this `Idempotency-Key` was already billed, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
           },
           "413": {
             "content": {
@@ -70526,7 +70534,11 @@
                 "example": {
                   "error": {
                     "code": 409,
-                    "message": "Resource conflict. Please try again later."
+                    "message": "A request with this Idempotency-Key was already billed.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
                   }
                 },
                 "schema": {
@@ -70534,7 +70546,7 @@
                 }
               }
             },
-            "description": "Conflict - Resource conflict or concurrent modification"
+            "description": "Conflict - A request with this `Idempotency-Key` was already billed, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
           },
           "413": {
             "content": {
@@ -71914,7 +71926,11 @@
                 "example": {
                   "error": {
                     "code": 409,
-                    "message": "Resource conflict. Please try again later."
+                    "message": "A request with this Idempotency-Key was already billed.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
                   }
                 },
                 "schema": {
@@ -71922,7 +71938,7 @@
                 }
               }
             },
-            "description": "Conflict - Resource conflict or concurrent modification"
+            "description": "Conflict - A request with this `Idempotency-Key` was already billed, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
           },
           "413": {
             "content": {
@@ -75524,6 +75540,26 @@
             },
             "description": "Request Timeout - Operation exceeded time limit"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already billed.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already billed, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+          },
           "413": {
             "content": {
               "application/json": {
@@ -78229,7 +78265,11 @@
                 "example": {
                   "error": {
                     "code": 409,
-                    "message": "Resource conflict. Please try again later."
+                    "message": "A request with this Idempotency-Key was already billed.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
                   }
                 },
                 "schema": {
@@ -78237,7 +78277,7 @@
                 }
               }
             },
-            "description": "Conflict - Resource conflict or concurrent modification"
+            "description": "Conflict - A request with this `Idempotency-Key` was already billed, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
           },
           "413": {
             "content": {
@@ -78895,7 +78935,11 @@
                 "example": {
                   "error": {
                     "code": 409,
-                    "message": "Resource conflict. Please try again later."
+                    "message": "A request with this Idempotency-Key was already billed.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
                   }
                 },
                 "schema": {
@@ -78903,7 +78947,7 @@
                 }
               }
             },
-            "description": "Conflict - Resource conflict or concurrent modification"
+            "description": "Conflict - A request with this `Idempotency-Key` was already billed, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
           },
           "413": {
             "content": {
@@ -92964,6 +93008,42 @@
             },
             "description": "Not found error"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "message": "A request with this Idempotency-Key was already billed. First request: gen-xxxxxxxxxxxxxxxxxxxxxxxx.",
+                    "type": "api_error"
+                  },
+                  "request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/AnthropicMessagesErrorResponse"
+                }
+              }
+            },
+            "description": "Repeated Idempotency-Key"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "message": "This Idempotency-Key was already used with a different request.",
+                    "type": "invalid_request_error"
+                  },
+                  "request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/AnthropicMessagesErrorResponse"
+                }
+              }
+            },
+            "description": "Idempotency-Key reused with a different request"
+          },
           "429": {
             "content": {
               "application/json": {
@@ -101484,7 +101564,11 @@
                 "example": {
                   "error": {
                     "code": 409,
-                    "message": "Resource conflict. Please try again later."
+                    "message": "A request with this Idempotency-Key was already billed.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
                   }
                 },
                 "schema": {
@@ -101492,7 +101576,7 @@
                 }
               }
             },
-            "description": "Conflict - Resource conflict or concurrent modification"
+            "description": "Conflict - A request with this `Idempotency-Key` was already billed, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
           },
           "413": {
             "content": {
@@ -102099,6 +102183,26 @@
               }
             },
             "description": "Request Timeout - Operation exceeded time limit"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already billed.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already billed, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
           },
           "413": {
             "content": {
@@ -105330,7 +105434,11 @@
                 "example": {
                   "error": {
                     "code": 409,
-                    "message": "Resource conflict. Please try again later."
+                    "message": "A request with this Idempotency-Key was already billed.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
                   }
                 },
                 "schema": {
@@ -105338,7 +105446,7 @@
                 }
               }
             },
-            "description": "Conflict - Resource conflict or concurrent modification"
+            "description": "Conflict - A request with this `Idempotency-Key` was already billed, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
           },
           "413": {
             "content": {
