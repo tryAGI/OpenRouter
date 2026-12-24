@@ -30,7 +30,7 @@ namespace OpenRouter
         public required int InputTokens { get; set; }
 
         /// <summary>
-        /// Of `input_tokens`, those the provider served from its prompt cache.
+        /// Breakdown of `input_tokens`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("input_tokens_details")]
         public global::OpenRouter.DecisionsUsageInputTokensDetails? InputTokensDetails { get; set; }
@@ -67,7 +67,7 @@ namespace OpenRouter
         /// Example: {"upstream_inference_completions_cost":0.0004,"upstream_inference_cost":null,"upstream_inference_prompt_cost":0.0008,"upstream_inference_request_cost":0.0005}
         /// </param>
         /// <param name="inputTokensDetails">
-        /// Of `input_tokens`, those the provider served from its prompt cache.
+        /// Breakdown of `input_tokens`.
         /// </param>
         /// <param name="isByok">
         /// Whether a request was made using a Bring Your Own Key configuration

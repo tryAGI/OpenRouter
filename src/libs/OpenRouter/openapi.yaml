@@ -19561,9 +19561,14 @@
         "type": "object"
       },
       "DecisionsUsageInputTokensDetails": {
-        "description": "Of `input_tokens`, those the provider served from its prompt cache.",
+        "description": "Breakdown of `input_tokens`.",
         "properties": {
+          "billable_tokens": {
+            "description": "Of `input_tokens`, those the provider bills, when it reports them apart from the full count. An endpoint priced on billable tokens charges for this count instead of `input_tokens`.",
+            "type": "integer"
+          },
           "cached_tokens": {
+            "description": "Of `input_tokens`, those the provider served from its prompt cache.",
             "type": "integer"
           }
         },
@@ -31286,114 +31291,6 @@
         "required": [
           "code",
           "message"
-        ],
-        "type": "object"
-      },
-      "InternIconUploadResponse": {
-        "properties": {
-          "icon": {
-            "properties": {
-              "sha256": {
-                "description": "SHA-256 hex digest of the stored image.",
-                "type": "string"
-              }
-            },
-            "required": [
-              "sha256"
-            ],
-            "type": "object"
-          },
-          "slack": {
-            "description": "The push of the stored icon to the intern's Slack app.",
-            "properties": {
-              "outcome": {
-                "description": "Whether the icon also reached the intern's Slack app. The icon is stored either way.",
-                "enum": [
-                  "applied",
-                  "no_icon",
-                  "storage_unavailable",
-                  "slack_rejected",
-                  "slack_app_missing",
-                  "config_token_rejected",
-                  "rate_limited",
-                  "slack_unavailable"
-                ],
-                "type": "string",
-                "x-speakeasy-unknown-values": "allow"
-              },
-              "retryAfterSeconds": {
-                "description": "Seconds to wait before retrying, when Slack rate-limited the push.",
-                "type": "integer"
-              }
-            },
-            "required": [
-              "outcome"
-            ],
-            "type": "object"
-          }
-        },
-        "required": [
-          "icon",
-          "slack"
-        ],
-        "type": "object"
-      },
-      "InternLifecycleError": {
-        "additionalProperties": false,
-        "description": "Intern lifecycle request failure.",
-        "example": {
-          "error": {
-            "code": 404,
-            "message": "Intern not found",
-            "metadata": {
-              "reason": "not_found",
-              "retryable": false
-            }
-          }
-        },
-        "properties": {
-          "error": {
-            "additionalProperties": false,
-            "properties": {
-              "code": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ]
-              },
-              "message": {
-                "type": "string"
-              },
-              "metadata": {
-                "additionalProperties": false,
-                "properties": {
-                  "reason": {
-                    "type": "string"
-                  },
-                  "retryable": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "reason",
-                  "retryable"
-                ],
-                "type": "object"
-              }
-            },
-            "required": [
-              "code",
-              "message"
-            ],
-            "type": "object"
-          }
-        },
-        "required": [
-          "error"
         ],
         "type": "object"
       },
@@ -71771,7 +71668,7 @@
                     "type": "boolean"
                   },
                   "file": {
-                    "description": "The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB; send larger files as base64 JSON via input_audio, or by URL via source_url. Exactly one of file or source_url is required.",
+                    "description": "The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB on buffered/non-offload paths, or up to 70 MB on Durable Object-offloaded providers; send larger files by URL via source_url. Exactly one of file or source_url is required.",
                     "format": "binary",
                     "type": "string"
                   },
@@ -89948,233 +89845,6 @@
           "Images"
         ],
         "x-speakeasy-name-override": "listModelEndpoints"
-      },
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/AppIdentifier"
-        },
-        {
-          "$ref": "#/components/parameters/AppDisplayName"
-        },
-        {
-          "$ref": "#/components/parameters/AppCategories"
-        }
-      ]
-    },
-    "/interns/{internId}/icon": {
-      "put": {
-        "description": "Stores the request body as the icon of one visible intern. The image is PNG or JPEG, at most 1048576 bytes, between 512x512 and 2000x2000 pixels. Workspace members need permission to update the intern. An intern's own API key can change only its own icon. The icon is also pushed to the intern's Slack app. The API key selects the caller, workspace and visible interns. An intern's own API key sees only that intern: every other intern answers 404 `not_found` to it, and the collection answers 404 `key_not_allowed`. There is no default workspace fallback. Requests on regional hostnames such as `eu.openrouter.ai` are refused. [API key](/docs/api-reference/authentication) required.",
-        "operationId": "updateInternIcon",
-        "parameters": [
-          {
-            "description": "ID of an intern visible to the authenticated API key.",
-            "in": "path",
-            "name": "internId",
-            "required": true,
-            "schema": {
-              "description": "ID of an intern visible to the authenticated API key.",
-              "example": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-              "minLength": 1,
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "image/*": {
-              "schema": {
-                "format": "binary",
-                "type": "string"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "icon": {
-                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                  },
-                  "slack": {
-                    "outcome": "applied"
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/InternIconUploadResponse"
-                }
-              }
-            },
-            "description": "The stored icon, by digest, and whether it reached the intern's Slack app."
-          },
-          "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 400,
-                    "message": "That file is not a PNG or JPEG image.",
-                    "metadata": {
-                      "reason": "invalid_image",
-                      "retryable": false
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/InternLifecycleError"
-                }
-              }
-            },
-            "description": "The body is unreadable (`invalid_body`), not a PNG or JPEG (`invalid_image`), or outside the allowed dimensions (`invalid_icon_size`). PNG or JPEG, at most 1048576 bytes, between 512x512 and 2000x2000 pixels."
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 401,
-                    "message": "Invalid or missing API key"
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/InternLifecycleError"
-                }
-              }
-            },
-            "description": "Missing, unknown or provisioning API key."
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 403,
-                    "message": "An intern's API key can change only its own icon, and only while it is the intern's current key.",
-                    "metadata": {
-                      "reason": "intern_key_forbidden",
-                      "retryable": false
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/InternLifecycleError"
-                }
-              }
-            },
-            "description": "The key owner no longer has access, the request used a regional hostname, or the key belongs to an intern but is not that intern's current key (`intern_key_forbidden`). Every intern route also answers 403 `workspace_capability_unavailable` (`retryable: false`) when the key's own workspace cannot use interns, such as a HIPAA-enabled workspace, or no longer exists, whichever intern or workspace the request names."
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 404,
-                    "message": "Intern not found",
-                    "metadata": {
-                      "reason": "not_found",
-                      "retryable": false
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/InternLifecycleError"
-                }
-              }
-            },
-            "description": "The caller is outside the Intern API programme, or the intern is hidden."
-          },
-          "408": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 408,
-                    "message": "Operation timed out after 10s. Please try again later.",
-                    "metadata": {
-                      "reason": "timeout",
-                      "retryable": true
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/InternLifecycleError"
-                }
-              }
-            },
-            "description": "The request exceeded its route deadline. The deadline quoted in the message is the route's own, so it differs between operations."
-          },
-          "413": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 413,
-                    "message": "Icons must be 1 MB or smaller.",
-                    "metadata": {
-                      "reason": "icon_too_large",
-                      "retryable": false
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/InternLifecycleError"
-                }
-              }
-            },
-            "description": "The image is larger than 1048576 bytes."
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 500,
-                    "message": "The request could not be completed",
-                    "metadata": {
-                      "reason": "internal_error",
-                      "retryable": true
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/InternLifecycleError"
-                }
-              }
-            },
-            "description": "The request could not be completed. `metadata.reason` says whether to try again: `internal_error` is a transient failure and carries `metadata.retryable: true`, so the same request may be sent again, while `configuration_error` carries `retryable: false` because the next attempt reads the same missing binding or unusable stored credential."
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": 503,
-                    "message": "This credential's workspace could not be checked. Retry shortly.",
-                    "metadata": {
-                      "reason": "upstream_unavailable",
-                      "retryable": true
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/InternLifecycleError"
-                }
-              }
-            },
-            "description": "Every intern route also answers 503 `upstream_unavailable` (`retryable: true`, no `Retry-After`) when OpenRouter could not check the key's workspace."
-          }
-        },
-        "security": [
-          {
-            "apiKey": []
-          }
-        ],
-        "summary": "Replace an intern's icon",
-        "tags": [
-          "Interns"
-        ]
       },
       "parameters": [
         {
@@ -111660,10 +111330,6 @@
     {
       "description": "Images endpoints",
       "name": "Images"
-    },
-    {
-      "description": "Manage Ori interns. Only available to workspaces in the Intern API programme; other callers get 404. An intern's own API key can act only on that intern.",
-      "name": "Interns"
     },
     {
       "description": "Model information endpoints",

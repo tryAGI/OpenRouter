@@ -36,7 +36,7 @@ namespace OpenRouter
         public required int InputTokens { get; set; }
 
         /// <summary>
-        /// Of `input_tokens`, those the provider served from its prompt cache.
+        /// Breakdown of `input_tokens`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("input_tokens_details")]
         public global::OpenRouter.DecisionsUsageInputTokensDetails? InputTokensDetails { get; set; }
@@ -92,7 +92,7 @@ namespace OpenRouter
         /// </param>
         /// <param name="imageTokens"></param>
         /// <param name="inputTokensDetails">
-        /// Of `input_tokens`, those the provider served from its prompt cache.
+        /// Breakdown of `input_tokens`.
         /// </param>
         /// <param name="isByok">
         /// Whether a request was made using a Bring Your Own Key configuration
