@@ -15,13 +15,13 @@ namespace OpenRouter
         public bool? Diarize { get; set; }
 
         /// <summary>
-        /// The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB on buffered/non-offload paths, or up to 70 MB on Durable Object-offloaded providers; send larger files by URL via source_url. Exactly one of file or source_url is required.
+        /// The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB; send larger files as base64 JSON via input_audio, or by URL via source_url. Exactly one of file or source_url is required.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("file")]
         public byte[]? File { get; set; }
 
         /// <summary>
-        /// The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB on buffered/non-offload paths, or up to 70 MB on Durable Object-offloaded providers; send larger files by URL via source_url. Exactly one of file or source_url is required.
+        /// The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB; send larger files as base64 JSON via input_audio, or by URL via source_url. Exactly one of file or source_url is required.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("filename")]
         public string? Filename { get; set; }
@@ -116,10 +116,10 @@ namespace OpenRouter
         /// Label each word with the speaker who said it (words[].speaker, words[].speaker_label). Requires response_format "verbose_json" (400 otherwise); word timestamps are included even when timestamp_granularities[] omits "word". Only supported by some providers; 400 when the selected model cannot diarize.
         /// </param>
         /// <param name="file">
-        /// The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB on buffered/non-offload paths, or up to 70 MB on Durable Object-offloaded providers; send larger files by URL via source_url. Exactly one of file or source_url is required.
+        /// The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB; send larger files as base64 JSON via input_audio, or by URL via source_url. Exactly one of file or source_url is required.
         /// </param>
         /// <param name="filename">
-        /// The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB on buffered/non-offload paths, or up to 70 MB on Durable Object-offloaded providers; send larger files by URL via source_url. Exactly one of file or source_url is required.
+        /// The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB; send larger files as base64 JSON via input_audio, or by URL via source_url. Exactly one of file or source_url is required.
         /// </param>
         /// <param name="keyterms">
         /// Domain terms, names, or phrases to bias recognition toward; repeat the part once per term (keyterms=... is also accepted). Only supported by some providers; 400 when the selected model cannot use keyterms.
