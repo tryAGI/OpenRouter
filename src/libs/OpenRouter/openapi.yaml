@@ -19561,14 +19561,9 @@
         "type": "object"
       },
       "DecisionsUsageInputTokensDetails": {
-        "description": "Breakdown of `input_tokens`.",
+        "description": "Of `input_tokens`, those the provider served from its prompt cache.",
         "properties": {
-          "billable_tokens": {
-            "description": "Of `input_tokens`, those the provider bills, when it reports them apart from the full count. An endpoint priced on billable tokens charges for this count instead of `input_tokens`.",
-            "type": "integer"
-          },
           "cached_tokens": {
-            "description": "Of `input_tokens`, those the provider served from its prompt cache.",
             "type": "integer"
           }
         },
@@ -37832,6 +37827,30 @@
               "supported_inputs": {
                 "additionalProperties": false,
                 "properties": {
+                  "aspect_ratio": {
+                    "additionalProperties": false,
+                    "description": "Accepted width divided by height of each image, bounds included",
+                    "properties": {
+                      "max": {
+                        "format": "double",
+                        "type": "number"
+                      },
+                      "min": {
+                        "format": "double",
+                        "type": "number"
+                      },
+                      "type": {
+                        "enum": [
+                          "range"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object"
+                  },
                   "detail_levels": {
                     "additionalProperties": false,
                     "properties": {
@@ -40926,8 +40945,6 @@
                     "api_key_name",
                     "finish_reason",
                     "zdr_enforced",
-                    "storage_restricted",
-                    "storage_restriction_reasons",
                     "input",
                     "output",
                     "total_cost",
@@ -53831,10 +53848,6 @@
             "format": "double",
             "type": "number"
           },
-          "max_edge": {
-            "description": "`input_references` only: largest accepted longer side of each reference image, in pixels. Absent when none is declared.",
-            "type": "integer"
-          },
           "max_pixels": {
             "description": "`input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.",
             "type": "integer"
@@ -66606,7 +66619,7 @@
             "type": "string"
           },
           "input_modalities": {
-            "description": "Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take.",
+            "description": "Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take and its limits. These describe the one endpoint this entry publishes, not every provider of the model. `references` counts image `input_references` only, not `frame_images`; `side_length`, `max_pixels` and `aspect_ratio` apply to both. The reference count is checked before a job is created. The other limits are checked then for the first 50 images, sent as data URLs or as links, but only for an image whose size is known at that point. Any other image goes to the provider unchecked and can still fail after submission. Examples are an image that cannot be downloaded or read, and a link on a request that uses your own provider key or a HIPAA-enabled account. A limit that is absent is not described, which does not mean there is none.",
             "items": {
               "$ref": "#/components/schemas/ModelInputModalityV2"
             },
@@ -71668,7 +71681,7 @@
                     "type": "boolean"
                   },
                   "file": {
-                    "description": "The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB on buffered/non-offload paths, or up to 70 MB on Durable Object-offloaded providers; send larger files by URL via source_url. Exactly one of file or source_url is required.",
+                    "description": "The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB; send larger files as base64 JSON via input_audio, or by URL via source_url. Exactly one of file or source_url is required.",
                     "format": "binary",
                     "type": "string"
                   },
