@@ -79,7 +79,7 @@ namespace OpenRouter
         public required string Id { get; set; }
 
         /// <summary>
-        /// Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take and its limits. These describe the one endpoint this entry publishes, not every provider of the model. `references` counts image `input_references` only, not `frame_images`; `side_length`, `max_pixels` and `aspect_ratio` apply to both. The reference count is checked before a job is created. The other limits are checked then for the first 50 images, sent as data URLs or as links, but only for an image whose size is known at that point. Any other image goes to the provider unchecked and can still fail after submission. Examples are an image that cannot be downloaded or read, and a link on a request that uses your own provider key or a HIPAA-enabled account. A limit that is absent is not described, which does not mean there is none.
+        /// Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("input_modalities")]
         public global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2>? InputModalities { get; set; }
@@ -215,7 +215,7 @@ namespace OpenRouter
         /// Example: microsoft/DialoGPT-medium
         /// </param>
         /// <param name="inputModalities">
-        /// Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take and its limits. These describe the one endpoint this entry publishes, not every provider of the model. `references` counts image `input_references` only, not `frame_images`; `side_length`, `max_pixels` and `aspect_ratio` apply to both. The reference count is checked before a job is created. The other limits are checked then for the first 50 images, sent as data URLs or as links, but only for an image whose size is known at that point. Any other image goes to the provider unchecked and can still fail after submission. Examples are an image that cannot be downloaded or read, and a link on a request that uses your own provider key or a HIPAA-enabled account. A limit that is absent is not described, which does not mean there is none.
+        /// Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take.
         /// </param>
         /// <param name="outputModalities">
         /// Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`.
