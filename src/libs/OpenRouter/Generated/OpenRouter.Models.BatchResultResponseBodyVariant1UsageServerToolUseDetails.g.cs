@@ -21,6 +21,12 @@ namespace OpenRouter
         public int? ToolCallsRequested { get; set; }
 
         /// <summary>
+        /// Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("web_fetch_requests")]
+        public int? WebFetchRequests { get; set; }
+
+        /// <summary>
         /// Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("web_search_requests")]
@@ -41,6 +47,9 @@ namespace OpenRouter
         /// <param name="toolCallsRequested">
         /// Total number of OpenRouter server-orchestrated tool calls the model requested, across all tool types. Provider-native tools (e.g. native web search) are not counted here.
         /// </param>
+        /// <param name="webFetchRequests">
+        /// Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.
+        /// </param>
         /// <param name="webSearchRequests">
         /// Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.
         /// </param>
@@ -50,10 +59,12 @@ namespace OpenRouter
         public BatchResultResponseBodyVariant1UsageServerToolUseDetails(
             int? toolCallsExecuted,
             int? toolCallsRequested,
+            int? webFetchRequests,
             int? webSearchRequests)
         {
             this.ToolCallsExecuted = toolCallsExecuted;
             this.ToolCallsRequested = toolCallsRequested;
+            this.WebFetchRequests = webFetchRequests;
             this.WebSearchRequests = webSearchRequests;
         }
 

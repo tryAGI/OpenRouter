@@ -9,12 +9,6 @@ namespace OpenRouter
     public sealed partial class ModelInputModalityV2Variant2SupportedInputs
     {
         /// <summary>
-        /// Accepted width divided by height of each image, bounds included
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("aspect_ratio")]
-        public global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsAspectRatio? AspectRatio { get; set; }
-
-        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("detail_levels")]
@@ -77,9 +71,6 @@ namespace OpenRouter
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelInputModalityV2Variant2SupportedInputs" /> class.
         /// </summary>
-        /// <param name="aspectRatio">
-        /// Accepted width divided by height of each image, bounds included
-        /// </param>
         /// <param name="detailLevels"></param>
         /// <param name="formats"></param>
         /// <param name="maxContentSizeBytes">
@@ -101,7 +92,6 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ModelInputModalityV2Variant2SupportedInputs(
-            global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsAspectRatio? aspectRatio,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsDetailLevels? detailLevels,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsFormats? formats,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsMaxContentSizeBytes? maxContentSizeBytes,
@@ -112,7 +102,6 @@ namespace OpenRouter
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSideLength? sideLength,
             global::OpenRouter.ModelInputModalityV2Variant2SupportedInputsSources? sources)
         {
-            this.AspectRatio = aspectRatio;
             this.DetailLevels = detailLevels;
             this.Formats = formats;
             this.MaxContentSizeBytes = maxContentSizeBytes;
