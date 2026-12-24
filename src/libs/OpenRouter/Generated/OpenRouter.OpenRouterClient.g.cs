@@ -308,17 +308,6 @@ namespace OpenRouter
         };
 
         /// <summary>
-        /// Manage Ori interns. Only available to workspaces in the Intern API programme; other callers get 404. An intern's own API key can act only on that intern.
-        /// </summary>
-        public InternsClient Interns => new InternsClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
-        {
-            ReadResponseAsString = ReadResponseAsString,
-            CreateIdempotencyKey = CreateIdempotencyKey,
-            JsonSerializerContextProvider = JsonSerializerContextProvider,
-            AutoSDKServerConfiguration = AutoSDKServerConfiguration,
-        };
-
-        /// <summary>
         /// Model information endpoints.
         /// </summary>
         public ModelsClient Models => new ModelsClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)

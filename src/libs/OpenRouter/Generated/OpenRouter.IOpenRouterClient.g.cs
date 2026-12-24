@@ -186,11 +186,6 @@ namespace OpenRouter
         public ImagesClient Images { get; }
 
         /// <summary>
-        /// Manage Ori interns. Only available to workspaces in the Intern API programme; other callers get 404. An intern's own API key can act only on that intern.
-        /// </summary>
-        public InternsClient Interns { get; }
-
-        /// <summary>
         /// Model information endpoints.
         /// </summary>
         public ModelsClient Models { get; }
