@@ -109,7 +109,6 @@ namespace OpenRouter.JsonConverters
             if (__jsonProps.Contains("type")) __score9++;
             var __score10 = 0;
             if (__jsonProps.Contains("parameters")) __score10++;
-            if (__jsonProps.Contains("parameters.allow_uncapped_native")) __score10++;
             if (__jsonProps.Contains("parameters.allowed_domains")) __score10++;
             if (__jsonProps.Contains("parameters.engine")) __score10++;
             if (__jsonProps.Contains("parameters.exclude_domains")) __score10++;
@@ -125,7 +124,6 @@ namespace OpenRouter.JsonConverters
             if (__jsonProps.Contains("parameters.x_search")) __score10++;
             if (__jsonProps.Contains("type")) __score10++;
             var __score11 = 0;
-            if (__jsonProps.Contains("allow_uncapped_native")) __score11++;
             if (__jsonProps.Contains("allowed_domains")) __score11++;
             if (__jsonProps.Contains("engine")) __score11++;
             if (__jsonProps.Contains("exclude_domains")) __score11++;
@@ -137,7 +135,6 @@ namespace OpenRouter.JsonConverters
             if (__jsonProps.Contains("max_uses")) __score11++;
             if (__jsonProps.Contains("mode")) __score11++;
             if (__jsonProps.Contains("parameters")) __score11++;
-            if (__jsonProps.Contains("parameters.allow_uncapped_native")) __score11++;
             if (__jsonProps.Contains("parameters.allowed_domains")) __score11++;
             if (__jsonProps.Contains("parameters.engine")) __score11++;
             if (__jsonProps.Contains("parameters.exclude_domains")) __score11++;
