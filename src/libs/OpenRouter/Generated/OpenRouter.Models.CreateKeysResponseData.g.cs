@@ -5,10 +5,18 @@ namespace OpenRouter
 {
     /// <summary>
     /// The created API key information<br/>
-    /// Example: {"byok_usage":17.38,"byok_usage_daily":17.38,"byok_usage_monthly":17.38,"byok_usage_weekly":17.38,"created_at":"2025-08-24T10:30:00Z","creator_user_id":"user_2dHFtVWx2n56w6HkM0000000000","disabled":false,"expires_at":"2027-12-31T23:59:59Z","external_user":null,"hash":"f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943","include_byok_in_limit":false,"label":"sk-or-v1-0e6...1c96","last_used_at":"2026-09-15T15:45:00Z","limit":100,"limit_remaining":74.5,"limit_reset":"monthly","name":"My Production Key","updated_at":"2025-08-24T15:45:00Z","usage":25.5,"usage_daily":25.5,"usage_monthly":25.5,"usage_weekly":25.5,"workspace_id":"0df9e665-d932-5740-b2c7-b52af166bc11"}
+    /// Example: {"allowed_ips":null,"byok_usage":17.38,"byok_usage_daily":17.38,"byok_usage_monthly":17.38,"byok_usage_weekly":17.38,"created_at":"2025-08-24T10:30:00Z","creator_user_id":"user_2dHFtVWx2n56w6HkM0000000000","disabled":false,"expires_at":"2027-12-31T23:59:59Z","external_user":null,"hash":"f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943","include_byok_in_limit":false,"label":"sk-or-v1-0e6...1c96","last_used_at":"2026-09-15T15:45:00Z","limit":100,"limit_remaining":74.5,"limit_reset":"monthly","name":"My Production Key","updated_at":"2025-08-24T15:45:00Z","usage":25.5,"usage_daily":25.5,"usage_monthly":25.5,"usage_weekly":25.5,"workspace_id":"0df9e665-d932-5740-b2c7-b52af166bc11"}
     /// </summary>
     public sealed partial class CreateKeysResponseData
     {
+        /// <summary>
+        /// IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists.<br/>
+        /// Example: [{"label":"Production","value":"203.0.113.0/24"}]
+        /// </summary>
+        /// <example>[{"label":"Production","value":"203.0.113.0/24"}]</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("allowed_ips")]
+        public global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysResponseDataAllowedIp>? AllowedIps { get; set; }
+
         /// <summary>
         /// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.<br/>
         /// Example: 17.38F
@@ -290,6 +298,10 @@ namespace OpenRouter
         /// The workspace ID this API key belongs to.<br/>
         /// Example: 0df9e665-d932-5740-b2c7-b52af166bc11
         /// </param>
+        /// <param name="allowedIps">
+        /// IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists.<br/>
+        /// Example: [{"label":"Production","value":"203.0.113.0/24"}]
+        /// </param>
         /// <param name="creatorUserId">
         /// The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
@@ -342,6 +354,7 @@ namespace OpenRouter
             double usageMonthly,
             double usageWeekly,
             string workspaceId,
+            global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysResponseDataAllowedIp>? allowedIps,
             string? creatorUserId,
             global::System.DateTime? expiresAt,
             string? externalUser,
@@ -351,6 +364,7 @@ namespace OpenRouter
             string? limitReset,
             string? updatedAt)
         {
+            this.AllowedIps = allowedIps;
             this.ByokUsage = byokUsage;
             this.ByokUsageDaily = byokUsageDaily;
             this.ByokUsageMonthly = byokUsageMonthly;

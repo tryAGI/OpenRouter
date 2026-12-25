@@ -9,6 +9,14 @@ namespace OpenRouter
     public sealed partial class CreateKeysRequest
     {
         /// <summary>
+        /// IP allowlist for this key. Send null or an empty array to create the key without an IP restriction of its own. Do not include protected health information (PHI) or other sensitive personal data in labels.<br/>
+        /// Example: [{"label":"Production","value":"203.0.113.0/24"}]
+        /// </summary>
+        /// <example>[{"label":"Production","value":"203.0.113.0/24"}]</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("allowed_ips")]
+        public global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysRequestAllowedIp>? AllowedIps { get; set; }
+
+        /// <summary>
         /// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
         /// </summary>
@@ -93,6 +101,10 @@ namespace OpenRouter
         /// Name for the new API key<br/>
         /// Example: My New API Key
         /// </param>
+        /// <param name="allowedIps">
+        /// IP allowlist for this key. Send null or an empty array to create the key without an IP restriction of its own. Do not include protected health information (PHI) or other sensitive personal data in labels.<br/>
+        /// Example: [{"label":"Production","value":"203.0.113.0/24"}]
+        /// </param>
         /// <param name="creatorUserId">
         /// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace.<br/>
         /// Example: user_2dHFtVWx2n56w6HkM0000000000
@@ -129,6 +141,7 @@ namespace OpenRouter
 #endif
         public CreateKeysRequest(
             string name,
+            global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysRequestAllowedIp>? allowedIps,
             string? creatorUserId,
             global::System.DateTime? expiresAt,
             global::OpenRouter.CreateKeysRequestExternal? external,
@@ -138,6 +151,7 @@ namespace OpenRouter
             global::System.Collections.Generic.IList<global::OpenRouter.CreateKeysRequestTag>? tags,
             global::System.Guid? workspaceId)
         {
+            this.AllowedIps = allowedIps;
             this.CreatorUserId = creatorUserId;
             this.ExpiresAt = expiresAt;
             this.External = external;
