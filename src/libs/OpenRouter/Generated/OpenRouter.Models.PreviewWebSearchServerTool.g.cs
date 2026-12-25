@@ -10,6 +10,14 @@ namespace OpenRouter
     public sealed partial class PreviewWebSearchServerTool
     {
         /// <summary>
+        /// Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.<br/>
+        /// Example: true
+        /// </summary>
+        /// <example>true</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("allow_uncapped_native")]
+        public bool? AllowUncappedNative { get; set; }
+
+        /// <summary>
         /// Which search engine to use. "auto" (default) uses native if the provider supports it, otherwise Exa. "native" forces the provider's built-in search. "exa" forces the Exa search API. "firecrawl" uses the Firecrawl search API. "parallel" uses the Parallel search API. "perplexity" uses the Perplexity Search API (raw ranked results).<br/>
         /// Example: auto
         /// </summary>
@@ -90,6 +98,10 @@ namespace OpenRouter
         /// <summary>
         /// Initializes a new instance of the <see cref="PreviewWebSearchServerTool" /> class.
         /// </summary>
+        /// <param name="allowUncappedNative">
+        /// Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.<br/>
+        /// Example: true
+        /// </param>
         /// <param name="engine">
         /// Which search engine to use. "auto" (default) uses native if the provider supports it, otherwise Exa. "native" forces the provider's built-in search. "exa" forces the Exa search API. "firecrawl" uses the Firecrawl search API. "parallel" uses the Parallel search API. "perplexity" uses the Perplexity Search API (raw ranked results).<br/>
         /// Example: auto
@@ -125,6 +137,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public PreviewWebSearchServerTool(
+            bool? allowUncappedNative,
             global::OpenRouter.WebSearchEngineEnum? engine,
             global::OpenRouter.WebSearchDomainFilter? filters,
             int? maxResults,
@@ -135,6 +148,7 @@ namespace OpenRouter
             global::OpenRouter.PreviewWebSearchUserLocation? userLocation,
             global::OpenRouter.XSearchOptions? xSearch)
         {
+            this.AllowUncappedNative = allowUncappedNative;
             this.Engine = engine;
             this.Filters = filters;
             this.MaxResults = maxResults;
