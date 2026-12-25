@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price.<br/>
+    /// A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price.<br/>
     /// Example: {"completion":"0.00002","min_prompt_tokens":200000,"prompt":"0.000005"}
     /// </summary>
     public sealed partial class PricingOverride
@@ -50,12 +50,6 @@ namespace OpenRouter
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("min_prompt_tokens")]
         public double? MinPromptTokens { get; set; }
-
-        /// <summary>
-        /// Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("min_unit_index")]
-        public double? MinUnitIndex { get; set; }
 
         /// <summary>
         /// Overridden price in USD per token for prompt (input) processing
@@ -111,9 +105,6 @@ namespace OpenRouter
         /// <param name="minPromptTokens">
         /// Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
         /// </param>
-        /// <param name="minUnitIndex">
-        /// Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
-        /// </param>
         /// <param name="prompt">
         /// Overridden price in USD per token for prompt (input) processing
         /// </param>
@@ -137,7 +128,6 @@ namespace OpenRouter
             string? inputCacheWrite,
             string? inputCacheWrite1h,
             double? minPromptTokens,
-            double? minUnitIndex,
             string? prompt,
             global::System.Collections.Generic.IList<global::OpenRouter.PricingOverrideUtcDay>? utcDays,
             double? utcEnd,
@@ -150,7 +140,6 @@ namespace OpenRouter
             this.InputCacheWrite = inputCacheWrite;
             this.InputCacheWrite1h = inputCacheWrite1h;
             this.MinPromptTokens = minPromptTokens;
-            this.MinUnitIndex = minUnitIndex;
             this.Prompt = prompt;
             this.UtcDays = utcDays;
             this.UtcEnd = utcEnd;

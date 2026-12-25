@@ -9,14 +9,6 @@ namespace OpenRouter
     public sealed partial class UpdateKeysRequest
     {
         /// <summary>
-        /// Replace the IP allowlist for this key. Send null or an empty array to clear it. Do not include protected health information (PHI) or other sensitive personal data in labels.<br/>
-        /// Example: [{"label":"Production","value":"203.0.113.0/24"}]
-        /// </summary>
-        /// <example>[{"label":"Production","value":"203.0.113.0/24"}]</example>
-        [global::System.Text.Json.Serialization.JsonPropertyName("allowed_ips")]
-        public global::System.Collections.Generic.IList<global::OpenRouter.UpdateKeysRequestAllowedIp>? AllowedIps { get; set; }
-
-        /// <summary>
         /// Whether to disable the API key<br/>
         /// Example: false
         /// </summary>
@@ -82,10 +74,6 @@ namespace OpenRouter
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateKeysRequest" /> class.
         /// </summary>
-        /// <param name="allowedIps">
-        /// Replace the IP allowlist for this key. Send null or an empty array to clear it. Do not include protected health information (PHI) or other sensitive personal data in labels.<br/>
-        /// Example: [{"label":"Production","value":"203.0.113.0/24"}]
-        /// </param>
         /// <param name="disabled">
         /// Whether to disable the API key<br/>
         /// Example: false
@@ -118,7 +106,6 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public UpdateKeysRequest(
-            global::System.Collections.Generic.IList<global::OpenRouter.UpdateKeysRequestAllowedIp>? allowedIps,
             bool? disabled,
             bool? includeByokInLimit,
             double? limit,
@@ -127,7 +114,6 @@ namespace OpenRouter
             global::System.Collections.Generic.IList<global::OpenRouter.UpdateKeysRequestTag>? tags,
             global::System.Guid? workspaceId)
         {
-            this.AllowedIps = allowedIps;
             this.Disabled = disabled;
             this.IncludeByokInLimit = includeByokInLimit;
             this.Limit = limit;

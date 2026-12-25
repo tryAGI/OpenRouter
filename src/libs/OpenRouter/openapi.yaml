@@ -11372,7 +11372,7 @@
             ]
           },
           "allowed_models": {
-            "description": "Optional allowlist of model slugs this credential may be used for. `null` means no restriction.",
+            "description": "Allowlist of model slugs this credential may be used for. `null` means no restriction. Models the caller cannot see are redacted; the field is omitted if all entries are redacted.",
             "example": null,
             "items": {
               "type": "string"
@@ -11497,7 +11497,6 @@
           "is_exclusive",
           "declared_zdr",
           "declared_region",
-          "allowed_models",
           "allowed_api_key_hashes",
           "allowed_user_ids",
           "sort_order",
@@ -14709,11 +14708,6 @@
           "type": "web_search_preview"
         },
         "properties": {
-          "allow_uncapped_native": {
-            "description": "Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.",
-            "example": true,
-            "type": "boolean"
-          },
           "allowed_domains": {
             "description": "Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.",
             "items": {
@@ -31764,11 +31758,6 @@
           "type": "web_search"
         },
         "properties": {
-          "allow_uncapped_native": {
-            "description": "Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.",
-            "example": true,
-            "type": "boolean"
-          },
           "engine": {
             "$ref": "#/components/schemas/WebSearchEngineEnum"
           },
@@ -50056,11 +50045,6 @@
           "type": "web_search_preview_2025_03_11"
         },
         "properties": {
-          "allow_uncapped_native": {
-            "description": "Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.",
-            "example": true,
-            "type": "boolean"
-          },
           "engine": {
             "$ref": "#/components/schemas/WebSearchEngineEnum"
           },
@@ -50107,11 +50091,6 @@
           "type": "web_search_preview"
         },
         "properties": {
-          "allow_uncapped_native": {
-            "description": "Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.",
-            "example": true,
-            "type": "boolean"
-          },
           "engine": {
             "$ref": "#/components/schemas/WebSearchEngineEnum"
           },
@@ -50252,7 +50231,7 @@
             "type": "string"
           },
           "overrides": {
-            "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
+            "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
             "items": {
               "$ref": "#/components/schemas/PricingOverride"
             },
@@ -50278,7 +50257,7 @@
         "type": "object"
       },
       "PricingOverride": {
-        "description": "A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price.",
+        "description": "A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price.",
         "example": {
           "completion": "0.00002",
           "min_prompt_tokens": 200000,
@@ -50311,11 +50290,6 @@
           },
           "min_prompt_tokens": {
             "description": "Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold",
-            "format": "double",
-            "type": "number"
-          },
-          "min_unit_index": {
-            "description": "Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.",
             "format": "double",
             "type": "number"
           },
@@ -53759,7 +53733,7 @@
             "type": "string"
           },
           "overrides": {
-            "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
+            "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
             "items": {
               "$ref": "#/components/schemas/PricingOverride"
             },
@@ -67642,11 +67616,6 @@
           "search_context_size": "medium"
         },
         "properties": {
-          "allow_uncapped_native": {
-            "description": "Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.",
-            "example": true,
-            "type": "boolean"
-          },
           "allowed_domains": {
             "description": "Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.",
             "items": {
@@ -67901,11 +67870,6 @@
           "type": "web_search_2025_08_26"
         },
         "properties": {
-          "allow_uncapped_native": {
-            "description": "Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.",
-            "example": true,
-            "type": "boolean"
-          },
           "engine": {
             "$ref": "#/components/schemas/WebSearchEngineEnum"
           },
@@ -67977,11 +67941,6 @@
           "search_context_size": "medium"
         },
         "properties": {
-          "allow_uncapped_native": {
-            "description": "Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.",
-            "example": true,
-            "type": "boolean"
-          },
           "allowed_domains": {
             "description": "Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.",
             "items": {
@@ -90570,7 +90529,6 @@
                 "example": {
                   "data": [
                     {
-                      "allowed_ips": null,
                       "byok_usage": 17.38,
                       "byok_usage_daily": 17.38,
                       "byok_usage_monthly": 17.38,
@@ -90600,7 +90558,6 @@
                   "example": {
                     "data": [
                       {
-                        "allowed_ips": null,
                         "byok_usage": 17.38,
                         "byok_usage_daily": 17.38,
                         "byok_usage_monthly": 17.38,
@@ -90632,7 +90589,6 @@
                       "description": "List of API keys",
                       "items": {
                         "example": {
-                          "allowed_ips": null,
                           "byok_usage": 17.38,
                           "byok_usage_daily": 17.38,
                           "byok_usage_monthly": 17.38,
@@ -90658,39 +90614,6 @@
                           "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                         },
                         "properties": {
-                          "allowed_ips": {
-                            "description": "IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists.",
-                            "example": [
-                              {
-                                "label": "Production",
-                                "value": "203.0.113.0/24"
-                              }
-                            ],
-                            "items": {
-                              "additionalProperties": false,
-                              "properties": {
-                                "label": {
-                                  "description": "A label for the address or range. The maximum length is 200 characters.",
-                                  "example": "Office",
-                                  "maxLength": 200,
-                                  "type": "string"
-                                },
-                                "value": {
-                                  "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                                  "example": "203.0.113.0/24",
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "value"
-                              ],
-                              "type": "object"
-                            },
-                            "type": [
-                              "array",
-                              "null"
-                            ]
-                          },
                           "byok_usage": {
                             "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                             "example": 17.38,
@@ -90902,7 +90825,6 @@
                           "external_user",
                           "creator_user_id",
                           "workspace_id",
-                          "allowed_ips",
                           "tags"
                         ],
                         "type": "object"
@@ -91058,40 +90980,6 @@
                   "name": "My New API Key"
                 },
                 "properties": {
-                  "allowed_ips": {
-                    "description": "IP allowlist for this key. Send null or an empty array to create the key without an IP restriction of its own. Do not include protected health information (PHI) or other sensitive personal data in labels.",
-                    "example": [
-                      {
-                        "label": "Production",
-                        "value": "203.0.113.0/24"
-                      }
-                    ],
-                    "items": {
-                      "additionalProperties": false,
-                      "properties": {
-                        "label": {
-                          "description": "A label for the address or range. The maximum length is 200 characters.",
-                          "example": "Office",
-                          "maxLength": 200,
-                          "type": "string"
-                        },
-                        "value": {
-                          "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                          "example": "203.0.113.0/24",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "value"
-                      ],
-                      "type": "object"
-                    },
-                    "maxItems": 100,
-                    "type": [
-                      "array",
-                      "null"
-                    ]
-                  },
                   "creator_user_id": {
                     "description": "Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace.",
                     "example": "user_2dHFtVWx2n56w6HkM0000000000",
@@ -91219,7 +91107,6 @@
               "application/json": {
                 "example": {
                   "data": {
-                    "allowed_ips": null,
                     "byok_usage": 0,
                     "byok_usage_daily": 0,
                     "byok_usage_monthly": 0,
@@ -91249,7 +91136,6 @@
                 "schema": {
                   "example": {
                     "data": {
-                      "allowed_ips": null,
                       "byok_usage": 0,
                       "byok_usage_daily": 0,
                       "byok_usage_monthly": 0,
@@ -91280,7 +91166,6 @@
                     "data": {
                       "description": "The created API key information",
                       "example": {
-                        "allowed_ips": null,
                         "byok_usage": 17.38,
                         "byok_usage_daily": 17.38,
                         "byok_usage_monthly": 17.38,
@@ -91306,39 +91191,6 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
-                        "allowed_ips": {
-                          "description": "IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists.",
-                          "example": [
-                            {
-                              "label": "Production",
-                              "value": "203.0.113.0/24"
-                            }
-                          ],
-                          "items": {
-                            "additionalProperties": false,
-                            "properties": {
-                              "label": {
-                                "description": "A label for the address or range. The maximum length is 200 characters.",
-                                "example": "Office",
-                                "maxLength": 200,
-                                "type": "string"
-                              },
-                              "value": {
-                                "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                                "example": "203.0.113.0/24",
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "value"
-                            ],
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -91550,7 +91402,6 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
-                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
@@ -91836,7 +91687,6 @@
               "application/json": {
                 "example": {
                   "data": {
-                    "allowed_ips": null,
                     "byok_usage": 17.38,
                     "byok_usage_daily": 17.38,
                     "byok_usage_monthly": 17.38,
@@ -91864,7 +91714,6 @@
                 "schema": {
                   "example": {
                     "data": {
-                      "allowed_ips": null,
                       "byok_usage": 17.38,
                       "byok_usage_daily": 17.38,
                       "byok_usage_monthly": 17.38,
@@ -91894,7 +91743,6 @@
                     "data": {
                       "description": "The API key information",
                       "example": {
-                        "allowed_ips": null,
                         "byok_usage": 17.38,
                         "byok_usage_daily": 17.38,
                         "byok_usage_monthly": 17.38,
@@ -91920,39 +91768,6 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
-                        "allowed_ips": {
-                          "description": "IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists.",
-                          "example": [
-                            {
-                              "label": "Production",
-                              "value": "203.0.113.0/24"
-                            }
-                          ],
-                          "items": {
-                            "additionalProperties": false,
-                            "properties": {
-                              "label": {
-                                "description": "A label for the address or range. The maximum length is 200 characters.",
-                                "example": "Office",
-                                "maxLength": 200,
-                                "type": "string"
-                              },
-                              "value": {
-                                "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                                "example": "203.0.113.0/24",
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "value"
-                            ],
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -92164,7 +91979,6 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
-                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
@@ -92301,40 +92115,6 @@
                   "name": "Updated API Key Name"
                 },
                 "properties": {
-                  "allowed_ips": {
-                    "description": "Replace the IP allowlist for this key. Send null or an empty array to clear it. Do not include protected health information (PHI) or other sensitive personal data in labels.",
-                    "example": [
-                      {
-                        "label": "Production",
-                        "value": "203.0.113.0/24"
-                      }
-                    ],
-                    "items": {
-                      "additionalProperties": false,
-                      "properties": {
-                        "label": {
-                          "description": "A label for the address or range. The maximum length is 200 characters.",
-                          "example": "Office",
-                          "maxLength": 200,
-                          "type": "string"
-                        },
-                        "value": {
-                          "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                          "example": "203.0.113.0/24",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "value"
-                      ],
-                      "type": "object"
-                    },
-                    "maxItems": 100,
-                    "type": [
-                      "array",
-                      "null"
-                    ]
-                  },
                   "disabled": {
                     "description": "Whether to disable the API key",
                     "example": false,
@@ -92430,7 +92210,6 @@
               "application/json": {
                 "example": {
                   "data": {
-                    "allowed_ips": null,
                     "byok_usage": 17.38,
                     "byok_usage_daily": 17.38,
                     "byok_usage_monthly": 17.38,
@@ -92458,7 +92237,6 @@
                 "schema": {
                   "example": {
                     "data": {
-                      "allowed_ips": null,
                       "byok_usage": 17.38,
                       "byok_usage_daily": 17.38,
                       "byok_usage_monthly": 17.38,
@@ -92488,7 +92266,6 @@
                     "data": {
                       "description": "The updated API key information",
                       "example": {
-                        "allowed_ips": null,
                         "byok_usage": 17.38,
                         "byok_usage_daily": 17.38,
                         "byok_usage_monthly": 17.38,
@@ -92514,39 +92291,6 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
-                        "allowed_ips": {
-                          "description": "IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists.",
-                          "example": [
-                            {
-                              "label": "Production",
-                              "value": "203.0.113.0/24"
-                            }
-                          ],
-                          "items": {
-                            "additionalProperties": false,
-                            "properties": {
-                              "label": {
-                                "description": "A label for the address or range. The maximum length is 200 characters.",
-                                "example": "Office",
-                                "maxLength": 200,
-                                "type": "string"
-                              },
-                              "value": {
-                                "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                                "example": "203.0.113.0/24",
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "value"
-                            ],
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -92758,7 +92502,6 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
-                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
