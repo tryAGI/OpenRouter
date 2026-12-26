@@ -9,6 +9,14 @@ namespace OpenRouter
     public sealed partial class WebSearchConfig
     {
         /// <summary>
+        /// Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.<br/>
+        /// Example: true
+        /// </summary>
+        /// <example>true</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("allow_uncapped_native")]
+        public bool? AllowUncappedNative { get; set; }
+
+        /// <summary>
         /// Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("allowed_domains")]
@@ -116,6 +124,10 @@ namespace OpenRouter
         /// <summary>
         /// Initializes a new instance of the <see cref="WebSearchConfig" /> class.
         /// </summary>
+        /// <param name="allowUncappedNative">
+        /// Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.<br/>
+        /// Example: true
+        /// </param>
         /// <param name="allowedDomains">
         /// Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.
         /// </param>
@@ -168,6 +180,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public WebSearchConfig(
+            bool? allowUncappedNative,
             global::System.Collections.Generic.IList<string>? allowedDomains,
             global::OpenRouter.WebSearchEngineEnum? engine,
             global::System.Collections.Generic.IList<string>? excludeDomains,
@@ -182,6 +195,7 @@ namespace OpenRouter
             global::OpenRouter.WebSearchUserLocationServerTool? userLocation,
             global::OpenRouter.XSearchOptions? xSearch)
         {
+            this.AllowUncappedNative = allowUncappedNative;
             this.AllowedDomains = allowedDomains;
             this.Engine = engine;
             this.ExcludeDomains = excludeDomains;
