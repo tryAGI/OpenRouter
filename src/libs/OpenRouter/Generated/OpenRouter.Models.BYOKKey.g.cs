@@ -17,7 +17,7 @@ namespace OpenRouter
         public global::System.Collections.Generic.IList<string>? AllowedApiKeyHashes { get; set; }
 
         /// <summary>
-        /// Allowlist of model slugs this credential may be used for. `null` means no restriction. Models the caller cannot see are redacted; the field is omitted if all entries are redacted.<br/>
+        /// Optional allowlist of model slugs this credential may be used for. `null` means no restriction.<br/>
         /// Example: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         /// <example>openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464</example>
@@ -210,7 +210,7 @@ namespace OpenRouter
         /// Example: [f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943]
         /// </param>
         /// <param name="allowedModels">
-        /// Allowlist of model slugs this credential may be used for. `null` means no restriction. Models the caller cannot see are redacted; the field is omitted if all entries are redacted.<br/>
+        /// Optional allowlist of model slugs this credential may be used for. `null` means no restriction.<br/>
         /// Example: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="allowedUserIds">
