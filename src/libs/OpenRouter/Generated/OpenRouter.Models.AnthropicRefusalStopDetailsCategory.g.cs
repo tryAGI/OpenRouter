@@ -29,6 +29,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static AnthropicRefusalStopDetailsCategory Cryptanalysis { get; } = new("cryptanalysis");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static AnthropicRefusalStopDetailsCategory Cyber { get; } = new("cyber");
 
         /// <summary>
@@ -55,6 +60,7 @@ namespace OpenRouter
             return value switch
             {
                 "bio" => Bio,
+                "cryptanalysis" => Cryptanalysis,
                 "cyber" => Cyber,
                 "frontier_llm" => FrontierLlm,
                 "general_harms" => GeneralHarms,
@@ -69,6 +75,7 @@ namespace OpenRouter
         public bool IsKnown => Value switch
         {
             "bio" => true,
+            "cryptanalysis" => true,
             "cyber" => true,
             "frontier_llm" => true,
             "general_harms" => true,

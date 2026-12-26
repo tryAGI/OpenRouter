@@ -10,6 +10,14 @@ namespace OpenRouter
     public sealed partial class PublicEndpoint
     {
         /// <summary>
+        /// Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint's `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here.<br/>
+        /// Example: [punctuate, diarize, smart_format, detect_language]
+        /// </summary>
+        /// <example>[punctuate, diarize, smart_format, detect_language]</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("allowed_passthrough_parameters")]
+        public global::System.Collections.Generic.IList<string>? AllowedPassthroughParameters { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("context_length")]
@@ -231,6 +239,10 @@ namespace OpenRouter
         /// </param>
         /// <param name="tag"></param>
         /// <param name="throughputLast30m"></param>
+        /// <param name="allowedPassthroughParameters">
+        /// Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint's `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here.<br/>
+        /// Example: [punctuate, diarize, smart_format, detect_language]
+        /// </param>
         /// <param name="latencyLast30m">
         /// Latency percentiles in milliseconds over the last 30 minutes. Latency measures time to first token. Only visible when authenticated with an API key or cookie; returns null for unauthenticated requests.<br/>
         /// Example: {"p50":25.5,"p75":35.2,"p90":48.7,"p99":85.3}
@@ -286,6 +298,7 @@ namespace OpenRouter
             global::OpenRouter.ToolChoiceSupport supportsToolChoice,
             string tag,
             global::OpenRouter.AllOf<global::OpenRouter.PercentileStats, object> throughputLast30m,
+            global::System.Collections.Generic.IList<string>? allowedPassthroughParameters,
             global::OpenRouter.PercentileStats? latencyLast30m,
             int? maxCompletionTokens,
             int? maxPromptTokens,
@@ -300,6 +313,7 @@ namespace OpenRouter
             double? uptimeLast30m,
             double? uptimeLast5m)
         {
+            this.AllowedPassthroughParameters = allowedPassthroughParameters;
             this.ContextLength = contextLength;
             this.LatencyLast30m = latencyLast30m;
             this.MaxCompletionTokens = maxCompletionTokens;
