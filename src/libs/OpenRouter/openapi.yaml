@@ -3400,7 +3400,6 @@
               "frontier_llm",
               "reasoning_extraction",
               "general_harms",
-              "cryptanalysis",
               null
             ],
             "type": [
