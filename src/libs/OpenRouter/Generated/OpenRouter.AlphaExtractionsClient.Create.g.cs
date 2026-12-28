@@ -35,12 +35,10 @@ namespace OpenRouter
             };
         partial void PrepareCreateArguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref string? idempotencyKey,
             global::OpenRouter.ExtractionsRequest request);
         partial void PrepareCreateRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            string? idempotencyKey,
             global::OpenRouter.ExtractionsRequest request);
         partial void ProcessCreateResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -55,9 +53,6 @@ namespace OpenRouter
         /// Submit an Extractions request<br/>
         /// Extracts, computes, estimates or forecasts typed fields from a state string and image assets using an extraction-style System One model. Alpha: the shape is not stable.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -65,14 +60,12 @@ namespace OpenRouter
         public async global::System.Threading.Tasks.Task<global::OpenRouter.ExtractionsResponse> CreateAsync(
 
             global::OpenRouter.ExtractionsRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await CreateAsResponseAsync(
 
                 request: request,
-                idempotencyKey: idempotencyKey,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -83,9 +76,6 @@ namespace OpenRouter
         /// Submit an Extractions request<br/>
         /// Extracts, computes, estimates or forecasts typed fields from a state string and image assets using an extraction-style System One model. Alpha: the shape is not stable.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -93,7 +83,6 @@ namespace OpenRouter
         public async global::System.Threading.Tasks.Task<global::OpenRouter.AutoSDKHttpResponse<global::OpenRouter.ExtractionsResponse>> CreateAsResponseAsync(
 
             global::OpenRouter.ExtractionsRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -103,7 +92,6 @@ namespace OpenRouter
                 client: HttpClient);
             PrepareCreateArguments(
                 httpClient: HttpClient,
-                idempotencyKey: ref idempotencyKey,
                 request: request);
 
 
@@ -163,12 +151,6 @@ namespace OpenRouter
                     __httpRequest.Headers.Add(__authorization.Name, __authorization.Value);
                 }
             }
-
-            var __idempotencyKey = global::System.String.IsNullOrWhiteSpace(idempotencyKey)
-                ? CreateIdempotencyKey()
-                : idempotencyKey;
-            __httpRequest.Headers.TryAddWithoutValidation("Idempotency-Key", __idempotencyKey);
-
                             var __httpRequestContentBody = request.ToJson(JsonSerializerContext);
                             var __httpRequestContent = new global::System.Net.Http.StringContent(
                                 content: __httpRequestContentBody,
@@ -186,7 +168,6 @@ namespace OpenRouter
                 PrepareCreateRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    idempotencyKey: idempotencyKey,
                     request: request);
 
                 return __httpRequest;
@@ -571,43 +552,6 @@ namespace OpenRouter
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one.
-                            if ((int)__response.StatusCode == 409)
-                            {
-                                string? __content_409 = null;
-                                global::System.Exception? __exception_409 = null;
-                                global::OpenRouter.ConflictResponse? __value_409 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::OpenRouter.ConflictResponse.FromJson(__content_409, JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::OpenRouter.ConflictResponse.FromJson(__content_409, JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_409 = __ex;
-                                }
-
-
-                                throw global::OpenRouter.ApiException<global::OpenRouter.ConflictResponse>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_409 is { Length: > 0 } ? __content_409 : __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_409,
-                                    responseBody: __content_409,
-                                    responseObject: __value_409,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
                             // Payload Too Large - Request payload exceeds size limits
                             if ((int)__response.StatusCode == 413)
                             {
@@ -640,43 +584,6 @@ namespace OpenRouter
                                     innerException: __exception_413,
                                     responseBody: __content_413,
                                     responseObject: __value_413,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
-                            // Unprocessable Entity - Semantic validation failure
-                            if ((int)__response.StatusCode == 422)
-                            {
-                                string? __content_422 = null;
-                                global::System.Exception? __exception_422 = null;
-                                global::OpenRouter.UnprocessableEntityResponse? __value_422 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::OpenRouter.UnprocessableEntityResponse.FromJson(__content_422, JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::OpenRouter.UnprocessableEntityResponse.FromJson(__content_422, JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_422 = __ex;
-                                }
-
-
-                                throw global::OpenRouter.ApiException<global::OpenRouter.UnprocessableEntityResponse>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_422,
-                                    responseBody: __content_422,
-                                    responseObject: __value_422,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -1004,9 +911,6 @@ namespace OpenRouter
         /// Submit an Extractions request<br/>
         /// Extracts, computes, estimates or forecasts typed fields from a state string and image assets using an extraction-style System One model. Alpha: the shape is not stable.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="assets">
         /// Assets keyed by reference string. Write a reference wherever the asset belongs in `state` or a field `instructions`; every asset must be referenced at least once, unless `state` is empty or omitted, in which case the assets are read without a reference. A `state` that is exactly the sole asset's key carries no text of its own and is read as file-only. A model that reads either text or a document per request, not both (ScaleDown Extract with a PDF), takes that form or an empty or omitted `state`: any other text around the key is state text and is rejected with 400.
         /// </param>
@@ -1036,7 +940,6 @@ namespace OpenRouter
         public async global::System.Threading.Tasks.Task<global::OpenRouter.ExtractionsResponse> CreateAsync(
             object fields,
             string model,
-            string? idempotencyKey = default,
             global::System.Collections.Generic.Dictionary<string, global::OpenRouter.ExtractionAsset>? assets = default,
             global::OpenRouter.AllOf<global::OpenRouter.ProviderPreferences, object>? provider = default,
             string? referenceDate = default,
@@ -1061,7 +964,6 @@ namespace OpenRouter
             };
 
             return await CreateAsync(
-                idempotencyKey: idempotencyKey,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken).ConfigureAwait(false);

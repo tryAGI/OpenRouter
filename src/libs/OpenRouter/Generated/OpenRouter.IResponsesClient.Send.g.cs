@@ -10,9 +10,6 @@ namespace OpenRouter
         /// Create a response<br/>
         /// Creates a streaming or non-streaming response using OpenResponses API format
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="xOpenRouterMetadata">
         /// Opt-in level for surfacing routing metadata on the response under `openrouter_metadata`.<br/>
         /// Example: enabled
@@ -24,7 +21,6 @@ namespace OpenRouter
         global::System.Threading.Tasks.Task<global::OpenRouter.OpenResponsesResult> SendAsync(
 
             global::OpenRouter.ResponsesRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.MetadataLevel? xOpenRouterMetadata = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -32,9 +28,6 @@ namespace OpenRouter
         /// Create a response<br/>
         /// Creates a streaming or non-streaming response using OpenResponses API format
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="xOpenRouterMetadata">
         /// Opt-in level for surfacing routing metadata on the response under `openrouter_metadata`.<br/>
         /// Example: enabled
@@ -46,7 +39,6 @@ namespace OpenRouter
         global::System.Threading.Tasks.Task<global::OpenRouter.AutoSDKHttpResponse<global::OpenRouter.OpenResponsesResult>> SendAsResponseAsync(
 
             global::OpenRouter.ResponsesRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.MetadataLevel? xOpenRouterMetadata = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -54,9 +46,6 @@ namespace OpenRouter
         /// Create a response<br/>
         /// Creates a streaming or non-streaming response using OpenResponses API format
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="xOpenRouterMetadata">
         /// Opt-in level for surfacing routing metadata on the response under `openrouter_metadata`.<br/>
         /// Example: enabled
@@ -180,7 +169,6 @@ namespace OpenRouter
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::OpenRouter.OpenResponsesResult> SendAsync(
-            string? idempotencyKey = default,
             global::OpenRouter.MetadataLevel? xOpenRouterMetadata = default,
             global::OpenRouter.ResponsesRequestAccessPrograms? accessPrograms = default,
             bool? background = default,

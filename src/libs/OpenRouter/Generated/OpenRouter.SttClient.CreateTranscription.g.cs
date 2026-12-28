@@ -27,12 +27,10 @@ namespace OpenRouter
             };
         partial void PrepareCreateTranscriptionArguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref string? idempotencyKey,
             global::OpenRouter.STTRequest request);
         partial void PrepareCreateTranscriptionRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            string? idempotencyKey,
             global::OpenRouter.STTRequest request);
         partial void ProcessCreateTranscriptionResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -47,9 +45,6 @@ namespace OpenRouter
         /// Create transcription<br/>
         /// Transcribes audio into text. Accepts base64-encoded audio input as JSON, an OpenAI-style multipart/form-data file upload, or a URL the provider downloads directly, and returns the transcribed text.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -57,14 +52,12 @@ namespace OpenRouter
         public async global::System.Threading.Tasks.Task<global::OpenRouter.STTResponse> CreateTranscriptionAsync(
 
             global::OpenRouter.STTRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await CreateTranscriptionAsResponseAsync(
 
                 request: request,
-                idempotencyKey: idempotencyKey,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -75,9 +68,6 @@ namespace OpenRouter
         /// Create transcription<br/>
         /// Transcribes audio into text. Accepts base64-encoded audio input as JSON, an OpenAI-style multipart/form-data file upload, or a URL the provider downloads directly, and returns the transcribed text.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -85,7 +75,6 @@ namespace OpenRouter
         public async global::System.Threading.Tasks.Task<global::OpenRouter.AutoSDKHttpResponse<global::OpenRouter.STTResponse>> CreateTranscriptionAsResponseAsync(
 
             global::OpenRouter.STTRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -95,7 +84,6 @@ namespace OpenRouter
                 client: HttpClient);
             PrepareCreateTranscriptionArguments(
                 httpClient: HttpClient,
-                idempotencyKey: ref idempotencyKey,
                 request: request);
 
 
@@ -153,12 +141,6 @@ namespace OpenRouter
                     __httpRequest.Headers.Add(__authorization.Name, __authorization.Value);
                 }
             }
-
-            var __idempotencyKey = global::System.String.IsNullOrWhiteSpace(idempotencyKey)
-                ? CreateIdempotencyKey()
-                : idempotencyKey;
-            __httpRequest.Headers.TryAddWithoutValidation("Idempotency-Key", __idempotencyKey);
-
                             var __httpRequestContentBody = request.ToJson(JsonSerializerContext);
                             var __httpRequestContent = new global::System.Net.Http.StringContent(
                                 content: __httpRequestContentBody,
@@ -176,7 +158,6 @@ namespace OpenRouter
                 PrepareCreateTranscriptionRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    idempotencyKey: idempotencyKey,
                     request: request);
 
                 return __httpRequest;
@@ -561,43 +542,6 @@ namespace OpenRouter
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one.
-                            if ((int)__response.StatusCode == 409)
-                            {
-                                string? __content_409 = null;
-                                global::System.Exception? __exception_409 = null;
-                                global::OpenRouter.ConflictResponse? __value_409 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::OpenRouter.ConflictResponse.FromJson(__content_409, JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::OpenRouter.ConflictResponse.FromJson(__content_409, JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_409 = __ex;
-                                }
-
-
-                                throw global::OpenRouter.ApiException<global::OpenRouter.ConflictResponse>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_409 is { Length: > 0 } ? __content_409 : __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_409,
-                                    responseBody: __content_409,
-                                    responseObject: __value_409,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
                             // Payload Too Large - Request payload exceeds size limits
                             if ((int)__response.StatusCode == 413)
                             {
@@ -630,43 +574,6 @@ namespace OpenRouter
                                     innerException: __exception_413,
                                     responseBody: __content_413,
                                     responseObject: __value_413,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
-                            // Unprocessable Entity - Semantic validation failure
-                            if ((int)__response.StatusCode == 422)
-                            {
-                                string? __content_422 = null;
-                                global::System.Exception? __exception_422 = null;
-                                global::OpenRouter.UnprocessableEntityResponse? __value_422 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::OpenRouter.UnprocessableEntityResponse.FromJson(__content_422, JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::OpenRouter.UnprocessableEntityResponse.FromJson(__content_422, JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_422 = __ex;
-                                }
-
-
-                                throw global::OpenRouter.ApiException<global::OpenRouter.UnprocessableEntityResponse>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_422,
-                                    responseBody: __content_422,
-                                    responseObject: __value_422,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -1031,9 +938,6 @@ namespace OpenRouter
         /// Create transcription<br/>
         /// Transcribes audio into text. Accepts base64-encoded audio input as JSON, an OpenAI-style multipart/form-data file upload, or a URL the provider downloads directly, and returns the transcribed text.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="diarize">
         /// Label each word with the speaker who said it. Speaker labels are returned on the words array (speaker, speaker_label), so response_format must be "verbose_json" (a "json" request is rejected with a 400) and word timestamps are included even when timestamp_granularities omits "word". Only supported by some providers; the request is rejected with a 400 when the selected model cannot diarize. Providers may charge extra.<br/>
         /// Example: true
@@ -1090,7 +994,6 @@ namespace OpenRouter
         public async global::System.Threading.Tasks.Task<global::OpenRouter.STTResponse> CreateTranscriptionAsync(
             global::OpenRouter.STTInputAudio inputAudio,
             string model,
-            string? idempotencyKey = default,
             bool? diarize = default,
             global::System.Collections.Generic.IList<string>? keyterms = default,
             string? language = default,
@@ -1123,7 +1026,6 @@ namespace OpenRouter
             };
 
             return await CreateTranscriptionAsync(
-                idempotencyKey: idempotencyKey,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken).ConfigureAwait(false);

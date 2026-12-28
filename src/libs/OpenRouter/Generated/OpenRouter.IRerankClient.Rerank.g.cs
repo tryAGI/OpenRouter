@@ -8,9 +8,6 @@ namespace OpenRouter
         /// Submit a rerank request<br/>
         /// Submits a rerank request to the rerank router
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -18,16 +15,12 @@ namespace OpenRouter
         global::System.Threading.Tasks.Task<global::OpenRouter.CreateRerankResponse> RerankAsync(
 
             global::OpenRouter.CreateRerankRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Submit a rerank request<br/>
         /// Submits a rerank request to the rerank router
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -35,16 +28,12 @@ namespace OpenRouter
         global::System.Threading.Tasks.Task<global::OpenRouter.AutoSDKHttpResponse<global::OpenRouter.CreateRerankResponse>> RerankAsResponseAsync(
 
             global::OpenRouter.CreateRerankRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Submit a rerank request<br/>
         /// Submits a rerank request to the rerank router
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="documents">
         /// The list of documents to rerank. Documents may be plain strings, or structured objects with `text` and/or `image` for multimodal models.<br/>
         /// Example: [Paris is the capital of France., Berlin is the capital of Germany.]
@@ -81,7 +70,6 @@ namespace OpenRouter
             global::System.Collections.Generic.IList<global::OpenRouter.AnyOf<string, global::OpenRouter.CreateRerankRequestDocument>> documents,
             string model,
             string query,
-            string? idempotencyKey = default,
             global::OpenRouter.AllOf<global::OpenRouter.ProviderPreferences, object>? provider = default,
             string? sessionId = default,
             int? topN = default,
