@@ -29,11 +29,13 @@ namespace OpenRouter
             };
         partial void PrepareSendAsStreamArguments(
             global::System.Net.Http.HttpClient httpClient,
+            ref string? idempotencyKey,
             ref global::OpenRouter.MetadataLevel? xOpenRouterMetadata,
             global::OpenRouter.ChatRequest request);
         partial void PrepareSendAsStreamRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
+            string? idempotencyKey,
             global::OpenRouter.MetadataLevel? xOpenRouterMetadata,
             global::OpenRouter.ChatRequest request);
         partial void ProcessSendAsStreamResponse(
@@ -44,6 +46,9 @@ namespace OpenRouter
         /// Create a chat completion<br/>
         /// Sends a request for a model response for the given chat conversation. Supports both streaming and non-streaming modes.
         /// </summary>
+        /// <param name="idempotencyKey">
+        /// Optional idempotency key. When omitted, the SDK generates one for this request.
+        /// </param>
         /// <param name="xOpenRouterMetadata">
         /// Opt-in level for surfacing routing metadata on the response under `openrouter_metadata`.<br/>
         /// Example: enabled
@@ -55,6 +60,7 @@ namespace OpenRouter
         public async global::System.Collections.Generic.IAsyncEnumerable<global::OpenRouter.ChatStreamingResponse> SendAsStreamAsync(
 
             global::OpenRouter.ChatRequest request,
+            string? idempotencyKey = default,
             global::OpenRouter.MetadataLevel? xOpenRouterMetadata = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             [global::System.Runtime.CompilerServices.EnumeratorCancellation] global::System.Threading.CancellationToken cancellationToken = default)
@@ -110,6 +116,7 @@ namespace OpenRouter
                 client: HttpClient);
             PrepareSendAsStreamArguments(
                 httpClient: HttpClient,
+                idempotencyKey: ref idempotencyKey,
                 xOpenRouterMetadata: ref xOpenRouterMetadata,
                 request: request);
 
@@ -177,6 +184,10 @@ namespace OpenRouter
             {
                 __httpRequest.Headers.TryAddWithoutValidation("X-OpenRouter-Metadata", xOpenRouterMetadata?.ToValueString() ?? string.Empty);
             }
+            var __idempotencyKey = global::System.String.IsNullOrWhiteSpace(idempotencyKey)
+                ? CreateIdempotencyKey()
+                : idempotencyKey;
+            __httpRequest.Headers.TryAddWithoutValidation("Idempotency-Key", __idempotencyKey);
 
                             var __httpRequestContentBody = request.ToJson(JsonSerializerContext);
                             var __httpRequestContent = new global::System.Net.Http.StringContent(
@@ -195,6 +206,7 @@ namespace OpenRouter
                 PrepareSendAsStreamRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
+                    idempotencyKey: idempotencyKey,
                     xOpenRouterMetadata: xOpenRouterMetadata,
                     request: request);
 
@@ -617,6 +629,43 @@ namespace OpenRouter
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one.
+                            if ((int)__response.StatusCode == 409)
+                            {
+                                string? __content_409 = null;
+                                global::System.Exception? __exception_409 = null;
+                                global::OpenRouter.ConflictResponse? __value_409 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::OpenRouter.ConflictResponse.FromJson(__content_409, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::OpenRouter.ConflictResponse.FromJson(__content_409, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_409 = __ex;
+                                }
+
+
+                                throw global::OpenRouter.ApiException<global::OpenRouter.ConflictResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_409 is { Length: > 0 } ? __content_409 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_409,
+                                    responseBody: __content_409,
+                                    responseObject: __value_409,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Payload Too Large - Request payload exceeds size limits
                             if ((int)__response.StatusCode == 413)
                             {
@@ -984,6 +1033,9 @@ namespace OpenRouter
         /// Create a chat completion<br/>
         /// Sends a request for a model response for the given chat conversation. Supports both streaming and non-streaming modes.
         /// </summary>
+        /// <param name="idempotencyKey">
+        /// Optional idempotency key. When omitted, the SDK generates one for this request.
+        /// </param>
         /// <param name="xOpenRouterMetadata">
         /// Opt-in level for surfacing routing metadata on the response under `openrouter_metadata`.<br/>
         /// Example: enabled
@@ -1152,6 +1204,7 @@ namespace OpenRouter
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Collections.Generic.IAsyncEnumerable<global::OpenRouter.ChatStreamingResponse> SendAsStreamAsync(
             global::System.Collections.Generic.IList<global::OpenRouter.ChatMessages> messages,
+            string? idempotencyKey = default,
             global::OpenRouter.MetadataLevel? xOpenRouterMetadata = default,
             global::OpenRouter.AnthropicCacheControlDirective? cacheControl = default,
             global::OpenRouter.ChatDebugOptions? debug = default,
@@ -1243,6 +1296,7 @@ namespace OpenRouter
             };
 
             var __enumerable = SendAsStreamAsync(
+                idempotencyKey: idempotencyKey,
                 xOpenRouterMetadata: xOpenRouterMetadata,
                 request: __request,
                 requestOptions: requestOptions,
