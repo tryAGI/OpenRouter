@@ -29158,7 +29158,7 @@
             "items": {
               "$ref": "#/components/schemas/ContentPartImage"
             },
-            "maxItems": 16,
+            "maxItems": 20,
             "type": "array"
           },
           "markup": {
