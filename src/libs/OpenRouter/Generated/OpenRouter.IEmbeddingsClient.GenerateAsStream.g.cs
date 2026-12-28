@@ -8,6 +8,9 @@ namespace OpenRouter
         /// Submit an embedding request<br/>
         /// Submits an embedding request to the embeddings router
         /// </summary>
+        /// <param name="idempotencyKey">
+        /// Optional idempotency key. When omitted, the SDK generates one for this request.
+        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -15,12 +18,16 @@ namespace OpenRouter
         global::System.Collections.Generic.IAsyncEnumerable<string> GenerateAsStreamAsync(
 
             global::OpenRouter.CreateEmbeddingsRequest request,
+            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Submit an embedding request<br/>
         /// Submits an embedding request to the embeddings router
         /// </summary>
+        /// <param name="idempotencyKey">
+        /// Optional idempotency key. When omitted, the SDK generates one for this request.
+        /// </param>
         /// <param name="dimensions">
         /// The number of dimensions for the output embeddings<br/>
         /// Example: 1536
@@ -60,6 +67,7 @@ namespace OpenRouter
         global::System.Collections.Generic.IAsyncEnumerable<string> GenerateAsStreamAsync(
             global::OpenRouter.AnyOf<string, global::System.Collections.Generic.IList<string>, global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<string>>, global::System.Collections.Generic.IList<double>, global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<double>>, global::System.Collections.Generic.IList<global::OpenRouter.CreateEmbeddingsRequestInputVariant6Item>> input,
             string model,
+            string? idempotencyKey = default,
             int? dimensions = default,
             global::OpenRouter.CreateEmbeddingsRequestEncodingFormat? encodingFormat = default,
             string? inputType = default,

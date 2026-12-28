@@ -29158,7 +29158,7 @@
             "items": {
               "$ref": "#/components/schemas/ContentPartImage"
             },
-            "maxItems": 20,
+            "maxItems": 16,
             "type": "array"
           },
           "markup": {
@@ -70081,6 +70081,20 @@
       "post": {
         "description": "Asks a Decisions model typed questions (`noul`, `choice`, `score`, `box`) about the content in `state` and returns one typed answer per question with its probabilities. Images, audio and video go in `state` as `image_url`, `input_audio` and `video_url` parts; PNG and JPEG images can instead go once in `assets` and be referenced by key. Which question types, media parts and asset references an endpoint accepts depends on the provider; a request an endpoint cannot serve fails with `400` before anything is sent upstream. See the [Multimodal Decisions guide](/docs/guides/community/multimodal-decisions) for the per-provider table. Typed fields (text, numbers, dates, lists, estimates, forecasts) come from [`POST /api/alpha/extractions`](/docs/guides/community/extractions), which takes the same envelope with `fields` in place of `questions` (text `state` only; images and PDFs go in `assets`). Alpha: the shape may change.",
         "operationId": "createApiAlphaDecisions",
+        "parameters": [
+          {
+            "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -70258,6 +70272,26 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already accepted.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+          },
           "413": {
             "content": {
               "application/json": {
@@ -70273,6 +70307,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -70380,8 +70430,7 @@
         "tags": [
           "alpha.decisions"
         ],
-        "x-speakeasy-name-override": "create",
-        "parameters": []
+        "x-speakeasy-name-override": "create"
       },
       "parameters": [
         {
@@ -70399,6 +70448,20 @@
       "post": {
         "description": "Extracts, computes, estimates or forecasts typed fields from a state string and image assets using an extraction-style System One model. Alpha: the shape is not stable.",
         "operationId": "createApiAlphaExtractions",
+        "parameters": [
+          {
+            "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -70596,6 +70659,26 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already accepted.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+          },
           "413": {
             "content": {
               "application/json": {
@@ -70611,6 +70694,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -70718,8 +70817,7 @@
         "tags": [
           "alpha.extractions"
         ],
-        "x-speakeasy-name-override": "create",
-        "parameters": []
+        "x-speakeasy-name-override": "create"
       },
       "parameters": [
         {
@@ -71737,6 +71835,20 @@
       "post": {
         "description": "Transcribes audio into text. Accepts base64-encoded audio input as JSON, an OpenAI-style multipart/form-data file upload, or a URL the provider downloads directly, and returns the transcribed text.",
         "operationId": "createAudioTranscriptions",
+        "parameters": [
+          {
+            "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -71952,6 +72064,26 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already accepted.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+          },
           "413": {
             "content": {
               "application/json": {
@@ -71967,6 +72099,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -72086,8 +72234,7 @@
           "STT"
         ],
         "x-speakeasy-max-method-params": 1,
-        "x-speakeasy-name-override": "createTranscription",
-        "parameters": []
+        "x-speakeasy-name-override": "createTranscription"
       },
       "parameters": [
         {
@@ -75292,6 +75439,18 @@
         "operationId": "sendChatCompletionRequest",
         "parameters": [
           {
+            "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          },
+          {
             "description": "Opt-in to surface routing metadata on the response under `openrouter_metadata`. Defaults to `disabled`. The legacy header `X-OpenRouter-Experimental-Metadata` is also accepted for backward compatibility.",
             "example": "enabled",
             "in": "header",
@@ -75535,6 +75694,26 @@
               }
             },
             "description": "Request Timeout - Operation exceeded time limit"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already accepted.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
           },
           "413": {
             "content": {
@@ -78003,6 +78182,20 @@
       "post": {
         "description": "Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions guide](/docs/guides/features/decisions) walks through each question type.\n\n### Question types\n\n| `type` | Answer |\n| --- | --- |\n| `noul` | Probability the statement is true |\n| `predicate` | Same as `noul` |\n| `choice` | Winning key and probabilities |\n| `score` | Expected score and probabilities |\n| `box` | Bounding box in an image |\n| `extract_text` | String |\n| `extract_number` | Number |\n| `extract_date` | ISO date |\n| `extract_time` | Time of day |\n| `extract_datetime` | ISO date and time |\n| `extract_duration` | Length of time |\n| `extract_estimate` | Number or date distribution |\n| `extract_forecast` | One estimate per step |\n| `multi_extract_text` | List of strings |\n| `multi_extract_number` | List of numbers |\n| `multi_extract_date` | List of ISO dates |\n\n`extract_*` and `multi_extract_*` questions take their settings in `criteria`. A value answer's `value` is `null` when the probability of no answer passes `criteria.null_threshold`, and `choice` and `score` answers can omit `probabilities`.\n\n### Mixed requests\n\nA request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions#mixed-requests).\n\n### Errors\n\nA question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions#capability-errors).",
         "operationId": "createDecisions",
+        "parameters": [
+          {
+            "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -78235,6 +78428,26 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already accepted.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+          },
           "413": {
             "content": {
               "application/json": {
@@ -78250,6 +78463,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -78359,8 +78588,7 @@
             "429"
           ],
           "strategy": "backoff"
-        },
-        "parameters": []
+        }
       },
       "parameters": [
         {
@@ -78378,6 +78606,20 @@
       "post": {
         "description": "Submits an embedding request to the embeddings router",
         "operationId": "createEmbeddings",
+        "parameters": [
+          {
+            "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -78869,6 +79111,26 @@
             },
             "description": "Request Timeout - Operation exceeded time limit"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already accepted.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+          },
           "413": {
             "content": {
               "application/json": {
@@ -78884,6 +79146,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -79018,8 +79296,7 @@
         "tags": [
           "Embeddings"
         ],
-        "x-speakeasy-name-override": "generate",
-        "parameters": []
+        "x-speakeasy-name-override": "generate"
       },
       "parameters": [
         {
@@ -92730,6 +93007,18 @@
         "operationId": "createMessages",
         "parameters": [
           {
+            "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          },
+          {
             "description": "Opt-in to surface routing metadata on the response under `openrouter_metadata`. Defaults to `disabled`. The legacy header `X-OpenRouter-Experimental-Metadata` is also accepted for backward compatibility.",
             "example": "enabled",
             "in": "header",
@@ -92911,6 +93200,42 @@
               }
             },
             "description": "Not found error"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "message": "A request with this Idempotency-Key was already accepted. First request: gen-xxxxxxxxxxxxxxxxxxxxxxxx.",
+                    "type": "api_error"
+                  },
+                  "request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/AnthropicMessagesErrorResponse"
+                }
+              }
+            },
+            "description": "Repeated Idempotency-Key"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "message": "This Idempotency-Key was already used with a different request.",
+                    "type": "invalid_request_error"
+                  },
+                  "request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/AnthropicMessagesErrorResponse"
+                }
+              }
+            },
+            "description": "Idempotency-Key reused with a different request"
           },
           "429": {
             "content": {
@@ -101103,6 +101428,20 @@
       "post": {
         "description": "Submits a rerank request to the rerank router",
         "operationId": "createRerank",
+        "parameters": [
+          {
+            "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -101426,6 +101765,26 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already accepted.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+          },
           "413": {
             "content": {
               "application/json": {
@@ -101441,6 +101800,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -101543,8 +101918,7 @@
         "tags": [
           "Rerank"
         ],
-        "x-speakeasy-name-override": "rerank",
-        "parameters": []
+        "x-speakeasy-name-override": "rerank"
       },
       "parameters": [
         {
@@ -101748,6 +102122,18 @@
         "description": "Creates a streaming or non-streaming response using OpenResponses API format",
         "operationId": "createResponses",
         "parameters": [
+          {
+            "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          },
           {
             "description": "Opt-in to surface routing metadata on the response under `openrouter_metadata`. Defaults to `disabled`. The legacy header `X-OpenRouter-Experimental-Metadata` is also accepted for backward compatibility.",
             "example": "enabled",
@@ -102015,6 +102401,26 @@
               }
             },
             "description": "Request Timeout - Operation exceeded time limit"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already accepted.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
           },
           "413": {
             "content": {
@@ -105063,6 +105469,20 @@
       "post": {
         "description": "Sends state and typed questions to a System One model such as Jev and returns its answers. Compatible with the TypeSafe SDKs. Bare System One model IDs such as `jev-1.13` and `jev-latest` are mapped onto the `typesafe/` namespace.",
         "operationId": "createSystemone",
+        "parameters": [
+          {
+            "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-speakeasy-ignore": true
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -105240,6 +105660,26 @@
             },
             "description": "Not Found - Resource does not exist"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 409,
+                    "message": "A request with this Idempotency-Key was already accepted.",
+                    "metadata": {
+                      "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "reason": "idempotency_key_charged"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+          },
           "413": {
             "content": {
               "application/json": {
@@ -105255,6 +105695,22 @@
               }
             },
             "description": "Payload Too Large - Request payload exceeds size limits"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": 422,
+                    "message": "Invalid argument"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity - Semantic validation failure"
           },
           "429": {
             "content": {
@@ -105357,8 +105813,7 @@
         "tags": [
           "SystemOne"
         ],
-        "x-speakeasy-name-override": "create",
-        "parameters": []
+        "x-speakeasy-name-override": "create"
       },
       "parameters": [
         {
