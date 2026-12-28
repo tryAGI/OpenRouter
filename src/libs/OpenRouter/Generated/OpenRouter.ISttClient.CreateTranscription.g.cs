@@ -8,9 +8,6 @@ namespace OpenRouter
         /// Create transcription<br/>
         /// Transcribes audio into text. Accepts base64-encoded audio input as JSON, an OpenAI-style multipart/form-data file upload, or a URL the provider downloads directly, and returns the transcribed text.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -18,16 +15,12 @@ namespace OpenRouter
         global::System.Threading.Tasks.Task<global::OpenRouter.STTResponse> CreateTranscriptionAsync(
 
             global::OpenRouter.STTRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create transcription<br/>
         /// Transcribes audio into text. Accepts base64-encoded audio input as JSON, an OpenAI-style multipart/form-data file upload, or a URL the provider downloads directly, and returns the transcribed text.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -35,16 +28,12 @@ namespace OpenRouter
         global::System.Threading.Tasks.Task<global::OpenRouter.AutoSDKHttpResponse<global::OpenRouter.STTResponse>> CreateTranscriptionAsResponseAsync(
 
             global::OpenRouter.STTRequest request,
-            string? idempotencyKey = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create transcription<br/>
         /// Transcribes audio into text. Accepts base64-encoded audio input as JSON, an OpenAI-style multipart/form-data file upload, or a URL the provider downloads directly, and returns the transcribed text.
         /// </summary>
-        /// <param name="idempotencyKey">
-        /// Optional idempotency key. When omitted, the SDK generates one for this request.
-        /// </param>
         /// <param name="diarize">
         /// Label each word with the speaker who said it. Speaker labels are returned on the words array (speaker, speaker_label), so response_format must be "verbose_json" (a "json" request is rejected with a 400) and word timestamps are included even when timestamp_granularities omits "word". Only supported by some providers; the request is rejected with a 400 when the selected model cannot diarize. Providers may charge extra.<br/>
         /// Example: true
@@ -101,7 +90,6 @@ namespace OpenRouter
         global::System.Threading.Tasks.Task<global::OpenRouter.STTResponse> CreateTranscriptionAsync(
             global::OpenRouter.STTInputAudio inputAudio,
             string model,
-            string? idempotencyKey = default,
             bool? diarize = default,
             global::System.Collections.Generic.IList<string>? keyterms = default,
             string? language = default,
