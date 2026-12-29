@@ -43,9 +43,10 @@ namespace OpenRouter
         public global::OpenRouter.PrivateEndpointCheckReason? Reason { get; set; }
 
         /// <summary>
-        /// Error message returned by your deployment when the call failed.
+        /// Deprecated: validation no longer returns the error text from your deployment, so this field is never returned. Use `upstream_status` and `reason`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("upstream_message")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public string? UpstreamMessage { get; set; }
 
         /// <summary>
@@ -72,9 +73,6 @@ namespace OpenRouter
         /// Why the check failed.<br/>
         /// Example: no_byok_key
         /// </param>
-        /// <param name="upstreamMessage">
-        /// Error message returned by your deployment when the call failed.
-        /// </param>
         /// <param name="upstreamStatus">
         /// HTTP status returned by your deployment when the call failed.
         /// </param>
@@ -85,13 +83,11 @@ namespace OpenRouter
             string name,
             bool passed,
             global::OpenRouter.PrivateEndpointCheckReason? reason,
-            string? upstreamMessage,
             int? upstreamStatus)
         {
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Passed = passed;
             this.Reason = reason;
-            this.UpstreamMessage = upstreamMessage;
             this.UpstreamStatus = upstreamStatus;
         }
 
