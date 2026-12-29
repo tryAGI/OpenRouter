@@ -3,10 +3,10 @@
 namespace OpenRouter.JsonConverters
 {
     /// <inheritdoc />
-    public sealed class ImagePricingEntryBillableJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::OpenRouter.ImagePricingEntryBillable>
+    public sealed class PricingEntryBillableNullableJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::OpenRouter.PricingEntryBillable?>
     {
         /// <inheritdoc />
-        public override global::OpenRouter.ImagePricingEntryBillable Read(
+        public override global::OpenRouter.PricingEntryBillable? Read(
             ref global::System.Text.Json.Utf8JsonReader reader,
             global::System.Type typeToConvert,
             global::System.Text.Json.JsonSerializerOptions options)
@@ -18,14 +18,14 @@ namespace OpenRouter.JsonConverters
                     var stringValue = reader.GetString();
                     if (stringValue != null)
                     {
-                        return global::OpenRouter.ImagePricingEntryBillableExtensions.ToEnum(stringValue) ?? default;
+                        return global::OpenRouter.PricingEntryBillableExtensions.ToEnum(stringValue);
                     }
 
                     break;
                 }
                 case global::System.Text.Json.JsonTokenType.Null:
                 {
-                    return default(global::OpenRouter.ImagePricingEntryBillable);
+                    return default(global::OpenRouter.PricingEntryBillable?);
                 }
                 default:
                     throw new global::System.ArgumentOutOfRangeException(nameof(reader));
@@ -37,12 +37,19 @@ namespace OpenRouter.JsonConverters
         /// <inheritdoc />
         public override void Write(
             global::System.Text.Json.Utf8JsonWriter writer,
-            global::OpenRouter.ImagePricingEntryBillable value,
+            global::OpenRouter.PricingEntryBillable? value,
             global::System.Text.Json.JsonSerializerOptions options)
         {
             writer = writer ?? throw new global::System.ArgumentNullException(nameof(writer));
 
-            writer.WriteStringValue(global::OpenRouter.ImagePricingEntryBillableExtensions.ToValueString(value));
+            if (value == null)
+            {
+                writer.WriteNullValue();
+            }
+            else
+            {
+                writer.WriteStringValue(global::OpenRouter.PricingEntryBillableExtensions.ToValueString(value.Value));
+            }
         }
     }
 }
