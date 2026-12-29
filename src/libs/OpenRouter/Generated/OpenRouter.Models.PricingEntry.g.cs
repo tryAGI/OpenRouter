@@ -4,18 +4,18 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// One billable pricing line for an image provider.<br/>
-    /// Example: {"billable":"output_image","cost_usd":0.05,"unit":"image"}
+    /// One billable pricing line: the dimension charged (`billable`), the unit it is charged per (`unit`), an optional tier such as a resolution (`variant`), and the USD price per unit (`cost_usd`).<br/>
+    /// Example: {"billable":"output_video","cost_usd":0.05,"unit":"second","variant":"720p"}
     /// </summary>
-    public sealed partial class ImagePricingEntry
+    public sealed partial class PricingEntry
     {
         /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("billable")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.ImagePricingEntryBillableJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.PricingEntryBillableJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::OpenRouter.ImagePricingEntryBillable Billable { get; set; }
+        public required global::OpenRouter.PricingEntryBillable Billable { get; set; }
 
         /// <summary>
         ///
@@ -28,9 +28,9 @@ namespace OpenRouter
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("unit")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.ImagePricingEntryUnitJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::OpenRouter.JsonConverters.PricingEntryUnitJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::OpenRouter.ImagePricingEntryUnit Unit { get; set; }
+        public required global::OpenRouter.PricingEntryUnit Unit { get; set; }
 
         /// <summary>
         ///
@@ -45,7 +45,7 @@ namespace OpenRouter
         public global::System.Collections.Generic.IDictionary<string, object> AdditionalProperties { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImagePricingEntry" /> class.
+        /// Initializes a new instance of the <see cref="PricingEntry" /> class.
         /// </summary>
         /// <param name="billable"></param>
         /// <param name="costUsd"></param>
@@ -54,10 +54,10 @@ namespace OpenRouter
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
-        public ImagePricingEntry(
-            global::OpenRouter.ImagePricingEntryBillable billable,
+        public PricingEntry(
+            global::OpenRouter.PricingEntryBillable billable,
             double costUsd,
-            global::OpenRouter.ImagePricingEntryUnit unit,
+            global::OpenRouter.PricingEntryUnit unit,
             string? variant)
         {
             this.Billable = billable;
@@ -67,9 +67,9 @@ namespace OpenRouter
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImagePricingEntry" /> class.
+        /// Initializes a new instance of the <see cref="PricingEntry" /> class.
         /// </summary>
-        public ImagePricingEntry()
+        public PricingEntry()
         {
         }
 

@@ -5,7 +5,7 @@ namespace OpenRouter
 {
     /// <summary>
     /// Information about an AI model available on OpenRouter<br/>
-    /// Example: {"architecture":{"input_modalities":["text"],"instruct_type":"chatml","modality":"text-\u003Etext","output_modalities":["text"],"tokenizer":"GPT"},"canonical_slug":"openai/gpt-4","context_length":8192,"created":1692901234,"default_parameters":null,"description":"GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.","endpoints":["/api/v1/chat/completions","/api/v1/completions","/api/v1/messages","/api/v1/responses"],"expiration_date":null,"id":"openai/gpt-4","is_open_weight":false,"knowledge_cutoff":null,"links":{"details":"/api/v1/models/openai/gpt-4/endpoints"},"name":"GPT-4","per_request_limits":null,"pricing":{"completion":"0.00006","image":"0","prompt":"0.00003","request":"0"},"supported_parameters":["temperature","top_p","max_tokens"],"supported_voices":null,"top_provider":{"context_length":8192,"is_moderated":true,"max_completion_tokens":4096}}
+    /// Example: {"architecture":{"input_modalities":["text"],"instruct_type":"chatml","modality":"text-\u003Etext","output_modalities":["text"],"tokenizer":"GPT"},"canonical_slug":"openai/gpt-4","context_length":8192,"created":1692901234,"default_parameters":null,"description":"GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.","endpoints":["/api/v1/chat/completions","/api/v1/completions","/api/v1/messages","/api/v1/responses"],"expiration_date":null,"id":"openai/gpt-4","is_open_weight":false,"knowledge_cutoff":null,"links":{"details":"/api/v1/models/openai/gpt-4/endpoints"},"name":"GPT-4","per_request_limits":null,"pricing":{"completion":"0.00006","image":"0","prompt":"0.00003","request":"0"},"pricing_entries":[{"billable":"input_text","cost_usd":0.00003,"unit":"token"},{"billable":"output_text","cost_usd":0.00006,"unit":"token"}],"supported_parameters":["temperature","top_p","max_tokens"],"supported_voices":null,"top_provider":{"context_length":8192,"is_moderated":true,"max_completion_tokens":4096}}
     /// </summary>
     public sealed partial class Model
     {
@@ -163,6 +163,13 @@ namespace OpenRouter
         public required global::OpenRouter.PublicPricing Pricing { get; set; }
 
         /// <summary>
+        /// Machine-readable per-unit pricing lines for the base rates of the model's top endpoint: the token, request and web-search rates of the flat `pricing` object plus the rates it cannot express (per second of video, per image, per audio minute, per character, per search unit, ...). Conditional rates stay in `pricing.overrides`; free allowances, minimum charges and rounding are not included. Empty for free variants.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("pricing_entries")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::System.Collections.Generic.IList<global::OpenRouter.PricingEntry> PricingEntries { get; set; }
+
+        /// <summary>
         /// Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models.<br/>
         /// Example: {"default_effort":"medium","default_enabled":true,"mandatory":false,"supported_efforts":["high","medium","low","minimal"]}
         /// </summary>
@@ -235,6 +242,9 @@ namespace OpenRouter
         /// Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.<br/>
         /// Example: {"completion":"0.00006","image":"0","prompt":"0.00003","request":"0"}
         /// </param>
+        /// <param name="pricingEntries">
+        /// Machine-readable per-unit pricing lines for the base rates of the model's top endpoint: the token, request and web-search rates of the flat `pricing` object plus the rates it cannot express (per second of video, per image, per audio minute, per character, per search unit, ...). Conditional rates stay in `pricing.overrides`; free allowances, minimum charges and rounding are not included. Empty for free variants.
+        /// </param>
         /// <param name="supportedParameters">
         /// List of supported parameters for this model
         /// </param>
@@ -302,6 +312,7 @@ namespace OpenRouter
             global::OpenRouter.ModelLinks links,
             string name,
             global::OpenRouter.PublicPricing pricing,
+            global::System.Collections.Generic.IList<global::OpenRouter.PricingEntry> pricingEntries,
             global::System.Collections.Generic.IList<global::OpenRouter.Parameter> supportedParameters,
             global::OpenRouter.TopProviderInfo topProvider,
             global::OpenRouter.ModelAliasTarget? aliasTarget,
@@ -335,6 +346,7 @@ namespace OpenRouter
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.PerRequestLimits = perRequestLimits;
             this.Pricing = pricing ?? throw new global::System.ArgumentNullException(nameof(pricing));
+            this.PricingEntries = pricingEntries ?? throw new global::System.ArgumentNullException(nameof(pricingEntries));
             this.Reasoning = reasoning;
             this.SupportedParameters = supportedParameters ?? throw new global::System.ArgumentNullException(nameof(supportedParameters));
             this.SupportedVoices = supportedVoices;
