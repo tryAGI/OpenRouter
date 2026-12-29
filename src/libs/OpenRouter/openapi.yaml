@@ -50587,7 +50587,8 @@
             "$ref": "#/components/schemas/PrivateEndpointCheckReason"
           },
           "upstream_message": {
-            "description": "Error message returned by your deployment when the call failed.",
+            "deprecated": true,
+            "description": "Deprecated: validation no longer returns the error text from your deployment, so this field is never returned. Use `upstream_status` and `reason`.",
             "type": [
               "string",
               "null"
