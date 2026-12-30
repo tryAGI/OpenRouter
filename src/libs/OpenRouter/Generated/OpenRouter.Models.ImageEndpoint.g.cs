@@ -46,7 +46,7 @@ namespace OpenRouter
         /// <example>[{"billable":"output_image","cost_usd":0.05,"unit":"image"}]</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("pricing")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::OpenRouter.PricingEntry> Pricing { get; set; }
+        public required global::System.Collections.Generic.IList<global::OpenRouter.ImagePricingEntry> Pricing { get; set; }
 
         /// <summary>
         /// Provider display name<br/>
@@ -140,7 +140,7 @@ namespace OpenRouter
 #endif
         public ImageEndpoint(
             global::System.Collections.Generic.IList<string> allowedPassthroughParameters,
-            global::System.Collections.Generic.IList<global::OpenRouter.PricingEntry> pricing,
+            global::System.Collections.Generic.IList<global::OpenRouter.ImagePricingEntry> pricing,
             string providerName,
             string providerSlug,
             global::OpenRouter.AllOf<global::System.Collections.Generic.Dictionary<string, global::OpenRouter.CapabilityDescriptor>, object> supportedParameters,
