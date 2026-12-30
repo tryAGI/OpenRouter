@@ -2,7 +2,7 @@
 
 namespace OpenRouter
 {
-    public sealed partial class PricingEntry
+    public sealed partial class ImagePricingEntry
     {
         /// <summary>
         /// Serializes the current instance to a JSON string using the provided JsonSerializerContext.
@@ -47,20 +47,20 @@ namespace OpenRouter
         /// <summary>
         /// Deserializes a JSON string using the provided JsonSerializerContext.
         /// </summary>
-        public static global::OpenRouter.PricingEntry? FromJson(
+        public static global::OpenRouter.ImagePricingEntry? FromJson(
             string json,
             global::System.Text.Json.Serialization.JsonSerializerContext jsonSerializerContext)
         {
             return global::System.Text.Json.JsonSerializer.Deserialize(
                 json,
-                typeof(global::OpenRouter.PricingEntry),
-                jsonSerializerContext) as global::OpenRouter.PricingEntry;
+                typeof(global::OpenRouter.ImagePricingEntry),
+                jsonSerializerContext) as global::OpenRouter.ImagePricingEntry;
         }
 
         /// <summary>
         /// Deserializes a JSON string using the generated default JsonSerializerContext.
         /// </summary>
-        public static global::OpenRouter.PricingEntry? FromJson(
+        public static global::OpenRouter.ImagePricingEntry? FromJson(
             string json)
         {
             return FromJson(
@@ -75,7 +75,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("JSON serialization and deserialization might require types that cannot be statically analyzed. Use the overload that takes a JsonTypeInfo or JsonSerializerContext, or make sure all of the required types are preserved.")]
         [global::System.Diagnostics.CodeAnalysis.RequiresDynamicCode("JSON serialization and deserialization might require types that cannot be statically analyzed and might need runtime code generation. Use System.Text.Json source generation for native AOT applications.")]
 #endif
-        public static global::OpenRouter.PricingEntry? FromJson(
+        public static global::OpenRouter.ImagePricingEntry? FromJson(
             string json,
             global::System.Text.Json.JsonSerializerOptions? jsonSerializerOptions = null)
         {
@@ -86,7 +86,7 @@ namespace OpenRouter
                     global::OpenRouter.SourceGenerationContext.Default);
             }
 
-            return global::System.Text.Json.JsonSerializer.Deserialize<global::OpenRouter.PricingEntry>(
+            return global::System.Text.Json.JsonSerializer.Deserialize<global::OpenRouter.ImagePricingEntry>(
                 json,
                 jsonSerializerOptions);
         }
@@ -94,20 +94,20 @@ namespace OpenRouter
         /// <summary>
         /// Deserializes a JSON stream using the provided JsonSerializerContext.
         /// </summary>
-        public static async global::System.Threading.Tasks.ValueTask<global::OpenRouter.PricingEntry?> FromJsonStreamAsync(
+        public static async global::System.Threading.Tasks.ValueTask<global::OpenRouter.ImagePricingEntry?> FromJsonStreamAsync(
             global::System.IO.Stream jsonStream,
             global::System.Text.Json.Serialization.JsonSerializerContext jsonSerializerContext)
         {
             return (await global::System.Text.Json.JsonSerializer.DeserializeAsync(
                 jsonStream,
-                typeof(global::OpenRouter.PricingEntry),
-                jsonSerializerContext).ConfigureAwait(false)) as global::OpenRouter.PricingEntry;
+                typeof(global::OpenRouter.ImagePricingEntry),
+                jsonSerializerContext).ConfigureAwait(false)) as global::OpenRouter.ImagePricingEntry;
         }
 
         /// <summary>
         /// Deserializes a JSON stream using the generated default JsonSerializerContext.
         /// </summary>
-        public static global::System.Threading.Tasks.ValueTask<global::OpenRouter.PricingEntry?> FromJsonStreamAsync(
+        public static global::System.Threading.Tasks.ValueTask<global::OpenRouter.ImagePricingEntry?> FromJsonStreamAsync(
             global::System.IO.Stream jsonStream)
         {
             return FromJsonStreamAsync(
@@ -122,7 +122,7 @@ namespace OpenRouter
         [global::System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("JSON serialization and deserialization might require types that cannot be statically analyzed. Use the overload that takes a JsonTypeInfo or JsonSerializerContext, or make sure all of the required types are preserved.")]
         [global::System.Diagnostics.CodeAnalysis.RequiresDynamicCode("JSON serialization and deserialization might require types that cannot be statically analyzed and might need runtime code generation. Use System.Text.Json source generation for native AOT applications.")]
 #endif
-        public static global::System.Threading.Tasks.ValueTask<global::OpenRouter.PricingEntry?> FromJsonStreamAsync(
+        public static global::System.Threading.Tasks.ValueTask<global::OpenRouter.ImagePricingEntry?> FromJsonStreamAsync(
             global::System.IO.Stream jsonStream,
             global::System.Text.Json.JsonSerializerOptions? jsonSerializerOptions = null)
         {
@@ -133,7 +133,7 @@ namespace OpenRouter
                     global::OpenRouter.SourceGenerationContext.Default);
             }
 
-            return global::System.Text.Json.JsonSerializer.DeserializeAsync<global::OpenRouter.PricingEntry?>(
+            return global::System.Text.Json.JsonSerializer.DeserializeAsync<global::OpenRouter.ImagePricingEntry?>(
                 jsonStream,
                 jsonSerializerOptions);
         }

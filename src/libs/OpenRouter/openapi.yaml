@@ -22281,13 +22281,6 @@
             "prompt": "0.00000002",
             "request": "0"
           },
-          "pricing_entries": [
-            {
-              "billable": "input_text",
-              "cost_usd": 2E-8,
-              "unit": "token"
-            }
-          ],
           "supported_parameters": [],
           "supported_voices": null,
           "top_provider": {
@@ -22378,13 +22371,6 @@
                 "prompt": "0.00000002",
                 "request": "0"
               },
-              "pricing_entries": [
-                {
-                  "billable": "input_text",
-                  "cost_usd": 2E-8,
-                  "unit": "token"
-                }
-              ],
               "supported_parameters": [],
               "supported_voices": null,
               "top_provider": {
@@ -28503,7 +28489,7 @@
               }
             ],
             "items": {
-              "$ref": "#/components/schemas/PricingEntry"
+              "$ref": "#/components/schemas/ImagePricingEntry"
             },
             "type": "array"
           },
@@ -30239,6 +30225,50 @@
         "example": "image",
         "type": "string",
         "x-speakeasy-unknown-values": "allow"
+      },
+      "ImagePricingEntry": {
+        "description": "One billable pricing line for an image provider.",
+        "example": {
+          "billable": "output_image",
+          "cost_usd": 0.05,
+          "unit": "image"
+        },
+        "properties": {
+          "billable": {
+            "enum": [
+              "output_image",
+              "input_image",
+              "input_font",
+              "input_reference",
+              "input_text"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          },
+          "cost_usd": {
+            "format": "double",
+            "type": "number"
+          },
+          "unit": {
+            "enum": [
+              "request",
+              "image",
+              "megapixel",
+              "token"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+          },
+          "variant": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "billable",
+          "unit",
+          "cost_usd"
+        ],
+        "type": "object"
       },
       "ImageStreamingResponse": {
         "example": {
@@ -36991,18 +37021,6 @@
             "prompt": "0.00003",
             "request": "0"
           },
-          "pricing_entries": [
-            {
-              "billable": "input_text",
-              "cost_usd": 0.00003,
-              "unit": "token"
-            },
-            {
-              "billable": "output_text",
-              "cost_usd": 0.00006,
-              "unit": "token"
-            }
-          ],
           "supported_parameters": [
             "temperature",
             "top_p",
@@ -37112,13 +37130,6 @@
           "pricing": {
             "$ref": "#/components/schemas/PublicPricing"
           },
-          "pricing_entries": {
-            "description": "Machine-readable per-unit pricing lines for the base rates of the model's top endpoint: the token, request and web-search rates of the flat `pricing` object plus the rates it cannot express (per second of video, per image, per audio minute, per character, per search unit, ...). Conditional rates stay in `pricing.overrides`; free allowances, minimum charges and rounding are not included. Empty for free variants.",
-            "items": {
-              "$ref": "#/components/schemas/PricingEntry"
-            },
-            "type": "array"
-          },
           "reasoning": {
             "$ref": "#/components/schemas/ModelReasoning"
           },
@@ -37150,7 +37161,6 @@
           "name",
           "created",
           "pricing",
-          "pricing_entries",
           "context_length",
           "architecture",
           "top_provider",
@@ -39082,18 +39092,6 @@
               "prompt": "0.00003",
               "request": "0"
             },
-            "pricing_entries": [
-              {
-                "billable": "input_text",
-                "cost_usd": 0.00003,
-                "unit": "token"
-              },
-              {
-                "billable": "output_text",
-                "cost_usd": 0.00006,
-                "unit": "token"
-              }
-            ],
             "supported_parameters": [
               "temperature",
               "top_p",
@@ -39190,18 +39188,6 @@
                 "prompt": "0.00003",
                 "request": "0"
               },
-              "pricing_entries": [
-                {
-                  "billable": "input_text",
-                  "cost_usd": 0.00003,
-                  "unit": "token"
-                },
-                {
-                  "billable": "output_text",
-                  "cost_usd": 0.00006,
-                  "unit": "token"
-                }
-              ],
               "supported_parameters": [
                 "temperature",
                 "top_p",
@@ -39295,18 +39281,6 @@
               "prompt": "0.00003",
               "request": "0"
             },
-            "pricing_entries": [
-              {
-                "billable": "input_text",
-                "cost_usd": 0.00003,
-                "unit": "token"
-              },
-              {
-                "billable": "output_text",
-                "cost_usd": 0.00006,
-                "unit": "token"
-              }
-            ],
             "supported_parameters": [
               "temperature",
               "top_p",
@@ -50303,74 +50277,6 @@
         ],
         "type": "object"
       },
-      "PricingEntry": {
-        "description": "One billable pricing line: the dimension charged (`billable`), the unit it is charged per (`unit`), an optional tier such as a resolution (`variant`), and the USD price per unit (`cost_usd`).",
-        "example": {
-          "billable": "output_video",
-          "cost_usd": 0.05,
-          "unit": "second",
-          "variant": "720p"
-        },
-        "properties": {
-          "billable": {
-            "enum": [
-              "output_image",
-              "input_image",
-              "input_font",
-              "input_reference",
-              "input_text",
-              "input_file",
-              "output_text",
-              "output_video",
-              "input_video",
-              "output_audio",
-              "input_audio",
-              "output_3d",
-              "session",
-              "search",
-              "code_execution",
-              "request",
-              "web_search"
-            ],
-            "type": "string",
-            "x-speakeasy-unknown-values": "allow"
-          },
-          "cost_usd": {
-            "format": "double",
-            "type": "number"
-          },
-          "unit": {
-            "enum": [
-              "request",
-              "image",
-              "megapixel",
-              "token",
-              "second",
-              "minute",
-              "hour",
-              "frame",
-              "megapixel_second",
-              "pixel",
-              "character",
-              "byte",
-              "generation",
-              "credit",
-              "search_unit"
-            ],
-            "type": "string",
-            "x-speakeasy-unknown-values": "allow"
-          },
-          "variant": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "billable",
-          "unit",
-          "cost_usd"
-        ],
-        "type": "object"
-      },
       "PricingOverride": {
         "description": "A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price.",
         "example": {
@@ -53695,13 +53601,6 @@
           "pricing": {
             "$ref": "#/components/schemas/Pricing"
           },
-          "pricing_entries": {
-            "description": "Machine-readable per-unit pricing lines for the base rates of this endpoint: the token, request and web-search rates of the flat `pricing` object plus the rates it cannot express (per second of video, per image, per audio minute, per character, per search unit, ...). Each line is `{ billable, unit, variant?, cost_usd }` with the user discount applied (fixed server-tool rates that billing exempts from the discount stay undiscounted). Conditional rates stay in `pricing.overrides`; free allowances, minimum charges and rounding are not included. Empty for free variants.",
-            "items": {
-              "$ref": "#/components/schemas/PricingEntry"
-            },
-            "type": "array"
-          },
           "provider_name": {
             "$ref": "#/components/schemas/ProviderName"
           },
@@ -53795,7 +53694,6 @@
           "model_name",
           "context_length",
           "pricing",
-          "pricing_entries",
           "provider_name",
           "tag",
           "service_tier",
@@ -54992,18 +54890,6 @@
             "prompt": "0.00003",
             "request": "0"
           },
-          "pricing_entries": [
-            {
-              "billable": "input_text",
-              "cost_usd": 0.00003,
-              "unit": "token"
-            },
-            {
-              "billable": "output_text",
-              "cost_usd": 0.00006,
-              "unit": "token"
-            }
-          ],
           "supported_parameters": [
             "temperature",
             "top_p",
@@ -55076,18 +54962,6 @@
                 "prompt": "0.00003",
                 "request": "0"
               },
-              "pricing_entries": [
-                {
-                  "billable": "input_text",
-                  "cost_usd": 0.00003,
-                  "unit": "token"
-                },
-                {
-                  "billable": "output_text",
-                  "cost_usd": 0.00006,
-                  "unit": "token"
-                }
-              ],
               "supported_parameters": [
                 "temperature",
                 "top_p",
@@ -79261,13 +79135,6 @@
                         "prompt": "0.00000002",
                         "request": "0"
                       },
-                      "pricing_entries": [
-                        {
-                          "billable": "input_text",
-                          "cost_usd": 2E-8,
-                          "unit": "token"
-                        }
-                      ],
                       "supported_parameters": [],
                       "supported_voices": null,
                       "top_provider": {
@@ -94081,18 +93948,6 @@
                         "prompt": "0.00003",
                         "request": "0"
                       },
-                      "pricing_entries": [
-                        {
-                          "billable": "input_text",
-                          "cost_usd": 0.00003,
-                          "unit": "token"
-                        },
-                        {
-                          "billable": "output_text",
-                          "cost_usd": 0.00006,
-                          "unit": "token"
-                        }
-                      ],
                       "supported_parameters": [
                         "temperature",
                         "top_p",
@@ -94846,18 +94701,6 @@
                         "prompt": "0.00003",
                         "request": "0"
                       },
-                      "pricing_entries": [
-                        {
-                          "billable": "input_text",
-                          "cost_usd": 0.00003,
-                          "unit": "token"
-                        },
-                        {
-                          "billable": "output_text",
-                          "cost_usd": 0.00006,
-                          "unit": "token"
-                        }
-                      ],
                       "supported_parameters": [
                         "temperature",
                         "top_p",
