@@ -90,6 +90,13 @@ namespace OpenRouter
         public required global::OpenRouter.Pricing Pricing { get; set; }
 
         /// <summary>
+        /// Machine-readable per-unit pricing lines for the base rates of this endpoint: the token, request and web-search rates of the flat `pricing` object plus the rates it cannot express (per second of video, per image, per audio minute, per character, per search unit, ...). Each line is `{ billable, unit, variant?, cost_usd }` with the user discount applied (fixed server-tool rates that billing exempts from the discount stay undiscounted). Conditional rates stay in `pricing.overrides`; free allowances, minimum charges and rounding are not included. Empty for free variants.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("pricing_entries")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::System.Collections.Generic.IList<global::OpenRouter.PricingEntry> PricingEntries { get; set; }
+
+        /// <summary>
         /// Example: OpenAI
         /// </summary>
         /// <example>OpenAI</example>
@@ -225,6 +232,9 @@ namespace OpenRouter
         /// Example: {"openrouter:web_search":{"type":"web_search_20260209"}}
         /// </param>
         /// <param name="pricing"></param>
+        /// <param name="pricingEntries">
+        /// Machine-readable per-unit pricing lines for the base rates of this endpoint: the token, request and web-search rates of the flat `pricing` object plus the rates it cannot express (per second of video, per image, per audio minute, per character, per search unit, ...). Each line is `{ billable, unit, variant?, cost_usd }` with the user discount applied (fixed server-tool rates that billing exempts from the discount stay undiscounted). Conditional rates stay in `pricing.overrides`; free allowances, minimum charges and rounding are not included. Empty for free variants.
+        /// </param>
         /// <param name="providerName">
         /// Example: OpenAI
         /// </param>
@@ -291,6 +301,7 @@ namespace OpenRouter
             string name,
             global::System.Collections.Generic.Dictionary<string, global::OpenRouter.NativeTools> nativeTools,
             global::OpenRouter.Pricing pricing,
+            global::System.Collections.Generic.IList<global::OpenRouter.PricingEntry> pricingEntries,
             global::OpenRouter.ProviderName providerName,
             global::System.Collections.Generic.IList<global::OpenRouter.Parameter> supportedParameters,
             bool supportsDiarization,
@@ -324,6 +335,7 @@ namespace OpenRouter
             this.NativeTools = nativeTools ?? throw new global::System.ArgumentNullException(nameof(nativeTools));
             this.PerfLast30mByWorkload = perfLast30mByWorkload;
             this.Pricing = pricing ?? throw new global::System.ArgumentNullException(nameof(pricing));
+            this.PricingEntries = pricingEntries ?? throw new global::System.ArgumentNullException(nameof(pricingEntries));
             this.ProviderName = providerName;
             this.Quantization = quantization;
             this.ServiceTier = serviceTier;
