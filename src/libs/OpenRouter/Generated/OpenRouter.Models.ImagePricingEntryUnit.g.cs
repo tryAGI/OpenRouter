@@ -34,6 +34,11 @@ namespace OpenRouter
         /// <summary>
         ///
         /// </summary>
+        public static ImagePricingEntryUnit Pixel { get; } = new("pixel");
+
+        /// <summary>
+        ///
+        /// </summary>
         public static ImagePricingEntryUnit Request { get; } = new("request");
 
         /// <summary>
@@ -51,6 +56,7 @@ namespace OpenRouter
             {
                 "image" => Image,
                 "megapixel" => Megapixel,
+                "pixel" => Pixel,
                 "request" => Request,
                 "token" => Token,
                 _ => new ImagePricingEntryUnit(value),
@@ -64,6 +70,7 @@ namespace OpenRouter
         {
             "image" => true,
             "megapixel" => true,
+            "pixel" => true,
             "request" => true,
             "token" => true,
             _ => false,

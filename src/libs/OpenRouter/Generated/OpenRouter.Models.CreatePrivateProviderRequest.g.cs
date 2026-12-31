@@ -26,6 +26,14 @@ namespace OpenRouter
         public string? DisplayName { get; set; }
 
         /// <summary>
+        /// Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.<br/>
+        /// Example: {"X-Tenant-Id":"acme-prod"}
+        /// </summary>
+        /// <example>{"X-Tenant-Id":"acme-prod"}</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("extra_upstream_headers")]
+        public global::System.Collections.Generic.Dictionary<string, string>? ExtraUpstreamHeaders { get; set; }
+
+        /// <summary>
         /// Provider name, shown in your activity, logs and Broadcast output. 2-64 letters, numbers, spaces, dots, underscores or hyphens. Cannot be changed later. Neither the name nor its slug may match a public provider name or slug (case-insensitive); other customers may use the same name.<br/>
         /// Example: Acme
         /// </summary>
@@ -63,6 +71,10 @@ namespace OpenRouter
         /// Defaults to `name`.<br/>
         /// Example: Acme
         /// </param>
+        /// <param name="extraUpstreamHeaders">
+        /// Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.<br/>
+        /// Example: {"X-Tenant-Id":"acme-prod"}
+        /// </param>
         /// <param name="slug">
         /// 2-64 lowercase letters and numbers, separated by single hyphens. Cannot be changed later. Defaults to the name lowercased, with every run of other characters replaced by a hyphen (`Acme Inference` becomes `acme-inference`).<br/>
         /// Example: acme
@@ -74,10 +86,12 @@ namespace OpenRouter
             string name,
             string? baseUrl,
             string? displayName,
+            global::System.Collections.Generic.Dictionary<string, string>? extraUpstreamHeaders,
             string? slug)
         {
             this.BaseUrl = baseUrl;
             this.DisplayName = displayName;
+            this.ExtraUpstreamHeaders = extraUpstreamHeaders;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Slug = slug;
         }

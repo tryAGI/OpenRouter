@@ -835,6 +835,10 @@ namespace OpenRouter
         /// Defaults to `name`.<br/>
         /// Example: Acme
         /// </param>
+        /// <param name="extraUpstreamHeaders">
+        /// Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.<br/>
+        /// Example: {"X-Tenant-Id":"acme-prod"}
+        /// </param>
         /// <param name="name">
         /// Provider name, shown in your activity, logs and Broadcast output. 2-64 letters, numbers, spaces, dots, underscores or hyphens. Cannot be changed later. Neither the name nor its slug may match a public provider name or slug (case-insensitive); other customers may use the same name.<br/>
         /// Example: Acme
@@ -850,6 +854,7 @@ namespace OpenRouter
             string name,
             string? baseUrl = default,
             string? displayName = default,
+            global::System.Collections.Generic.Dictionary<string, string>? extraUpstreamHeaders = default,
             string? slug = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -858,6 +863,7 @@ namespace OpenRouter
             {
                 BaseUrl = baseUrl,
                 DisplayName = displayName,
+                ExtraUpstreamHeaders = extraUpstreamHeaders,
                 Name = name,
                 Slug = slug,
             };

@@ -24,6 +24,14 @@ namespace OpenRouter
         public string? DisplayName { get; set; }
 
         /// <summary>
+        /// Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.<br/>
+        /// Example: {"X-Tenant-Id":"acme-prod"}
+        /// </summary>
+        /// <example>{"X-Tenant-Id":"acme-prod"}</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("extra_upstream_headers")]
+        public global::System.Collections.Generic.Dictionary<string, string>? ExtraUpstreamHeaders { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -39,15 +47,21 @@ namespace OpenRouter
         /// <param name="displayName">
         /// Example: Acme
         /// </param>
+        /// <param name="extraUpstreamHeaders">
+        /// Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.<br/>
+        /// Example: {"X-Tenant-Id":"acme-prod"}
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public UpdatePrivateProviderRequest(
             string? baseUrl,
-            string? displayName)
+            string? displayName,
+            global::System.Collections.Generic.Dictionary<string, string>? extraUpstreamHeaders)
         {
             this.BaseUrl = baseUrl;
             this.DisplayName = displayName;
+            this.ExtraUpstreamHeaders = extraUpstreamHeaders;
         }
 
         /// <summary>
