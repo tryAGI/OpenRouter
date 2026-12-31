@@ -25,12 +25,6 @@ namespace OpenRouter
         public required double CostUsd { get; set; }
 
         /// <summary>
-        /// Prices that replace `cost_usd` for the units from position `min_unit_index` on, counted from 0. Earlier units keep `cost_usd`. Megapixel and pixel positions restart with each output image.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("overrides")]
-        public global::System.Collections.Generic.IList<global::OpenRouter.ImagePricingEntryOverride>? Overrides { get; set; }
-
-        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("unit")]
@@ -56,9 +50,6 @@ namespace OpenRouter
         /// <param name="billable"></param>
         /// <param name="costUsd"></param>
         /// <param name="unit"></param>
-        /// <param name="overrides">
-        /// Prices that replace `cost_usd` for the units from position `min_unit_index` on, counted from 0. Earlier units keep `cost_usd`. Megapixel and pixel positions restart with each output image.
-        /// </param>
         /// <param name="variant"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -67,12 +58,10 @@ namespace OpenRouter
             global::OpenRouter.ImagePricingEntryBillable billable,
             double costUsd,
             global::OpenRouter.ImagePricingEntryUnit unit,
-            global::System.Collections.Generic.IList<global::OpenRouter.ImagePricingEntryOverride>? overrides,
             string? variant)
         {
             this.Billable = billable;
             this.CostUsd = costUsd;
-            this.Overrides = overrides;
             this.Unit = unit;
             this.Variant = variant;
         }

@@ -4,7 +4,7 @@
 namespace OpenRouter
 {
     /// <summary>
-    /// Pricing SKUs with provider prefix stripped, values as strings. Read `pricing_sku_overrides` too: a SKU listed at 0 there has free leading units, not a free price.
+    /// Pricing SKUs with provider prefix stripped, values as strings
     /// </summary>
     public sealed partial class VideoModelPricingSkus
     {

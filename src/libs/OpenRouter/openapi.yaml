@@ -26204,6 +26204,7 @@
                   "extractions",
                   "video",
                   "3d",
+                  "music",
                   "tts",
                   "stt",
                   "image",
@@ -30259,33 +30260,11 @@
             "format": "double",
             "type": "number"
           },
-          "overrides": {
-            "description": "Prices that replace `cost_usd` for the units from position `min_unit_index` on, counted from 0. Earlier units keep `cost_usd`. Megapixel and pixel positions restart with each output image.",
-            "items": {
-              "properties": {
-                "cost_usd": {
-                  "format": "double",
-                  "type": "number"
-                },
-                "min_unit_index": {
-                  "format": "double",
-                  "type": "number"
-                }
-              },
-              "required": [
-                "min_unit_index",
-                "cost_usd"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          },
           "unit": {
             "enum": [
               "request",
               "image",
               "megapixel",
-              "pixel",
               "token"
             ],
             "type": "string",
@@ -50325,10 +50304,6 @@
             "description": "Overridden price in USD per token for completion (output) generation",
             "type": "string"
           },
-          "image": {
-            "description": "Overridden price in USD per input image",
-            "type": "string"
-          },
           "input_audio_cache": {
             "description": "Overridden price in USD per cached audio input token",
             "type": "string"
@@ -66754,18 +66729,11 @@
             "minItems": 1,
             "type": "array"
           },
-          "pricing_sku_overrides": {
-            "description": "Conditional prices that replace entries of `pricing_skus` for part of a request",
-            "items": {
-              "$ref": "#/components/schemas/VideoPricingSkuOverride"
-            },
-            "type": "array"
-          },
           "pricing_skus": {
             "additionalProperties": {
               "type": "string"
             },
-            "description": "Pricing SKUs with provider prefix stripped, values as strings. Read `pricing_sku_overrides` too: a SKU listed at 0 there has free leading units, not a free price.",
+            "description": "Pricing SKUs with provider prefix stripped, values as strings",
             "type": [
               "object",
               "null"
@@ -67175,31 +67143,6 @@
         },
         "required": [
           "data"
-        ],
-        "type": "object"
-      },
-      "VideoPricingSkuOverride": {
-        "description": "Prices that apply from a unit position on.",
-        "example": {
-          "min_unit_index": 5,
-          "reference_images": "0.04"
-        },
-        "properties": {
-          "min_unit_index": {
-            "description": "Condition: the prices in this entry apply to the units from this position on, counted from 0 within the request. Earlier units keep the price in `pricing_skus`.",
-            "type": "integer"
-          },
-          "reference_images": {
-            "description": "Overridden price in USD per reference image",
-            "type": "string"
-          },
-          "reference_input_images": {
-            "description": "Overridden price in USD per reference input image",
-            "type": "string"
-          }
-        },
-        "required": [
-          "min_unit_index"
         ],
         "type": "object"
       },

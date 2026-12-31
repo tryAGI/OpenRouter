@@ -100,13 +100,7 @@ namespace OpenRouter
         public global::System.Collections.Generic.IList<global::OpenRouter.ModelOutputModalityV2>? OutputModalities { get; set; }
 
         /// <summary>
-        /// Conditional prices that replace entries of `pricing_skus` for part of a request
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("pricing_sku_overrides")]
-        public global::System.Collections.Generic.IList<global::OpenRouter.VideoPricingSkuOverride>? PricingSkuOverrides { get; set; }
-
-        /// <summary>
-        /// Pricing SKUs with provider prefix stripped, values as strings. Read `pricing_sku_overrides` too: a SKU listed at 0 there has free leading units, not a free price.
+        /// Pricing SKUs with provider prefix stripped, values as strings
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("pricing_skus")]
         public global::System.Collections.Generic.Dictionary<string, string>? PricingSkus { get; set; }
@@ -226,11 +220,8 @@ namespace OpenRouter
         /// <param name="outputModalities">
         /// Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`.
         /// </param>
-        /// <param name="pricingSkuOverrides">
-        /// Conditional prices that replace entries of `pricing_skus` for part of a request
-        /// </param>
         /// <param name="pricingSkus">
-        /// Pricing SKUs with provider prefix stripped, values as strings. Read `pricing_sku_overrides` too: a SKU listed at 0 there has free leading units, not a free price.
+        /// Pricing SKUs with provider prefix stripped, values as strings
         /// </param>
         /// <param name="seed">
         /// Whether the model supports deterministic generation via seed parameter
@@ -276,7 +267,6 @@ namespace OpenRouter
             string? huggingFaceId,
             global::System.Collections.Generic.IList<global::OpenRouter.ModelInputModalityV2>? inputModalities,
             global::System.Collections.Generic.IList<global::OpenRouter.ModelOutputModalityV2>? outputModalities,
-            global::System.Collections.Generic.IList<global::OpenRouter.VideoPricingSkuOverride>? pricingSkuOverrides,
             global::System.Collections.Generic.Dictionary<string, string>? pricingSkus,
             bool? seed,
             global::System.Collections.Generic.IList<global::OpenRouter.VideoModelSupportedAspectRatio>? supportedAspectRatios,
@@ -300,7 +290,6 @@ namespace OpenRouter
             this.InputModalities = inputModalities;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.OutputModalities = outputModalities;
-            this.PricingSkuOverrides = pricingSkuOverrides;
             this.PricingSkus = pricingSkus;
             this.RequiredInputModalities = requiredInputModalities ?? throw new global::System.ArgumentNullException(nameof(requiredInputModalities));
             this.Seed = seed;
