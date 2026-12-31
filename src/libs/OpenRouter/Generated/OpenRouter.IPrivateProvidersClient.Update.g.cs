@@ -52,6 +52,10 @@ namespace OpenRouter
         /// <param name="displayName">
         /// Example: Acme
         /// </param>
+        /// <param name="extraUpstreamHeaders">
+        /// Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.<br/>
+        /// Example: {"X-Tenant-Id":"acme-prod"}
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -59,6 +63,7 @@ namespace OpenRouter
             string slug,
             string? baseUrl = default,
             string? displayName = default,
+            global::System.Collections.Generic.Dictionary<string, string>? extraUpstreamHeaders = default,
             global::OpenRouter.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }
