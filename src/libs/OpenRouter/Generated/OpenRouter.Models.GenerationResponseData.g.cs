@@ -368,7 +368,7 @@ namespace OpenRouter
         public double? UpstreamInferencePromptCost { get; set; }
 
         /// <summary>
-        /// Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost<br/>
+        /// Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). After any discount. Not a breakdown of upstream_inference_cost<br/>
         /// Example: 0.0005F
         /// </summary>
         /// <example>0.0005F</example>
@@ -595,7 +595,7 @@ namespace OpenRouter
         /// Example: 0.0001F
         /// </param>
         /// <param name="upstreamInferenceRequestCost">
-        /// Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost<br/>
+        /// Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). After any discount. Not a breakdown of upstream_inference_cost<br/>
         /// Example: 0.0005F
         /// </param>
         /// <param name="userAgent">
